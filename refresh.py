@@ -14,6 +14,9 @@ PREFIX = "window.HUB_DATA = "
 FR = "https://www.federalregister.gov/api/v1/documents"
 OSHA = "https://www.osha.gov/news/newsreleases.xml"
 DIVE = "https://www.constructiondive.com/feeds/news/"
+INSURANCE_JOURNAL = "https://www.insurancejournal.com/rss/news/"
+CONSTRUCTION_TOPIC = r"\b(?:construction|contractors?|subcontractors?|builders?|excavation|roadwork|infrastructure|jobsite)\b"
+INSURANCE_TOPIC = r"\b(?:insurance|insurers?|underwriting|casualty|workers.? compensation|surety|liability|claims?|builder.?s risk|risk transfer|wrap.up|OCIP|CCIP)\b"
 OSHA_ALIASES = {
     "/news/newsreleases/chicago/20261022": "/news/newsreleases/chicago/20261021",
     "/news/newsreleases/new-york-city/20261016": "/news/newsreleases/new-york-city/20261013",
@@ -70,12 +73,19 @@ def canonical(url):
         path = OSHA_ALIASES.get(path, path)
     return urlunsplit(("https", parts.netloc.lower(), path, "", ""))
 
+
+def publisher_url(url):
+    parts = urlsplit(url.strip())
+    if parts.hostname == "www.osha.gov" and parts.path.replace("/index.php/", "/").rstrip("/") in OSHA_ALIASES:
+        return canonical(url)
+    return url.strip()
+
 def category_for(text, default=0):
     return next((key for key, pattern in PATTERNS.items() if re.search(pattern, text, re.I)), default)
 
 def record(title, url, published, source, kind, category, summary, **fields):
     date.fromisoformat(published)
-    return dict(title=title, url=canonical(url), date=published, source=source, kind=kind,
+    return dict(title=title, url=publisher_url(url), date=published, source=source, kind=kind,
                 category=CATEGORIES[category], summary=summary, impact=IMPACTS[category], **fields)
 
 def register(slug, agency, term):
@@ -118,6 +128,11 @@ def rss(url, source):
         if source == "OSHA" and not re.search(r"construction|contractor|excavat|trench|roofing|scaffold", title, re.I):
             continue
         category = category_for(title, 0 if source == "OSHA" else -1)
+        if source == "Insurance Journal":
+            topic_text = title + " " + item.findtext("description", "")
+            if not (re.search(CONSTRUCTION_TOPIC, topic_text, re.I) and re.search(INSURANCE_TOPIC, topic_text, re.I)):
+                continue
+            category = 5
         if category == -1:
             continue
         if source == "OSHA":
@@ -136,23 +151,29 @@ def rss(url, source):
             summary = f"OSHA published safety guidance related to {topic}."
         else:
             summary = f"{source} reported a development related to {topic}. The original publication provides the details."
-        published = parsedate_to_datetime(item.findtext("pubDate", "")).date().isoformat()
-        yield record(title, item.findtext("link", ""), published, source, kind, category, summary)
+        try:
+            published = parsedate_to_datetime(item.findtext("pubDate", "")).date().isoformat()
+            url = item.findtext("link", "").strip()
+            canonical(url)
+        except (ValueError, TypeError):
+            continue
+        yield record(title, url, published, source, kind, category, summary,
+                     **({"jurisdiction": "See original reporting"} if source == "Insurance Journal" else {}))
 
 def refresh():
     data = json.loads(DATA.read_text().removeprefix(PREFIX).removesuffix(";\n"))
     latest = {}
     for article in data["articles"]:
         original = article["url"]
-        article["url"] = canonical(original)
-        if article["url"] not in latest or original != article["url"]:
-            latest[article["url"]] = article
+        article["url"] = publisher_url(original)
+        latest.setdefault(canonical(original), article)
     identifiers = {article["document"] for article in latest.values() if article.get("document")}
     old_checks = {check["name"]: check for check in data["sources"]}
     jobs = [(f"Federal Register · {agency}", FR + ".json", register, (slug, agency, term))
             for slug, (agency, term) in AGENCIES.items()]
     jobs += [("OSHA news releases", OSHA, rss, (OSHA, "OSHA")),
-             ("Construction Dive", DIVE, rss, (DIVE, "Construction Dive"))]
+             ("Construction Dive", DIVE, rss, (DIVE, "Construction Dive")),
+             ("Insurance Journal", INSURANCE_JOURNAL, rss, (INSURANCE_JOURNAL, "Insurance Journal"))]
     checks = []
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for name, url, fetch, args in jobs:
@@ -160,10 +181,11 @@ def refresh():
         try:
             records = list(fetch(*args))
             for article in records:
-                key = article["url"]
+                key = canonical(article["url"])
                 document = article.get("document")
                 previous = latest.get(key)
                 if previous:
+                    previous["url"] = article["url"]
                     # Preserve editorial text while refreshing structured regulatory dates.
                     for field in ("effective", "comment"):
                         if field in article:

@@ -625,6 +625,21 @@ window.HUB_DATA = {
       "status": "OSHA announced citations and proposed penalties. The source describes the agency\u2019s enforcement action."
     },
     {
+      "title": "Connecticut names I-95 and Route 2 work zones in speed-camera rollout",
+      "url": "https://portal.ct.gov/dot/ctdot-press-releases/2026/ctdot-to-activate-work-zone-speed-cameras-on-june-1",
+      "date": "2026-05-29",
+      "source": "CTDOT",
+      "kind": "Traffic brief",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "The rollout announcement named I-95 at interchange 43 in West Haven, I-95 at interchange 74 in East Lyme, and Route 2 in Colchester as initial locations.",
+      "impact": "Brief drivers to follow posted limits and watch for lane shifts, stopped queues and workers in every work zone.",
+      "regions": [
+        "CT"
+      ],
+      "traffic": "Work-zone enforcement",
+      "status": "Initial rollout locations. See CTDOT\u2019s Know the Zone program for current information."
+    },
+    {
       "title": "Fall prevention remains a construction priority",
       "url": "https://www.cdc.gov/niosh/newsroom/updates/upd-04-30-2026.html",
       "date": "2026-04-30",

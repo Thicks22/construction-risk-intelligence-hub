@@ -42,6 +42,17 @@ window.HUB_DATA = {
       "document": "2026-23500"
     },
     {
+      "date": "2026-11-09",
+      "source": "Liberty Mutual via Insurance Journal",
+      "title": "Construction Industry Review",
+      "url": "https://amp.insurancejournal.com/partner-perspective/liberty-mutual/2026/11/09/891545.htm",
+      "summary": "Liberty Mutual discusses casualty claims severity and how underwriters assess contractor operations and subcontractor relationships.",
+      "impact": "Review how project scope, subcontractor oversight and claims experience are documented for renewals.",
+      "kind": "Sponsored industry analysis",
+      "category": "Insurance and workers' compensation",
+      "jurisdiction": "U.S."
+    },
+    {
       "title": "Pipeline Safety: Amendments to Liquefied Natural Gas Facilities",
       "url": "https://www.federalregister.gov/documents/2026/11/03/2026-22396/pipeline-safety-amendments-to-liquefied-natural-gas-facilities",
       "date": "2026-11-03",
@@ -54,6 +65,17 @@ window.HUB_DATA = {
       "effective": null,
       "comment": "2027-01-04",
       "document": "2026-22396"
+    },
+    {
+      "date": "2026-11-02",
+      "source": "Seubert",
+      "title": "2026 Construction Insurance Outlook: 5 Trends for Contractors",
+      "url": "https://www.seubert.com/blog/construction-insurance-outlook-2026/",
+      "summary": "Seubert reports continued pressure on commercial auto, general liability and excess liability, with more competition in builder\u2019s risk and workers\u2019 compensation.",
+      "impact": "Road, bridge and fleet-heavy contractors can use the outlook to prepare fleet safety and loss-control documentation for renewal.",
+      "kind": "Market outlook",
+      "category": "Insurance and workers' compensation",
+      "jurisdiction": "U.S."
     },
     {
       "title": "OSHA cites Illinois utility contractor over repeat trenching hazards",
@@ -128,6 +150,17 @@ window.HUB_DATA = {
       "effective": null,
       "comment": "2026-12-07",
       "document": "2026-20476"
+    },
+    {
+      "date": "2026-10-01",
+      "source": "WTW",
+      "title": "Insurance Marketplace Realities 2027 \u2013 Construction",
+      "url": "https://www.wtwco.com/en-us/insights/2026/10/insurance-marketplace-realities-2027-construction",
+      "summary": "WTW compares market conditions across general liability, commercial auto, excess, workers\u2019 compensation, builder\u2019s risk and professional liability.",
+      "impact": "Use the coverage-by-coverage outlook to identify which renewals may need more lead time.",
+      "kind": "Market outlook",
+      "category": "Insurance and workers' compensation",
+      "jurisdiction": "U.S."
     },
     {
       "title": "OSHA final rule expressly requires properly fitting construction PPE",

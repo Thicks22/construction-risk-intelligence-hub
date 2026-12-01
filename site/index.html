@@ -2,40 +2,18 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Construction safety, infrastructure and regulatory news.">
 <title>Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css">
-<script defer src="data.js?v=traffic-1"></script><script defer src="app.js?v=traffic-1"></script></head>
+<script defer src="data.js?v=traffic-1"></script><script defer src="app.js?v=traffic-page"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="edition"><div class="wrap"><time id="edition-date"></time><span id="status"></span></div></div>
 <div class="wrap masthead"><h1><a href="./">Construction Risk <span>Intelligence Hub</span></a></h1><p>Safety, insurance, regulation &amp; infrastructure</p></div>
-<nav aria-label="Sections"><div class="wrap nav"><a href="#latest">Latest</a><a href="#safety">Health &amp; Safety</a><a href="#traffic">Traffic &amp; Road Risk</a><a href="#regional">Regional</a><a href="#insurance">Insurance &amp; Claims</a><a href="#legal">Legal</a><a href="#case-studies">Case Studies</a><a href="#watch">Regulatory Watch</a><a href="#deadlines">Deadlines</a><a href="#technology">Risks &amp; Technology</a><a href="#digest">Weekly Digest</a></div></nav>
+<nav aria-label="Sections"><div class="wrap nav"><a href="#latest">Latest</a><a href="#safety">Health &amp; Safety</a><a href="traffic.html">Traffic &amp; Road Risk</a><a href="#regional">Regional</a><a href="#insurance">Insurance &amp; Claims</a><a href="#legal">Legal</a><a href="#case-studies">Case Studies</a><a href="#watch">Regulatory Watch</a><a href="#deadlines">Deadlines</a><a href="#technology">Risks &amp; Technology</a><a href="#digest">Weekly Digest</a></div></nav>
 <div class="wrap controls"><label>Search the archive<input id="query" type="search" placeholder="Search headlines, topics or standards"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Publication year<select id="year"><option value="">All years</option></select></label><button id="search-button" type="button">View results</button></div>
 </header>
 <main class="wrap" id="main">
+<section class="traffic-promo" id="traffic" aria-label="Traffic and road risk"><a href="traffic.html">Traffic &amp; Road Risk</a><span>Work-zone enforcement, crash data and construction delays</span></section>
 <div class="front"><section id="featured" aria-label="Featured article"></section><section><h2 class="section-title">Top five stories</h2><ol id="top" class="ranked"></ol></section></div>
 <div class="news-grid"><div>
 <section id="safety"><h2 class="section-title">Construction health &amp; safety</h2><h3>Trends to watch</h3><div id="safety-trends"></div><p class="meta">Research and prevention resources <a href="https://www.cpwr.com/research/data-center/data-reports/">CPWR Data Center</a> · <a href="https://www.cdc.gov/niosh/construction/">NIOSH Construction</a></p><h3>Latest safety coverage</h3><div id="safety-stories"></div></section>
-<section id="traffic">
-<h2 class="section-title">Traffic &amp; Road Risk</h2>
-<p>Work-zone enforcement, documented crash patterns, and construction delays. Check the official travel source before dispatch or departure.</p>
-<label for="traffic-topic">Topic</label>
-<select id="traffic-topic"><option value="">All topics</option><option>Work-zone enforcement</option><option>Crash risk</option><option>Construction delays</option><option>Travel advisory</option></select>
-<div id="traffic-stories">
-<div class="headline"><a href="https://www.pa.gov/agencies/penndot/news-and-media/newsroom/district-6/2026/bridge-repair-to-close-i-95-south-ramp-at-front-street-in-south-">I-95 bridge work in South Philadelphia</a><p class="meta">PennDOT · Scheduled December 4–7, 2026. Check 511PA for current conditions.</p></div>
-<div class="headline"><a href="https://workzonecameras.penndot.gov/about/">Pennsylvania work-zone speed safety cameras</a><p class="meta">PennDOT · Program reports and enforcement statistics</p></div>
-<div class="headline"><a href="https://www.mass.gov/info-details/top-crash-locations-and-maps">Massachusetts crash clusters and maps</a><p class="meta">MassDOT · Historical crash analysis</p></div>
-</div>
-<details><summary>Official travel sources by jurisdiction</summary>
-<ul class="travel-sources">
-<li><a href="https://www.fl511.com/">Florida · FL511</a></li>
-<li><a href="https://www.511pa.com/">Pennsylvania · 511PA</a></li>
-<li><a href="https://dpw.vi.gov/news/">U.S. Virgin Islands · Public Works advisories</a></li>
-<li><a href="https://mass511.com/">Massachusetts · Mass511</a></li>
-<li><a href="https://ctroads.org/">Connecticut · CTroads</a></li>
-<li><a href="https://www.ohgo.com/">Ohio · OHGO</a></li>
-<li><a href="https://511ga.org/">Georgia · 511GA</a></li>
-<li><a href="https://www.511nj.org/">New Jersey · 511NJ</a></li>
-<li><a href="https://newengland511.org/">Maine · New England 511</a></li>
-</ul></details>
-</section>
 <section id="regional"><h2 class="section-title">State &amp; territory coverage</h2><label for="region">Choose a jurisdiction</label><select id="region"></select><div id="region-resources"></div><div id="region-stories"></div></section>
 <section id="legal"><h2 class="section-title">Construction litigation</h2><p class="meta">Negligence allegations, court rulings, and contractor liability developments.</p><div id="legal-stories">
 <div class="headline"><a href="https://www.businessinsurance.com/contractor-fails-to-halt-wrongful-death-lawsuit-on-comp-exclusivity/">Texas appeals court allows wrongful-death suit to proceed</a><p class="meta">Appeal ruling · Business Insurance · Nov 30, 2026</p></div>

@@ -18,3 +18,11 @@
 #traffic summary{cursor:pointer;font-weight:700;margin-top:.8rem}
 .travel-sources{columns:2;column-width:14rem;padding-left:1.25rem}
 .travel-sources li{break-inside:avoid;margin-bottom:.4rem}
+
+.traffic-promo{margin-top:1rem;padding:.7rem 1rem;background:var(--green-tint);display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .9rem}
+.traffic-promo a{font-weight:750;color:var(--navy)}
+.traffic-promo span{font-size:.9rem}
+.traffic-page{max-width:55rem;padding-block:1.5rem}
+.traffic-page section+section{margin-top:1.6rem}
+.traffic-page h3{margin:0}
+.nav a[aria-current=page]{text-decoration:underline;text-underline-offset:.3em}

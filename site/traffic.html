@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traffic &amp; Road Risk | Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=traffic-page"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap masthead"><p><a href="./">Construction Risk Intelligence Hub</a></p>
+<h1>Traffic &amp; Road Risk</h1></div>
+<nav aria-label="Sections"><div class="wrap nav"><a href="./">Home</a><a href="traffic.html" aria-current="page">Traffic &amp; Road Risk</a><a href="./#regional">Regional</a><a href="./#latest">Latest news</a></div></nav></header>
+<main class="wrap traffic-page" id="main">
+<section aria-labelledby="road-briefs"><h2 class="section-title" id="road-briefs">Road risk briefs</h2>
+<p>Work-zone enforcement, historical crash patterns and scheduled roadwork. Check the official travel sources for current conditions.</p>
+<div id="traffic-filters" hidden><label for="traffic-topic">Topic</label>
+<select id="traffic-topic"><option value="">All topics</option><option>Work-zone enforcement</option><option>Crash risk</option><option>Construction delays</option><option>Travel advisory</option></select></div>
+<div id="traffic-stories">
+<!-- traffic:begin -->
+<article class="headline" data-topic="Construction delays"><h3><a href="https://www.pa.gov/agencies/penndot/news-and-media/newsroom/district-6/2026/bridge-repair-to-close-i-95-south-ramp-at-front-street-in-south-">I-95 bridge work in South Philadelphia</a></h3><p class="meta">Construction delays · Pennsylvania · PennDOT · Nov 24, 2026</p><p>PennDOT scheduled a southbound I-95 lane restriction between Oregon Avenue and Front Street from 11 p.m. December 4 to 5 a.m. December 7, 2026, for bridge repair. The notice also describes ramp impacts.</p></article>
+<article class="headline" data-topic="Construction delays"><h3><a href="https://lightspeed.viwapa.vi/news-information/press-releases/press-release-details/2026/09/08/lane-closures-expected-sept.-10-for-feeder-9a-undergrounding-project">St. Thomas utility work affected Subbase Road and Nisky Lane</a></h3><p class="meta">Construction delays · U.S. Virgin Islands · Virgin Islands Water and Power Authority · Sep 08, 2026</p><p>WAPA announced an eastbound lane closure near the Nisky Lane intersection for its Feeder 9A undergrounding project starting September 10, 2026.</p><p class="meta">September project notice. Check Public Works or WAPA for current restrictions.</p></article>
+<article class="headline" data-topic="Work-zone enforcement"><h3><a href="https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/news-and-media/media-resources/work-zone-safety-toolkit.pdf">PennDOT reports more than 305,000 work-zone speed notices in 2025</a></h3><p class="meta">Work-zone enforcement · Pennsylvania · PennDOT · Aug 01, 2026</p><p>PennDOT’s August 2026 toolkit reports more than 305,000 violation notices from 3,180 camera deployments the previous year. This is a statewide notice count, which includes warnings.</p><p class="meta">Reporting period: 2025. The source gives an August 2026 update month.</p></article>
+<article class="headline" data-topic="Work-zone enforcement"><h3><a href="https://portal.ct.gov/dot/ctdot-press-releases/2026/ctdot-to-activate-work-zone-speed-cameras-on-june-1">Connecticut names I-95 and Route 2 work zones in speed-camera rollout</a></h3><p class="meta">Work-zone enforcement · Connecticut · CTDOT · May 29, 2026</p><p>The rollout announcement named I-95 at interchange 43 in West Haven, I-95 at interchange 74 in East Lyme, and Route 2 in Colchester as initial locations.</p><p class="meta">Initial rollout locations. See CTDOT’s Know the Zone program for current information.</p></article>
+<article class="headline" data-topic="Crash risk"><h3><a href="https://www.mass.gov/news/massdot-announces-impact-crash-portal-is-available-at-new-address">MassDOT crash portal helps fleets review recurring crash locations</a></h3><p class="meta">Crash risk · Massachusetts · MassDOT · Apr 03, 2025</p><p>MassDOT’s IMPACT portal lets users map recorded crashes. Its separate crash-cluster analysis can help identify intersections and corridors worth reviewing when planning repeat routes.</p><p class="meta">Historical crash analysis. See the data period and ranking method for the layer you use.</p></article>
+<!-- traffic:end -->
+</div><p id="traffic-empty" hidden role="status">No briefs match this topic.</p></section>
+<section aria-labelledby="travel-sources-title"><h2 class="section-title" id="travel-sources-title">Official travel sources</h2>
+
+<ul class="travel-sources">
+<li><a href="https://www.fl511.com/">Florida · FL511</a></li>
+<li><a href="https://www.511pa.com/">Pennsylvania · 511PA</a></li>
+<li><a href="https://dpw.vi.gov/news/">U.S. Virgin Islands · Public Works advisories</a></li>
+<li><a href="https://mass511.com/">Massachusetts · Mass511</a></li>
+<li><a href="https://ctroads.org/">Connecticut · CTroads</a></li>
+<li><a href="https://www.ohgo.com/">Ohio · OHGO</a></li>
+<li><a href="https://511ga.org/">Georgia · 511GA</a></li>
+<li><a href="https://www.511nj.org/">New Jersey · 511NJ</a></li>
+<li><a href="https://newengland511.org/">Maine · New England 511</a></li>
+</ul>
+</section>
+</main>
+<script>
+const topic = document.getElementById('traffic-topic');
+const briefs = [...document.querySelectorAll('#traffic-stories article')];
+document.getElementById('traffic-filters').hidden = false;
+topic.addEventListener('change', () => {
+  for (const brief of briefs) brief.hidden = Boolean(topic.value && brief.dataset.topic !== topic.value);
+  document.getElementById('traffic-empty').hidden = briefs.some(brief => !brief.hidden);
+});
+</script>
+</body></html>

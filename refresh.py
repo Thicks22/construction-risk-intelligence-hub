@@ -4,9 +4,10 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
-from html import unescape
+from html import escape, unescape
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from urllib.parse import urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
@@ -229,6 +230,35 @@ def rss(url, source):
         yield record(title, url, published, source, kind, category, summary, **traffic,
                      jurisdiction=jurisdiction, regions=regions)
 
+def render_traffic_page(articles):
+    path = DATA.with_name("traffic.html")
+    start, end = "<!-- traffic:begin -->", "<!-- traffic:end -->"
+    before, rest = path.read_text().split(start, 1)
+    _, after = rest.split(end, 1)
+    today = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    cards = []
+    for article in articles:
+        if not article.get("traffic"):
+            continue
+        url = article["url"]
+        canonical(url)
+        locations = ", ".join(REGIONS.get(code, code) for code in article.get("regions", []))
+        period = "Past notice · " if article.get("trafficUntil", today) < today else ""
+        published = date.fromisoformat(article["date"]).strftime("%b %d, %Y")
+        byline = " · ".join(filter(None, (article["traffic"], locations, article["source"], published)))
+        status = f'<p class="meta">{escape(article["status"])}</p>' if article.get("status") else ""
+        cards.append(
+            f'<article class="headline" data-topic="{escape(article["traffic"])}">'
+            f'<h3><a href="{escape(url)}">{escape(article["title"])}</a></h3>'
+            f'<p class="meta">{escape(period + byline)}</p>'
+            f'<p>{escape(article["summary"])}</p>{status}</article>'
+        )
+    rebuilt = before + start + "\n" + "\n".join(cards) + "\n" + end + after
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(rebuilt)
+    temporary.replace(path)
+
+
 def refresh():
     data = json.loads(DATA.read_text().removeprefix(PREFIX).removesuffix(";\n"))
     latest = {}
@@ -297,6 +327,7 @@ def refresh():
     temporary = DATA.with_suffix(".tmp")
     temporary.write_text(PREFIX + json.dumps(data, ensure_ascii=True, indent=2) + ";\n")
     temporary.replace(DATA)
+    render_traffic_page(data["articles"])
     print(f"{len(latest)} archived articles, {sum(check['ok'] for check in checks)}/{len(checks)} sources succeeded")
     return all(check["ok"] for check in checks)
 

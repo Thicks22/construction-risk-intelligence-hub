@@ -593,6 +593,21 @@ window.HUB_DATA = {
       "jurisdiction": "U.S. federal"
     },
     {
+      "title": "St. Thomas utility work affected Subbase Road and Nisky Lane",
+      "url": "https://lightspeed.viwapa.vi/news-information/press-releases/press-release-details/2026/09/08/lane-closures-expected-sept.-10-for-feeder-9a-undergrounding-project",
+      "date": "2026-09-08",
+      "source": "Virgin Islands Water and Power Authority",
+      "kind": "Traffic brief",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "WAPA announced an eastbound lane closure near the Nisky Lane intersection for its Feeder 9A undergrounding project starting September 10, 2026.",
+      "impact": "Fleet managers can check applicability to their vehicles, drivers and operating records.",
+      "regions": [
+        "VI"
+      ],
+      "traffic": "Construction delays",
+      "status": "September project notice. Check Public Works or WAPA for current restrictions."
+    },
+    {
       "title": "PennDOT reports more than 305,000 work-zone speed notices in 2025",
       "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/news-and-media/media-resources/work-zone-safety-toolkit.pdf",
       "date": "2026-08-01",

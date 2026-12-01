@@ -1,6 +1,9 @@
 name: Refresh source archive
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['site/**', 'refresh.py', '.github/workflows/refresh.yml']
   schedule:
     - cron: '23 12 * * *'
 permissions: {}

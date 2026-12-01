@@ -37,6 +37,20 @@ window.HUB_DATA = {
       "regions": []
     },
     {
+      "title": "Florida Roofing Company to Shut Down After Complaints, Lawsuit by Attorney General",
+      "url": "https://www.insurancejournal.com/news/southeast/2026/12/01/894099.htm",
+      "date": "2026-12-01",
+      "source": "Insurance Journal",
+      "kind": "Litigation reporting",
+      "category": "Construction litigation and contractor liability",
+      "summary": "Insurance Journal reported a development related to construction litigation and contractor liability. The original publication provides the details.",
+      "impact": "Contractors can review the publication for implications for contract terms and risk allocation.",
+      "jurisdiction": "Florida",
+      "regions": [
+        "FL"
+      ]
+    },
+    {
       "title": "As AMA voices support for limiting silica in engineered stone, OSHA questions California\u2019s proposed ban",
       "url": "https://www.safetyandhealthmagazine.com/as-ama-voices-support-for-limiting-silica-in-engineered-stone-osha-questions-californias-proposed-ban/",
       "date": "2026-11-30",
@@ -70,6 +84,20 @@ window.HUB_DATA = {
       "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
+      "regions": []
+    },
+    {
+      "title": "Michigan appeals court upholds dismissal of subcontract defense and indemnity claims",
+      "url": "https://law.justia.com/cases/michigan/court-of-appeals-unpublished/2026/375651.html",
+      "date": "2026-11-25",
+      "source": "Michigan Court of Appeals \u00b7 opinion via Justia",
+      "kind": "Appeal ruling",
+      "category": "Construction litigation and contractor liability",
+      "summary": "A dispute after an injury lawsuit turned on whether the fall was connected to the subcontractor\u2019s work. The appeals court held that the subcontract did not create a separate duty to defend based solely on allegations of a possible connection.",
+      "impact": "Check what triggers defense and indemnity in the subcontract and document which trade controlled each work area.",
+      "jurisdiction": "Michigan",
+      "status": "Dismissal of the cross-claim affirmed in an unpublished opinion.",
+      "standard": "Werth v. The LaSalle Group, No. 375651",
       "regions": []
     },
     {
@@ -137,6 +165,19 @@ window.HUB_DATA = {
       "effective": null,
       "comment": null,
       "document": "2026-23500",
+      "regions": []
+    },
+    {
+      "title": "Lawsuits allege inadequate protections before Brooklyn collapse",
+      "url": "https://www.cbsnews.com/newyork/news/brooklyn-building-collapse-lawsuits/",
+      "date": "2026-11-18",
+      "source": "CBS New York",
+      "kind": "Lawsuits filed \u00b7 allegations",
+      "category": "Construction litigation and contractor liability",
+      "summary": "CBS New York reported multiple lawsuits after the Flatbush building collapse. An attorney for an injured worker alleged that the excavation lacked adequate support next to the building.",
+      "impact": "Document adjacent structures before excavation, assign responsibility for monitoring and shoring, and define who can stop work when conditions change.",
+      "jurisdiction": "New York",
+      "status": "Suits reported filed. The cited coverage describes allegations and does not establish fault.",
       "regions": []
     },
     {
@@ -337,16 +378,21 @@ window.HUB_DATA = {
       ]
     },
     {
-      "title": "Idaho high court revives injured worker\u2019s lawsuit against contractor",
-      "url": "https://www.businessinsurance.com/idaho-high-court-revives-injured-workers-lawsuit-against-contractor/",
+      "title": "Idaho Supreme Court reinstates negligence suit after construction-site fall",
+      "url": "https://law.justia.com/cases/idaho/supreme-court-civil/2026/52706.html",
       "date": "2026-10-22",
-      "source": "Business Insurance \u00b7 Construction",
-      "kind": "Industry news",
+      "source": "Idaho Supreme Court \u00b7 opinion via Justia",
+      "kind": "Appeal ruling",
       "category": "Construction litigation and contractor liability",
-      "summary": "Business Insurance \u00b7 Construction reported a development related to construction litigation and contractor liability. The original publication provides the details.",
-      "impact": "Contractors can review the publication for implications for contract terms and risk allocation.",
-      "jurisdiction": "See original reporting",
-      "regions": []
+      "summary": "The Idaho Supreme Court reversed summary judgment for a roofing contractor. It held that the right to control the work was the test for determining employment status for the claimed workers\u2019 compensation immunity.",
+      "impact": "Record who can direct the timing, methods and manner of subcontracted work. Contract labels alone may leave important liability questions unresolved.",
+      "jurisdiction": "Idaho",
+      "regions": [],
+      "status": "Reversed and remanded on October 22, 2026. The court did not determine negligence.",
+      "standard": "Bauer v. Scott Myers and Sons Roofing and Construction, No. 52706",
+      "alternateUrls": [
+        "https://www.businessinsurance.com/idaho-high-court-revives-injured-workers-lawsuit-against-contractor/"
+      ]
     },
     {
       "title": "OSHA cites Illinois utility contractor over repeat trenching hazards",
@@ -590,6 +636,34 @@ window.HUB_DATA = {
       "standard": "29 CFR 1926.95(c)",
       "effective": "2025-01-13",
       "regions": []
+    },
+    {
+      "title": "Trench collapse in Oregon: protecting workers before entry",
+      "url": "https://stacks.cdc.gov/view/cdc/164952",
+      "date": "2018-10-01",
+      "source": "Oregon FACE \u00b7 CDC Stacks",
+      "kind": "Case study",
+      "category": "Utility infrastructure and excavation",
+      "summary": "An Oregon FACE investigation examined a fatal trench collapse. The report documents the excavation conditions and provides recommendations for preventing cave-ins.",
+      "impact": "Use this case for a pre-task discussion about competent-person inspections, protective systems, and how workers can stop an unsafe entry.",
+      "jurisdiction": "Oregon",
+      "standard": "29 CFR 1926 Subpart P",
+      "regions": []
+    },
+    {
+      "title": "New Jersey roof work: recognizing skylights as fall hazards",
+      "url": "https://stacks.cdc.gov/view/cdc/170057",
+      "date": "1995-12-26",
+      "source": "New Jersey FACE \u00b7 CDC Stacks",
+      "kind": "Case study",
+      "category": "Construction safety",
+      "summary": "New Jersey investigators documented a fatal fall through a skylight during work on a warehouse roof. Their report discusses roof-opening protection and safe access.",
+      "impact": "Survey roof openings before work begins, specify suitable fall protection, and verify the controls during the pre-task walkthrough.",
+      "regions": [
+        "NJ"
+      ],
+      "jurisdiction": "New Jersey",
+      "standard": "29 CFR 1926.501(b)(4)"
     }
   ],
   "sources": [
@@ -597,79 +671,77 @@ window.HUB_DATA = {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:51:12+00:00"
+      "lastSuccess": "2026-12-01T19:54:32+00:00"
     },
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:51:12+00:00"
+      "lastSuccess": "2026-12-01T19:54:32+00:00"
     },
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:51:12+00:00"
+      "lastSuccess": "2026-12-01T19:54:32+00:00"
     },
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:51:12+00:00"
+      "lastSuccess": "2026-12-01T19:54:32+00:00"
     },
     {
       "name": "OSHA news releases",
       "url": "https://www.osha.gov/news/newsreleases.xml",
-      "ok": false,
-      "lastSuccess": "2026-12-01T19:24:57+00:00",
-      "error": "HTTPError"
+      "ok": true,
+      "lastSuccess": "2026-12-01T19:54:32+00:00"
     },
     {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:51:12+00:00"
+      "lastSuccess": "2026-12-01T19:54:32+00:00"
     },
     {
       "name": "Insurance Journal",
       "url": "https://www.insurancejournal.com/rss/news/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:51:12+00:00"
+      "lastSuccess": "2026-12-01T19:54:32+00:00"
     },
     {
       "name": "Business Insurance \u00b7 Construction",
       "url": "https://www.businessinsurance.com/topic/construction/feed/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:51:12+00:00"
+      "lastSuccess": "2026-12-01T19:54:32+00:00"
     },
     {
       "name": "Commercial Risk \u00b7 Construction",
       "url": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:51:12+00:00"
+      "lastSuccess": "2026-12-01T19:54:32+00:00"
     },
     {
       "name": "Safety+Health",
       "url": "https://www.safetyandhealthmagazine.com/rss",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:51:12+00:00"
+      "lastSuccess": "2026-12-01T19:54:32+00:00"
     },
     {
       "name": "U.S. Department of Labor \u00b7 OSHA",
       "url": "https://www.dol.gov/rss/releases.xml",
-      "ok": false,
-      "lastSuccess": "2026-12-01T19:24:57+00:00",
-      "error": "HTTPError"
+      "ok": true,
+      "lastSuccess": "2026-12-01T19:54:32+00:00"
     },
     {
       "name": "Virgin Islands Department of Labor",
       "url": "https://www.vidol.gov/feed/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:51:12+00:00"
+      "lastSuccess": "2026-12-01T19:54:32+00:00"
     }
   ],
-  "lastAttempt": "2026-12-01T19:51:12+00:00",
-  "lastSuccess": "2026-12-01T19:51:12+00:00",
+  "lastAttempt": "2026-12-01T19:54:32+00:00",
+  "lastSuccess": "2026-12-01T19:54:32+00:00",
   "regions": {
     "FL": "Florida",
     "PA": "Pennsylvania",

@@ -29,6 +29,7 @@ INSURANCE_FEEDS = {
     "Business Insurance · Construction": "https://www.businessinsurance.com/topic/construction/feed/",
     "Commercial Risk · Construction": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
 }
+LEGAL_PROCEEDING = r"\b(?:negligence|lawsuit|wrongful.death|court|indemnity|litigation|sues?|suing|sued)\b"
 CONSTRUCTION_TOPIC = r"\b(?:construction|contractors?|subcontractors?|builders?|excavation|roadwork|infrastructure|jobsite|data cent(?:er|re)s?|project delivery|new.home warranty)\b"
 INSURANCE_TOPIC = r"\b(?:insurance|insurers?|insured|underwriting|casualty|workers.? compensation|surety|liability|claims?|builder.?s risk|risk transfer|wrap.up|OCIP|CCIP|coverage|warranty|indemnity|defects?)\b"
 OSHA_ALIASES = {
@@ -174,12 +175,14 @@ def rss(url, source):
         if source in INSURANCE_FEEDS:
             topic_text = title + " " + re.sub(r"<[^>]*>", " ", item.findtext("description", ""))
             if not (re.search(CONSTRUCTION_TOPIC, topic_text, re.I) and
-                    (re.search(INSURANCE_TOPIC, topic_text, re.I) or
+                    (re.search(INSURANCE_TOPIC, topic_text, re.I) or re.search(LEGAL_PROCEEDING, title, re.I) or
                      (source == "Commercial Risk · Construction" and re.search(r"\b(?:climate exposures|data cent(?:er|re) facility)\b", title, re.I)))):
                 continue
             if re.search(r"^the BI top 10|\b(?:hires|promotes|appoints|taps|names)\b", title, re.I):
                 continue
-            category = 6 if re.search(PATTERNS[6], title, re.I) and not re.search(r"insurance|underwriting|surety|coverage", title, re.I) else 5
+            category = 6 if re.search(LEGAL_PROCEEDING, title, re.I) else 5
+        if source == "Construction Dive" and re.search(CONSTRUCTION_TOPIC, title + " " + description, re.I) and re.search(LEGAL_PROCEEDING, title, re.I):
+            category = 6
         if category == -1:
             continue
         if is_osha:
@@ -191,6 +194,8 @@ def rss(url, source):
                 kind = "Agency news"
         else:
             kind = "Industry news"
+        if not is_osha and category == 6:
+            kind = "Litigation reporting"
         if source == "Virgin Islands Department of Labor":
             kind = "Agency news"
         topic = CATEGORIES[category].lower()
@@ -222,6 +227,7 @@ def refresh():
         article["url"] = publisher_url(original)
         article.setdefault("regions", regions_for(article["title"], source=article["source"]))
         latest.setdefault(canonical(original), article)
+    alternate_urls = {canonical(url) for article in latest.values() for url in article.get("alternateUrls", [])}
     osha_sources = {"OSHA", "U.S. Department of Labor · OSHA"}
     osha_headlines = {(article["date"], re.sub(r"[^a-z0-9]", "", article["title"].lower())): article
                       for article in latest.values() if article["source"] in osha_sources}
@@ -245,6 +251,8 @@ def refresh():
             records = list(fetch(*args))
             for article in records:
                 key = canonical(article["url"])
+                if key in alternate_urls:
+                    continue
                 document = article.get("document")
                 previous = latest.get(key)
                 headline_key = (article["date"], re.sub(r"[^a-z0-9]", "", article["title"].lower()))

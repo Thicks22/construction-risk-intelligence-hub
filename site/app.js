@@ -73,7 +73,9 @@ function headlines(id, entries, tag = 'div') {
 }
 headlines('top',articles.filter(article => article !== featured).slice(0,5),'li');
 headlines('watch',articles.filter(article => ['Final rule','Proposed rule','Regulatory notice','Guidance','Enforcement action'].includes(article.kind)).slice(0,4));
-headlines('insurance-stories',articles.filter(article => data.categories.slice(5,7).includes(article.category)));
+headlines('legal-stories',articles.filter(article => article.category === data.categories[6]));
+headlines('case-study-stories',articles.filter(article => article.kind === 'Case study'));
+headlines('insurance-stories',articles.filter(article => article.category === data.categories[5]));
 headlines('tech-stories',articles.filter(article => data.categories.slice(8).includes(article.category)).slice(0,4));
 const safetyCategories = [0,1,2,3,8].map(index => data.categories[index]);
 headlines('safety-stories',articles.filter(article =>
@@ -136,6 +138,7 @@ for (const year of new Set(articles.map(article => article.date.slice(0,4)))) fi
 function articleDetails(article) {
   const details = node('details','');
   details.append(node('summary','Why it matters'), node('p',article.impact));
+  if (article.status) details.append(node('p','Case status · ' + article.status));
   if (article.standard) details.append(node('p','Regulation or standard · ' + article.standard));
   if (article.effective) details.append(node('p','Effective · ' + dateText(article.effective)));
   if (article.comment) details.append(node('p','Comments close · ' + dateText(article.comment)));

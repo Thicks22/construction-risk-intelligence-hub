@@ -4,6 +4,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
+from html import unescape
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit, urlunsplit
@@ -14,6 +15,14 @@ PREFIX = "window.HUB_DATA = "
 FR = "https://www.federalregister.gov/api/v1/documents"
 OSHA = "https://www.osha.gov/news/newsreleases.xml"
 DIVE = "https://www.constructiondive.com/feeds/news/"
+SAFETY_MAGAZINE = "https://www.safetyandhealthmagazine.com/rss"
+DOL_RELEASES = "https://www.dol.gov/rss/releases.xml"
+VI_LABOR = "https://www.vidol.gov/feed/"
+REGIONS = {
+    "FL": "Florida", "PA": "Pennsylvania", "VI": "U.S. Virgin Islands",
+    "MA": "Massachusetts", "CT": "Connecticut", "OH": "Ohio",
+    "GA": "Georgia", "NJ": "New Jersey", "ME": "Maine",
+}
 INSURANCE_JOURNAL = "https://www.insurancejournal.com/rss/news/"
 INSURANCE_FEEDS = {
     "Insurance Journal": INSURANCE_JOURNAL,
@@ -124,15 +133,44 @@ def register(slug, agency, term):
                      standard=standard, effective=item.get("effective_on"), comment=item.get("comments_close_on"),
                      document=item["document_number"])
 
+def regions_for(title, description="", source=""):
+    if source == "Virgin Islands Department of Labor":
+        return ["VI"]
+    codes = []
+    for code, name in REGIONS.items():
+        name = name.removeprefix("U.S. ")
+        if (re.search(r"\b" + name + r"\b", title, re.I)
+                or re.match(r"^[^–—\n]{1,60},\s*" + code + r"\s*[–—-]", description.strip())):
+            codes.append(code)
+    return codes
+
+
 def rss(url, source):
     channel = ET.fromstring(download(url)).find("channel")
     if channel is None or channel.find("item") is None:
         raise ValueError("RSS feed did not contain entries")
     for item in channel.findall("item"):
         title = item.findtext("title", "").strip()
-        if source == "OSHA" and not re.search(r"construction|contractor|excavat|trench|roofing|scaffold", title, re.I):
+        description = unescape(re.sub(r"<[^>]*>", " ", item.findtext("description", "")))
+        url = item.findtext("link", "").strip()
+        if source == "U.S. Department of Labor · OSHA":
+            if "/releases/osha/" not in url.lower():
+                continue
+            if url.startswith("http://www.dol.gov/"):
+                url = "https://" + url.removeprefix("http://")
+        is_osha = source in ("OSHA", "U.S. Department of Labor · OSHA")
+        if is_osha and not re.search(r"construction|contractor|excavat|trench|roofing|scaffold", title, re.I):
             continue
-        category = category_for(title, 0 if source == "OSHA" else -1)
+        category = category_for(title, 0 if is_osha else -1)
+        if source == "Safety+Health":
+            if not (re.search(CONSTRUCTION_TOPIC, title, re.I) or
+                    re.search(r"silica|state DOTs.*PPE|fall protection|trenching|scaffold|heat illness", title, re.I)):
+                continue
+            category = category_for(title, 1)
+        if source == "Virgin Islands Department of Labor":
+            if not re.search(r"workers. compensation|occupational safety|VIDOSH|workplace safety|construction", title, re.I):
+                continue
+            category = 5 if re.search(r"workers. compensation", title, re.I) else 7
         if source in INSURANCE_FEEDS:
             topic_text = title + " " + re.sub(r"<[^>]*>", " ", item.findtext("description", ""))
             if not (re.search(CONSTRUCTION_TOPIC, topic_text, re.I) and
@@ -144,7 +182,7 @@ def rss(url, source):
             category = 6 if re.search(PATTERNS[6], title, re.I) and not re.search(r"insurance|underwriting|surety|coverage", title, re.I) else 5
         if category == -1:
             continue
-        if source == "OSHA":
+        if is_osha:
             if re.search(r"\bcites?\b|violations|penalt|settlement|fines", title, re.I):
                 kind = "Enforcement action"
             elif re.search(r"guidance|urges|reminds|safety practices", title, re.I):
@@ -153,6 +191,8 @@ def rss(url, source):
                 kind = "Agency news"
         else:
             kind = "Industry news"
+        if source == "Virgin Islands Department of Labor":
+            kind = "Agency news"
         topic = CATEGORIES[category].lower()
         if kind == "Enforcement action":
             summary = f"OSHA published an enforcement release involving {topic}. The release describes the agency’s findings and any proposed penalties."
@@ -164,12 +204,15 @@ def rss(url, source):
             published = parsedate_to_datetime(item.findtext("pubDate", "")).date().isoformat()
             if source in INSURANCE_FEEDS and date.fromisoformat(published) < date.today() - timedelta(days=60):
                 continue
-            url = item.findtext("link", "").strip()
             canonical(url)
         except (ValueError, TypeError):
             continue
+        regions = regions_for(title, description, source)
+        jurisdiction = ", ".join(REGIONS[code] for code in regions)
+        if not jurisdiction:
+            jurisdiction = "U.S. federal" if is_osha else "See original reporting"
         yield record(title, url, published, source, kind, category, summary,
-                     **({"jurisdiction": "See original reporting"} if source in INSURANCE_FEEDS else {}))
+                     jurisdiction=jurisdiction, regions=regions)
 
 def refresh():
     data = json.loads(DATA.read_text().removeprefix(PREFIX).removesuffix(";\n"))
@@ -177,7 +220,11 @@ def refresh():
     for article in data["articles"]:
         original = article["url"]
         article["url"] = publisher_url(original)
+        article.setdefault("regions", regions_for(article["title"], source=article["source"]))
         latest.setdefault(canonical(original), article)
+    osha_sources = {"OSHA", "U.S. Department of Labor · OSHA"}
+    osha_headlines = {(article["date"], re.sub(r"[^a-z0-9]", "", article["title"].lower())): article
+                      for article in latest.values() if article["source"] in osha_sources}
     identifiers = {article["document"] for article in latest.values() if article.get("document")}
     old_checks = {check["name"]: check for check in data["sources"]}
     jobs = [(f"Federal Register · {agency}", FR + ".json", register, (slug, agency, term))
@@ -185,6 +232,11 @@ def refresh():
     jobs += [("OSHA news releases", OSHA, rss, (OSHA, "OSHA")),
              ("Construction Dive", DIVE, rss, (DIVE, "Construction Dive"))]
     jobs += [(name, url, rss, (url, name)) for name, url in INSURANCE_FEEDS.items()]
+    jobs += [(name, url, rss, (url, name)) for name, url in (
+        ("Safety+Health", SAFETY_MAGAZINE), ("U.S. Department of Labor · OSHA", DOL_RELEASES),
+        ("Virgin Islands Department of Labor", VI_LABOR),
+    )]
+    data["regions"] = REGIONS
     checks = []
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for name, url, fetch, args in jobs:
@@ -195,8 +247,15 @@ def refresh():
                 key = canonical(article["url"])
                 document = article.get("document")
                 previous = latest.get(key)
+                headline_key = (article["date"], re.sub(r"[^a-z0-9]", "", article["title"].lower()))
+                if article["source"] in osha_sources:
+                    previous = previous or osha_headlines.get(headline_key)
+                    osha_headlines.setdefault(headline_key, previous or article)
                 if previous:
-                    previous["url"] = article["url"]
+                    if key in latest:
+                        previous["url"] = article["url"]
+                    if article.get("regions"):
+                        previous["regions"] = sorted(set(previous.get("regions", []) + article["regions"]))
                     # Preserve editorial text while refreshing structured regulatory dates.
                     for field in ("effective", "comment"):
                         if field in article:

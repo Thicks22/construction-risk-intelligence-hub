@@ -21,7 +21,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "Aon launches $1bn data centre facility for Asian projects",
@@ -32,7 +33,32 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
+    },
+    {
+      "title": "As AMA voices support for limiting silica in engineered stone, OSHA questions California\u2019s proposed ban",
+      "url": "https://www.safetyandhealthmagazine.com/as-ama-voices-support-for-limiting-silica-in-engineered-stone-osha-questions-californias-proposed-ban/",
+      "date": "2026-11-30",
+      "source": "Safety+Health",
+      "kind": "Industry news",
+      "category": "Construction safety",
+      "summary": "Safety+Health reported a development related to construction safety. The original publication provides the details.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "jurisdiction": "See original reporting",
+      "regions": []
+    },
+    {
+      "title": "Survey of state DOTs yields data on worker PPE use, challenges",
+      "url": "https://www.safetyandhealthmagazine.com/survey-of-state-dots-yields-data-on-worker-ppe-use-challenges/",
+      "date": "2026-11-30",
+      "source": "Safety+Health",
+      "kind": "Industry news",
+      "category": "Emerging technology and safety equipment",
+      "summary": "Safety+Health reported a development related to emerging technology and safety equipment. The original publication provides the details.",
+      "impact": "Safety and procurement teams can assess the equipment or method against site hazards and applicable requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "AI investment boom raises risks for insurers: Swiss Re",
@@ -43,7 +69,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "RiverStone covers NHBC new-home warranty liabilities",
@@ -54,7 +81,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "Aon launches surety solution for US data centre developers",
@@ -65,7 +93,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "US construction comp claims cost 52% more than average",
@@ -76,7 +105,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "OSHA seeks comment on electrical safety paperwork requirements",
@@ -91,7 +121,8 @@ window.HUB_DATA = {
       "document": "2026-23486",
       "comment": "2027-01-19",
       "standard": "29 CFR 1910.137, 1910.269 and 1926 Subpart V",
-      "effective": null
+      "effective": null,
+      "regions": []
     },
     {
       "title": "Advisory Committee on Construction Safety and Health (ACCSH): Charter Renewal",
@@ -105,7 +136,8 @@ window.HUB_DATA = {
       "standard": "",
       "effective": null,
       "comment": null,
-      "document": "2026-23500"
+      "document": "2026-23500",
+      "regions": []
     },
     {
       "title": "Data centres stretching insurance capacity to the limit warns Australian supervisor",
@@ -116,7 +148,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "German insurers say new building code will lead to more disputes",
@@ -127,7 +160,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "Zurich North American premiums rise 5% as construction business grows",
@@ -138,7 +172,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "LEG publishes new construction defects clauses",
@@ -149,7 +184,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "date": "2026-11-09",
@@ -160,7 +196,8 @@ window.HUB_DATA = {
       "impact": "Review how project scope, subcontractor oversight and claims experience are documented for renewals.",
       "kind": "Sponsored industry analysis",
       "category": "Insurance and workers' compensation",
-      "jurisdiction": "U.S."
+      "jurisdiction": "U.S.",
+      "regions": []
     },
     {
       "title": "Data centre risks exciting and challenging at same time: Lot",
@@ -171,7 +208,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "Massive data centre risks require underwriting rethink",
@@ -182,7 +220,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "Pipeline Safety: Amendments to Liquefied Natural Gas Facilities",
@@ -196,7 +235,8 @@ window.HUB_DATA = {
       "standard": "49 CFR 191; 49 CFR 193",
       "effective": null,
       "comment": "2027-01-04",
-      "document": "2026-22396"
+      "document": "2026-22396",
+      "regions": []
     },
     {
       "date": "2026-11-02",
@@ -207,7 +247,8 @@ window.HUB_DATA = {
       "impact": "Road, bridge and fleet-heavy contractors can use the outlook to prepare fleet safety and loss-control documentation for renewal.",
       "kind": "Market outlook",
       "category": "Insurance and workers' compensation",
-      "jurisdiction": "U.S."
+      "jurisdiction": "U.S.",
+      "regions": []
     },
     {
       "title": "New $200m data centre insurance facility to be launched in Singapore",
@@ -218,7 +259,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "MAS announces measures to back insurer infrastructure investment",
@@ -229,7 +271,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "AI use should focus on better decisions, not efficiency: panelists",
@@ -240,7 +283,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "Parametric solution for gaps in builder\u2019s risk coverage: IRMI panel",
@@ -251,7 +295,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "Parametric insurance fills gaps in builder\u2019s risk coverage: panel",
@@ -262,7 +307,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "Data center boom brings premium growth, risks",
@@ -273,7 +319,22 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
+    },
+    {
+      "title": "VIDOL PROVIDES UPDATE ON UNEMPLOYMENT INSURANCE AND WORKERS\u2019 COMPENSATION BENEFIT PAYMENTS",
+      "url": "https://www.vidol.gov/2026/10/23/vidol-provides-update-on-unemployment-insurance-and-workers-compensation-benefit-payments/",
+      "date": "2026-10-23",
+      "source": "Virgin Islands Department of Labor",
+      "kind": "Agency news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Virgin Islands Department of Labor reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "U.S. Virgin Islands",
+      "regions": [
+        "VI"
+      ]
     },
     {
       "title": "Idaho high court revives injured worker\u2019s lawsuit against contractor",
@@ -284,7 +345,8 @@ window.HUB_DATA = {
       "category": "Construction litigation and contractor liability",
       "summary": "Business Insurance \u00b7 Construction reported a development related to construction litigation and contractor liability. The original publication provides the details.",
       "impact": "Contractors can review the publication for implications for contract terms and risk allocation.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "OSHA cites Illinois utility contractor over repeat trenching hazards",
@@ -295,7 +357,8 @@ window.HUB_DATA = {
       "category": "Utility infrastructure and excavation",
       "summary": "OSHA reported repeat citations involving trench protection, safe exit access and materials placed too close to an excavation edge.",
       "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
-      "standard": "29 CFR 1926 Subpart P"
+      "standard": "29 CFR 1926 Subpart P",
+      "regions": []
     },
     {
       "title": "Agency Information Collection Activities; Renewal of an Approved Information Collection: Training Certification for Entry-Level Commercial Motor Vehicle Operators",
@@ -309,7 +372,8 @@ window.HUB_DATA = {
       "standard": "",
       "effective": null,
       "comment": "2026-12-21",
-      "document": "2026-21514"
+      "document": "2026-21514",
+      "regions": []
     },
     {
       "title": "Parametric provider launches data centre suspension cover",
@@ -320,7 +384,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "Marsh launches road and critical infrastructure construction products",
@@ -331,7 +396,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "Data centre risk profiles are changing at pace: how to respond?",
@@ -342,7 +408,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "OSHA cites six contractors over excavation hazards on a New York-area project",
@@ -353,7 +420,10 @@ window.HUB_DATA = {
       "category": "New York and USVI regulatory developments",
       "summary": "The agency reported willful and serious citations involving excavation hazards at a planned mixed-use development and proposed combined penalties of $648,094.",
       "impact": "Teams working in New York or the USVI can check jurisdiction and project applicability with the issuer.",
-      "standard": "29 CFR 1926 Subpart P"
+      "standard": "29 CFR 1926 Subpart P",
+      "regions": [
+        "NJ"
+      ]
     },
     {
       "title": "Agency Information Collection Activities; New Information Collection: Hours of Service of Drivers; Pilot Program To Allow Commercial Drivers To Split Sleeper Berth Time",
@@ -367,7 +437,8 @@ window.HUB_DATA = {
       "standard": "",
       "effective": null,
       "comment": "2026-12-07",
-      "document": "2026-20524"
+      "document": "2026-20524",
+      "regions": []
     },
     {
       "title": "US Department of Labor cites Pennsylvania excavation employer for failing to provide trench protection following fatal trench cave-in",
@@ -377,7 +448,10 @@ window.HUB_DATA = {
       "kind": "Enforcement action",
       "category": "Utility infrastructure and excavation",
       "summary": "OSHA published an enforcement release involving utility infrastructure and excavation. The release describes the agency\u2019s findings and any proposed penalties.",
-      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections."
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "PA"
+      ]
     },
     {
       "title": "Data center boom brings premium growth, aggregation risks",
@@ -388,7 +462,8 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
-      "jurisdiction": "See original reporting"
+      "jurisdiction": "See original reporting",
+      "regions": []
     },
     {
       "title": "Agency Information Collection Activities; New Information Collection: Hours of Service of Drivers: Pilot Program To Allow Commercial Drivers To Pause Their 14-Hour Driving Window",
@@ -402,7 +477,8 @@ window.HUB_DATA = {
       "standard": "",
       "effective": null,
       "comment": "2026-12-07",
-      "document": "2026-20476"
+      "document": "2026-20476",
+      "regions": []
     },
     {
       "date": "2026-10-01",
@@ -413,7 +489,94 @@ window.HUB_DATA = {
       "impact": "Use the coverage-by-coverage outlook to identify which renewals may need more lead time.",
       "kind": "Market outlook",
       "category": "Insurance and workers' compensation",
-      "jurisdiction": "U.S."
+      "jurisdiction": "U.S.",
+      "regions": []
+    },
+    {
+      "title": "NIOSH highlights fall prevention through design",
+      "url": "https://www.cdc.gov/niosh/bulletin/2026/safer-construction-through-design.html",
+      "date": "2026-09-09",
+      "source": "NIOSH",
+      "kind": "Research and prevention",
+      "category": "Construction safety",
+      "summary": "A NIOSH bulletin describes how design decisions made before crews arrive can reduce exposure to fall hazards during construction and maintenance.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [],
+      "safetyTrend": true,
+      "jurisdiction": "U.S. federal"
+    },
+    {
+      "title": "Florida roofing enforcement centers on repeat fall hazards",
+      "url": "https://www.osha.gov/news/newsreleases/atlanta/20260723",
+      "date": "2026-07-23",
+      "source": "OSHA",
+      "kind": "Enforcement action",
+      "category": "Construction safety",
+      "summary": "Federal investigators cited a roofing contractor for repeated and willful fall-protection violations and proposed about $349,000 in penalties.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "FL"
+      ],
+      "safetyTrend": false,
+      "jurisdiction": "U.S. federal"
+    },
+    {
+      "title": "Fall prevention remains a construction priority",
+      "url": "https://www.cdc.gov/niosh/newsroom/updates/upd-04-30-2026.html",
+      "date": "2026-04-30",
+      "source": "NIOSH",
+      "kind": "Guidance",
+      "category": "Construction safety",
+      "summary": "NIOSH identifies falls from height as the leading cause of work-related death in construction and points employers to demonstrations and training they can use in fall-prevention stand-downs.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [],
+      "safetyTrend": true,
+      "jurisdiction": "U.S. federal"
+    },
+    {
+      "title": "Massachusetts utility contractor cited after Yarmouth trench collapse",
+      "url": "https://www.osha.gov/news/newsreleases/osha-national-news-release/20260401",
+      "date": "2026-04-01",
+      "source": "OSHA",
+      "kind": "Enforcement action",
+      "category": "Utility infrastructure and excavation",
+      "summary": "OSHA reported seven willful and 33 repeat citations following the collapse of a trench on a water and sewer project in Yarmouth. The agency proposed $4.6 million in penalties.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "MA"
+      ],
+      "safetyTrend": false,
+      "jurisdiction": "U.S. federal"
+    },
+    {
+      "title": "Georgia stone fabrication cases highlight silica and noise exposures",
+      "url": "https://www.osha.gov/news/newsreleases/atlanta/20260326",
+      "date": "2026-03-26",
+      "source": "OSHA",
+      "kind": "Enforcement action",
+      "category": "Construction safety",
+      "summary": "OSHA announced citations involving respirable crystalline silica at Georgia stone product manufacturers. Inspectors also reported overexposure to noise at one employer. The cases are relevant to contractors that source fabricated stone or perform similar cutting work.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "GA"
+      ],
+      "safetyTrend": true,
+      "jurisdiction": "U.S. federal"
+    },
+    {
+      "title": "Connecticut earthwork follow-up focuses on excavation hazards",
+      "url": "https://www.osha.gov/news/newsreleases/boston/20251215",
+      "date": "2025-12-15",
+      "source": "OSHA",
+      "kind": "Enforcement action",
+      "category": "Utility infrastructure and excavation",
+      "summary": "OSHA issued citations after a follow-up inspection at a Stamford excavation and proposed about $1.2 million in penalties.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "CT"
+      ],
+      "safetyTrend": false,
+      "jurisdiction": "U.S. federal"
     },
     {
       "title": "OSHA final rule expressly requires properly fitting construction PPE",
@@ -425,7 +588,8 @@ window.HUB_DATA = {
       "summary": "OSHA amended its construction PPE standard to explicitly require properly fitting equipment for workers who need it.",
       "impact": "Safety and procurement teams can assess the equipment or method against site hazards and applicable requirements.",
       "standard": "29 CFR 1926.95(c)",
-      "effective": "2025-01-13"
+      "effective": "2025-01-13",
+      "regions": []
     }
   ],
   "sources": [
@@ -433,58 +597,86 @@ window.HUB_DATA = {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:11:18+00:00"
+      "lastSuccess": "2026-12-01T19:24:57+00:00"
     },
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:11:18+00:00"
+      "lastSuccess": "2026-12-01T19:24:57+00:00"
     },
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:11:18+00:00"
+      "lastSuccess": "2026-12-01T19:24:57+00:00"
     },
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:11:18+00:00"
+      "lastSuccess": "2026-12-01T19:24:57+00:00"
     },
     {
       "name": "OSHA news releases",
       "url": "https://www.osha.gov/news/newsreleases.xml",
-      "ok": false,
-      "lastSuccess": "2026-12-01T19:11:02+00:00",
-      "error": "HTTPError"
+      "ok": true,
+      "lastSuccess": "2026-12-01T19:24:57+00:00"
     },
     {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:11:18+00:00"
+      "lastSuccess": "2026-12-01T19:24:57+00:00"
     },
     {
       "name": "Insurance Journal",
       "url": "https://www.insurancejournal.com/rss/news/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:11:18+00:00"
+      "lastSuccess": "2026-12-01T19:24:57+00:00"
     },
     {
       "name": "Business Insurance \u00b7 Construction",
       "url": "https://www.businessinsurance.com/topic/construction/feed/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:11:18+00:00"
+      "lastSuccess": "2026-12-01T19:24:57+00:00"
     },
     {
       "name": "Commercial Risk \u00b7 Construction",
       "url": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:11:18+00:00"
+      "lastSuccess": "2026-12-01T19:24:57+00:00"
+    },
+    {
+      "name": "Safety+Health",
+      "url": "https://www.safetyandhealthmagazine.com/rss",
+      "ok": true,
+      "lastSuccess": "2026-12-01T19:24:57+00:00"
+    },
+    {
+      "name": "U.S. Department of Labor \u00b7 OSHA",
+      "url": "https://www.dol.gov/rss/releases.xml",
+      "ok": true,
+      "lastSuccess": "2026-12-01T19:24:57+00:00"
+    },
+    {
+      "name": "Virgin Islands Department of Labor",
+      "url": "https://www.vidol.gov/feed/",
+      "ok": true,
+      "lastSuccess": "2026-12-01T19:24:57+00:00"
     }
   ],
-  "lastAttempt": "2026-12-01T19:11:18+00:00",
-  "lastSuccess": "2026-12-01T19:11:18+00:00"
+  "lastAttempt": "2026-12-01T19:24:57+00:00",
+  "lastSuccess": "2026-12-01T19:24:57+00:00",
+  "regions": {
+    "FL": "Florida",
+    "PA": "Pennsylvania",
+    "VI": "U.S. Virgin Islands",
+    "MA": "Massachusetts",
+    "CT": "Connecticut",
+    "OH": "Ohio",
+    "GA": "Georgia",
+    "NJ": "New Jersey",
+    "ME": "Maine"
+  }
 };

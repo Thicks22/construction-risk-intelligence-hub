@@ -32,7 +32,7 @@ function briefLink(article) {
   });
   return anchor;
 }
-const jurisdiction = article => article.jurisdiction || (article.source === 'Construction Dive' ? 'See original reporting' : 'U.S. federal');
+const jurisdiction = article => article.regions?.map(code => data.regions?.[code]).filter(Boolean).join(", ") || article.jurisdiction || (article.source === 'Construction Dive' ? 'See original reporting' : 'U.S. federal');
 const metadata = article => node('p', [article.source,dateText(article.date),jurisdiction(article)].join(' · '), 'meta');
 const articles = [...data.articles].sort((a,b) => b.date.localeCompare(a.date));
 const todayFormatter = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -63,6 +63,7 @@ function periodStart(days) {
 }
 function headlines(id, entries, tag = 'div') {
   const target = find(id);
+  target.replaceChildren();
   for (const article of entries) {
     const item = node(tag,'','headline');
     item.append(briefLink(article),node('p',article.kind + ' · ' + article.source + ' · ' + dateText(article.date),'meta'));
@@ -74,6 +75,45 @@ headlines('top',articles.filter(article => article !== featured).slice(0,5),'li'
 headlines('watch',articles.filter(article => ['Final rule','Proposed rule','Regulatory notice','Guidance','Enforcement action'].includes(article.kind)).slice(0,4));
 headlines('insurance-stories',articles.filter(article => data.categories.slice(5,7).includes(article.category)));
 headlines('tech-stories',articles.filter(article => data.categories.slice(8).includes(article.category)).slice(0,4));
+const safetyCategories = [0,1,2,3,8].map(index => data.categories[index]);
+headlines('safety-stories',articles.filter(article =>
+  article.source === 'Safety+Health' || safetyCategories.includes(article.category)).slice(0,8));
+for (const article of articles.filter(article => article.safetyTrend)) {
+  const item = node('div','','headline');
+  item.append(briefLink(article),metadata(article),node('p',article.summary));
+  find('safety-trends').append(item);
+}
+const publicPlans = {MA:'ma',CT:'ct',NJ:'nj',ME:'me',VI:'vi'};
+const compensation = {
+  FL:'https://www.myfloridacfo.com/division/wc', PA:'https://www.pa.gov/agencies/dli/programs-services/workers-compensation.html',
+  VI:'https://www.vidol.gov/', MA:'https://www.mass.gov/orgs/department-of-industrial-accidents',
+  CT:'https://portal.ct.gov/wcc', OH:'https://info.bwc.ohio.gov/',
+  GA:'https://sbwc.georgia.gov/', NJ:'https://www.nj.gov/labor/workerscompensation/',
+  ME:'https://www.maine.gov/wcb/'
+};
+for (const [code,name] of Object.entries(data.regions)) find('region').add(new Option(name,code));
+function showRegion() {
+  const code = find('region').value;
+  const resources = find('region-resources');
+  const plan = publicPlans[code];
+  const scope = plan
+    ? 'Federal OSHA covers most private-sector workers. The approved plan covers state or territorial and local government workers.'
+    : 'Federal OSHA covers most private-sector workers.';
+  const links = node('p','','meta');
+  links.append(link(plan ? 'Public-sector OSHA plan' : 'Federal OSHA offices',
+    plan ? 'https://www.osha.gov/stateplans/' + plan : 'https://www.osha.gov/contactus/bystate'),
+    document.createTextNode(' · '),link('Workers’ compensation',compensation[code]));
+  const localResources = {
+    VI:['Construction permits','https://dpnr.vi.gov/division-of-permits/what-we-do/'],
+    OH:['Ohio BWC safety grants','https://info.bwc.ohio.gov/for-employers/safety-services/safety-grants'],
+    ME:['Maine SafetyWorks! training and consultation','https://www.maine.gov/labor/workplace_safety/index.shtml']
+  };
+  if (localResources[code]) links.append(document.createTextNode(' · '), link(...localResources[code]));
+  resources.replaceChildren(node('p',scope,'meta'),links);
+  headlines('region-stories',articles.filter(article => article.regions?.includes(code)));
+}
+find('region').addEventListener('change',showRegion);
+showRegion();
 const week = periodStart(7);
 find('digest-dates').textContent = dateText(week) + ' to ' + dateText(today);
 headlines('digest-stories',articles.filter(article => article.date >= week && article.date <= today));

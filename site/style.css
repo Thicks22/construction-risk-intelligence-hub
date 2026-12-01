@@ -8,3 +8,7 @@
 #article-brief form{display:flex;justify-content:flex-end}
 #article-brief h2{font:700 clamp(1.65rem,4vw,2.5rem)/1.12 var(--serif);color:var(--navy);margin:.35rem 0 .65rem}
 #article-brief details{margin-bottom:1rem}
+
+#region{max-width:100%;font:inherit;background:white;color:var(--navy);border:1px solid #8996a6;padding:.45rem;margin:.55rem 0 .2rem}
+#regional label{margin-right:.6rem}
+#safety h3{font:700 1.15rem var(--serif);margin:.85rem 0 .45rem}

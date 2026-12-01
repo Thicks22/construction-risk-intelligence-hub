@@ -63,6 +63,7 @@ function periodStart(days) {
 }
 function headlines(id, entries, tag = 'div') {
   const target = find(id);
+  if (!entries.length && ['legal-stories','case-study-stories'].includes(id) && target.children.length) return;
   target.replaceChildren();
   for (const article of entries) {
     const item = node(tag,'','headline');
@@ -74,7 +75,7 @@ function headlines(id, entries, tag = 'div') {
 headlines('top',articles.filter(article => article !== featured).slice(0,5),'li');
 headlines('watch',articles.filter(article => ['Final rule','Proposed rule','Regulatory notice','Guidance','Enforcement action'].includes(article.kind)).slice(0,4));
 headlines('legal-stories',articles.filter(article => article.category === data.categories[6]));
-headlines('case-study-stories',articles.filter(article => article.kind === 'Case study'));
+headlines('case-study-stories',articles.filter(article => article.caseStudy || article.kind === 'Case study'));
 headlines('insurance-stories',articles.filter(article => article.category === data.categories[5]));
 headlines('tech-stories',articles.filter(article => data.categories.slice(8).includes(article.category)).slice(0,4));
 const safetyCategories = [0,1,2,3,8].map(index => data.categories[index]);

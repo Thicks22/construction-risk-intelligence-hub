@@ -75,6 +75,18 @@ window.HUB_DATA = {
       "regions": []
     },
     {
+      "title": "Texas appeals court allows wrongful-death suit to proceed",
+      "url": "https://www.businessinsurance.com/contractor-fails-to-halt-wrongful-death-lawsuit-on-comp-exclusivity/",
+      "date": "2026-11-30",
+      "source": "Business Insurance",
+      "kind": "Appeal ruling",
+      "category": "Construction litigation and contractor liability",
+      "summary": "A Texas appeals court rejected a contractor\u2019s argument that workers\u2019 compensation exclusivity shielded it from a civil lawsuit after a fatal fall at a parking garage project.",
+      "impact": "Identify who is covered under the project\u2019s workers\u2019 compensation arrangements and retain the policies, enrollments and relevant subcontract records.",
+      "jurisdiction": "Texas",
+      "status": "The lawsuit can proceed. The ruling did not resolve the underlying wrongful-death claim."
+    },
+    {
       "title": "AI investment boom raises risks for insurers: Swiss Re",
       "url": "https://www.businessinsurance.com/ai-investment-boom-raises-risks-for-insurers-swiss-re/",
       "date": "2026-11-25",
@@ -379,9 +391,9 @@ window.HUB_DATA = {
     },
     {
       "title": "Idaho Supreme Court reinstates negligence suit after construction-site fall",
-      "url": "https://law.justia.com/cases/idaho/supreme-court-civil/2026/52706.html",
+      "url": "https://www.businessinsurance.com/idaho-high-court-revives-injured-workers-lawsuit-against-contractor/",
       "date": "2026-10-22",
-      "source": "Idaho Supreme Court \u00b7 opinion via Justia",
+      "source": "Business Insurance",
       "kind": "Appeal ruling",
       "category": "Construction litigation and contractor liability",
       "summary": "The Idaho Supreme Court reversed summary judgment for a roofing contractor. It held that the right to control the work was the test for determining employment status for the claimed workers\u2019 compensation immunity.",
@@ -391,7 +403,7 @@ window.HUB_DATA = {
       "status": "Reversed and remanded on October 22, 2026. The court did not determine negligence.",
       "standard": "Bauer v. Scott Myers and Sons Roofing and Construction, No. 52706",
       "alternateUrls": [
-        "https://www.businessinsurance.com/idaho-high-court-revives-injured-workers-lawsuit-against-contractor/"
+        "https://law.justia.com/cases/idaho/supreme-court-civil/2026/52706.html"
       ]
     },
     {
@@ -456,6 +468,18 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": []
+    },
+    {
+      "title": "New York appeals court rules for worker in scaffold-law dispute",
+      "url": "https://www.businessinsurance.com/worker-prevails-in-scaffold-law-ruling-over-ladder-fall/",
+      "date": "2026-10-14",
+      "source": "Business Insurance",
+      "kind": "Appeal ruling",
+      "category": "Construction litigation and contractor liability",
+      "summary": "A New York appeals court ruled for a worker on scaffold-law liability after falling plywood struck an unsecured ladder and the worker fell.",
+      "impact": "Plan for both fall protection and falling-material hazards when removing overhead panels, including how the panels and access equipment will be secured.",
+      "jurisdiction": "New York",
+      "status": "Appeal ruling on liability under New York\u2019s scaffold law."
     },
     {
       "title": "OSHA cites six contractors over excavation hazards on a New York-area project",
@@ -559,12 +583,14 @@ window.HUB_DATA = {
       "kind": "Enforcement action",
       "category": "Construction safety",
       "summary": "Federal investigators cited a roofing contractor for repeated and willful fall-protection violations and proposed about $349,000 in penalties.",
-      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "impact": "Use the case to verify that crews have suitable fall protection in place before roof sheathing begins, including on repeat visits.",
       "regions": [
         "FL"
       ],
       "safetyTrend": false,
-      "jurisdiction": "U.S. federal"
+      "jurisdiction": "U.S. federal",
+      "caseStudy": true,
+      "status": "OSHA announced citations and proposed penalties. The source describes the agency\u2019s enforcement action."
     },
     {
       "title": "Fall prevention remains a construction priority",
@@ -587,12 +613,14 @@ window.HUB_DATA = {
       "kind": "Enforcement action",
       "category": "Utility infrastructure and excavation",
       "summary": "OSHA reported seven willful and 33 repeat citations following the collapse of a trench on a water and sewer project in Yarmouth. The agency proposed $4.6 million in penalties.",
-      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "impact": "Use the case to review trench inspections, protective systems and safe entry with crews.",
       "regions": [
         "MA"
       ],
       "safetyTrend": false,
-      "jurisdiction": "U.S. federal"
+      "jurisdiction": "U.S. federal",
+      "caseStudy": true,
+      "status": "OSHA announced citations and proposed penalties. The source describes the agency\u2019s enforcement action."
     },
     {
       "title": "Georgia stone fabrication cases highlight silica and noise exposures",

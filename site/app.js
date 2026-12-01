@@ -17,6 +17,18 @@ const link = (label, url) => {
   anchor.href = url;
   return anchor;
 };
+function briefLink(article) {
+  const anchor = link(article.title,'#article-brief');
+  anchor.addEventListener('click', event => {
+    event.preventDefault();
+    const heading = node('h2',article.title);
+    heading.id = 'brief-title';
+    find('brief-content').replaceChildren(heading,metadata(article),node('p',article.summary),
+      articleDetails(article),link('Original publication · ' + article.source,article.url));
+    find('article-brief').showModal();
+  });
+  return anchor;
+}
 const jurisdiction = article => article.jurisdiction || (article.source === 'Construction Dive' ? 'See original reporting' : 'U.S. federal');
 const metadata = article => node('p', [article.source,dateText(article.date),jurisdiction(article)].join(' · '), 'meta');
 const articles = [...data.articles].sort((a,b) => b.date.localeCompare(a.date));
@@ -35,7 +47,7 @@ if (featured) {
   image.alt = 'Construction workers standing on a deck surrounded by reinforcing steel';
   photo.append(image,node('figcaption','Construction site file photo · Unsplash'));
   const title = node('h2','');
-  title.append(link(featured.title,featured.url));
+  title.append(briefLink(featured));
   hero.append(photo,node('p','Lead story · ' + featured.kind,'kicker'),title,
     metadata(featured),node('p',featured.summary),articleDetails(featured),
     link('Original publication',featured.url));
@@ -50,13 +62,14 @@ function headlines(id, entries, tag = 'div') {
   const target = find(id);
   for (const article of entries) {
     const item = node(tag,'','headline');
-    item.append(link(article.title,article.url),node('p',article.kind + ' · ' + article.source + ' · ' + dateText(article.date),'meta'));
+    item.append(briefLink(article),node('p',article.kind + ' · ' + article.source + ' · ' + dateText(article.date),'meta'));
     target.append(item);
   }
   if (!entries.length) target.append(node('p','No matching articles in this edition.','meta'));
 }
 headlines('top',articles.filter(article => article !== featured).slice(0,5),'li');
 headlines('watch',articles.filter(article => ['Final rule','Proposed rule','Regulatory notice','Guidance','Enforcement action'].includes(article.kind)).slice(0,4));
+headlines('insurance-stories',articles.filter(article => data.categories.slice(5,7).includes(article.category)));
 headlines('tech-stories',articles.filter(article => data.categories.slice(8).includes(article.category)).slice(0,4));
 const week = periodStart(7);
 find('digest-dates').textContent = dateText(week) + ' to ' + dateText(today);
@@ -70,7 +83,7 @@ for (const entry of deadlines) {
   const time = node('time', dateText(entry.date,{month:'short',day:'numeric'}));
   time.dateTime = entry.date;
   const body = node('div','');
-  body.append(node('p', entry.type + ' · ' + entry.date.slice(0,4)), link(entry.article.title, entry.article.url));
+  body.append(node('p', entry.type + ' · ' + entry.date.slice(0,4)), briefLink(entry.article));
   row.append(time,body);
   find('calendar').append(row);
 }
@@ -88,7 +101,7 @@ function articleDetails(article) {
 function story(article) {
   const card = node('article','','story');
   const title = node('h3','');
-  title.append(link(article.title,article.url));
+  title.append(briefLink(article));
   card.append(node('span',article.kind,'kicker'), metadata(article), title, node('p',article.summary),
     node('p',article.category,'meta'), articleDetails(article), link('Original publication',article.url));
   return card;

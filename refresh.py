@@ -255,10 +255,18 @@ def niosh_bulletins():
         publication = download(origin + path).decode("utf-8")
         title = re.search(r'<meta property="og:title" content="([^"]+)"', publication)
         published = re.search(r'<meta property="cdc:first_published" content="([^"]+)"', publication)
-        if not title or not published:
-            raise ValueError("NIOSH bulletin is missing its title or date")
+        if not title:
+            raise ValueError(f"NIOSH bulletin is missing its title: {path}")
+        if published:
+            day = datetime.strptime(published[1], "%B %d, %Y").date().isoformat()
+        else:
+            listed = re.search(r'class="cdc-block-link" href="' + re.escape(path) +
+                               r'">[^<]+</a></div>.*?<time class="dfe-curated-link__date">([^<]+)</time>',
+                               page, re.S)
+            if not listed:
+                raise ValueError(f"NIOSH bulletin is missing its publication date: {path}")
+            day = datetime.strptime(listed[1], "%b %d, %Y").date().isoformat()
         headline = unescape(title[1])
-        day = datetime.strptime(published[1], "%B %d, %Y").date().isoformat()
         yield record(headline, origin + path, day, "NIOSH", "Research and prevention",
                      category_for(headline, 9),
                      "NIOSH published a research or prevention bulletin on this construction safety topic. See the original bulletin for its findings and recommendations.",

@@ -176,7 +176,7 @@ function showResults() {
 find('search-button').addEventListener('click',showResults);
 find('query').addEventListener('keydown',event => {if (event.key === 'Enter') showResults();});
 const brief = find('daily-brief');
-brief.append(node('h1','Construction Risk Intelligence Hub'),node('h2','Daily brief · ' + dateText(today)));
+brief.append(node('h1','HG Construction Risk Intelligence Hub'),node('h2','Daily brief · ' + dateText(today)));
 brief.append(node('p',find('status').textContent));
 const daily = articles.filter(article => article.date === today);
 const briefArticles = daily.length ? daily : articles.slice(0,5);

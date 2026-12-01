@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Construction safety, infrastructure and regulatory news.">
+<title>Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="edition"><div class="wrap"><time id="edition-date"></time><span id="status"></span></div></div>
+<div class="wrap masthead"><h1><a href="./">Construction Risk <span>Intelligence Hub</span></a></h1><p>Safety, regulation &amp; infrastructure</p></div>
+<nav aria-label="Sections"><div class="wrap nav"><a href="#latest">Latest</a><a href="#watch">Regulatory Watch</a><a href="#deadlines">Deadlines</a><a href="#technology">Risks &amp; Technology</a><a href="#digest">Weekly Digest</a></div></nav>
+<div class="wrap controls"><label>Search the archive<input id="query" type="search" placeholder="Search headlines, topics or standards"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Publication year<select id="year"><option value="">All years</option></select></label><button id="search-button" type="button">View results</button></div>
+</header>
+<main class="wrap" id="main">
+<div class="front"><section id="featured" aria-label="Featured article"></section><section><h2 class="section-title">Top five stories</h2><ol id="top" class="ranked"></ol></section></div>
+<div class="news-grid"><div>
+<section id="watch"><h2 class="section-title">Regulatory Watch</h2><div id="watch-stories"></div></section>
+<section id="latest"><h2 class="section-title" tabindex="-1" id="latest-heading">Latest news &amp; archive</h2><p id="count" role="status"></p><div id="stories"></div><button id="more" type="button" hidden>Show more articles</button></section>
+</div><aside>
+<section id="deadlines"><h2 class="section-title">Upcoming deadlines</h2><div id="calendar"></div></section>
+<section id="technology"><h2 class="section-title">Emerging risks &amp; technology</h2><div id="tech-stories"></div></section>
+<section id="digest"><h2 class="section-title">Weekly digest</h2><p id="digest-dates"></p><div id="digest-stories"></div><button id="print-button" type="button">Print daily brief</button></section>
+</aside></div>
+<section id="daily-brief" hidden></section>
+</main>
+<footer id="sources"><div class="wrap foot"><section><h2>Editorial methodology</h2><p>The hub checks public agency documents and industry feeds, filters for construction risk, and links to original publications. Editorial briefs and automated metadata-based summaries share the same archive. Proposed rules, notices, and enforcement releases are labeled separately.</p><p>Lead image is illustrative. <a href="https://images.unsplash.com/photo-1504307651254-35680f356dfd">Photo</a> · <a href="https://unsplash.com/license">Unsplash license</a></p></section><section><h2>Information sources</h2><p id="attempt"></p><ul id="source-list"></ul></section></div></footer>
+</body></html>

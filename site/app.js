@@ -1,0 +1,141 @@
+'use strict';
+const data = window.HUB_DATA;
+const find = id => document.getElementById(id);
+const node = (tag, content, className) => {
+  const element = document.createElement(tag);
+  element.textContent = content;
+  if (className) element.className = className;
+  return element;
+};
+const dateText = (date, options = {dateStyle:'medium'}) =>
+  new Intl.DateTimeFormat('en-US', {...options,timeZone:'UTC'}).format(new Date(date));
+const stamp = date => new Intl.DateTimeFormat('en-US', {
+  dateStyle:'medium', timeStyle:'short', timeZone:'America/New_York'
+}).format(new Date(date)) + ' ET';
+const link = (label, url) => {
+  const anchor = node('a', label);
+  anchor.href = url;
+  return anchor;
+};
+const jurisdiction = article => article.jurisdiction || (article.source === 'Construction Dive' ? 'See original reporting' : 'U.S. federal');
+const metadata = article => node('p', [article.source,dateText(article.date),jurisdiction(article)].join(' · '), 'meta');
+const articles = [...data.articles].sort((a,b) => b.date.localeCompare(a.date));
+const todayFormatter = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+const parts = Object.fromEntries(todayFormatter.formatToParts(new Date()).map(({type,value}) => [type,value]));
+const today = [parts.year,parts.month,parts.day].join('-');
+find('edition-date').dateTime = today;
+find('edition-date').textContent = dateText(today,{dateStyle:'full'});
+find('status').textContent = data.lastSuccess ? 'Last successful update · ' + stamp(data.lastSuccess) : 'Source update pending';
+const featured = articles.find(article => article.featured && article.date >= periodStart(30)) ?? articles[0];
+if (featured) {
+  const hero = node('article', '', 'hero');
+  const photo = node('figure','');
+  const image = node('img','');
+  image.src = 'construction.jpg';
+  image.alt = 'Construction workers standing on a deck surrounded by reinforcing steel';
+  photo.append(image,node('figcaption','Construction site file photo · Unsplash'));
+  const title = node('h2','');
+  title.append(link(featured.title,featured.url));
+  hero.append(photo,node('p','Lead story · ' + featured.kind,'kicker'),title,
+    metadata(featured),node('p',featured.summary),articleDetails(featured),
+    link('Original publication',featured.url));
+  find('featured').append(hero);
+}
+function periodStart(days) {
+  const first = new Date(today + 'T00:00:00Z');
+  first.setUTCDate(first.getUTCDate() - days + 1);
+  return first.toISOString().slice(0,10);
+}
+function headlines(id, entries, tag = 'div') {
+  const target = find(id);
+  for (const article of entries) {
+    const item = node(tag,'','headline');
+    item.append(link(article.title,article.url),node('p',article.kind + ' · ' + article.source + ' · ' + dateText(article.date),'meta'));
+    target.append(item);
+  }
+  if (!entries.length) target.append(node('p','No matching articles in this edition.','meta'));
+}
+headlines('top',articles.filter(article => article !== featured).slice(0,5),'li');
+headlines('watch',articles.filter(article => ['Final rule','Proposed rule','Regulatory notice','Guidance','Enforcement action'].includes(article.kind)).slice(0,4));
+headlines('tech-stories',articles.filter(article => data.categories.slice(8).includes(article.category)).slice(0,4));
+const week = periodStart(7);
+find('digest-dates').textContent = dateText(week) + ' to ' + dateText(today);
+headlines('digest-stories',articles.filter(article => article.date >= week && article.date <= today));
+const deadlines = articles.flatMap(article => [
+  {article, date:article.comment, type:'Public comment deadline'},
+  {article, date:article.effective, type:'Effective date'}
+]).filter(entry => entry.date && entry.date >= today).sort((a,b) => a.date.localeCompare(b.date));
+for (const entry of deadlines) {
+  const row = node('div', '', 'deadline');
+  const time = node('time', dateText(entry.date,{month:'short',day:'numeric'}));
+  time.dateTime = entry.date;
+  const body = node('div','');
+  body.append(node('p', entry.type + ' · ' + entry.date.slice(0,4)), link(entry.article.title, entry.article.url));
+  row.append(time,body);
+  find('calendar').append(row);
+}
+if (!deadlines.length) find('calendar').append(node('p','No upcoming dates in tracked publications.','muted'));
+for (const category of data.categories) find('category').add(new Option(category,category));
+for (const year of new Set(articles.map(article => article.date.slice(0,4)))) find('year').add(new Option(year,year));
+function articleDetails(article) {
+  const details = node('details','');
+  details.append(node('summary','Why it matters'), node('p',article.impact));
+  if (article.standard) details.append(node('p','Regulation or standard · ' + article.standard));
+  if (article.effective) details.append(node('p','Effective · ' + dateText(article.effective)));
+  if (article.comment) details.append(node('p','Comments close · ' + dateText(article.comment)));
+  return details;
+}
+function story(article) {
+  const card = node('article','','story');
+  const title = node('h3','');
+  title.append(link(article.title,article.url));
+  card.append(node('span',article.kind,'kicker'), metadata(article), title, node('p',article.summary),
+    node('p',article.category,'meta'), articleDetails(article), link('Original publication',article.url));
+  return card;
+}
+let limit = 12;
+function render() {
+  const terms = find('query').value.toLowerCase().trim().split(/\s+/);
+  const category = find('category').value;
+  const year = find('year').value;
+  const results = articles.filter(article => {
+    const searchable = [...Object.values(article),jurisdiction(article)].join(' ').toLowerCase();
+    return (!category || article.category === category) && (!year || article.date.startsWith(year))
+      && terms.every(term => searchable.includes(term));
+  });
+  find('stories').replaceChildren(...results.slice(0,limit).map(story));
+  find('count').textContent = results.length ? results.length + ' articles · Newest first' : 'No articles match these filters.';
+  find('more').hidden = results.length <= limit;
+}
+for (const id of ['query','category','year']) find(id).addEventListener('input', () => {limit = 12; render();});
+find('more').addEventListener('click', () => {limit += 12; render();});
+function showResults() {
+  find('latest-heading').focus();
+  find('latest').scrollIntoView();
+}
+find('search-button').addEventListener('click',showResults);
+find('query').addEventListener('keydown',event => {if (event.key === 'Enter') showResults();});
+const brief = find('daily-brief');
+brief.append(node('h1','Construction Risk Intelligence Hub'),node('h2','Daily brief · ' + dateText(today)));
+brief.append(node('p',find('status').textContent));
+const daily = articles.filter(article => article.date === today);
+const briefArticles = daily.length ? daily : articles.slice(0,5);
+if (!daily.length) brief.append(node('p','No tracked articles dated today. Most recent coverage follows.'));
+for (const article of briefArticles) {
+  const entry = story(article);
+  entry.querySelector('details').open = true;
+  entry.append(node('p',article.url,'meta'));
+  brief.append(entry);
+}
+brief.append(node('h2','Upcoming deadlines'));
+for (const entry of deadlines.slice(0,5)) brief.append(node('p',dateText(entry.date) + ' · ' + entry.type + ' · ' + entry.article.title));
+find('print-button').addEventListener('click',() => window.print());
+find('attempt').textContent = data.lastAttempt ? 'Last check completed · ' + stamp(data.lastAttempt) : 'Source checks have not run.';
+for (const source of data.sources) {
+  const line = node('li','');
+  line.append(link(source.name,source.url), document.createTextNode(' · ' +
+    (source.ok ? 'Checked successfully' : 'Check failed — ' + source.error) +
+    (source.lastSuccess ? ' · Last success ' + stamp(source.lastSuccess) : '')));
+  find('source-list').append(line);
+}
+render();

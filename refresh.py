@@ -1,0 +1,193 @@
+"""Refresh the source-linked archive using only the Python standard library."""
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from urllib.parse import urlencode, urlsplit, urlunsplit
+from urllib.request import Request, urlopen
+
+DATA = Path(__file__).parent / "site" / "data.js"
+PREFIX = "window.HUB_DATA = "
+FR = "https://www.federalregister.gov/api/v1/documents"
+OSHA = "https://www.osha.gov/news/newsreleases.xml"
+DIVE = "https://www.constructiondive.com/feeds/news/"
+OSHA_ALIASES = {
+    "/news/newsreleases/chicago/20261022": "/news/newsreleases/chicago/20261021",
+    "/news/newsreleases/new-york-city/20261016": "/news/newsreleases/new-york-city/20261013",
+}
+CATEGORIES = [
+    "OSHA regulations and enforcement", "Construction safety",
+    "Utility infrastructure and excavation", "Electrical safety",
+    "Fleet safety and DOT regulations", "Insurance and workers' compensation",
+    "Construction litigation and contractor liability", "New York and USVI regulatory developments",
+    "Emerging technology and safety equipment", "Industry research and best practices",
+]
+PATTERNS = {
+    3: r"electrical|arc flash|power generation|power line|electric shock",
+    2: r"excavat|trench|pipeline|underground utilit|utility strike|damage prevention",
+    4: r"commercial motor vehicle|truck driver|hours.of.service|fleet safety|motor carrier|cdl",
+    5: r"workers. compensation|insurance|surety",
+    6: r"liability|litigation|lawsuit|negligence",
+    7: r"new york|virgin islands|nyc dob|fdny",
+    8: r"wearable|robotic|sensor|protective equipment|ppe",
+    9: r"research|best practices|study|survey",
+    1: r"fall protection|scaffold|silica|heat illness|jobsite safety|crane|asbestos|hard hat|construction safety",
+}
+IMPACTS = [
+    "Safety and compliance teams can use the source to check which tasks and employers are in scope.",
+    "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+    "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+    "Electrical contractors can check whether the publication affects their energized-work procedures, protective equipment or recordkeeping.",
+    "Fleet managers can check applicability to their vehicles, drivers and operating records.",
+    "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+    "Contractors can review the publication for implications for contract terms and risk allocation.",
+    "Teams working in New York or the USVI can check jurisdiction and project applicability with the issuer.",
+    "Safety and procurement teams can assess the equipment or method against site hazards and applicable requirements.",
+    "Safety leads can assess whether the evidence applies to their crews and work methods.",
+]
+AGENCIES = {
+    "occupational-safety-and-health-administration": ("OSHA", "construction"),
+    "federal-motor-carrier-safety-administration": ("FMCSA", "commercial motor vehicle"),
+    "pipeline-and-hazardous-materials-safety-administration": ("PHMSA", "damage prevention"),
+    "transportation-department": ("U.S. Department of Transportation", "work zone safety"),
+}
+KINDS = {"Rule": "Final rule", "Proposed Rule": "Proposed rule", "Notice": "Regulatory notice"}
+
+def download(url):
+    request = Request(url, headers={"User-Agent": "ConstructionRiskHub/1.0 source monitor"})
+    with urlopen(request, timeout=20) as response:
+        return response.read(8_000_000)
+
+def canonical(url):
+    parts = urlsplit(url)
+    if parts.scheme != "https" or not parts.hostname:
+        raise ValueError("Expected an HTTPS source link")
+    path = parts.path.replace("/index.php/", "/").rstrip("/")
+    if parts.hostname == "www.osha.gov":
+        path = OSHA_ALIASES.get(path, path)
+    return urlunsplit(("https", parts.netloc.lower(), path, "", ""))
+
+def category_for(text, default=0):
+    return next((key for key, pattern in PATTERNS.items() if re.search(pattern, text, re.I)), default)
+
+def record(title, url, published, source, kind, category, summary, **fields):
+    date.fromisoformat(published)
+    return dict(title=title, url=canonical(url), date=published, source=source, kind=kind,
+                category=CATEGORIES[category], summary=summary, impact=IMPACTS[category], **fields)
+
+def register(slug, agency, term):
+    fields = ["title", "publication_date", "html_url", "type", "document_number",
+              "effective_on", "comments_close_on", "cfr_references"]
+    params = [("conditions[agencies][]", slug), ("conditions[term]", term),
+              ("conditions[publication_date][gte]", (date.today() - timedelta(days=60)).isoformat()),
+              ("order", "newest"), ("per_page", "100")]
+    params.extend(("fields[]", field) for field in fields)
+    url = FR + ".json?" + urlencode(params)
+    items = json.loads(download(url))
+    if "results" not in items or items.get("total_pages", 0) > 1:
+        raise ValueError("Unexpected or incomplete Federal Register result")
+    for item in items["results"]:
+        title = item["title"]
+        kind = KINDS.get(item["type"])
+        category = category_for(title, 4 if agency == "FMCSA" else 0)
+        if agency == "FMCSA" and not re.search(PATTERNS[4], title, re.I):
+            continue
+        if agency == "FMCSA" and re.search(r"exemption|waiver", title, re.I) and not re.search(r"construction|concrete|asphalt|roadwork", title, re.I):
+            continue
+        if not kind or (category == 0 and not re.search(r"construction|contractor|work zone", title, re.I)):
+            continue
+        standard = "; ".join(f'{ref["title"]} CFR {ref["part"]}' for ref in (item.get("cfr_references") or []))
+        action = "seeks public input on" if kind == "Proposed rule" else "published a " + kind.lower() + " concerning"
+        topic = title.removeprefix("Agency Information Collection Activities; ").rstrip(".").strip()
+        summary = f"{agency} {action} {topic}."
+        if item.get("comments_close_on"):
+            summary += " The publication lists a public comment deadline."
+        yield record(title, item["html_url"], item["publication_date"], agency, kind, category, summary,
+                     standard=standard, effective=item.get("effective_on"), comment=item.get("comments_close_on"),
+                     document=item["document_number"])
+
+def rss(url, source):
+    channel = ET.fromstring(download(url)).find("channel")
+    if channel is None or channel.find("item") is None:
+        raise ValueError("RSS feed did not contain entries")
+    for item in channel.findall("item"):
+        title = item.findtext("title", "").strip()
+        if source == "OSHA" and not re.search(r"construction|contractor|excavat|trench|roofing|scaffold", title, re.I):
+            continue
+        category = category_for(title, 0 if source == "OSHA" else -1)
+        if category == -1:
+            continue
+        if source == "OSHA":
+            if re.search(r"\bcites?\b|violations|penalt|settlement|fines", title, re.I):
+                kind = "Enforcement action"
+            elif re.search(r"guidance|urges|reminds|safety practices", title, re.I):
+                kind = "Guidance"
+            else:
+                kind = "Agency news"
+        else:
+            kind = "Industry news"
+        topic = CATEGORIES[category].lower()
+        if kind == "Enforcement action":
+            summary = f"OSHA published an enforcement release involving {topic}. The release describes the agency’s findings and any proposed penalties."
+        elif kind == "Guidance":
+            summary = f"OSHA published safety guidance related to {topic}."
+        else:
+            summary = f"{source} reported a development related to {topic}. The original publication provides the details."
+        published = parsedate_to_datetime(item.findtext("pubDate", "")).date().isoformat()
+        yield record(title, item.findtext("link", ""), published, source, kind, category, summary)
+
+def refresh():
+    data = json.loads(DATA.read_text().removeprefix(PREFIX).removesuffix(";\n"))
+    latest = {}
+    for article in data["articles"]:
+        original = article["url"]
+        article["url"] = canonical(original)
+        if article["url"] not in latest or original != article["url"]:
+            latest[article["url"]] = article
+    identifiers = {article["document"] for article in latest.values() if article.get("document")}
+    old_checks = {check["name"]: check for check in data["sources"]}
+    jobs = [(f"Federal Register · {agency}", FR + ".json", register, (slug, agency, term))
+            for slug, (agency, term) in AGENCIES.items()]
+    jobs += [("OSHA news releases", OSHA, rss, (OSHA, "OSHA")),
+             ("Construction Dive", DIVE, rss, (DIVE, "Construction Dive"))]
+    checks = []
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for name, url, fetch, args in jobs:
+        check = dict(name=name, url=url, ok=False, lastSuccess=old_checks.get(name, {}).get("lastSuccess"))
+        try:
+            records = list(fetch(*args))
+            for article in records:
+                key = article["url"]
+                document = article.get("document")
+                previous = latest.get(key)
+                if previous:
+                    # Preserve editorial text while refreshing structured regulatory dates.
+                    for field in ("effective", "comment"):
+                        if field in article:
+                            previous[field] = article[field]
+                    if not previous.get("featured") and previous.get("document") and document:
+                        previous["summary"] = article["summary"]
+                elif not document or document not in identifiers:
+                    latest[key] = article
+                    if document:
+                        identifiers.add(document)
+            check.update(ok=True, lastSuccess=now)
+        except Exception as error:
+            print(f"{name}: {error}", file=sys.stderr)
+            check["error"] = type(error).__name__
+        checks.append(check)
+    data.update(articles=sorted(latest.values(), key=lambda article: article["date"], reverse=True),
+                sources=checks, lastAttempt=now)
+    if any(check["ok"] for check in checks):
+        data["lastSuccess"] = now
+    temporary = DATA.with_suffix(".tmp")
+    temporary.write_text(PREFIX + json.dumps(data, ensure_ascii=True, indent=2) + ";\n")
+    temporary.replace(DATA)
+    print(f"{len(latest)} archived articles, {sum(check['ok'] for check in checks)}/{len(checks)} sources succeeded")
+    return all(check["ok"] for check in checks)
+
+if __name__ == "__main__":
+    sys.exit(0 if refresh() else 1)

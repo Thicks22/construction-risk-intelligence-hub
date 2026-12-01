@@ -114,6 +114,21 @@ window.HUB_DATA = {
       "regions": []
     },
     {
+      "title": "I-95 bridge work in South Philadelphia",
+      "url": "https://www.pa.gov/agencies/penndot/news-and-media/newsroom/district-6/2026/bridge-repair-to-close-i-95-south-ramp-at-front-street-in-south-",
+      "date": "2026-11-24",
+      "source": "PennDOT",
+      "kind": "Traffic brief",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "PennDOT scheduled a southbound I-95 lane restriction between Oregon Avenue and Front Street from 11 p.m. December 4 to 5 a.m. December 7, 2026, for bridge repair. The notice also describes ramp impacts.",
+      "impact": "Check 511PA before dispatch and allow extra time for deliveries on the affected corridor.",
+      "regions": [
+        "PA"
+      ],
+      "traffic": "Construction delays",
+      "trafficUntil": "2026-12-07"
+    },
+    {
       "title": "RiverStone covers NHBC new-home warranty liabilities",
       "url": "https://www.commercialriskonline.com/riverstone-covers-nhbc-new-home-warranty-liabilities/",
       "date": "2026-11-23",
@@ -578,6 +593,21 @@ window.HUB_DATA = {
       "jurisdiction": "U.S. federal"
     },
     {
+      "title": "PennDOT reports more than 305,000 work-zone speed notices in 2025",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/news-and-media/media-resources/work-zone-safety-toolkit.pdf",
+      "date": "2026-08-01",
+      "source": "PennDOT",
+      "kind": "Traffic brief",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "PennDOT\u2019s August 2026 toolkit reports more than 305,000 violation notices from 3,180 camera deployments the previous year. This is a statewide notice count, which includes warnings.",
+      "impact": "Brief drivers to follow posted work-zone speed limits and leave room for crews, barriers and sudden queues.",
+      "regions": [
+        "PA"
+      ],
+      "traffic": "Work-zone enforcement",
+      "status": "Reporting period: 2025. The source gives an August 2026 update month."
+    },
+    {
       "title": "Florida roofing enforcement centers on repeat fall hazards",
       "url": "https://www.osha.gov/news/newsreleases/atlanta/20260723",
       "date": "2026-07-23",
@@ -655,6 +685,21 @@ window.HUB_DATA = {
       "jurisdiction": "U.S. federal"
     },
     {
+      "title": "MassDOT crash portal helps fleets review recurring crash locations",
+      "url": "https://www.mass.gov/news/massdot-announces-impact-crash-portal-is-available-at-new-address",
+      "date": "2025-04-03",
+      "source": "MassDOT",
+      "kind": "Traffic brief",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "MassDOT\u2019s IMPACT portal lets users map recorded crashes. Its separate crash-cluster analysis can help identify intersections and corridors worth reviewing when planning repeat routes.",
+      "impact": "Use dated crash records in route briefings and check Mass511 for current travel conditions.",
+      "regions": [
+        "MA"
+      ],
+      "traffic": "Crash risk",
+      "status": "Historical crash analysis. See the data period and ranking method for the layer you use."
+    },
+    {
       "title": "OSHA final rule expressly requires properly fitting construction PPE",
       "url": "https://www.osha.gov/laws-regs/federalregister/2024-12-12",
       "date": "2024-12-12",
@@ -701,79 +746,83 @@ window.HUB_DATA = {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:58:23+00:00"
+      "lastSuccess": "2026-12-01T21:22:03+00:00"
     },
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:58:23+00:00"
+      "lastSuccess": "2026-12-01T21:22:03+00:00"
     },
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:58:23+00:00"
+      "lastSuccess": "2026-12-01T21:22:03+00:00"
     },
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:58:23+00:00"
+      "lastSuccess": "2026-12-01T21:22:03+00:00"
     },
     {
       "name": "OSHA news releases",
       "url": "https://www.osha.gov/news/newsreleases.xml",
-      "ok": false,
-      "lastSuccess": "2026-12-01T19:54:32+00:00",
-      "error": "HTTPError"
+      "ok": true,
+      "lastSuccess": "2026-12-01T21:22:03+00:00"
     },
     {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:58:23+00:00"
+      "lastSuccess": "2026-12-01T21:22:03+00:00"
     },
     {
       "name": "Insurance Journal",
       "url": "https://www.insurancejournal.com/rss/news/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:58:23+00:00"
+      "lastSuccess": "2026-12-01T21:22:03+00:00"
     },
     {
       "name": "Business Insurance \u00b7 Construction",
       "url": "https://www.businessinsurance.com/topic/construction/feed/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:58:23+00:00"
+      "lastSuccess": "2026-12-01T21:22:03+00:00"
     },
     {
       "name": "Commercial Risk \u00b7 Construction",
       "url": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:58:23+00:00"
+      "lastSuccess": "2026-12-01T21:22:03+00:00"
     },
     {
       "name": "Safety+Health",
       "url": "https://www.safetyandhealthmagazine.com/rss",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:58:23+00:00"
+      "lastSuccess": "2026-12-01T21:22:03+00:00"
     },
     {
       "name": "U.S. Department of Labor \u00b7 OSHA",
       "url": "https://www.dol.gov/rss/releases.xml",
-      "ok": false,
-      "lastSuccess": "2026-12-01T19:54:32+00:00",
-      "error": "HTTPError"
+      "ok": true,
+      "lastSuccess": "2026-12-01T21:22:03+00:00"
     },
     {
       "name": "Virgin Islands Department of Labor",
       "url": "https://www.vidol.gov/feed/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:58:23+00:00"
+      "lastSuccess": "2026-12-01T21:22:03+00:00"
+    },
+    {
+      "name": "Virgin Islands Department of Public Works",
+      "url": "https://dpw.vi.gov/feed/",
+      "ok": true,
+      "lastSuccess": "2026-12-01T21:22:03+00:00"
     }
   ],
-  "lastAttempt": "2026-12-01T19:58:23+00:00",
-  "lastSuccess": "2026-12-01T19:58:23+00:00",
+  "lastAttempt": "2026-12-01T21:22:03+00:00",
+  "lastSuccess": "2026-12-01T21:22:03+00:00",
   "regions": {
     "FL": "Florida",
     "PA": "Pennsylvania",

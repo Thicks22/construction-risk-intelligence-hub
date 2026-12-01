@@ -74,6 +74,23 @@ function headlines(id, entries, tag = 'div') {
 }
 headlines('top',articles.filter(article => article !== featured).slice(0,5),'li');
 headlines('watch',articles.filter(article => ['Final rule','Proposed rule','Regulatory notice','Guidance','Enforcement action'].includes(article.kind)).slice(0,4));
+function showTraffic() {
+  const topic = find('traffic-topic').value;
+  const stories = find('traffic-stories');
+  const traffic = articles.filter(article => article.traffic);
+  if (!traffic.length) return;
+  stories.replaceChildren();
+  for (const article of traffic.filter(article => !topic || article.traffic === topic).slice(0,12)) {
+    const item = node('div','','headline');
+    const period = article.trafficUntil && article.trafficUntil < today ? 'Past notice · ' : '';
+    item.append(briefLink(article),node('p',period + article.traffic + ' · ' + jurisdiction(article) +
+      ' · ' + dateText(article.date),'meta'),node('p',article.summary));
+    stories.append(item);
+  }
+  if (!stories.children.length) stories.append(node('p','No matching traffic briefs.','meta'));
+}
+find('traffic-topic').addEventListener('change',showTraffic);
+showTraffic();
 headlines('legal-stories',articles.filter(article => article.category === data.categories[6]));
 headlines('case-study-stories',articles.filter(article => article.caseStudy || article.kind === 'Case study'));
 headlines('insurance-stories',articles.filter(article => article.category === data.categories[5]));

@@ -17,6 +17,7 @@ OSHA = "https://www.osha.gov/news/newsreleases.xml"
 DIVE = "https://www.constructiondive.com/feeds/news/"
 SAFETY_MAGAZINE = "https://www.safetyandhealthmagazine.com/rss"
 DOL_RELEASES = "https://www.dol.gov/rss/releases.xml"
+VI_PUBLIC_WORKS = "https://dpw.vi.gov/feed/"
 VI_LABOR = "https://www.vidol.gov/feed/"
 REGIONS = {
     "FL": "Florida", "PA": "Pennsylvania", "VI": "U.S. Virgin Islands",
@@ -135,7 +136,7 @@ def register(slug, agency, term):
                      document=item["document_number"])
 
 def regions_for(title, description="", source=""):
-    if source == "Virgin Islands Department of Labor":
+    if source in ("Virgin Islands Department of Labor", "Virgin Islands Department of Public Works"):
         return ["VI"]
     codes = []
     for code, name in REGIONS.items():
@@ -163,6 +164,10 @@ def rss(url, source):
         if is_osha and not re.search(r"construction|contractor|excavat|trench|roofing|scaffold", title, re.I):
             continue
         category = category_for(title, 0 if is_osha else -1)
+        if source == "Virgin Islands Department of Public Works":
+            if not re.search(r"\b(?:lane closures?|road closures?|detours?|traffic advisories|traffic advisory)\b", title, re.I):
+                continue
+            category = 4
         if source == "Safety+Health":
             if not (re.search(CONSTRUCTION_TOPIC, title, re.I) or
                     re.search(r"silica|state DOTs.*PPE|fall protection|trenching|scaffold|heat illness", title, re.I)):
@@ -216,7 +221,12 @@ def rss(url, source):
         jurisdiction = ", ".join(REGIONS[code] for code in regions)
         if not jurisdiction:
             jurisdiction = "U.S. federal" if is_osha else "See original reporting"
-        yield record(title, url, published, source, kind, category, summary,
+        traffic = {}
+        if source == "Virgin Islands Department of Public Works":
+            kind = "Agency notice"
+            summary = "Public Works issued a traffic notice. See the original for locations, timing and current restrictions."
+            traffic["traffic"] = "Construction delays" if re.search(r"construction|paving|roadwork|repair|lane closure", title + " " + description, re.I) else "Travel advisory"
+        yield record(title, url, published, source, kind, category, summary, **traffic,
                      jurisdiction=jurisdiction, regions=regions)
 
 def refresh():
@@ -241,6 +251,7 @@ def refresh():
     jobs += [(name, url, rss, (url, name)) for name, url in (
         ("Safety+Health", SAFETY_MAGAZINE), ("U.S. Department of Labor · OSHA", DOL_RELEASES),
         ("Virgin Islands Department of Labor", VI_LABOR),
+        ("Virgin Islands Department of Public Works", VI_PUBLIC_WORKS),
     )]
     data["regions"] = REGIONS
     checks = []

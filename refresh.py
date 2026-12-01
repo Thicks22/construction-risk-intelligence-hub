@@ -15,8 +15,13 @@ FR = "https://www.federalregister.gov/api/v1/documents"
 OSHA = "https://www.osha.gov/news/newsreleases.xml"
 DIVE = "https://www.constructiondive.com/feeds/news/"
 INSURANCE_JOURNAL = "https://www.insurancejournal.com/rss/news/"
-CONSTRUCTION_TOPIC = r"\b(?:construction|contractors?|subcontractors?|builders?|excavation|roadwork|infrastructure|jobsite)\b"
-INSURANCE_TOPIC = r"\b(?:insurance|insurers?|underwriting|casualty|workers.? compensation|surety|liability|claims?|builder.?s risk|risk transfer|wrap.up|OCIP|CCIP)\b"
+INSURANCE_FEEDS = {
+    "Insurance Journal": INSURANCE_JOURNAL,
+    "Business Insurance · Construction": "https://www.businessinsurance.com/topic/construction/feed/",
+    "Commercial Risk · Construction": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
+}
+CONSTRUCTION_TOPIC = r"\b(?:construction|contractors?|subcontractors?|builders?|excavation|roadwork|infrastructure|jobsite|data cent(?:er|re)s?|project delivery|new.home warranty)\b"
+INSURANCE_TOPIC = r"\b(?:insurance|insurers?|insured|underwriting|casualty|workers.? compensation|surety|liability|claims?|builder.?s risk|risk transfer|wrap.up|OCIP|CCIP|coverage|warranty|indemnity|defects?)\b"
 OSHA_ALIASES = {
     "/news/newsreleases/chicago/20261022": "/news/newsreleases/chicago/20261021",
     "/news/newsreleases/new-york-city/20261016": "/news/newsreleases/new-york-city/20261013",
@@ -128,11 +133,15 @@ def rss(url, source):
         if source == "OSHA" and not re.search(r"construction|contractor|excavat|trench|roofing|scaffold", title, re.I):
             continue
         category = category_for(title, 0 if source == "OSHA" else -1)
-        if source == "Insurance Journal":
-            topic_text = title + " " + item.findtext("description", "")
-            if not (re.search(CONSTRUCTION_TOPIC, topic_text, re.I) and re.search(INSURANCE_TOPIC, topic_text, re.I)):
+        if source in INSURANCE_FEEDS:
+            topic_text = title + " " + re.sub(r"<[^>]*>", " ", item.findtext("description", ""))
+            if not (re.search(CONSTRUCTION_TOPIC, topic_text, re.I) and
+                    (re.search(INSURANCE_TOPIC, topic_text, re.I) or
+                     (source == "Commercial Risk · Construction" and re.search(r"\b(?:climate exposures|data cent(?:er|re) facility)\b", title, re.I)))):
                 continue
-            category = 5
+            if re.search(r"^the BI top 10|\b(?:hires|promotes|appoints|taps|names)\b", title, re.I):
+                continue
+            category = 6 if re.search(PATTERNS[6], title, re.I) and not re.search(r"insurance|underwriting|surety|coverage", title, re.I) else 5
         if category == -1:
             continue
         if source == "OSHA":
@@ -153,12 +162,14 @@ def rss(url, source):
             summary = f"{source} reported a development related to {topic}. The original publication provides the details."
         try:
             published = parsedate_to_datetime(item.findtext("pubDate", "")).date().isoformat()
+            if source in INSURANCE_FEEDS and date.fromisoformat(published) < date.today() - timedelta(days=60):
+                continue
             url = item.findtext("link", "").strip()
             canonical(url)
         except (ValueError, TypeError):
             continue
         yield record(title, url, published, source, kind, category, summary,
-                     **({"jurisdiction": "See original reporting"} if source == "Insurance Journal" else {}))
+                     **({"jurisdiction": "See original reporting"} if source in INSURANCE_FEEDS else {}))
 
 def refresh():
     data = json.loads(DATA.read_text().removeprefix(PREFIX).removesuffix(";\n"))
@@ -172,8 +183,8 @@ def refresh():
     jobs = [(f"Federal Register · {agency}", FR + ".json", register, (slug, agency, term))
             for slug, (agency, term) in AGENCIES.items()]
     jobs += [("OSHA news releases", OSHA, rss, (OSHA, "OSHA")),
-             ("Construction Dive", DIVE, rss, (DIVE, "Construction Dive")),
-             ("Insurance Journal", INSURANCE_JOURNAL, rss, (INSURANCE_JOURNAL, "Insurance Journal"))]
+             ("Construction Dive", DIVE, rss, (DIVE, "Construction Dive"))]
+    jobs += [(name, url, rss, (url, name)) for name, url in INSURANCE_FEEDS.items()]
     checks = []
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for name, url, fetch, args in jobs:

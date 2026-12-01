@@ -2,3 +2,9 @@
 @media(max-width:760px){.wrap{width:calc(100% - 2rem)}.front,.news-grid,.foot{grid-template-columns:1fr;gap:1.25rem}.front>section+section,.news-grid>aside{border-left:0;padding-left:0}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}.controls button{grid-column:1/-1}.nav{justify-content:flex-start}.masthead h1 span{display:block}.edition .wrap{gap:.2rem .8rem}}
 @media(max-width:370px){.controls{grid-template-columns:1fr}.nav{gap:.45rem .75rem}}
 @media print{body>header,footer,.skip,.front,.news-grid{display:none}main.wrap{width:100%}#daily-brief[hidden]{display:block}#daily-brief article{break-inside:avoid}#daily-brief a{overflow-wrap:anywhere}@page{margin:15mm}}
+
+#article-brief{width:min(44rem,calc(100% - 2rem));max-height:85vh;border:1px solid var(--line);border-top:5px solid var(--navy);padding:clamp(1rem,4vw,2rem);color:var(--ink);background:white;overflow:auto}
+#article-brief::backdrop{background:rgb(19 38 62 / 65%)}
+#article-brief form{display:flex;justify-content:flex-end}
+#article-brief h2{font:700 clamp(1.65rem,4vw,2.5rem)/1.12 var(--serif);color:var(--navy);margin:.35rem 0 .65rem}
+#article-brief details{margin-bottom:1rem}

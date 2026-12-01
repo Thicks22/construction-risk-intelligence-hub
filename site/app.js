@@ -23,8 +23,11 @@ function briefLink(article) {
     event.preventDefault();
     const heading = node('h2',article.title);
     heading.id = 'brief-title';
-    find('brief-content').replaceChildren(heading,metadata(article),node('p',article.summary),
-      articleDetails(article),link('Original publication · ' + article.source,article.url));
+    const details = articleDetails(article);
+    details.open = true;
+    find('brief-content').replaceChildren(node('p',article.kind + ' · ' + article.category,'kicker'),
+      heading,metadata(article),node('p',article.summary),details,
+      link('Original publication · ' + article.source,article.url));
     find('article-brief').showModal();
   });
   return anchor;

@@ -13,6 +13,72 @@ window.HUB_DATA = {
   ],
   "articles": [
     {
+      "title": "Data centre boom adding to climate exposures, warns Hill",
+      "url": "https://www.commercialriskonline.com/data-centre-boom-adding-to-climate-exposures-warns-hill/",
+      "date": "2026-12-01",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "Aon launches $1bn data centre facility for Asian projects",
+      "url": "https://www.commercialriskonline.com/aon-launches-1bn-data-centre-facility-for-asian-projects/",
+      "date": "2026-12-01",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "AI investment boom raises risks for insurers: Swiss Re",
+      "url": "https://www.businessinsurance.com/ai-investment-boom-raises-risks-for-insurers-swiss-re/",
+      "date": "2026-11-25",
+      "source": "Business Insurance \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "RiverStone covers NHBC new-home warranty liabilities",
+      "url": "https://www.commercialriskonline.com/riverstone-covers-nhbc-new-home-warranty-liabilities/",
+      "date": "2026-11-23",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "Aon launches surety solution for US data centre developers",
+      "url": "https://www.commercialriskonline.com/aon-launches-surety-solution-for-us-data-centre-developers/",
+      "date": "2026-11-20",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "US construction comp claims cost 52% more than average",
+      "url": "https://www.commercialriskonline.com/us-construction-comp-claims-cost-52-more-than-average/",
+      "date": "2026-11-20",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
       "title": "OSHA seeks comment on electrical safety paperwork requirements",
       "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23486/electric-power-generation-transmission-and-distribution-standards-for-construction-and-general",
       "date": "2026-11-18",
@@ -42,6 +108,50 @@ window.HUB_DATA = {
       "document": "2026-23500"
     },
     {
+      "title": "Data centres stretching insurance capacity to the limit warns Australian supervisor",
+      "url": "https://www.commercialriskonline.com/data-centres-stretching-insurance-capacity-to-the-limit-warns-australian-supervisor/",
+      "date": "2026-11-16",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "German insurers say new building code will lead to more disputes",
+      "url": "https://www.commercialriskonline.com/german-insurers-say-new-building-code-will-lead-to-more-disputes/",
+      "date": "2026-11-13",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "Zurich North American premiums rise 5% as construction business grows",
+      "url": "https://www.businessinsurance.com/zurich-north-american-premiums-rise-5-as-construction-business-grows/",
+      "date": "2026-11-12",
+      "source": "Business Insurance \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "LEG publishes new construction defects clauses",
+      "url": "https://www.commercialriskonline.com/leg-publishes-new-construction-defects-clauses/",
+      "date": "2026-11-10",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
       "date": "2026-11-09",
       "source": "Liberty Mutual via Insurance Journal",
       "title": "Construction Industry Review",
@@ -51,6 +161,28 @@ window.HUB_DATA = {
       "kind": "Sponsored industry analysis",
       "category": "Insurance and workers' compensation",
       "jurisdiction": "U.S."
+    },
+    {
+      "title": "Data centre risks exciting and challenging at same time: Lot",
+      "url": "https://www.commercialriskonline.com/data-centre-risks-exciting-and-challenging-at-same-time-lot/",
+      "date": "2026-11-04",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "Massive data centre risks require underwriting rethink",
+      "url": "https://www.commercialriskonline.com/massive-data-centre-risks-require-underwriting-rethink/",
+      "date": "2026-11-04",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
     },
     {
       "title": "Pipeline Safety: Amendments to Liquefied Natural Gas Facilities",
@@ -78,6 +210,83 @@ window.HUB_DATA = {
       "jurisdiction": "U.S."
     },
     {
+      "title": "New $200m data centre insurance facility to be launched in Singapore",
+      "url": "https://www.commercialriskonline.com/new-200m-data-centre-insurance-facility-to-be-launched-in-singapore/",
+      "date": "2026-11-02",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "MAS announces measures to back insurer infrastructure investment",
+      "url": "https://www.commercialriskonline.com/mas-announces-measures-to-back-insurer-investment-in-infrastructure/",
+      "date": "2026-11-02",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "AI use should focus on better decisions, not efficiency: panelists",
+      "url": "https://www.businessinsurance.com/ai-use-should-focus-on-better-decisions-not-efficiency-panelists/",
+      "date": "2026-10-29",
+      "source": "Business Insurance \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "Parametric solution for gaps in builder\u2019s risk coverage: IRMI panel",
+      "url": "https://www.commercialriskonline.com/parametric-solution-for-gaps-in-builders-risk-coverage-irmi-panel/",
+      "date": "2026-10-29",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "Parametric insurance fills gaps in builder\u2019s risk coverage: panel",
+      "url": "https://www.businessinsurance.com/parametric-insurance-fills-gaps-in-builders-risk-coverage-panel/",
+      "date": "2026-10-28",
+      "source": "Business Insurance \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "Data center boom brings premium growth, risks",
+      "url": "https://www.businessinsurance.com/data-center-boom-brings-premium-growth-risks/",
+      "date": "2026-10-26",
+      "source": "Business Insurance \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "Idaho high court revives injured worker\u2019s lawsuit against contractor",
+      "url": "https://www.businessinsurance.com/idaho-high-court-revives-injured-workers-lawsuit-against-contractor/",
+      "date": "2026-10-22",
+      "source": "Business Insurance \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Construction litigation and contractor liability",
+      "summary": "Business Insurance \u00b7 Construction reported a development related to construction litigation and contractor liability. The original publication provides the details.",
+      "impact": "Contractors can review the publication for implications for contract terms and risk allocation.",
+      "jurisdiction": "See original reporting"
+    },
+    {
       "title": "OSHA cites Illinois utility contractor over repeat trenching hazards",
       "url": "https://www.osha.gov/news/newsreleases/chicago/20261021",
       "date": "2026-10-21",
@@ -101,6 +310,39 @@ window.HUB_DATA = {
       "effective": null,
       "comment": "2026-12-21",
       "document": "2026-21514"
+    },
+    {
+      "title": "Parametric provider launches data centre suspension cover",
+      "url": "https://www.commercialriskonline.com/parametric-provider-launches-data-centre-suspension-cover/",
+      "date": "2026-10-21",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "Marsh launches road and critical infrastructure construction products",
+      "url": "https://www.commercialriskonline.com/marsh-launches-road-and-critical-infrastructure-construction-products/",
+      "date": "2026-10-19",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
+    },
+    {
+      "title": "Data centre risk profiles are changing at pace: how to respond?",
+      "url": "https://www.commercialriskonline.com/data-centre-risk-profiles-are-changing-at-pace-how-to-respond/",
+      "date": "2026-10-14",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
     },
     {
       "title": "OSHA cites six contractors over excavation hazards on a New York-area project",
@@ -136,6 +378,17 @@ window.HUB_DATA = {
       "category": "Utility infrastructure and excavation",
       "summary": "OSHA published an enforcement release involving utility infrastructure and excavation. The release describes the agency\u2019s findings and any proposed penalties.",
       "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections."
+    },
+    {
+      "title": "Data center boom brings premium growth, aggregation risks",
+      "url": "https://www.businessinsurance.com/data-center-boom-brings-premium-growth-aggregation-risks/",
+      "date": "2026-10-07",
+      "source": "Business Insurance \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting"
     },
     {
       "title": "Agency Information Collection Activities; New Information Collection: Hours of Service of Drivers: Pilot Program To Allow Commercial Drivers To Pause Their 14-Hour Driving Window",
@@ -180,46 +433,57 @@ window.HUB_DATA = {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:08:55+00:00"
+      "lastSuccess": "2026-12-01T19:11:02+00:00"
     },
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:08:55+00:00"
+      "lastSuccess": "2026-12-01T19:11:02+00:00"
     },
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:08:55+00:00"
+      "lastSuccess": "2026-12-01T19:11:02+00:00"
     },
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:08:55+00:00"
+      "lastSuccess": "2026-12-01T19:11:02+00:00"
     },
     {
       "name": "OSHA news releases",
       "url": "https://www.osha.gov/news/newsreleases.xml",
-      "ok": false,
-      "lastSuccess": "2026-12-01T18:54:04+00:00",
-      "error": "HTTPError"
+      "ok": true,
+      "lastSuccess": "2026-12-01T19:11:02+00:00"
     },
     {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:08:55+00:00"
+      "lastSuccess": "2026-12-01T19:11:02+00:00"
     },
     {
       "name": "Insurance Journal",
       "url": "https://www.insurancejournal.com/rss/news/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:08:55+00:00"
+      "lastSuccess": "2026-12-01T19:11:02+00:00"
+    },
+    {
+      "name": "Business Insurance \u00b7 Construction",
+      "url": "https://www.businessinsurance.com/topic/construction/feed/",
+      "ok": true,
+      "lastSuccess": "2026-12-01T19:11:02+00:00"
+    },
+    {
+      "name": "Commercial Risk \u00b7 Construction",
+      "url": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
+      "ok": true,
+      "lastSuccess": "2026-12-01T19:11:02+00:00"
     }
   ],
-  "lastAttempt": "2026-12-01T19:08:55+00:00",
-  "lastSuccess": "2026-12-01T19:08:55+00:00"
+  "lastAttempt": "2026-12-01T19:11:02+00:00",
+  "lastSuccess": "2026-12-01T19:11:02+00:00"
 };

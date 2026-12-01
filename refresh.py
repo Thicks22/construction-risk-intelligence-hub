@@ -2,6 +2,7 @@
 import json
 import re
 import sys
+import time
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from html import escape, unescape
@@ -9,6 +10,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from urllib.parse import urlencode, urlsplit, urlunsplit
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 DATA = Path(__file__).parent / "site" / "data.js"
@@ -18,6 +20,7 @@ OSHA = "https://www.osha.gov/news/newsreleases.xml"
 DIVE = "https://www.constructiondive.com/feeds/news/"
 SAFETY_MAGAZINE = "https://www.safetyandhealthmagazine.com/rss"
 DOL_RELEASES = "https://www.dol.gov/rss/releases.xml"
+NIOSH_BULLETINS = "https://www.cdc.gov/niosh/bulletin/newest.html"
 VI_PUBLIC_WORKS = "https://dpw.vi.gov/feed/"
 VI_LABOR = "https://www.vidol.gov/feed/"
 REGIONS = {
@@ -78,8 +81,14 @@ KINDS = {"Rule": "Final rule", "Proposed Rule": "Proposed rule", "Notice": "Regu
 
 def download(url):
     request = Request(url, headers={"User-Agent": "ConstructionRiskHub/1.0 source monitor"})
-    with urlopen(request, timeout=20) as response:
-        return response.read(8_000_000)
+    for attempt in range(2):
+        try:
+            with urlopen(request, timeout=20) as response:
+                return response.read(8_000_000)
+        except (URLError, TimeoutError) as error:
+            if attempt or (isinstance(error, HTTPError) and error.code not in {429, 500, 502, 503, 504}):
+                raise
+            time.sleep(2)
 
 def canonical(url):
     parts = urlsplit(url)
@@ -227,8 +236,34 @@ def rss(url, source):
             kind = "Agency notice"
             summary = "Public Works issued a traffic notice. See the original for locations, timing and current restrictions."
             traffic["traffic"] = "Construction delays" if re.search(r"construction|paving|roadwork|repair|lane closure", title + " " + description, re.I) else "Travel advisory"
+        investigation = kind == "Enforcement action" and re.search(
+            r"investigat|cave.in|collapse|fatal|electrocut", title + " " + description, re.I)
+        if investigation:
+            traffic["caseStudy"] = True
         yield record(title, url, published, source, kind, category, summary, **traffic,
                      jurisdiction=jurisdiction, regions=regions)
+
+def niosh_bulletins():
+    origin = "https://www.cdc.gov"
+    page = download(NIOSH_BULLETINS).decode("utf-8")
+    paths = dict.fromkeys(re.findall(r'href="(/niosh/bulletin/\d{4}/[^"/]+\.html)"', page))
+    if not paths:
+        raise ValueError("NIOSH bulletin index did not contain article links")
+    for path in paths:
+        if not re.search(r"construction|falls-stand-down|trench|excavat|silica", path, re.I):
+            continue
+        publication = download(origin + path).decode("utf-8")
+        title = re.search(r'<meta property="og:title" content="([^"]+)"', publication)
+        published = re.search(r'<meta property="cdc:first_published" content="([^"]+)"', publication)
+        if not title or not published:
+            raise ValueError("NIOSH bulletin is missing its title or date")
+        headline = unescape(title[1])
+        day = datetime.strptime(published[1], "%B %d, %Y").date().isoformat()
+        yield record(headline, origin + path, day, "NIOSH", "Research and prevention",
+                     category_for(headline, 9),
+                     "NIOSH published a research or prevention bulletin on this construction safety topic. See the original bulletin for its findings and recommendations.",
+                     safetyTrend=True, jurisdiction="U.S. federal")
+
 
 def render_traffic_page(articles):
     path = DATA.with_name("traffic.html")
@@ -283,6 +318,7 @@ def refresh():
         ("Virgin Islands Department of Labor", VI_LABOR),
         ("Virgin Islands Department of Public Works", VI_PUBLIC_WORKS),
     )]
+    jobs.append(("NIOSH Science Bulletins", NIOSH_BULLETINS, niosh_bulletins, ()))
     data["regions"] = REGIONS
     checks = []
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -305,6 +341,9 @@ def refresh():
                         previous["url"] = article["url"]
                     if article.get("regions"):
                         previous["regions"] = sorted(set(previous.get("regions", []) + article["regions"]))
+                    for field in ("caseStudy", "safetyTrend"):
+                        if article.get(field):
+                            previous[field] = True
                     # Preserve editorial text while refreshing structured regulatory dates.
                     for field in ("effective", "comment"):
                         if field in article:
@@ -318,7 +357,7 @@ def refresh():
             check.update(ok=True, lastSuccess=now)
         except Exception as error:
             print(f"{name}: {error}", file=sys.stderr)
-            check["error"] = type(error).__name__
+            check["error"] = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
         checks.append(check)
     data.update(articles=sorted(latest.values(), key=lambda article: article["date"], reverse=True),
                 sources=checks, lastAttempt=now)
@@ -329,7 +368,10 @@ def refresh():
     temporary.replace(DATA)
     render_traffic_page(data["articles"])
     print(f"{len(latest)} archived articles, {sum(check['ok'] for check in checks)}/{len(checks)} sources succeeded")
-    return all(check["ok"] for check in checks)
+    succeeded = sum(check["ok"] for check in checks)
+    if not succeeded:
+        return 1
+    return 0 if succeeded == len(checks) else 2
 
 if __name__ == "__main__":
-    sys.exit(0 if refresh() else 1)
+    sys.exit(refresh())

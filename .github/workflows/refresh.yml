@@ -19,10 +19,19 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Check feeds and APIs
         id: refresh
         continue-on-error: true
-        run: python3 refresh.py
+        run: |
+          status=0
+          python3 refresh.py || status=$?
+          if [ "$status" -eq 2 ]; then
+            echo "::warning::Some source checks failed. The archive and source status will still be published."
+          else
+            exit "$status"
+          fi
       - name: Save the archive and source check results
         run: |
           git config user.name 'github-actions[bot]'

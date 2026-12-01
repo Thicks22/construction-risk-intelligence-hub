@@ -46,9 +46,11 @@ if (featured) {
   const hero = node('article', '', 'hero');
   const photo = node('figure','');
   const image = node('img','');
-  image.src = 'construction.jpg';
-  image.alt = 'Construction workers standing on a deck surrounded by reinforcing steel';
-  photo.append(image,node('figcaption','Construction site file photo · Unsplash'));
+  image.src = 'Aerial%20construction%20risk%20intelligence%20hub.png';
+  image.width = 1536;
+  image.height = 1024;
+  image.alt = 'HG Construction Risk Intelligence Hub graphic showing an aerial view of an urban utility work zone';
+  photo.append(image);
   const title = node('h2','');
   title.append(briefLink(featured));
   hero.append(photo,node('p','Lead story · ' + featured.kind,'kicker'),title,

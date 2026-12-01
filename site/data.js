@@ -597,77 +597,79 @@ window.HUB_DATA = {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:24:57+00:00"
+      "lastSuccess": "2026-12-01T19:25:14+00:00"
     },
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:24:57+00:00"
+      "lastSuccess": "2026-12-01T19:25:14+00:00"
     },
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:24:57+00:00"
+      "lastSuccess": "2026-12-01T19:25:14+00:00"
     },
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:24:57+00:00"
+      "lastSuccess": "2026-12-01T19:25:14+00:00"
     },
     {
       "name": "OSHA news releases",
       "url": "https://www.osha.gov/news/newsreleases.xml",
-      "ok": true,
-      "lastSuccess": "2026-12-01T19:24:57+00:00"
+      "ok": false,
+      "lastSuccess": "2026-12-01T19:24:57+00:00",
+      "error": "HTTPError"
     },
     {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:24:57+00:00"
+      "lastSuccess": "2026-12-01T19:25:14+00:00"
     },
     {
       "name": "Insurance Journal",
       "url": "https://www.insurancejournal.com/rss/news/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:24:57+00:00"
+      "lastSuccess": "2026-12-01T19:25:14+00:00"
     },
     {
       "name": "Business Insurance \u00b7 Construction",
       "url": "https://www.businessinsurance.com/topic/construction/feed/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:24:57+00:00"
+      "lastSuccess": "2026-12-01T19:25:14+00:00"
     },
     {
       "name": "Commercial Risk \u00b7 Construction",
       "url": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:24:57+00:00"
+      "lastSuccess": "2026-12-01T19:25:14+00:00"
     },
     {
       "name": "Safety+Health",
       "url": "https://www.safetyandhealthmagazine.com/rss",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:24:57+00:00"
+      "lastSuccess": "2026-12-01T19:25:14+00:00"
     },
     {
       "name": "U.S. Department of Labor \u00b7 OSHA",
       "url": "https://www.dol.gov/rss/releases.xml",
-      "ok": true,
-      "lastSuccess": "2026-12-01T19:24:57+00:00"
+      "ok": false,
+      "lastSuccess": "2026-12-01T19:24:57+00:00",
+      "error": "HTTPError"
     },
     {
       "name": "Virgin Islands Department of Labor",
       "url": "https://www.vidol.gov/feed/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:24:57+00:00"
+      "lastSuccess": "2026-12-01T19:25:14+00:00"
     }
   ],
-  "lastAttempt": "2026-12-01T19:24:57+00:00",
-  "lastSuccess": "2026-12-01T19:24:57+00:00",
+  "lastAttempt": "2026-12-01T19:25:14+00:00",
+  "lastSuccess": "2026-12-01T19:25:14+00:00",
   "regions": {
     "FL": "Florida",
     "PA": "Pennsylvania",

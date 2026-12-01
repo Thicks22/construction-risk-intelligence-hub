@@ -180,25 +180,25 @@ window.HUB_DATA = {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:00:52+00:00"
+      "lastSuccess": "2026-12-01T19:08:55+00:00"
     },
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:00:52+00:00"
+      "lastSuccess": "2026-12-01T19:08:55+00:00"
     },
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:00:52+00:00"
+      "lastSuccess": "2026-12-01T19:08:55+00:00"
     },
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:00:52+00:00"
+      "lastSuccess": "2026-12-01T19:08:55+00:00"
     },
     {
       "name": "OSHA news releases",
@@ -211,9 +211,15 @@ window.HUB_DATA = {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
       "ok": true,
-      "lastSuccess": "2026-12-01T19:00:52+00:00"
+      "lastSuccess": "2026-12-01T19:08:55+00:00"
+    },
+    {
+      "name": "Insurance Journal",
+      "url": "https://www.insurancejournal.com/rss/news/",
+      "ok": true,
+      "lastSuccess": "2026-12-01T19:08:55+00:00"
     }
   ],
-  "lastAttempt": "2026-12-01T19:00:52+00:00",
-  "lastSuccess": "2026-12-01T19:00:52+00:00"
+  "lastAttempt": "2026-12-01T19:08:55+00:00",
+  "lastSuccess": "2026-12-01T19:08:55+00:00"
 };

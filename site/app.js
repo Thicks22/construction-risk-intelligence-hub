@@ -18,6 +18,7 @@ const link = (label, url) => {
   return anchor;
 };
 function briefLink(article) {
+  if (article.linkOnly) return link(article.title,article.url);
   const anchor = link(article.title,'#article-brief');
   anchor.addEventListener('click', event => {
     event.preventDefault();
@@ -33,8 +34,26 @@ function briefLink(article) {
   return anchor;
 }
 const jurisdiction = article => article.regions?.map(code => data.regions?.[code]).filter(Boolean).join(", ") || article.jurisdiction || (article.source === 'Construction Dive' ? 'See original reporting' : 'U.S. federal');
-const metadata = article => node('p', [article.source,dateText(article.date),jurisdiction(article)].join(' · '), 'meta');
-const articles = [...data.articles].sort((a,b) => b.date.localeCompare(a.date));
+const metadata = article => node('p', [article.source,article.author,dateText(article.date),jurisdiction(article)].filter(Boolean).join(' · '), 'meta');
+const laborCategory = 'Union & Labor Intelligence';
+const laborLinks = (window.LABORPRESS_LINKS || []).map(article => ({
+  ...article, source:'LaborPress', kind:'Curated source link', linkOnly:true
+}));
+const normalizeTitle = title => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const normalizeUrl = url => new URL(url).origin + new URL(url).pathname.replace(/\/$/,'');
+const archivedUrls = new Set(data.articles.map(article => normalizeUrl(article.url)));
+const archivedTitles = new Set(data.articles.map(article => normalizeTitle(article.title)));
+const laborArticles = laborLinks.filter(article => {
+  const url = normalizeUrl(article.url);
+  const title = normalizeTitle(article.title);
+  if (archivedUrls.has(url) || archivedTitles.has(title)) return false;
+  archivedUrls.add(url);
+  archivedTitles.add(title);
+  return true;
+});
+const articles = [...data.articles,...laborArticles].sort((a,b) => b.date.localeCompare(a.date));
+const inCategory = (article, category) => article.category === category ||
+  article.extraCategories?.includes(category) || (article.linkOnly && category === laborCategory);
 const todayFormatter = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
 const parts = Object.fromEntries(todayFormatter.formatToParts(new Date()).map(({type,value}) => [type,value]));
 const today = [parts.year,parts.month,parts.day].join('-');
@@ -76,7 +95,8 @@ function headlines(id, entries, tag = 'div') {
 }
 headlines('top',articles.filter(article => article !== featured).slice(0,5),'li');
 headlines('watch',articles.filter(article => ['Final rule','Proposed rule','Regulatory notice','Guidance','Enforcement action'].includes(article.kind)).slice(0,4));
-headlines('legal-stories',articles.filter(article => article.category === data.categories[6]));
+find('labor-stories').append(...laborArticles.map(story));
+headlines('legal-stories',articles.filter(article => inCategory(article,data.categories[6])));
 headlines('case-study-stories',articles.filter(article => article.caseStudy || article.kind === 'Case study'));
 headlines('insurance-stories',articles.filter(article => article.category === data.categories[5]));
 headlines('tech-stories',articles.filter(article => data.categories.slice(8).includes(article.category)).slice(0,4));
@@ -136,11 +156,13 @@ for (const entry of deadlines) {
   find('calendar').append(row);
 }
 if (!deadlines.length) find('calendar').append(node('p','No upcoming dates in tracked publications.','muted'));
-for (const category of data.categories) find('category').add(new Option(category,category));
+for (const category of [...data.categories,laborCategory]) find('category').add(new Option(category,category));
+const sourceNames = new Set([...articles.map(article => article.source),'LaborPress']);
+for (const source of [...sourceNames].sort()) find('source-filter').add(new Option(source,source));
 for (const year of new Set(articles.map(article => article.date.slice(0,4)))) find('year').add(new Option(year,year));
 function articleDetails(article) {
   const details = node('details','');
-  details.append(node('summary','Why it matters'), node('p',article.impact));
+  details.append(node('summary',article.linkOnly ? 'Why This Matters' : 'Why it matters'), node('p',article.impact));
   if (article.status) details.append(node('p','Case status · ' + article.status));
   if (article.standard) details.append(node('p','Regulation or standard · ' + article.standard));
   if (article.effective) details.append(node('p','Effective · ' + dateText(article.effective)));
@@ -151,6 +173,10 @@ function story(article) {
   const card = node('article','','story');
   const title = node('h3','');
   title.append(briefLink(article));
+  if (article.linkOnly) {
+    card.append(node('p',article.risk,'kicker'),metadata(article),title,articleDetails(article),link('Read at LaborPress',article.url));
+    return card;
+  }
   card.append(node('span',article.kind,'kicker'), metadata(article), title, node('p',article.summary),
     node('p',article.category,'meta'), articleDetails(article), link('Original publication',article.url));
   return card;
@@ -160,16 +186,17 @@ function render() {
   const terms = find('query').value.toLowerCase().trim().split(/\s+/);
   const category = find('category').value;
   const year = find('year').value;
+  const source = find('source-filter').value;
   const results = articles.filter(article => {
     const searchable = [...Object.values(article),jurisdiction(article)].join(' ').toLowerCase();
-    return (!category || article.category === category) && (!year || article.date.startsWith(year))
+    return (!category || inCategory(article,category)) && (!source || article.source === source) && (!year || article.date.startsWith(year))
       && terms.every(term => searchable.includes(term));
   });
   find('stories').replaceChildren(...results.slice(0,limit).map(story));
   find('count').textContent = results.length ? results.length + ' articles · Newest first' : 'No articles match these filters.';
   find('more').hidden = results.length <= limit;
 }
-for (const id of ['query','category','year']) find(id).addEventListener('input', () => {limit = 12; render();});
+for (const id of ['query','category','source-filter','year']) find(id).addEventListener('input', () => {limit = 12; render();});
 find('more').addEventListener('click', () => {limit += 12; render();});
 function showResults() {
   find('latest-heading').focus();
@@ -200,4 +227,7 @@ for (const source of data.sources) {
     (source.lastSuccess ? ' · Last success ' + stamp(source.lastSuccess) : '')));
   find('source-list').append(line);
 }
+const laborSource = node('li','');
+laborSource.append(link('LaborPress','https://www.laborpress.org/'),document.createTextNode(' · Curated links, reviewed Dec 2, 2026'));
+find('source-list').append(laborSource);
 render();

@@ -93,12 +93,26 @@ function headlines(id, entries, tag = 'div') {
   }
   if (!entries.length) target.append(node('p','No matching articles in this edition.','meta'));
 }
-headlines('top',articles.filter(article => article !== featured).slice(0,5),'li');
-headlines('watch',articles.filter(article => ['Final rule','Proposed rule','Regulatory notice','Guidance','Enforcement action'].includes(article.kind)).slice(0,4));
+const riskPriority = article => article.priority || (article.risk || '').split(' · ').at(-1) ||
+  (['Final rule','Enforcement action','Lawsuits filed · allegations','Appeal ruling'].includes(article.kind)
+    ? 'High' : ['Proposed rule','Regulatory notice','Official bulletin','Agency guidance'].includes(article.kind) ? 'Moderate' : 'Informational');
+const priorityScore = {High: 2, Moderate: 1, Informational: 0};
+function rankedBriefs(entries) {
+  const queue = [...entries].sort((a,b) => priorityScore[riskPriority(b)] - priorityScore[riskPriority(a)] ||
+    b.date.localeCompare(a.date));
+  const seen = new Set();
+  return [...queue.filter(article => {
+    if (seen.has(article.category)) return false;
+    seen.add(article.category);
+    return true;
+  }), ...queue.filter((article,index) => queue.findIndex(item => item.category === article.category) !== index)];
+}
+headlines('top',rankedBriefs(articles.filter(article => article !== featured && article.date >= periodStart(30) && article.date <= today)).slice(0,5),'li');
+headlines('watch',articles.filter(article => ['Final rule','Proposed rule','Regulatory notice','Guidance','Enforcement action','Official bulletin','Agency guidance'].includes(article.kind)).slice(0,4));
 find('labor-stories').append(...laborArticles.map(story));
 headlines('legal-stories',articles.filter(article => inCategory(article,data.categories[6])));
 headlines('case-study-stories',articles.filter(article => article.caseStudy || article.kind === 'Case study'));
-headlines('insurance-stories',articles.filter(article => article.category === data.categories[5]));
+headlines('insurance-stories',articles.filter(article => inCategory(article,data.categories[5]) || (article.kind === 'Appeal ruling' && /liability|insur|compensation|scaffold.law/i.test(article.title + ' ' + (article.summary || '')))));
 headlines('tech-stories',articles.filter(article => data.categories.slice(8).includes(article.category)).slice(0,4));
 const safetyCategories = [0,1,2,3,8].map(index => data.categories[index]);
 headlines('safety-stories',articles.filter(article =>
@@ -108,8 +122,8 @@ for (const article of articles.filter(article => article.safetyTrend)) {
   item.append(briefLink(article),metadata(article),node('p',article.summary));
   find('safety-trends').append(item);
 }
-const publicPlans = {MA:'ma',CT:'ct',NJ:'nj',ME:'me',VI:'vi'};
-const compensation = {
+const publicPlans = {LI:"ny",NYC:"ny",NY:"ny",MA:'ma',CT:'ct',NJ:'nj',ME:'me',VI:'vi'};
+const compensation = {LI:"https://www.wcb.ny.gov/",NYC:"https://www.wcb.ny.gov/",NY:"https://www.wcb.ny.gov/",
   FL:'https://www.myfloridacfo.com/division/wc', PA:'https://www.pa.gov/agencies/dli/programs-services/workers-compensation.html',
   VI:'https://www.vidol.gov/', MA:'https://www.mass.gov/orgs/department-of-industrial-accidents',
   CT:'https://portal.ct.gov/wcc', OH:'https://info.bwc.ohio.gov/',
@@ -129,6 +143,9 @@ function showRegion() {
     plan ? 'https://www.osha.gov/stateplans/' + plan : 'https://www.osha.gov/contactus/bystate'),
     document.createTextNode(' · '),link('Workers’ compensation',compensation[code]));
   const localResources = {
+    LI:['New York Department of Labor','https://dol.ny.gov/'],
+    NYC:['NYC Buildings','https://www.nyc.gov/site/buildings/'],
+    NY:['New York Department of Labor','https://dol.ny.gov/'],
     VI:['Construction permits','https://dpnr.vi.gov/division-of-permits/what-we-do/'],
     OH:['Ohio BWC safety grants','https://info.bwc.ohio.gov/for-employers/safety-services/safety-grants'],
     ME:['Maine SafetyWorks! training and consultation','https://www.maine.gov/labor/workplace_safety/index.shtml']
@@ -141,7 +158,7 @@ find('region').addEventListener('change',showRegion);
 showRegion();
 const week = periodStart(7);
 find('digest-dates').textContent = dateText(week) + ' to ' + dateText(today);
-headlines('digest-stories',articles.filter(article => article.date >= week && article.date <= today));
+headlines('digest-stories',rankedBriefs(articles.filter(article => article.date >= week && article.date <= today)).slice(0,10));
 const deadlines = articles.flatMap(article => [
   {article, date:article.comment, type:'Public comment deadline'},
   {article, date:article.effective, type:'Effective date'}
@@ -178,7 +195,7 @@ function story(article) {
     return card;
   }
   card.append(node('span',article.kind,'kicker'), metadata(article), title, node('p',article.summary),
-    node('p',article.category,'meta'), articleDetails(article), link('Original publication',article.url));
+    node('p',article.category + ' · ' + riskPriority(article),'meta'), articleDetails(article), link('Original publication',article.url));
   return card;
 }
 let limit = 12;
@@ -208,7 +225,7 @@ const brief = find('daily-brief');
 brief.append(node('h1','HG Construction Risk Intelligence Hub'),node('h2','Daily brief · ' + dateText(today)));
 brief.append(node('p',find('status').textContent));
 const daily = articles.filter(article => article.date === today);
-const briefArticles = daily.length ? daily : articles.slice(0,5);
+const briefArticles = rankedBriefs(daily.length ? daily : articles.filter(article => article.date >= periodStart(30) && article.date <= today)).slice(0,5);
 if (!daily.length) brief.append(node('p','No tracked articles dated today. Most recent coverage follows.'));
 for (const article of briefArticles) {
   const entry = story(article);
@@ -222,12 +239,19 @@ find('print-button').addEventListener('click',() => window.print());
 find('attempt').textContent = data.lastAttempt ? 'Last check completed · ' + stamp(data.lastAttempt) : 'Source checks have not run.';
 for (const source of data.sources) {
   const line = node('li','');
-  line.append(link(source.name,source.url), document.createTextNode(' · ' +
-    (source.ok ? 'Checked successfully' : 'Check failed — ' + source.error) +
+  line.append(link(source.name,source.website || source.url), document.createTextNode(' · ' +
+    (source.ok ? 'Active' : 'Unavailable · ' + source.error) +
     (source.lastSuccess ? ' · Last success ' + stamp(source.lastSuccess) : '')));
+  if (source.method) line.append(document.createTextNode(' · ' + source.classification + ' · ' + source.coverage + ' · '), link(source.method,source.url));
+  if (source.unverifiedLinks) line.append(document.createTextNode(' · ' + source.unverifiedLinks + ' unverified article links skipped'));
+  find('source-list').append(line);
+}
+for (const [name,url,classification,coverage,status] of data.referenceSources || []) {
+  const line = node('li','');
+  line.append(link(name,url),document.createTextNode(' · ' + [classification,coverage,status].join(' · ')));
   find('source-list').append(line);
 }
 const laborSource = node('li','');
 laborSource.append(link('LaborPress','https://www.laborpress.org/'),document.createTextNode(' · Curated links, reviewed Dec 2, 2026'));
-find('source-list').append(laborSource);
+if (!data.referenceSources) find('source-list').append(laborSource);
 render();

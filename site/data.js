@@ -129,6 +129,22 @@ window.HUB_DATA = {
       "trafficUntil": "2026-12-07"
     },
     {
+      "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Potentially Severe Weather This Thanksgiving Holiday",
+      "url": "https://www.nyc.gov/site/buildings/dob/pr-weather-advisory-112426.page",
+      "date": "2026-11-24",
+      "source": "NYC Department of Buildings",
+      "kind": "Agency guidance",
+      "category": "Construction safety",
+      "summary": "NYC Buildings issued this weather advisory for construction sites. Review the original notice for the conditions and precautions it describes.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "NYC",
+        "NY"
+      ],
+      "priority": "Moderate",
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
       "title": "RiverStone covers NHBC new-home warranty liabilities",
       "url": "https://www.commercialriskonline.com/riverstone-covers-nhbc-new-home-warranty-liabilities/",
       "date": "2026-11-23",
@@ -163,6 +179,37 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": []
+    },
+    {
+      "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
+      "url": "https://www.nyc.gov/site/buildings/dob/pr-weather-advisory-112026.page",
+      "date": "2026-11-20",
+      "source": "NYC Department of Buildings",
+      "kind": "Agency guidance",
+      "category": "Construction safety",
+      "summary": "NYC Buildings issued this weather advisory for construction sites. Review the original notice for the conditions and precautions it describes.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "NYC",
+        "NY"
+      ],
+      "priority": "Moderate",
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Adopted Amendments to Sections 355.9, 380-2.5, 380-2.6, and 380-5.1 of Title 12 of the NYCRR (PFL Construction Employees)",
+      "url": "https://www.wcb.ny.gov/content/main/SubjectNos/sn046_1843.jsp",
+      "date": "2026-11-19",
+      "source": "New York State Workers\u2019 Compensation Board",
+      "kind": "Official bulletin",
+      "category": "Insurance and workers' compensation",
+      "summary": "The Board announced adopted amendments to New York paid family leave regulations for construction employees.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "regions": [
+        "NY"
+      ],
+      "priority": "High",
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
     },
     {
       "title": "OSHA seeks comment on electrical safety paperwork requirements",
@@ -206,7 +253,10 @@ window.HUB_DATA = {
       "impact": "Document adjacent structures before excavation, assign responsibility for monitoring and shoring, and define who can stop work when conditions change.",
       "jurisdiction": "New York",
       "status": "Suits reported filed. The cited coverage describes allegations and does not establish fault.",
-      "regions": []
+      "regions": [
+        "NYC",
+        "NY"
+      ]
     },
     {
       "title": "Data centres stretching insurance capacity to the limit warns Australian supervisor",
@@ -344,6 +394,21 @@ window.HUB_DATA = {
       "regions": []
     },
     {
+      "title": "Adopted Repeal of Part 391 of Title 12 of the NYCRR (EXPRESS NY Regulation Regarding Third-Party Recovery)",
+      "url": "https://www.wcb.ny.gov/content/main/SubjectNos/sn046_1842.jsp",
+      "date": "2026-11-02",
+      "source": "New York State Workers\u2019 Compensation Board",
+      "kind": "Official bulletin",
+      "category": "Insurance and workers' compensation",
+      "summary": "The Board issued this bulletin on a workers\u2019 compensation compliance topic. See the original for scope and applicability.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "regions": [
+        "NY"
+      ],
+      "priority": "Moderate",
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
       "title": "AI use should focus on better decisions, not efficiency: panelists",
       "url": "https://www.businessinsurance.com/ai-use-should-focus-on-better-decisions-not-efficiency-panelists/",
       "date": "2026-10-29",
@@ -447,7 +512,8 @@ window.HUB_DATA = {
       "effective": null,
       "comment": "2026-12-21",
       "document": "2026-21514",
-      "regions": []
+      "regions": [],
+      "traffic": "Fleet regulation"
     },
     {
       "title": "Parametric provider launches data centre suspension cover",
@@ -462,6 +528,21 @@ window.HUB_DATA = {
       "regions": []
     },
     {
+      "title": "New York State Workers' Compensation Board Announces the 2027 Assessment Rate",
+      "url": "https://www.wcb.ny.gov/content/main/SubjectNos/sn046_1838.jsp",
+      "date": "2026-10-20",
+      "source": "New York State Workers\u2019 Compensation Board",
+      "kind": "Official bulletin",
+      "category": "Insurance and workers' compensation",
+      "summary": "The Board announced its statewide workers\u2019 compensation assessment rate for the year specified in the bulletin.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "regions": [
+        "NY"
+      ],
+      "priority": "Moderate",
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
       "title": "Marsh launches road and critical infrastructure construction products",
       "url": "https://www.commercialriskonline.com/marsh-launches-road-and-critical-infrastructure-construction-products/",
       "date": "2026-10-19",
@@ -472,6 +553,22 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": []
+    },
+    {
+      "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
+      "url": "https://www.nyc.gov/site/buildings/dob/pr-weather-advisory-101626.page",
+      "date": "2026-10-16",
+      "source": "NYC Department of Buildings",
+      "kind": "Agency guidance",
+      "category": "Construction safety",
+      "summary": "NYC Buildings issued this weather advisory for construction sites. Review the original notice for the conditions and precautions it describes.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "NYC",
+        "NY"
+      ],
+      "priority": "Moderate",
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
     },
     {
       "title": "Data centre risk profiles are changing at pace: how to respond?",
@@ -496,7 +593,9 @@ window.HUB_DATA = {
       "impact": "Plan for both fall protection and falling-material hazards when removing overhead panels, including how the panels and access equipment will be secured.",
       "jurisdiction": "New York",
       "status": "Appeal ruling on liability under New York\u2019s scaffold law.",
-      "regions": []
+      "regions": [
+        "NY"
+      ]
     },
     {
       "title": "OSHA cites six contractors over excavation hazards on a New York-area project",
@@ -509,7 +608,8 @@ window.HUB_DATA = {
       "impact": "Teams working in New York or the USVI can check jurisdiction and project applicability with the issuer.",
       "standard": "29 CFR 1926 Subpart P",
       "regions": [
-        "NJ"
+        "NJ",
+        "NY"
       ]
     },
     {
@@ -525,7 +625,8 @@ window.HUB_DATA = {
       "effective": null,
       "comment": "2026-12-07",
       "document": "2026-20524",
-      "regions": []
+      "regions": [],
+      "traffic": "Fleet regulation"
     },
     {
       "title": "US Department of Labor cites Pennsylvania excavation employer for failing to provide trench protection following fatal trench cave-in",
@@ -554,6 +655,19 @@ window.HUB_DATA = {
       "regions": []
     },
     {
+      "title": "Safety in Construction Robotics",
+      "url": "https://www.cdc.gov/niosh/bulletin/2026/safety-in-construction-robotics.html",
+      "date": "2026-10-07",
+      "source": "NIOSH",
+      "kind": "Research and prevention",
+      "category": "Emerging technology and safety equipment",
+      "summary": "NIOSH published a research or prevention bulletin on this construction safety topic. See the original bulletin for its findings and recommendations.",
+      "impact": "Safety and procurement teams can assess the equipment or method against site hazards and applicable requirements.",
+      "safetyTrend": true,
+      "jurisdiction": "U.S. federal",
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
       "title": "Agency Information Collection Activities; New Information Collection: Hours of Service of Drivers: Pilot Program To Allow Commercial Drivers To Pause Their 14-Hour Driving Window",
       "url": "https://www.federalregister.gov/documents/2026/10/06/2026-20476/agency-information-collection-activities-new-information-collection-hours-of-service-of-drivers",
       "date": "2026-10-06",
@@ -566,7 +680,8 @@ window.HUB_DATA = {
       "effective": null,
       "comment": "2026-12-07",
       "document": "2026-20476",
-      "regions": []
+      "regions": [],
+      "traffic": "Fleet regulation"
     },
     {
       "date": "2026-10-01",
@@ -579,6 +694,204 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "jurisdiction": "U.S.",
       "regions": []
+    },
+    {
+      "title": "Aon unveils multiline cover for conventional gas projects",
+      "url": "https://www.commercialriskonline.com/aon-unveils-multiline-cover-for-conventional-gas-projects/",
+      "date": "2026-09-28",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Risk engineering no longer a reactive function in construction: Medina",
+      "url": "https://www.commercialriskonline.com/risk-engineering-no-longer-a-reactive-function-in-construction-medina/",
+      "date": "2026-09-27",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Wee to lead Sompo\u2019s APAC construction market growth",
+      "url": "https://www.commercialriskonline.com/wee-to-lead-sompos-apac-construction-market-growth/",
+      "date": "2026-09-27",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Data centre owners urged to invest in local power and water resilience",
+      "url": "https://www.commercialriskonline.com/data-centre-owners-urged-to-invest-in-local-power-and-water-resilience/",
+      "date": "2026-09-27",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Asian construction firms urged to view insurance through wider ERM lens",
+      "url": "https://www.commercialriskonline.com/asian-construction-firms-urged-to-view-insurance-through-wider-erm-lens/",
+      "date": "2026-09-25",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Lockton unveils builders risk for data centres",
+      "url": "https://www.commercialriskonline.com/lockton-unveils-builders-risk-for-data-centres/",
+      "date": "2026-09-24",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
+      "url": "https://www.nyc.gov/site/buildings/dob/pr-weather-advisory-092426.page",
+      "date": "2026-09-24",
+      "source": "NYC Department of Buildings",
+      "kind": "Agency guidance",
+      "category": "Construction safety",
+      "summary": "NYC Buildings issued this weather advisory for construction sites. Review the original notice for the conditions and precautions it describes.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "NYC",
+        "NY"
+      ],
+      "priority": "Moderate",
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Lockton unveils builders risk for data centers",
+      "url": "https://www.businessinsurance.com/lockton-unveils-builders-risk-for-data-centers/",
+      "date": "2026-09-23",
+      "source": "Business Insurance \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Munich Re Specialty continues Europe growth with Italy launch",
+      "url": "https://www.commercialriskonline.com/munich-re-specialty-continues-europe-growth-with-italy-launch/",
+      "date": "2026-09-23",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Weather, conflict and legal risks challenge data centre insurance market: Howden",
+      "url": "https://www.commercialriskonline.com/weather-conflict-and-legal-risks-challenge-data-centre-insurance-market-howden/",
+      "date": "2026-09-16",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Crum & Forster offers construction wrap-up coverage",
+      "url": "https://www.businessinsurance.com/crum-forster-offers-construction-wrap-up-coverage/",
+      "date": "2026-09-15",
+      "source": "Business Insurance \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Allianz bolsters multinational construction cover in EEA",
+      "url": "https://www.commercialriskonline.com/allianz-bolsters-multinational-construction-cover-in-eea/",
+      "date": "2026-09-15",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "MS Amlin expands into onshore construction",
+      "url": "https://www.commercialriskonline.com/ms-amlin-expands-into-onshore-construction/",
+      "date": "2026-09-15",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "QBE exit from French decennial liability market represents significant shift, say brokers",
+      "url": "https://www.commercialriskonline.com/qbe-exit-from-french-decennial-liability-market-represents-significant-shift-say-brokers/",
+      "date": "2026-09-15",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Atradius Surety expands beyond Europe into Canada",
+      "url": "https://www.commercialriskonline.com/atradius-surety-expands-beyond-europe-into-canada/",
+      "date": "2026-09-14",
+      "source": "Commercial Risk \u00b7 Construction",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
     },
     {
       "title": "NIOSH highlights fall prevention through design",
@@ -607,6 +920,35 @@ window.HUB_DATA = {
       ],
       "traffic": "Construction delays",
       "status": "September project notice. Check Public Works or WAPA for current restrictions."
+    },
+    {
+      "title": "Preventing Construction Worker Suicide",
+      "url": "https://www.cdc.gov/niosh/bulletin/2026/suicide-in-construction.html",
+      "date": "2026-09-08",
+      "source": "NIOSH",
+      "kind": "Research and prevention",
+      "category": "Industry research and best practices",
+      "summary": "NIOSH published a research or prevention bulletin on this construction safety topic. See the original bulletin for its findings and recommendations.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "safetyTrend": true,
+      "jurisdiction": "U.S. federal",
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
+    },
+    {
+      "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
+      "url": "https://www.nyc.gov/site/buildings/dob/pr-weather-advisory-090326.page",
+      "date": "2026-09-03",
+      "source": "NYC Department of Buildings",
+      "kind": "Agency guidance",
+      "category": "Construction safety",
+      "summary": "NYC Buildings issued this weather advisory for construction sites. Review the original notice for the conditions and precautions it describes.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "NYC",
+        "NY"
+      ],
+      "priority": "Moderate",
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
     },
     {
       "title": "PennDOT reports more than 305,000 work-zone speed notices in 2025",
@@ -667,6 +1009,19 @@ window.HUB_DATA = {
       "regions": [],
       "safetyTrend": true,
       "jurisdiction": "U.S. federal"
+    },
+    {
+      "title": "Construction Falls: Progress and Prevention",
+      "url": "https://www.cdc.gov/niosh/bulletin/2026/falls-stand-down-2026.html",
+      "date": "2026-04-20",
+      "source": "NIOSH",
+      "kind": "Research and prevention",
+      "category": "Industry research and best practices",
+      "summary": "NIOSH published a research or prevention bulletin on this construction safety topic. See the original bulletin for its findings and recommendations.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "safetyTrend": true,
+      "jurisdiction": "U.S. federal",
+      "retrievedAt": "2026-12-02T14:57:03+00:00"
     },
     {
       "title": "Massachusetts utility contractor cited after Yarmouth trench collapse",
@@ -776,102 +1131,354 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-02T14:44:30+00:00"
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.federalregister.gov/",
+      "coverage": "Regulatory Watch",
+      "classification": "Official Authority",
+      "method": "Federal Register API"
     },
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-02T14:44:30+00:00"
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.federalregister.gov/",
+      "coverage": "Regulatory Watch",
+      "classification": "Official Authority",
+      "method": "Federal Register API"
     },
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-02T14:44:30+00:00"
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.federalregister.gov/",
+      "coverage": "Regulatory Watch",
+      "classification": "Official Authority",
+      "method": "Federal Register API"
     },
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-02T14:44:30+00:00"
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.federalregister.gov/",
+      "coverage": "Regulatory Watch",
+      "classification": "Official Authority",
+      "method": "Federal Register API"
     },
     {
       "name": "OSHA news releases",
       "url": "https://www.osha.gov/news/newsreleases.xml",
-      "ok": false,
-      "lastSuccess": "2026-12-01T23:31:52+00:00",
-      "error": "HTTP 403"
+      "checkedAt": "2026-12-02T14:57:03+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.osha.gov/",
+      "coverage": "Health & Safety",
+      "classification": "Official Authority",
+      "method": "RSS"
     },
     {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-02T14:44:30+00:00"
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.constructiondive.com/",
+      "coverage": "Construction risk",
+      "classification": "Industry Journalism",
+      "method": "RSS"
     },
     {
       "name": "Insurance Journal",
       "url": "https://www.insurancejournal.com/rss/news/",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-02T14:44:30+00:00"
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.insurancejournal.com/",
+      "coverage": "Insurance & Claims",
+      "classification": "Industry Journalism",
+      "method": "RSS"
     },
     {
       "name": "Business Insurance \u00b7 Construction",
       "url": "https://www.businessinsurance.com/topic/construction/feed/",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-02T14:44:30+00:00"
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.businessinsurance.com/",
+      "coverage": "Insurance & Claims",
+      "classification": "Industry Journalism",
+      "method": "RSS"
     },
     {
       "name": "Commercial Risk \u00b7 Construction",
       "url": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-02T14:44:30+00:00"
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.commercialriskonline.com/",
+      "coverage": "Insurance & Claims",
+      "classification": "Industry Journalism",
+      "method": "RSS"
     },
     {
       "name": "Safety+Health",
       "url": "https://www.safetyandhealthmagazine.com/rss",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-02T14:44:30+00:00"
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.safetyandhealthmagazine.com/",
+      "coverage": "Health & Safety",
+      "classification": "Industry Journalism",
+      "method": "RSS"
     },
     {
       "name": "U.S. Department of Labor \u00b7 OSHA",
       "url": "https://www.dol.gov/rss/releases.xml",
-      "ok": false,
-      "lastSuccess": "2026-12-01T23:31:52+00:00",
-      "error": "HTTP 403"
+      "checkedAt": "2026-12-02T14:57:03+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.dol.gov/newsroom/releases/OSHA",
+      "coverage": "Health & Safety",
+      "classification": "Official Authority",
+      "method": "RSS"
     },
     {
       "name": "Virgin Islands Department of Labor",
       "url": "https://www.vidol.gov/feed/",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-02T14:44:30+00:00"
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.vidol.gov/",
+      "coverage": "Regional",
+      "classification": "Official Authority",
+      "method": "RSS"
     },
     {
       "name": "Virgin Islands Department of Public Works",
       "url": "https://dpw.vi.gov/feed/",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-02T14:44:30+00:00"
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://dpw.vi.gov/",
+      "coverage": "Traffic & Road Risk",
+      "classification": "Official Authority",
+      "method": "RSS"
     },
     {
       "name": "NIOSH Science Bulletins",
       "url": "https://www.cdc.gov/niosh/bulletin/newest.html",
-      "ok": false,
-      "lastSuccess": null,
-      "error": "HTTP 403"
+      "checkedAt": "2026-12-02T14:57:03+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.cdc.gov/niosh/",
+      "coverage": "Health & Safety",
+      "classification": "Specialist & Research Organization",
+      "method": "Official publication index"
+    },
+    {
+      "name": "NYC Department of Buildings",
+      "url": "https://www.nyc.gov/site/buildings/dob/weather-advisories.page",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.nyc.gov/site/buildings/",
+      "coverage": "Health & Safety",
+      "classification": "Official Authority",
+      "method": "Official publication index"
+    },
+    {
+      "name": "New York State Workers\u2019 Compensation Board",
+      "url": "https://www.wcb.ny.gov/content/main/SubjectNos/subjectNos.jsp",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://www.wcb.ny.gov/",
+      "coverage": "Insurance & Claims",
+      "classification": "Official Authority",
+      "method": "Official publication index"
+    },
+    {
+      "name": "Federal Highway Administration",
+      "url": "https://highways.dot.gov/taxonomy/term/206/feed",
+      "checkedAt": "2026-12-02T14:57:03+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "website": "https://highways.dot.gov/",
+      "coverage": "Traffic & Road Risk",
+      "classification": "Official Authority",
+      "method": "RSS"
     }
   ],
-  "lastAttempt": "2026-12-02T14:44:30+00:00",
-  "lastSuccess": "2026-12-02T14:44:30+00:00",
+  "lastAttempt": "2026-12-02T14:57:03+00:00",
+  "lastSuccess": "2026-12-02T14:57:03+00:00",
   "regions": {
+    "LI": "Long Island",
+    "NYC": "New York City",
+    "NY": "New York",
+    "NJ": "New Jersey",
+    "CT": "Connecticut",
+    "VI": "U.S. Virgin Islands",
     "FL": "Florida",
     "PA": "Pennsylvania",
-    "VI": "U.S. Virgin Islands",
     "MA": "Massachusetts",
-    "CT": "Connecticut",
     "OH": "Ohio",
     "GA": "Georgia",
-    "NJ": "New Jersey",
     "ME": "Maine"
-  }
+  },
+  "referenceSources": [
+    [
+      "IRMI",
+      "https://www.irmi.com/",
+      "Specialist & Research Organization",
+      "Insurance & Claims",
+      "Restricted \u00b7 publisher terms prohibit automated extraction; some material requires a subscription"
+    ],
+    [
+      "Risk & Insurance",
+      "https://riskandinsurance.com/",
+      "Industry Journalism",
+      "Insurance & Claims",
+      "Reference only \u00b7 automated publishing permission unverified"
+    ],
+    [
+      "OSHA Region 2",
+      "https://www.osha.gov/news/newsreleases/region2/",
+      "Official Authority",
+      "Health & Safety",
+      "Reference only \u00b7 regional index; national OSHA source is checked separately"
+    ],
+    [
+      "CPWR",
+      "https://www.cpwr.com/research/data-center/data-reports/",
+      "Specialist & Research Organization",
+      "Health & Safety",
+      "Reference only \u00b7 no reliable structured endpoint verified"
+    ],
+    [
+      "EHS Today",
+      "https://www.ehstoday.com/",
+      "Industry Journalism",
+      "Health & Safety",
+      "Reference only \u00b7 automated publishing permission unverified"
+    ],
+    [
+      "Common Ground Alliance",
+      "https://commongroundalliance.com/",
+      "Labor & Industry Stakeholder",
+      "Utility infrastructure & excavation",
+      "Reference only \u00b7 source returned HTTP 403 from the workspace"
+    ],
+    [
+      "Utility Contractor Magazine",
+      "https://utilitycontractormagazine.com/",
+      "Industry Journalism",
+      "Utility infrastructure & excavation",
+      "Restricted \u00b7 publisher terms restrict automated access"
+    ],
+    [
+      "Underground Infrastructure",
+      "https://undergroundinfrastructure.com/",
+      "Industry Journalism",
+      "Utility infrastructure & excavation",
+      "Reference only \u00b7 automated publishing permission unverified"
+    ],
+    [
+      "Engineering News-Record",
+      "https://www.enr.com/rss",
+      "Industry Journalism",
+      "Infrastructure & contractor risk",
+      "Reference only \u00b7 public RSS directory; some articles require a subscription and republication rights are unverified"
+    ],
+    [
+      "NTSB",
+      "https://www.ntsb.gov/Pages/rss.aspx",
+      "Official Authority",
+      "Traffic & Road Risk",
+      "Reference only \u00b7 press-release RSS returned no entries in testing"
+    ],
+    [
+      "FleetOwner",
+      "https://www.fleetowner.com/",
+      "Industry Journalism",
+      "Traffic & Road Risk",
+      "Reference only \u00b7 automated publishing permission unverified"
+    ],
+    [
+      "New York State Department of Transportation",
+      "https://www.dot.ny.gov/",
+      "Official Authority",
+      "Traffic & Road Risk",
+      "Reference only \u00b7 no reliable structured endpoint verified"
+    ],
+    [
+      "LaborPress",
+      "https://www.laborpress.org/",
+      "Industry Journalism",
+      "Union & Labor Intelligence",
+      "Curated article links \u00b7 automated access requires written permission"
+    ],
+    [
+      "The Chief",
+      "https://thechiefleader.com/",
+      "Industry Journalism",
+      "Union & Labor Intelligence",
+      "Reference only \u00b7 automated publishing permission unverified; some content requires a subscription"
+    ],
+    [
+      "New York State Building Trades Council",
+      "https://www.nybuildingtrades.com/",
+      "Labor & Industry Stakeholder",
+      "Union & Labor Intelligence",
+      "Reference only \u00b7 no reliable structured endpoint verified"
+    ],
+    [
+      "NYC Central Labor Council",
+      "https://nycclc.org/",
+      "Labor & Industry Stakeholder",
+      "Union & Labor Intelligence",
+      "Reference only \u00b7 automated publishing permission unverified"
+    ],
+    [
+      "New Jersey Building Trades Council",
+      "https://www.njbctc.org/",
+      "Labor & Industry Stakeholder",
+      "Union & Labor Intelligence",
+      "Reference only \u00b7 no reliable structured endpoint verified"
+    ],
+    [
+      "Construction Industry Council",
+      "https://cicbca.org/",
+      "Labor & Industry Stakeholder",
+      "Union & Labor Intelligence",
+      "Reference only \u00b7 no reliable structured endpoint verified"
+    ],
+    [
+      "New York State Courts",
+      "https://www.nycourts.gov/reporter/",
+      "Official Authority",
+      "Legal",
+      "Reference only \u00b7 no tested structured feed of relevant decisions"
+    ],
+    [
+      "New York State Department of Labor",
+      "https://dol.ny.gov/bureau-public-work-and-prevailing-wage-enforcement",
+      "Official Authority",
+      "Regulatory Watch",
+      "Reference only \u00b7 no reliable structured endpoint verified"
+    ],
+    [
+      "New York State Department of Financial Services",
+      "https://www.dfs.ny.gov/apps_and_licensing/property_insurers/laws_regs_cls",
+      "Official Authority",
+      "Insurance & Claims",
+      "Reference only \u00b7 no reliable structured endpoint verified"
+    ]
+  ]
 };

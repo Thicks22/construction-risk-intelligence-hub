@@ -9,7 +9,7 @@ from html import escape, unescape
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from urllib.parse import urlencode, urlsplit, urlunsplit
+from urllib.parse import urljoin, urlencode, urlsplit, urlunsplit
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -23,10 +23,16 @@ DOL_RELEASES = "https://www.dol.gov/rss/releases.xml"
 NIOSH_BULLETINS = "https://www.cdc.gov/niosh/bulletin/newest.html"
 VI_PUBLIC_WORKS = "https://dpw.vi.gov/feed/"
 VI_LABOR = "https://www.vidol.gov/feed/"
+WCB_INDEX = "https://www.wcb.ny.gov/content/main/SubjectNos/subjectNos.jsp"
+DOB_INDEX = "https://www.nyc.gov/site/buildings/dob/weather-advisories.page"
+FHWA_FEED = "https://highways.dot.gov/taxonomy/term/206/feed"
+SOURCE_DIRECTORY = Path(__file__).with_name("sources.json")
 REGIONS = {
-    "FL": "Florida", "PA": "Pennsylvania", "VI": "U.S. Virgin Islands",
-    "MA": "Massachusetts", "CT": "Connecticut", "OH": "Ohio",
-    "GA": "Georgia", "NJ": "New Jersey", "ME": "Maine",
+    "LI": "Long Island", "NYC": "New York City", "NY": "New York",
+    "NJ": "New Jersey", "CT": "Connecticut", "VI": "U.S. Virgin Islands",
+    "FL": "Florida", "PA": "Pennsylvania",
+    "MA": "Massachusetts", "OH": "Ohio",
+    "GA": "Georgia", "ME": "Maine",
 }
 INSURANCE_JOURNAL = "https://www.insurancejournal.com/rss/news/"
 INSURANCE_FEEDS = {
@@ -118,7 +124,7 @@ def register(slug, agency, term):
     fields = ["title", "publication_date", "html_url", "type", "document_number",
               "effective_on", "comments_close_on", "cfr_references"]
     params = [("conditions[agencies][]", slug), ("conditions[term]", term),
-              ("conditions[publication_date][gte]", (date.today() - timedelta(days=60)).isoformat()),
+              ("conditions[publication_date][gte]", (date.today() - timedelta(days=90)).isoformat()),
               ("order", "newest"), ("per_page", "100")]
     params.extend(("fields[]", field) for field in fields)
     url = FR + ".json?" + urlencode(params)
@@ -143,18 +149,23 @@ def register(slug, agency, term):
             summary += " The publication lists a public comment deadline."
         yield record(title, item["html_url"], item["publication_date"], agency, kind, category, summary,
                      standard=standard, effective=item.get("effective_on"), comment=item.get("comments_close_on"),
+                     **({"traffic": "Fleet regulation"} if agency == "FMCSA" else {}),
                      document=item["document_number"])
 
 def regions_for(title, description="", source=""):
     if source in ("Virgin Islands Department of Labor", "Virgin Islands Department of Public Works"):
         return ["VI"]
     codes = []
+    if re.search(r"\b(?:Long Island|Nassau County|Suffolk County, N\.?Y\.?)\b", title + " " + description, re.I):
+        codes.extend(["LI", "NY"])
+    if re.search(r"\b(?:New York City|NYC|Brooklyn|the Bronx|Manhattan|Staten Island)\b", title + " " + description, re.I):
+        codes.extend(["NYC", "NY"])
     for code, name in REGIONS.items():
         name = name.removeprefix("U.S. ")
         if (re.search(r"\b" + name + r"\b", title, re.I)
                 or re.match(r"^[^–—\n]{1,60},\s*" + code + r"\s*[–—-]", description.strip())):
             codes.append(code)
-    return codes
+    return list(dict.fromkeys(codes))
 
 
 def rss(url, source):
@@ -176,6 +187,10 @@ def rss(url, source):
         category = category_for(title, 0 if is_osha else -1)
         if source == "Virgin Islands Department of Public Works":
             if not re.search(r"\b(?:lane closures?|road closures?|detours?|traffic advisories|traffic advisory)\b", title, re.I):
+                continue
+            category = 4
+        if source == "Federal Highway Administration":
+            if not re.search(r"work.zone|roadway safety|commercial vehicle|road construction|highway safety", title, re.I):
                 continue
             category = 4
         if source == "Safety+Health":
@@ -222,7 +237,7 @@ def rss(url, source):
             summary = f"{source} reported a development related to {topic}. The original publication provides the details."
         try:
             published = parsedate_to_datetime(item.findtext("pubDate", "")).date().isoformat()
-            if source in INSURANCE_FEEDS and date.fromisoformat(published) < date.today() - timedelta(days=60):
+            if (source in INSURANCE_FEEDS or source == "Federal Highway Administration") and date.fromisoformat(published) < date.today() - timedelta(days=90):
                 continue
             canonical(url)
         except (ValueError, TypeError):
@@ -231,7 +246,7 @@ def rss(url, source):
         jurisdiction = ", ".join(REGIONS[code] for code in regions)
         if not jurisdiction:
             jurisdiction = "U.S. federal" if is_osha else "See original reporting"
-        traffic = {}
+        traffic = {"traffic": "Travel advisory"} if source == "Federal Highway Administration" else {}
         if source == "Virgin Islands Department of Public Works":
             kind = "Agency notice"
             summary = "Public Works issued a traffic notice. See the original for locations, timing and current restrictions."
@@ -242,6 +257,59 @@ def rss(url, source):
             traffic["caseStudy"] = True
         yield record(title, url, published, source, kind, category, summary, **traffic,
                      jurisdiction=jurisdiction, regions=regions)
+
+def original_article(url):
+    request = Request(url, headers={"User-Agent": "ConstructionRiskHub/1.0 link verification"})
+    with urlopen(request, timeout=15) as response:
+        final = response.geturl()
+    incoming = urlsplit(url)
+    resolved = urlsplit(final)
+    if (resolved.hostname or "").removeprefix("www.") != (incoming.hostname or "").removeprefix("www."):
+        raise ValueError(f"Article redirected outside its publisher: {url}")
+    if resolved.path.rstrip("/") != incoming.path.rstrip("/"):
+        raise ValueError(f"Article redirected to a different path: {url}")
+    return final
+
+
+def local_notices(url, source):
+    page = download(url).decode("utf-8", errors="replace")
+    if source == "NYC Department of Buildings":
+        pattern = r'<li>\s*<strong>([A-Za-z]+ \d{1,2}, \d{4})\s*-</strong>\s*<a href="(/site/buildings/dob/pr-weather-advisory-[^"]+)">([^<]+)</a>'
+        rows = re.findall(pattern, page)
+    else:
+        pattern = r'<a href="(/content/main/SubjectNos/sn[^"]+\.jsp)">[^<]+</a>\s*\(([A-Za-z]+ \d{1,2}, \d{4})\)<br\s*/?>\s*(.*?)</li>'
+        rows = [(day, path, headline) for path, day, headline in re.findall(pattern, page, re.S)]
+    if not rows:
+        raise ValueError("Official index did not contain dated notices")
+    for day, path, headline in rows:
+        published = datetime.strptime(day, "%B %d, %Y").date()
+        if not date.today() - timedelta(days=90) <= published <= date.today():
+            continue
+        title = unescape(re.sub(r"<[^>]+>", "", headline)).strip()
+        if not title:
+            continue
+        if source == "NYC Department of Buildings":
+            if not re.search(r"contractor|construction|crane", title, re.I):
+                continue
+            category, kind = 1, "Agency guidance"
+            summary = "NYC Buildings issued this weather advisory for construction sites. Review the original notice for the conditions and precautions it describes."
+            priority = "Moderate"
+            regions = ["NYC", "NY"]
+        else:
+            if not re.search(r"construction|assessment rate|workers.? compensation insurance|third.party recovery", title, re.I):
+                continue
+            category, kind = 5, "Official bulletin"
+            if "construction employees" in title.lower():
+                summary = "The Board announced adopted amendments to New York paid family leave regulations for construction employees."
+            elif "assessment rate" in title.lower():
+                summary = "The Board announced its statewide workers’ compensation assessment rate for the year specified in the bulletin."
+            else:
+                summary = "The Board issued this bulletin on a workers’ compensation compliance topic. See the original for scope and applicability."
+            priority = "High" if "construction employees" in title.lower() else "Moderate"
+            regions = ["NY"]
+        yield record(title, urljoin(url, path), published.isoformat(), source, kind, category,
+                     summary, regions=regions, priority=priority)
+
 
 def niosh_bulletins():
     origin = "https://www.cdc.gov"
@@ -302,18 +370,25 @@ def render_traffic_page(articles):
     temporary.replace(path)
 
 
+def normalized_title(title):
+    return " ".join(re.findall(r"\w+", unescape(title).casefold()))
+
+
 def refresh():
     data = json.loads(DATA.read_text().removeprefix(PREFIX).removesuffix(";\n"))
     latest = {}
     for article in data["articles"]:
         original = article["url"]
         article["url"] = publisher_url(original)
-        article.setdefault("regions", regions_for(article["title"], source=article["source"]))
+        inferred = regions_for(article["title"], article.get("jurisdiction", ""), article["source"])
+        article["regions"] = list(dict.fromkeys(article.get("regions", []) + inferred))
         latest.setdefault(canonical(original), article)
     alternate_urls = {canonical(url) for article in latest.values() for url in article.get("alternateUrls", [])}
     osha_sources = {"OSHA", "U.S. Department of Labor · OSHA"}
     osha_headlines = {(article["date"], re.sub(r"[^a-z0-9]", "", article["title"].lower())): article
                       for article in latest.values() if article["source"] in osha_sources}
+    reports = {(article["date"], normalized_title(article["title"])): article
+               for article in latest.values()}
     identifiers = {article["document"] for article in latest.values() if article.get("document")}
     old_checks = {check["name"]: check for check in data["sources"]}
     jobs = [(f"Federal Register · {agency}", FR + ".json", register, (slug, agency, term))
@@ -327,11 +402,40 @@ def refresh():
         ("Virgin Islands Department of Public Works", VI_PUBLIC_WORKS),
     )]
     jobs.append(("NIOSH Science Bulletins", NIOSH_BULLETINS, niosh_bulletins, ()))
+    jobs.extend([
+        ("NYC Department of Buildings", DOB_INDEX, local_notices, (DOB_INDEX, "NYC Department of Buildings")),
+        ("New York State Workers’ Compensation Board", WCB_INDEX, local_notices, (WCB_INDEX, "New York State Workers’ Compensation Board")),
+        ("Federal Highway Administration", FHWA_FEED, rss, (FHWA_FEED, "Federal Highway Administration")),
+    ])
+    data["referenceSources"] = json.loads(SOURCE_DIRECTORY.read_text())["reference"]
     data["regions"] = REGIONS
+    source_metadata = {
+        "OSHA news releases": ("https://www.osha.gov/", "Health & Safety"),
+        "U.S. Department of Labor · OSHA": ("https://www.dol.gov/newsroom/releases/OSHA", "Health & Safety"),
+        "NIOSH Science Bulletins": ("https://www.cdc.gov/niosh/", "Health & Safety"),
+        "Construction Dive": ("https://www.constructiondive.com/", "Construction risk"),
+        "Safety+Health": ("https://www.safetyandhealthmagazine.com/", "Health & Safety"),
+        "Insurance Journal": ("https://www.insurancejournal.com/", "Insurance & Claims"),
+        "Business Insurance · Construction": ("https://www.businessinsurance.com/", "Insurance & Claims"),
+        "Commercial Risk · Construction": ("https://www.commercialriskonline.com/", "Insurance & Claims"),
+        "Virgin Islands Department of Labor": ("https://www.vidol.gov/", "Regional"),
+        "Virgin Islands Department of Public Works": ("https://dpw.vi.gov/", "Traffic & Road Risk"),
+        "NYC Department of Buildings": ("https://www.nyc.gov/site/buildings/", "Health & Safety"),
+        "New York State Workers’ Compensation Board": ("https://www.wcb.ny.gov/", "Insurance & Claims"),
+        "Federal Highway Administration": ("https://highways.dot.gov/", "Traffic & Road Risk"),
+    }
     checks = []
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for name, url, fetch, args in jobs:
-        check = dict(name=name, url=url, ok=False, lastSuccess=old_checks.get(name, {}).get("lastSuccess"))
+        check = dict(name=name, url=url, checkedAt=now, ok=False, lastSuccess=old_checks.get(name, {}).get("lastSuccess"))
+        website, coverage = source_metadata.get(name, ("https://www.federalregister.gov/", "Regulatory Watch"))
+        classification = "Official Authority"
+        if name in INSURANCE_FEEDS or name in {"Construction Dive", "Safety+Health"}:
+            classification = "Industry Journalism"
+        elif name == "NIOSH Science Bulletins":
+            classification = "Specialist & Research Organization"
+        method = "RSS" if fetch is rss else "Federal Register API" if fetch is register else "Official publication index"
+        check.update(website=website, coverage=coverage, classification=classification, method=method)
         try:
             records = list(fetch(*args))
             for article in records:
@@ -340,6 +444,9 @@ def refresh():
                     continue
                 document = article.get("document")
                 previous = latest.get(key)
+                report_key = (article["date"], normalized_title(article["title"]))
+                if len(report_key[1].split()) >= 6:
+                    previous = previous or reports.get(report_key)
                 headline_key = (article["date"], re.sub(r"[^a-z0-9]", "", article["title"].lower()))
                 if article["source"] in osha_sources:
                     previous = previous or osha_headlines.get(headline_key)
@@ -352,6 +459,8 @@ def refresh():
                     for field in ("caseStudy", "safetyTrend"):
                         if article.get(field):
                             previous[field] = True
+                    if article.get("traffic"):
+                        previous.setdefault("traffic", article["traffic"])
                     # Preserve editorial text while refreshing structured regulatory dates.
                     for field in ("effective", "comment"):
                         if field in article:
@@ -359,7 +468,15 @@ def refresh():
                     if not previous.get("featured") and previous.get("document") and document:
                         previous["summary"] = article["summary"]
                 elif not document or document not in identifiers:
-                    latest[key] = article
+                    try:
+                        article["url"] = original_article(article["url"])
+                    except (ValueError, OSError) as error:
+                        print(f"{name}: skipped unverified article {article['url']}: {error}", file=sys.stderr)
+                        check["unverifiedLinks"] = check.get("unverifiedLinks", 0) + 1
+                        continue
+                    article["retrievedAt"] = now
+                    latest[canonical(article["url"])] = article
+                    reports.setdefault(report_key, article)
                     if document:
                         identifiers.add(document)
             check.update(ok=True, lastSuccess=now)

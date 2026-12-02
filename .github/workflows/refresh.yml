@@ -5,7 +5,8 @@ on:
     branches: [main]
     paths: ['site/**', 'refresh.py', '.github/workflows/refresh.yml']
   schedule:
-    - cron: '23 12 * * *'
+    - cron: '0 9 * * *'
+      timezone: 'America/New_York'
 permissions: {}
 concurrency:
   group: construction-risk-refresh

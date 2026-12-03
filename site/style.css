@@ -67,3 +67,10 @@
 .operational-filter fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.45rem .8rem;margin:.65rem 0;border:1px solid var(--line);padding:.6rem .8rem}
 .operational-filter legend{color:var(--muted);font-size:.88rem}
 .operational-filter input{accent-color:var(--green)}
+
+.daily-quote{border-bottom:1px solid var(--line);padding:.9rem 0 1rem}
+.daily-quote h2{color:var(--navy);font:700 1.03rem var(--serif);margin:0 0 .4rem}
+.daily-quote figure{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.55rem;margin:0}
+.daily-quote blockquote{margin:0;color:var(--navy);font:italic 1.18rem/1.4 var(--serif)}
+.daily-quote figcaption{grid-column:2;color:var(--muted);font-size:.84rem;margin-top:.3rem}
+.quote-mark{color:var(--green);font:700 2.25rem/.9 var(--serif)}

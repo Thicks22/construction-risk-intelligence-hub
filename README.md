@@ -41,3 +41,9 @@ The homepage keeps its existing navigation and cards. New archive controls are u
 `operational-profile.json` defines the public description of the operating areas, primary jurisdictions, scoring thresholds, and URL-specific editorial exceptions. The refresh ranks relevance using operational fit (35 points), geography (20), potential impact (25), source authority (10), and timeliness (10). The operational area filter matches any selected area in the archive. The score and suggested departmental review describe potential exposure and do not establish company applicability or regulatory status.
 
 ENR, AGC and RegScan use their public RSS endpoints. New sources share the existing archive and deployment workflow. The initial 90-day window is limited to items the public feeds expose. Source Monitoring lists candidate counts, scope and date exclusions, relevance exclusions, duplicates, and accepted article links for each run. SmartBrief and Appello are manual discovery references. Public SWCA, Enhesa, Origami Risk and Document Crunch resources are reviewed individually.
+
+## Quote of the Day
+
+The homepage reads `site/quotes.json` directly. Add new entries at the end with a unique `id`, exact `text`, credited `author` (identify fictional speakers where applicable), `theme`, source `reference`, HTTPS `sourceUrl` when available, and verified `rights`. Use the original work or a reliable edition, and check that the wording and attribution match. The browser skips duplicate IDs and normalized quote text.
+
+The Eastern calendar date determines the rotation. Deploy library changes at the start of a new cycle if maintaining the existing date-to-quote schedule is important, as changing the library length can shift the rotation. The homepage carries a built-in editorial fallback. No change to the news collection schedule is required.

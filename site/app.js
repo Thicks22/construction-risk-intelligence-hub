@@ -96,6 +96,16 @@ function headlines(id, entries, tag = 'div') {
 const riskPriority = article => article.priority || (article.risk || '').split(' · ').at(-1) ||
   (['Final rule','Enforcement action','Lawsuits filed · allegations','Appeal ruling'].includes(article.kind)
     ? 'High' : ['Proposed rule','Regulatory notice','Official bulletin','Agency guidance'].includes(article.kind) ? 'Moderate' : 'Informational');
+function regulatoryStatus(article) {
+  return article.regulatoryStatus || ({'Proposed rule':'Proposed rule','Final rule':'Final rule','Agency guidance':'Guidance',
+    'Guidance':'Guidance','Enforcement action':'Enforcement action',
+    'Regulatory notice':'Official notice','Official bulletin':'Official notice',
+    'Industry consensus standard':'Industry consensus standard'}[article.kind] || '');
+}
+const significance = article => article.significance || (
+  ['Final rule','Effective requirement'].includes(regulatoryStatus(article)) ? 'Action Required' :
+  article.regulatoryWatch || ['Proposed rule','Enforcement action','Official notice'].includes(regulatoryStatus(article)) ||
+  article.kind.includes('allegations') ? 'Monitor' : 'Industry Intelligence');
 const priorityScore = {High: 2, Moderate: 1, Informational: 0};
 function rankedBriefs(entries) {
   const queue = [...entries].sort((a,b) => priorityScore[riskPriority(b)] - priorityScore[riskPriority(a)] ||
@@ -108,15 +118,39 @@ function rankedBriefs(entries) {
   }), ...queue.filter((article,index) => queue.findIndex(item => item.category === article.category) !== index)];
 }
 headlines('top',rankedBriefs(articles.filter(article => article !== featured && article.date >= periodStart(30) && article.date <= today)).slice(0,5),'li');
-headlines('watch',articles.filter(article => ['Final rule','Proposed rule','Regulatory notice','Guidance','Enforcement action','Official bulletin','Agency guidance'].includes(article.kind)).slice(0,4));
+function renderWatch() {
+  const query = find('regulation-search').value.trim().toLowerCase();
+  const results = articles.filter(article => (article.regulatoryWatch || regulatoryStatus(article)) &&
+    searchableText(article).includes(query));
+  headlines('watch-stories',rankedBriefs(results).slice(0,query ? 20 : 6));
+}
+find('regulation-search').addEventListener('input',renderWatch);
+renderWatch();
 find('labor-stories').append(...laborArticles.map(story));
 headlines('legal-stories',articles.filter(article => inCategory(article,data.categories[6])));
 headlines('case-study-stories',articles.filter(article => article.caseStudy || article.kind === 'Case study'));
-headlines('insurance-stories',articles.filter(article => inCategory(article,data.categories[5]) || (article.kind === 'Appeal ruling' && /liability|insur|compensation|scaffold.law/i.test(article.title + ' ' + (article.summary || '')))));
+const insurancePatterns = {
+  'Workers’ compensation': /workers.? compensation|compensation board|work injury/i,
+  'Commercial auto': /commercial auto|fleet|truck/i,
+  'General liability': /liability|negligence|scaffold.law/i,
+  'Builders risk': /builder.?s risk|course of construction/i,
+  'Risk transfer': /indemnity|additional insured|risk transfer|subcontractor/i,
+  'Claims': /claim|lawsuit|loss/i,
+  'Market conditions': /market|premium|capacity|renewal|rate/i,
+};
+function renderInsurance() {
+  const pattern = insurancePatterns[find('insurance-topic').value];
+  const entries = articles.filter(article => (inCategory(article,data.categories[5]) ||
+    (article.kind === 'Appeal ruling' && /liability|insur|compensation|scaffold.law/i.test(searchableText(article)))) &&
+    (!pattern || pattern.test(searchableText(article))));
+  headlines('insurance-stories',entries);
+}
+find('insurance-topic').addEventListener('change',renderInsurance);
+renderInsurance();
 headlines('tech-stories',articles.filter(article => data.categories.slice(8).includes(article.category)).slice(0,4));
 const safetyCategories = [0,1,2,3,8].map(index => data.categories[index]);
 headlines('safety-stories',articles.filter(article =>
-  article.source === 'Safety+Health' || safetyCategories.includes(article.category)).slice(0,8));
+  article.source === 'Safety+Health' || safetyCategories.some(category => inCategory(article,category))).slice(0,8));
 for (const article of articles.filter(article => article.safetyTrend)) {
   const item = node('div','','headline');
   item.append(briefLink(article),metadata(article),node('p',article.summary));
@@ -158,10 +192,16 @@ find('region').addEventListener('change',showRegion);
 showRegion();
 const week = periodStart(7);
 find('digest-dates').textContent = dateText(week) + ' to ' + dateText(today);
-headlines('digest-stories',rankedBriefs(articles.filter(article => article.date >= week && article.date <= today)).slice(0,10));
+const weeklyArticles = rankedBriefs(articles.filter(article => article.date >= week && article.date <= today)).slice(0,12);
+headlines('digest-stories',weeklyArticles);
 const deadlines = articles.flatMap(article => [
   {article, date:article.comment, type:'Public comment deadline'},
   {article, date:article.effective, type:'Effective date'}
+]).concat([
+  {date: today.slice(0,4) + '-03-02' >= today ? today.slice(0,4) + '-03-02' : (+today.slice(0,4)+1) + '-03-02',
+   type:'Mandatory for covered establishments', article:{title:'OSHA injury and illness electronic submission',url:'https://www.osha.gov/laws-regs/regulations/standardnumber/1904/1904.41',linkOnly:true}},
+  {date:'2027-08-09', type:'Voluntary event · August 9–15',
+   article:{title:'OSHA Safe + Sound Week',url:'https://www.osha.gov/safeandsoundweek/',linkOnly:true}},
 ]).filter(entry => entry.date && entry.date >= today).sort((a,b) => a.date.localeCompare(b.date));
 for (const entry of deadlines) {
   const row = node('div', '', 'deadline');
@@ -177,12 +217,28 @@ for (const category of [...data.categories,laborCategory]) find('category').add(
 const sourceNames = new Set([...articles.map(article => article.source),'LaborPress']);
 for (const source of [...sourceNames].sort()) find('source-filter').add(new Option(source,source));
 for (const year of new Set(articles.map(article => article.date.slice(0,4)))) find('year').add(new Option(year,year));
+for (const [code,name] of Object.entries(data.regions)) find('archive-region').add(new Option(name,code));
+for (const label of ['Action Required','Monitor','Industry Intelligence']) find('significance').add(new Option(label,label));
+for (const label of [...new Set(articles.map(regulatoryStatus).filter(Boolean))].sort()) find('regulatory-status').add(new Option(label,label));
+function searchableText(article) {
+  return [...Object.values(article),jurisdiction(article)].join(' ').toLowerCase();
+}
 function articleDetails(article) {
   const details = node('details','');
   details.append(node('summary',article.linkOnly ? 'Why This Matters' : 'Why it matters'), node('p',article.impact));
-  if (article.status) details.append(node('p','Case status · ' + article.status));
+  if (article.status) details.append(node('p','Status · ' + article.status));
   if (article.standard) details.append(node('p','Regulation or standard · ' + article.standard));
   if (article.effective) details.append(node('p','Effective · ' + dateText(article.effective)));
+  if (regulatoryStatus(article)) details.append(node('p','Regulatory status · ' + regulatoryStatus(article)));
+  if (article.relatedSources?.length) {
+    const sources = node('ul','');
+    for (const [title,url] of article.relatedSources) {
+      const item = node('li','');
+      item.append(link(title,url));
+      sources.append(item);
+    }
+    details.append(sources);
+  }
   if (article.comment) details.append(node('p','Comments close · ' + dateText(article.comment)));
   return details;
 }
@@ -195,7 +251,7 @@ function story(article) {
     return card;
   }
   card.append(node('span',article.kind,'kicker'), metadata(article), title, node('p',article.summary),
-    node('p',article.category + ' · ' + riskPriority(article),'meta'), articleDetails(article), link('Original publication',article.url));
+    node('p',article.category + ' · ' + significance(article) + ' · ' + riskPriority(article),'meta'), articleDetails(article), link('Original publication',article.url));
   return card;
 }
 let limit = 12;
@@ -204,16 +260,24 @@ function render() {
   const category = find('category').value;
   const year = find('year').value;
   const source = find('source-filter').value;
+  const region = find('archive-region').value;
+  const level = find('significance').value;
+  const status = find('regulatory-status').value;
+  const from = find('from-date').value;
+  const to = find('to-date').value;
   const results = articles.filter(article => {
-    const searchable = [...Object.values(article),jurisdiction(article)].join(' ').toLowerCase();
+    const searchable = searchableText(article);
     return (!category || inCategory(article,category)) && (!source || article.source === source) && (!year || article.date.startsWith(year))
+      && (!region || article.regions?.includes(region))
+      && (!level || significance(article) === level) && (!status || regulatoryStatus(article) === status)
+      && (!from || article.date >= from) && (!to || article.date <= to)
       && terms.every(term => searchable.includes(term));
   });
   find('stories').replaceChildren(...results.slice(0,limit).map(story));
   find('count').textContent = results.length ? results.length + ' articles · Newest first' : 'No articles match these filters.';
   find('more').hidden = results.length <= limit;
 }
-for (const id of ['query','category','source-filter','year']) find(id).addEventListener('input', () => {limit = 12; render();});
+for (const id of ['query','category','source-filter','year','archive-region','significance','regulatory-status','from-date','to-date']) find(id).addEventListener('input', () => {limit = 12; render();});
 find('more').addEventListener('click', () => {limit += 12; render();});
 function showResults() {
   find('latest-heading').focus();
@@ -235,7 +299,48 @@ for (const article of briefArticles) {
 }
 brief.append(node('h2','Upcoming deadlines'));
 for (const entry of deadlines.slice(0,5)) brief.append(node('p',dateText(entry.date) + ' · ' + entry.type + ' · ' + entry.article.title));
-find('print-button').addEventListener('click',() => window.print());
+const weekly = find('weekly-brief');
+weekly.append(node('h1','HG Construction Risk Intelligence Hub'),node('h2','Weekly Construction Risk Intelligence Brief'),
+  node('p',dateText(week) + ' to ' + dateText(today)),node('h2','Executive summary'));
+const executive = node('ul','');
+for (const article of weeklyArticles.slice(0,3)) executive.append(node('li',article.title + ' · ' + significance(article)));
+weekly.append(executive);
+const groups = [
+  ['Fleet and transportation',a => a.traffic || inCategory(a,data.categories[4])],
+  ['OSHA and regulatory developments',a => regulatoryStatus(a) || inCategory(a,data.categories[0])],
+  ['Union and labor developments',a => a.linkOnly],
+  ['Insurance and liability',a => [5,6].some(i => inCategory(a,data.categories[i]))],
+  ['Utility and excavation safety',a => [2,3].some(i => inCategory(a,data.categories[i]))],
+  ['Emerging risks and technology',() => true],
+];
+const assigned = new Set();
+for (const [heading,match] of groups) {
+  const entries = weeklyArticles.filter(article => !assigned.has(article) && match(article));
+  weekly.append(node('h2',heading));
+  if (!entries.length) weekly.append(node('p','No qualifying developments in this period.'));
+  for (const article of entries) {
+    assigned.add(article);
+    const entry = story(article);
+    entry.querySelector('details').open = true;
+    entry.append(node('p',article.url,'meta'));
+    weekly.append(entry);
+  }
+}
+weekly.append(node('h2','Upcoming compliance deadlines'));
+for (const entry of deadlines.slice(0,6)) {
+  const item = node('p',dateText(entry.date) + ' · ' + entry.type + ' · ');
+  item.append(link(entry.article.title,entry.article.url));
+  weekly.append(item);
+}
+find('print-button').addEventListener('click',() => {
+  document.body.classList.remove('print-weekly');
+  window.print();
+});
+find('print-weekly').addEventListener('click',() => {
+  document.body.classList.add('print-weekly');
+  window.print();
+});
+window.addEventListener('afterprint',() => document.body.classList.remove('print-weekly'));
 find('attempt').textContent = data.lastAttempt ? 'Last check completed · ' + stamp(data.lastAttempt) : 'Source checks have not run.';
 for (const source of data.sources) {
   const line = node('li','');

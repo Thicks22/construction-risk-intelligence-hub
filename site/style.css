@@ -31,3 +31,16 @@
 .masthead-brand img{display:block;flex:none;width:clamp(2.75rem,7vw,5.25rem);height:auto}
 .masthead-name{min-width:0}
 .masthead-brand-small img{width:2rem}
+
+.archive-advanced{padding:.6rem 0}
+.archive-advanced summary{cursor:pointer;font-weight:700}
+#regulation-search{max-width:100%;padding:.35rem;font:inherit;margin:.4rem 0}
+.benchmark-table{overflow-x:auto}
+.benchmark-table table{border-collapse:collapse;width:100%}
+.benchmark-table th,.benchmark-table td{text-align:left;vertical-align:top;padding:.6rem;border-bottom:1px solid var(--line)}
+#weekly-brief{display:none}
+@media print{
+  body.print-weekly #daily-brief{display:none}
+  body.print-weekly #weekly-brief{display:block}
+  #weekly-brief article{break-inside:avoid}
+}

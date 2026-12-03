@@ -18,14 +18,68 @@ window.HUB_DATA = {
       "date": "2026-12-02",
       "source": "Safety+Health",
       "kind": "Industry news",
-      "category": "New York and USVI regulatory developments",
-      "summary": "Safety+Health reported a development related to new york and usvi regulatory developments. The original publication provides the details.",
-      "impact": "Teams working in New York or the USVI can check jurisdiction and project applicability with the issuer.",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "New York\u2019s FY 2027 enacted budget expanded NYSDOT\u2019s camera program from controlled-access highways to eligible construction or maintenance work zones on highways under NYSDOT jurisdiction. The amendment took effect on enactment, and NYSDOT announced the rollout July 20, 2026. Cameras measure speed and photograph qualifying vehicles when work is occurring, workers are present and photo-enforcement signs are posted. A mailed civil notice can hold the registered owner liable for speeds more than 10 mph above the posted limit. The program lists $50 for a first notice, $75 for a second and $100 for a third or later offense within the applicable 18-month window. Section 1180-e also permits up to $25 for failure to respond on time. Camera liability is separate from a moving violation and does not count as a driver conviction or enter the operator\u2019s driving record.",
+      "impact": "More eligible work zones mean more opportunities for company-owned vehicles to incur fines. Assign ownership of mailed notices, match plate and timestamp to vehicle assignments, and track repeat violations within the 18-month window. Use telematics for speed monitoring and coaching, and update driver safety communications and orientation to emphasize posted work-zone limits and protection of roadway crews.",
       "jurisdiction": "New York",
       "regions": [
         "NY"
       ],
-      "retrievedAt": "2026-12-02T19:18:17+00:00"
+      "retrievedAt": "2026-12-02T19:18:17+00:00",
+      "extraCategories": [
+        "Construction safety",
+        "New York and USVI regulatory developments"
+      ],
+      "traffic": "Work-zone enforcement",
+      "priority": "High",
+      "significance": "Action Required",
+      "regulatoryWatch": true,
+      "regulatoryStatus": "Effective requirement",
+      "standard": "New York Vehicle & Traffic Law \u00a7 1180-e",
+      "relatedSources": [
+        [
+          "NYSDOT rollout announcement \u00b7 July 20, 2026",
+          "https://www.dot.ny.gov/news/press-releases/2026/2026-07-202"
+        ],
+        [
+          "New York work-zone enforcement program",
+          "https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program"
+        ],
+        [
+          "Vehicle & Traffic Law \u00a7 1180-e",
+          "https://www.nysenate.gov/legislation/laws/VAT/1180-E"
+        ],
+        [
+          "FY 2027 enacted budget \u00b7 Part G",
+          "https://legislation.nysenate.gov/pdf/bills/2025/S9008C"
+        ],
+        [
+          "Separate MTA bridge and tunnel rollout",
+          "https://www.governor.ny.gov/news/governor-hochul-announces-work-zone-speed-camera-program-now-effect-mta-bridges-and-tunnels"
+        ],
+        [
+          "Enactment record \u00b7 Chapter 58",
+          "https://www.nysenate.gov/legislation/bills/2025/A10008/amendment/C"
+        ]
+      ],
+      "effective": "2026-05-26",
+      "status": "Part G took effect on enactment (May 26, 2026). NYSDOT announced the highway rollout July 20. The separate MTA bridge and tunnel deployment began June 30."
+    },
+    {
+      "title": "NYC DOB wraps inspection of 167 jobsites tied to Brooklyn building collapse",
+      "url": "https://www.constructiondive.com/news/nyc-dob-wraps-inspection-jobsites-brooklyn-building-collapse/876127/",
+      "date": "2026-12-02",
+      "source": "Construction Dive",
+      "kind": "Industry news",
+      "category": "New York and USVI regulatory developments",
+      "summary": "Construction Dive reported a development related to new york and usvi regulatory developments. The original publication provides the details.",
+      "impact": "Teams working in New York or the USVI can check jurisdiction and project applicability with the issuer.",
+      "jurisdiction": "New York City, New York",
+      "regions": [
+        "NY",
+        "NYC"
+      ],
+      "retrievedAt": "2026-12-03T15:42:40+00:00"
     },
     {
       "title": "Data centre boom adding to climate exposures, warns Hill",
@@ -952,6 +1006,22 @@ window.HUB_DATA = {
       "regions": []
     },
     {
+      "title": "Governor Hochul Suspends Construction-Related Lane Closures for Labor Day Weekend   <IMG class=new-window height=14 alt='The preceding external link opens a new browser window' src='/design/images/new-window.gif'",
+      "url": "https://www.dot.ny.gov/news/press-releases/2026/2026-09-04",
+      "date": "2026-09-04",
+      "source": "New York State Department of Transportation",
+      "kind": "Agency notice",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "NYSDOT published this notice. See the original for affected locations, timing and operating instructions.",
+      "impact": "Fleet managers can check applicability to their vehicles, drivers and operating records.",
+      "regions": [
+        "NY"
+      ],
+      "priority": "Moderate",
+      "traffic": "Travel advisory",
+      "retrievedAt": "2026-12-03T15:43:53+00:00"
+    },
+    {
       "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
       "url": "https://www.nyc.gov/site/buildings/dob/pr-weather-advisory-090326.page",
       "date": "2026-09-03",
@@ -1149,198 +1219,253 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T14:38:01+00:00",
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
-      "method": "Federal Register API"
+      "method": "Federal Register API",
+      "collected": 2,
+      "added": 0
     },
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T14:38:01+00:00",
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
-      "method": "Federal Register API"
+      "method": "Federal Register API",
+      "collected": 3,
+      "added": 0
     },
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T14:38:01+00:00",
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
-      "method": "Federal Register API"
+      "method": "Federal Register API",
+      "collected": 1,
+      "added": 0
     },
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T14:38:01+00:00",
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
-      "method": "Federal Register API"
+      "method": "Federal Register API",
+      "collected": 1,
+      "added": 0
     },
     {
       "name": "OSHA news releases",
       "url": "https://www.osha.gov/news/newsreleases.xml",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.osha.gov/",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
       "method": "RSS",
-      "error": "HTTP 403"
+      "collected": 2,
+      "added": 0
     },
     {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T14:38:01+00:00",
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.constructiondive.com/",
       "coverage": "Construction risk",
       "classification": "Industry Journalism",
       "method": "RSS",
-      "unverifiedLinks": 1
+      "collected": 1,
+      "added": 0
+    },
+    {
+      "name": "Utility Dive",
+      "url": "https://www.utilitydive.com/feeds/news/",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
+      "website": "https://www.utilitydive.com/",
+      "coverage": "Utility infrastructure & excavation",
+      "classification": "Industry Journalism",
+      "method": "RSS",
+      "collected": 0,
+      "added": 0
     },
     {
       "name": "Insurance Journal",
       "url": "https://www.insurancejournal.com/rss/news/",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T14:38:01+00:00",
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.insurancejournal.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
-      "method": "RSS"
+      "method": "RSS",
+      "collected": 0,
+      "added": 0
     },
     {
       "name": "Business Insurance \u00b7 Construction",
       "url": "https://www.businessinsurance.com/topic/construction/feed/",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T14:38:01+00:00",
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.businessinsurance.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
-      "method": "RSS"
+      "method": "RSS",
+      "collected": 9,
+      "added": 0
     },
     {
       "name": "Commercial Risk \u00b7 Construction",
       "url": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T14:38:01+00:00",
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.commercialriskonline.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
-      "method": "RSS"
+      "method": "RSS",
+      "collected": 28,
+      "added": 0
     },
     {
       "name": "Safety+Health",
       "url": "https://www.safetyandhealthmagazine.com/rss",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T14:38:01+00:00",
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.safetyandhealthmagazine.com/",
       "coverage": "Health & Safety",
       "classification": "Industry Journalism",
-      "method": "RSS"
+      "method": "RSS",
+      "collected": 3,
+      "added": 0
     },
     {
       "name": "U.S. Department of Labor \u00b7 OSHA",
       "url": "https://www.dol.gov/rss/releases.xml",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.dol.gov/newsroom/releases/OSHA",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
       "method": "RSS",
-      "error": "HTTP 403"
+      "collected": 0,
+      "added": 0
     },
     {
       "name": "Virgin Islands Department of Labor",
       "url": "https://www.vidol.gov/feed/",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T14:38:01+00:00",
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.vidol.gov/",
       "coverage": "Regional",
       "classification": "Official Authority",
-      "method": "RSS"
+      "method": "RSS",
+      "collected": 1,
+      "added": 0
     },
     {
       "name": "Virgin Islands Department of Public Works",
       "url": "https://dpw.vi.gov/feed/",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T14:38:01+00:00",
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://dpw.vi.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
-      "method": "RSS"
+      "method": "RSS",
+      "collected": 0,
+      "added": 0
     },
     {
       "name": "NIOSH Science Bulletins",
       "url": "https://www.cdc.gov/niosh/bulletin/newest.html",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.cdc.gov/niosh/",
       "coverage": "Health & Safety",
       "classification": "Specialist & Research Organization",
       "method": "Official publication index",
-      "error": "HTTP 403"
+      "collected": 4,
+      "added": 0
+    },
+    {
+      "name": "New York State Department of Transportation",
+      "url": "https://www.dot.ny.gov/news/press-releases/2026",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
+      "website": "https://www.dot.ny.gov/",
+      "coverage": "Traffic & Road Risk",
+      "classification": "Official Authority",
+      "method": "Official publication index",
+      "collected": 1,
+      "added": 1
     },
     {
       "name": "NYC Department of Buildings",
       "url": "https://www.nyc.gov/site/buildings/dob/weather-advisories.page",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T14:38:01+00:00",
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.nyc.gov/site/buildings/",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
-      "method": "Official publication index"
+      "method": "Official publication index",
+      "collected": 4,
+      "added": 0
     },
     {
       "name": "New York State Workers\u2019 Compensation Board",
       "url": "https://www.wcb.ny.gov/content/main/SubjectNos/subjectNos.jsp",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T14:38:01+00:00",
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://www.wcb.ny.gov/",
       "coverage": "Insurance & Claims",
       "classification": "Official Authority",
-      "method": "Official publication index"
+      "method": "Official publication index",
+      "collected": 3,
+      "added": 0
     },
     {
       "name": "Federal Highway Administration",
       "url": "https://highways.dot.gov/taxonomy/term/206/feed",
-      "checkedAt": "2026-12-03T14:38:01+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-02T14:57:03+00:00",
+      "checkedAt": "2026-12-03T15:43:53+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T15:43:53+00:00",
       "website": "https://highways.dot.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
       "method": "RSS",
-      "error": "HTTP 403"
+      "collected": 0,
+      "added": 0
     }
   ],
-  "lastAttempt": "2026-12-03T14:38:01+00:00",
-  "lastSuccess": "2026-12-03T14:38:01+00:00",
+  "lastAttempt": "2026-12-03T15:43:53+00:00",
+  "lastSuccess": "2026-12-03T15:43:53+00:00",
   "regions": {
     "LI": "Long Island",
     "NYC": "New York City",
@@ -1434,13 +1559,6 @@ window.HUB_DATA = {
       "Reference only \u00b7 automated publishing permission unverified"
     ],
     [
-      "New York State Department of Transportation",
-      "https://www.dot.ny.gov/",
-      "Official Authority",
-      "Traffic & Road Risk",
-      "Reference only \u00b7 no reliable structured endpoint verified"
-    ],
-    [
       "LaborPress",
       "https://www.laborpress.org/",
       "Industry Journalism",
@@ -1502,6 +1620,181 @@ window.HUB_DATA = {
       "Official Authority",
       "Insurance & Claims",
       "Reference only \u00b7 no reliable structured endpoint verified"
+    ],
+    [
+      "NHTSA",
+      "https://www.nhtsa.gov/",
+      "Official Authority",
+      "Fleet safety",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "NCCI",
+      "https://www.ncci.com/",
+      "Specialist & Research Organization",
+      "Workers\u2019 compensation",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "Marsh",
+      "https://www.marsh.com/",
+      "Specialist & Research Organization",
+      "Insurance and risk transfer",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "Travelers",
+      "https://www.travelers.com/",
+      "Labor & Industry Stakeholder",
+      "Insurance and loss prevention",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "CNA",
+      "https://www.cna.com/",
+      "Labor & Industry Stakeholder",
+      "Insurance and loss prevention",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "Chubb",
+      "https://www.chubb.com/",
+      "Labor & Industry Stakeholder",
+      "Insurance and loss prevention",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "AGC",
+      "https://www.agc.org/",
+      "Labor & Industry Stakeholder",
+      "Construction operations",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "T&D World",
+      "https://www.tdworld.com/",
+      "Industry Journalism",
+      "Electrical infrastructure",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "Incident Prevention",
+      "https://incident-prevention.com/",
+      "Industry Journalism",
+      "Utility safety",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "Electrical Contractor Magazine",
+      "https://www.ecmag.com/",
+      "Industry Journalism",
+      "Electrical construction",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "American Public Power Association",
+      "https://www.publicpower.org/",
+      "Labor & Industry Stakeholder",
+      "Utility operations",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "New York State Register",
+      "https://dos.ny.gov/state-register",
+      "Official Authority",
+      "Regulatory Watch",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "New York State Senate",
+      "https://www.nysenate.gov/",
+      "Official Authority",
+      "Legal",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "FDNY",
+      "https://www.nyc.gov/site/fdny/index.page",
+      "Official Authority",
+      "Fire safety",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "New York State AFL-CIO",
+      "https://nysaflcio.org/",
+      "Labor & Industry Stakeholder",
+      "Labor",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "North America\u2019s Building Trades Unions",
+      "https://nabtu.org/",
+      "Labor & Industry Stakeholder",
+      "Labor",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "IBEW",
+      "https://www.ibew.org/",
+      "Labor & Industry Stakeholder",
+      "Electrical labor",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "LIUNA",
+      "https://www.liuna.org/",
+      "Labor & Industry Stakeholder",
+      "Construction labor",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "IUOE",
+      "https://www.iuoe.org/",
+      "Labor & Industry Stakeholder",
+      "Heavy equipment labor",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "ASSP",
+      "https://www.assp.org/",
+      "Specialist & Research Organization",
+      "Safety standards",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "Equipment World",
+      "https://www.equipmentworld.com/",
+      "Industry Journalism",
+      "Heavy equipment",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "ANSI",
+      "https://www.ansi.org/",
+      "Specialist & Research Organization",
+      "Standards",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "NFPA",
+      "https://www.nfpa.org/",
+      "Specialist & Research Organization",
+      "Fire and electrical standards",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "National Safety Council",
+      "https://www.nsc.org/",
+      "Specialist & Research Organization",
+      "Safety research",
+      "Integration pending \u00b7 reference link"
+    ],
+    [
+      "Bureau of Labor Statistics",
+      "https://www.bls.gov/iif/",
+      "Official Authority",
+      "Industry benchmarking",
+      "Integration pending \u00b7 reference link"
     ]
   ]
 };

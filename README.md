@@ -26,8 +26,12 @@ The Weekly Digest uses a rolling seven-day publication window in Eastern time. T
 
 ### Source expansion and maintenance
 
-The GitHub Pages workflow is scheduled at minute 17 of every hour (UTC). GitHub can delay or skip scheduled events during service load. A push changing the site, source directory, or refresh script also triggers a run. Source checks retry transient failures and record per-source check and success times. A successful check can find zero qualifying articles. Failed checks preserve the archive and do not prevent other sources from publishing.
+The GitHub Pages workflow is scheduled at minute 17 every four hours (UTC). GitHub can delay or skip scheduled events during service load. A push changing the site, source directory, or refresh script also triggers a run. Source checks retry transient failures and record per-source check and success times. A successful check can find zero qualifying articles. Failed checks preserve the archive and do not prevent other sources from publishing.
 
 NYC Buildings weather advisories and New York Workers’ Compensation Board bulletins use the agencies’ public dated indexes. Federal Highway Administration uses its published safety RSS feed. The initial backfill is bounded to the past 90 days and the records exposed by each endpoint. New articles must resolve to the same publisher and article path before publication. The archive merges canonical URL matches and sufficiently specific same-day headline matches, while distinct headlines remain separate. Dates from the original publication determine archive order; retrieval timestamps record when an article was first added.
 
 `sources.json` records reference-only publications and restrictions. LaborPress remains manually curated. Sources that only offer unverified or restricted access are kept as references; they are excluded from the hourly workflow. The site’s source directory exposes the current retrieval method, status, and last success for automated sources.
+
+### Phase 2 intelligence features
+
+The homepage keeps its existing navigation and cards. New archive controls are under More archive filters. The weekly print button groups the previous seven days by operational area and adds sourced calendar dates. Resources & Benchmarks and Source Monitoring are linked in the footer. Benchmark periods and populations are stated alongside each value; data is an editorial snapshot and reference links provide ongoing access. The NYSDOT and Utility Dive checks are subject to the same URL verification and source monitoring as other feeds. LaborPress remains a curated link source.

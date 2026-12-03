@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Construction safety, infrastructure and regulatory news.">
-<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=laborpress">
-<script defer src="data.js?v=source-expansion"></script><script defer src="laborpress.js"></script><script defer src="app.js?v=source-expansion"></script></head>
+<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=phase2">
+<script defer src="data.js?v=phase2"></script><script defer src="laborpress.js"></script><script defer src="app.js?v=phase2"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="edition"><div class="wrap"><time id="edition-date"></time><span id="status"></span></div></div>
 <div class="wrap masthead"><h1><a class="masthead-brand" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span class="masthead-name">HG Construction Risk <span class="masthead-line">Intelligence Hub</span></span></a></h1><p>Safety, insurance, regulation &amp; infrastructure</p></div>
@@ -16,24 +16,29 @@
 <section id="safety"><h2 class="section-title">Construction health &amp; safety</h2><h3>Trends to watch</h3><div id="safety-trends"></div><p class="meta">Research and prevention resources <a href="https://www.cpwr.com/research/data-center/data-reports/">CPWR Data Center</a> · <a href="https://www.cdc.gov/niosh/construction/">NIOSH Construction</a></p><h3>Latest safety coverage</h3><div id="safety-stories"></div></section>
 <section id="regional"><h2 class="section-title">State &amp; territory coverage</h2><label for="region">Choose a jurisdiction</label><select id="region"></select><div id="region-resources"></div><div id="region-stories"></div></section>
 <section id="union-labor"><h2 class="section-title">Union &amp; Labor Intelligence</h2><p class="meta">Curated links from <a href="https://www.laborpress.org/category/blue-collar-buzz/">LaborPress Construction &amp; Trades</a>, an independent labor news publication.</p><div id="labor-stories"></div></section>
-<section id="legal"><h2 class="section-title">Construction litigation</h2><p class="meta">Negligence allegations, court rulings, and contractor liability developments.</p><div id="legal-stories">
+<section id="legal"><h2 class="section-title">Construction Legal Watch</h2><p class="meta">Negligence allegations, court rulings, and contractor liability developments.</p><div id="legal-stories">
 <div class="headline"><a href="https://www.businessinsurance.com/contractor-fails-to-halt-wrongful-death-lawsuit-on-comp-exclusivity/">Texas appeals court allows wrongful-death suit to proceed</a><p class="meta">Appeal ruling · Business Insurance · Nov 30, 2026</p></div>
 <div class="headline"><a href="https://www.businessinsurance.com/worker-prevails-in-scaffold-law-ruling-over-ladder-fall/">New York appeals court rules for worker in scaffold-law dispute</a><p class="meta">Appeal ruling · Business Insurance · Oct 14, 2026</p></div>
 </div></section>
-<section id="case-studies"><h2 class="section-title">Construction case studies</h2><p class="meta">Documented incidents and practical lessons for project teams.</p><div id="case-study-stories">
+<section id="case-studies"><h2 class="section-title">Industry Incident Watch &amp; Case Studies</h2><p class="meta">Documented incidents and practical lessons for project teams.</p><div id="case-study-stories">
 <div class="headline"><a href="https://www.osha.gov/news/newsreleases/atlanta/20260723">Florida roofing enforcement centers on repeat fall hazards</a><p class="meta">Enforcement case study · OSHA · Jul 23, 2026</p></div>
 <div class="headline"><a href="https://www.osha.gov/news/newsreleases/osha-national-news-release/20260401">Massachusetts utility contractor cited after Yarmouth trench collapse</a><p class="meta">Enforcement case study · OSHA · Apr 1, 2026</p></div>
 </div></section>
-<section id="insurance"><h2 class="section-title">Construction insurance &amp; claims</h2><div id="insurance-stories"></div></section>
-<section id="watch"><h2 class="section-title">Regulatory Watch</h2><div id="watch-stories"></div></section>
-<section id="latest"><h2 class="section-title" tabindex="-1" id="latest-heading">Latest news &amp; archive</h2><p id="count" role="status"></p><div id="stories"></div><button id="more" type="button" hidden>Show more articles</button></section>
+<section id="insurance"><h2 class="section-title">Insurance &amp; Contractor Liability</h2><label for="insurance-topic">Insurance topic</label> <select id="insurance-topic"><option value="">All topics</option><option>Workers’ compensation</option><option>Commercial auto</option><option>General liability</option><option>Builders risk</option><option>Risk transfer</option><option>Claims</option><option>Market conditions</option></select><div id="insurance-stories"></div></section>
+<section id="watch"><h2 class="section-title">Regulatory Watch</h2><label for="regulation-search">Search Regulatory Watch</label> <input id="regulation-search" type="search"><div id="watch-stories"></div></section>
+<section id="latest"><h2 class="section-title" tabindex="-1" id="latest-heading">Latest news &amp; archive</h2><details class="archive-advanced"><summary>More archive filters</summary><div class="controls">
+<label>Jurisdiction<select id="archive-region"><option value="">All jurisdictions</option></select></label>
+<label>Significance<select id="significance"><option value="">All levels</option></select></label>
+<label>Regulatory status<select id="regulatory-status"><option value="">All statuses</option></select></label>
+<label>Published on or after<input id="from-date" type="date"></label><label>Published on or before<input id="to-date" type="date"></label>
+</div></details><p id="count" role="status"></p><div id="stories"></div><button id="more" type="button" hidden>Show more articles</button></section>
 </div><aside>
-<section id="deadlines"><h2 class="section-title">Upcoming deadlines</h2><div id="calendar"></div></section>
+<section id="deadlines"><h2 class="section-title">Compliance Calendar</h2><div id="calendar"></div></section>
 <section id="technology"><h2 class="section-title">Emerging risks &amp; technology</h2><div id="tech-stories"></div></section>
-<section id="digest"><h2 class="section-title">Weekly digest</h2><p id="digest-dates"></p><div id="digest-stories"></div><button id="print-button" type="button">Print daily brief</button></section>
+<section id="digest"><h2 class="section-title">Weekly digest</h2><p id="digest-dates"></p><div id="digest-stories"></div><button id="print-button" type="button">Print daily brief</button> <button id="print-weekly" type="button">Print / Save weekly brief as PDF</button></section>
 </aside></div>
-<section id="daily-brief" hidden></section>
+<section id="daily-brief" hidden></section><section id="weekly-brief" hidden></section>
 <dialog id="article-brief" aria-labelledby="brief-title"><form method="dialog"><button>Close</button></form><div id="brief-content"></div></dialog>
 </main>
-<footer id="sources"><div class="wrap foot"><section><h2>Editorial methodology</h2><p>The hub checks public agency documents and industry feeds, filters for construction risk, and links to original publications. Editorial briefs and automated metadata-based summaries share the same archive. Proposed rules, notices, and enforcement releases are labeled separately.</p></section><section><h2>Information sources</h2><p id="attempt"></p><ul id="source-list"></ul></section></div></footer>
+<footer id="sources"><div class="wrap foot"><section><h2>Editorial methodology</h2><p>The hub checks public agency documents and industry feeds, filters for construction risk, and links to original publications. Editorial briefs and automated metadata-based summaries share the same archive. Proposed rules, notices, and enforcement releases are labeled separately.</p></section><section><h2>Information sources</h2><p><a href="sources.html">Source Monitoring</a> · <a href="resources.html">Resources &amp; Benchmarks</a></p><p id="attempt"></p><ul id="source-list"></ul></section></div></footer>
 </body></html>

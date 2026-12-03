@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 
 DATA = Path(__file__).parent / "site" / "data.js"
 PREFIX = "window.HUB_DATA = "
+CPSC_API = "https://www.saferproducts.gov/RestWebServices/Recall"
 FR = "https://www.federalregister.gov/api/v1/documents"
 OSHA = "https://www.osha.gov/news/newsreleases.xml"
 UTILITY_DIVE = "https://www.utilitydive.com/feeds/news/"
@@ -30,6 +31,7 @@ NYSDOT_INDEX = f"https://www.dot.ny.gov/news/press-releases/{date.today().year}"
 FHWA_FEED = "https://highways.dot.gov/taxonomy/term/206/feed"
 SOURCE_DIRECTORY = Path(__file__).with_name("sources.json")
 REGIONS = {
+    "STT": "St. Thomas", "STX": "St. Croix", "US": "Federal United States",
     "LI": "Long Island", "NYC": "New York City", "NY": "New York",
     "NJ": "New Jersey", "CT": "Connecticut", "VI": "U.S. Virgin Islands",
     "FL": "Florida", "PA": "Pennsylvania",
@@ -91,6 +93,8 @@ AGENCIES = {
     "federal-motor-carrier-safety-administration": ("FMCSA", "commercial motor vehicle"),
     "pipeline-and-hazardous-materials-safety-administration": ("PHMSA", "damage prevention"),
     "transportation-department": ("U.S. Department of Transportation", "work zone safety"),
+    "environmental-protection-agency": ("EPA", "construction stormwater"),
+    "coast-guard": ("U.S. Coast Guard", "marine construction"),
 }
 KINDS = {"Rule": "Final rule", "Proposed Rule": "Proposed rule", "Notice": "Regulatory notice"}
 
@@ -146,6 +150,13 @@ def register(slug, agency, term):
         title = item["title"]
         kind = KINDS.get(item["type"])
         category = category_for(title, 4 if agency == "FMCSA" else 0)
+        if agency in {"EPA", "U.S. Coast Guard"}:
+            terms = (r"construction|stormwater|storm water" if agency == "EPA" else
+                     r"construction|dredg|bridge|barge|waterfront|work zone")
+            if not re.search(terms,title,re.I):
+                continue
+            if category == 0:
+                category = 9 if agency == "EPA" else 2
         if agency == "FMCSA" and not re.search(PATTERNS[4], title, re.I):
             continue
         if agency == "FMCSA" and re.search(r"exemption|waiver", title, re.I) and not re.search(r"construction|concrete|asphalt|roadwork", title, re.I):
@@ -161,12 +172,18 @@ def register(slug, agency, term):
         yield record(title, item["html_url"], item["publication_date"], agency, kind, category, summary,
                      standard=standard, effective=item.get("effective_on"), comment=item.get("comments_close_on"),
                      **({"traffic": "Fleet regulation"} if agency == "FMCSA" else {}),
+                     **({"desk": "environment", "regions": ["US"]} if agency == "EPA" else
+                        {"desk": "marine", "regions": ["US"]} if agency == "U.S. Coast Guard" else {"regions": ["US"]}),
                      document=item["document_number"])
 
 def regions_for(title, description="", source=""):
-    if source in ("Virgin Islands Department of Labor", "Virgin Islands Department of Public Works"):
-        return ["VI"]
+    context = title + " " + description
     codes = []
+    for code, island in (("STT", "Thomas"), ("STX", "Croix")):
+        if re.search(r"\b(?:St\.?|Saint)\s+" + island + r"\b", context, re.I):
+            codes.extend([code, "VI"])
+    if source in ("Virgin Islands Department of Labor", "Virgin Islands Department of Public Works"):
+        codes.append("VI")
     if re.search(r"\b(?:Long Island|Nassau County|Suffolk County, N\.?Y\.?)\b", title + " " + description, re.I):
         codes.extend(["LI", "NY"])
     if re.search(r"\b(?:New York City|NYC|Brooklyn|the Bronx|Manhattan|Staten Island)\b", title + " " + description, re.I):
@@ -354,6 +371,48 @@ def local_notices(url, source):
                      summary, regions=regions, priority=priority, **fields)
 
 
+def cpsc_recalls():
+    since = (date.today() - timedelta(days=90)).isoformat()
+    endpoint = CPSC_API + "?" + urlencode({"format": "json", "RecallDateStart": since})
+    rows = json.loads(download(endpoint))
+    if not isinstance(rows, list):
+        raise ValueError("Unexpected CPSC recall response")
+    for item in rows:
+        title = item.get("Title", "")
+        url = item.get("URL", "")
+        products = item.get("Products") or []
+        types = " ".join(product.get("Type", "") for product in products)
+        if not re.search(r"ladder|scaffold|aerial lift|hard hat|respirator|"
+                         r"(?:cordless|electric|power) (?:drill|saw|grinder)|"
+                         r"fall protection harness|pressure washer", title + " " + types, re.I):
+            continue
+        if urlsplit(url).hostname != "www.cpsc.gov" or not urlsplit(url).path.startswith("/Recalls/"):
+            continue
+        published = date.fromisoformat(item["RecallDate"][:10])
+        if not date.fromisoformat(since) <= published <= date.today():
+            continue
+        names = [product.get("Name") for product in products if product.get("Name")]
+        models = [product.get("Model") for product in products if product.get("Model")]
+        hazard = " ".join(h.get("Name", "") for h in item.get("Hazards", []))
+        summary = "CPSC issued a product recall"
+        if names:
+            summary += " covering " + "; ".join(names)
+        if models:
+            summary += " (models listed by CPSC: " + ", ".join(models) + ")"
+        summary += "."
+        for expression, label in [(r"electrocution|electric shock", "electrical shock"),
+                                  (r"fall hazard|falling", "a fall hazard"),
+                                  (r"fire hazard|overheat", "a fire hazard")]:
+            if re.search(expression,hazard,re.I):
+                summary += f" The notice identifies {label}."
+                break
+        article = record(title,url,published.isoformat(),"CPSC","Equipment recall",8,summary,
+                         desk="equipment-recalls", priority="High", significance="Action Required", regions=["US"],
+                         status="CPSC recall " + str(item.get("RecallNumber", "")))
+        article["impact"] = "Equipment and Safety teams should compare inventory against the agency’s model and date details, isolate confirmed matches as directed, and follow the published remedy."
+        yield article
+
+
 def niosh_bulletins():
     origin = "https://www.cdc.gov"
     page = download(NIOSH_BULLETINS).decode("utf-8")
@@ -427,7 +486,7 @@ def refresh():
         original = article["url"]
         article["url"] = publisher_url(original)
         inferred = regions_for(article["title"], article.get("jurisdiction", ""), article["source"])
-        article["regions"] = list(dict.fromkeys(article.get("regions", []) + inferred))
+        article["regions"] = list(dict.fromkeys(article.get("regions", []) + inferred + (["US"] if article.get("document") or article.get("jurisdiction") == "U.S. federal" else [])))
         latest.setdefault(canonical(original), article)
     alternate_urls = {canonical(url) for article in latest.values() for url in article.get("alternateUrls", [])}
     osha_sources = {"OSHA", "U.S. Department of Labor · OSHA"}
@@ -455,9 +514,11 @@ def refresh():
         ("New York State Workers’ Compensation Board", WCB_INDEX, local_notices, (WCB_INDEX, "New York State Workers’ Compensation Board")),
         ("Federal Highway Administration", FHWA_FEED, rss, (FHWA_FEED, "Federal Highway Administration")),
     ])
+    jobs.append(("CPSC Recalls", CPSC_API + "?format=json", cpsc_recalls, ()))
     data["referenceSources"] = json.loads(SOURCE_DIRECTORY.read_text())["reference"]
     data["regions"] = REGIONS
     source_metadata = {
+        "CPSC Recalls": ("https://www.cpsc.gov/Recalls", "Equipment recalls"),
         "OSHA news releases": ("https://www.osha.gov/", "Health & Safety"),
         "U.S. Department of Labor · OSHA": ("https://www.dol.gov/newsroom/releases/OSHA", "Health & Safety"),
         "NIOSH Science Bulletins": ("https://www.cdc.gov/niosh/", "Health & Safety"),
@@ -484,7 +545,7 @@ def refresh():
             classification = "Industry Journalism"
         elif name == "NIOSH Science Bulletins":
             classification = "Specialist & Research Organization"
-        method = "RSS" if fetch is rss else "Federal Register API" if fetch is register else "Official publication index"
+        method = "RSS" if fetch is rss else "Federal Register API" if fetch is register else "CPSC recall API" if fetch is cpsc_recalls else "Official publication index"
         check.update(website=website, coverage=coverage, classification=classification, method=method)
         try:
             records = list(fetch(*args))
@@ -541,6 +602,7 @@ def refresh():
     data.update(articles=sorted(latest.values(), key=lambda article: article["date"], reverse=True),
                 sources=checks, lastAttempt=now)
     if any(check["ok"] for check in checks):
+        data["previousSuccess"] = data.get("lastSuccess")
         data["lastSuccess"] = now
     temporary = DATA.with_suffix(".tmp")
     temporary.write_text(PREFIX + json.dumps(data, ensure_ascii=True, indent=2) + ";\n")

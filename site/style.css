@@ -57,3 +57,8 @@
 .brief-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem}
 .brief-actions #print-weekly{background:var(--green);color:white}
 .brief-actions #print-button{margin:0}
+
+#critical-alerts,#daily-risk,.intelligence-sections>section{margin:1.6rem 0 2rem;scroll-margin-top:1rem}
+#daily-risk .brief-actions{margin:.35rem 0 .65rem}
+#daily-risk .story,#weekly-review p{max-width:78ch}
+@media print{#critical-alerts,#daily-risk,.intelligence-sections{display:none}}

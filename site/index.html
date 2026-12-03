@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Construction safety, infrastructure and regulatory news.">
-<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=tools-nav">
-<script defer src="data.js?v=phase2"></script><script defer src="laborpress.js"></script><script defer src="app.js?v=tools-nav"></script></head>
+<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=intelligence">
+<script defer src="data.js?v=intelligence"></script><script defer src="laborpress.js"></script><script defer src="app.js?v=intelligence"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="edition"><div class="wrap"><time id="edition-date"></time><span id="status"></span></div></div>
 <div class="wrap masthead"><h1><a class="masthead-brand" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span class="masthead-name">HG Construction Risk <span class="masthead-line">Intelligence Hub</span></span></a></h1><p>Safety, insurance, regulation &amp; infrastructure</p></div>
@@ -23,37 +23,46 @@
 <div class="wrap controls"><label>Search the archive<input id="query" type="search" placeholder="Search headlines, topics or standards"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Source<select id="source-filter"><option value="">All sources</option></select></label><label>Publication year<select id="year"><option value="">All years</option></select></label><button id="search-button" type="button">View results</button></div>
 </header>
 <main class="wrap" id="main">
-<section class="traffic-promo" id="traffic" aria-label="Traffic and road risk"><a href="traffic.html">Traffic &amp; Road Risk</a><span>Work-zone enforcement, crash data and construction delays</span></section>
+<section id="critical-alerts"><h2 class="section-title">Critical Developments &amp; Risk Alerts</h2><div id="critical-stories"></div></section>
+<section id="daily-risk"><h2 class="section-title">Daily Risk &amp; Safety Briefing</h2><div class="brief-actions"><button id="print-button" type="button">Print / Save daily brief as PDF</button></div><div id="daily-stories"></div></section>
 <div class="front"><section id="featured" aria-label="Featured article"></section><section><h2 class="section-title">Top five stories</h2><ol id="top" class="ranked"></ol></section></div>
-<div class="news-grid"><div>
-<section id="safety"><h2 class="section-title">Construction health &amp; safety</h2><h3>Trends to watch</h3><div id="safety-trends"></div><p class="meta">Research and prevention resources <a href="https://www.cpwr.com/research/data-center/data-reports/">CPWR Data Center</a> · <a href="https://www.cdc.gov/niosh/construction/">NIOSH Construction</a></p><h3>Latest safety coverage</h3><div id="safety-stories"></div></section>
-<section id="regional"><h2 class="section-title">State &amp; territory coverage</h2><label for="region">Choose a jurisdiction</label><select id="region"></select><div id="region-resources"></div><div id="region-stories"></div></section>
-<section id="union-labor"><h2 class="section-title">Union &amp; Labor Intelligence</h2><p class="meta">Curated links from <a href="https://www.laborpress.org/category/blue-collar-buzz/">LaborPress Construction &amp; Trades</a>, an independent labor news publication.</p><div id="labor-stories"></div></section>
-<section id="legal"><h2 class="section-title">Construction Legal Watch</h2><p class="meta">Negligence allegations, court rulings, and contractor liability developments.</p><div id="legal-stories">
+<div class="intelligence-sections">
+<section id="safety"><h2 class="section-title">OSHA &amp; Construction Health and Safety</h2><h3>Trends to watch</h3><div id="safety-trends"></div><p class="meta">Research and prevention resources <a href="https://www.cpwr.com/research/data-center/data-reports/">CPWR Data Center</a> · <a href="https://www.cdc.gov/niosh/construction/">NIOSH Construction</a></p><h3>Latest safety coverage</h3><div id="safety-stories"></div></section>
+<section id="insurance"><h2 class="section-title">Insurance, Claims &amp; Workers’ Compensation</h2><label for="insurance-topic">Insurance topic</label> <select id="insurance-topic"><option value="">All topics</option><option>Workers’ compensation</option><option>Commercial auto</option><option>General liability</option><option>Builders risk</option><option>Risk transfer</option><option>Claims</option><option>Market conditions</option></select><div id="insurance-stories"></div></section>
+<section id="legal"><h2 class="section-title">Construction Legal Watch &amp; Contractor Liability</h2><p class="meta">Negligence allegations, court rulings, and contractor liability developments.</p><div id="legal-stories">
 <div class="headline"><a href="https://www.businessinsurance.com/contractor-fails-to-halt-wrongful-death-lawsuit-on-comp-exclusivity/">Texas appeals court allows wrongful-death suit to proceed</a><p class="meta">Appeal ruling · Business Insurance · Nov 30, 2026</p></div>
 <div class="headline"><a href="https://www.businessinsurance.com/worker-prevails-in-scaffold-law-ruling-over-ladder-fall/">New York appeals court rules for worker in scaffold-law dispute</a><p class="meta">Appeal ruling · Business Insurance · Oct 14, 2026</p></div>
 </div></section>
+<section id="utility"><h2 class="section-title">Utility Damage Prevention &amp; Excavation</h2><p class="meta"><a href="https://newyork-811.com/">New York 811</a> · <a href="https://udigny.org/">UDig NY</a> · <a href="https://commongroundalliance.com/">Common Ground Alliance</a></p><div id="utility-stories"></div></section>
+<section id="electrical"><h2 class="section-title">Electrical &amp; Energy Infrastructure Safety</h2><p class="meta"><a href="https://www.osha.gov/electrical">OSHA Electrical</a></p><div id="electrical-stories"></div></section>
+<section id="traffic"><h2 class="section-title">Fleet, Traffic &amp; Transportation Risk</h2><div class="traffic-promo" aria-label="Traffic and road risk"><a href="traffic.html">Traffic &amp; Road Risk</a><span>Work-zone enforcement, crash data and construction delays</span></div><div id="traffic-stories"></div></section>
+<section id="regional"><h2 class="section-title">Regional Regulatory Intelligence</h2><label for="region">Choose a jurisdiction</label><select id="region"></select><div id="region-resources"></div><div id="region-stories"></div></section>
+<section id="union-labor"><h2 class="section-title">Union &amp; Labor Intelligence</h2><p class="meta">Curated links from <a href="https://www.laborpress.org/category/blue-collar-buzz/">LaborPress Construction &amp; Trades</a>, an independent labor news publication.</p><div id="labor-stories"></div></section>
+<section id="environment"><h2 class="section-title">Environmental &amp; Climate Risk</h2><p class="meta"><a href="https://www.epa.gov/npdes/stormwater-discharges-construction-activities">EPA construction stormwater permits</a> · <a href="https://www.osha.gov/heat-exposure">OSHA heat prevention</a></p><div id="environment-stories"></div></section>
+<section id="marine"><h2 class="section-title">Marine &amp; Waterfront Construction Risk</h2><p class="meta"><a href="https://www.dco.uscg.mil/Investigation/MMSA/">U.S. Coast Guard safety alerts</a> · <a href="https://www.osha.gov/maritime">OSHA maritime resources</a></p><div id="marine-stories"></div></section>
 <section id="case-studies"><h2 class="section-title">Industry Incident Watch &amp; Case Studies</h2><p class="meta">Documented incidents and practical lessons for project teams.</p><div id="case-study-stories">
 <div class="headline"><a href="https://www.osha.gov/news/newsreleases/atlanta/20260723">Florida roofing enforcement centers on repeat fall hazards</a><p class="meta">Enforcement case study · OSHA · Jul 23, 2026</p></div>
 <div class="headline"><a href="https://www.osha.gov/news/newsreleases/osha-national-news-release/20260401">Massachusetts utility contractor cited after Yarmouth trench collapse</a><p class="meta">Enforcement case study · OSHA · Apr 1, 2026</p></div>
 </div></section>
-<section id="insurance"><h2 class="section-title">Insurance &amp; Contractor Liability</h2><label for="insurance-topic">Insurance topic</label> <select id="insurance-topic"><option value="">All topics</option><option>Workers’ compensation</option><option>Commercial auto</option><option>General liability</option><option>Builders risk</option><option>Risk transfer</option><option>Claims</option><option>Market conditions</option></select><div id="insurance-stories"></div></section>
+<section id="technology"><h2 class="section-title">Technology, Cybersecurity &amp; Emerging Risks</h2><p class="meta"><a href="https://www.cisa.gov/stopransomware">CISA StopRansomware</a></p><div id="tech-stories"></div></section>
+<section id="market"><h2 class="section-title">Construction Market &amp; Financial Risk</h2><p class="meta"><a href="https://www.osc.ny.gov/">New York State Comptroller</a> · <a href="https://www.census.gov/constructionspending">Census construction spending</a></p><div id="market-stories"></div></section>
+<section id="equipment-recalls"><h2 class="section-title">Equipment Recalls &amp; Product Safety</h2><p class="meta"><a href="https://www.cpsc.gov/Recalls">CPSC equipment recalls</a> · <a href="https://www.nhtsa.gov/recalls">NHTSA vehicle and equipment recalls</a></p><div id="equipment-recalls-stories"></div></section>
+<section id="benchmarking"><h2 class="section-title">Statistics &amp; Benchmarking</h2><p>Review injury and fatality rates, OSHA citation rankings, utility damage, and workers’ compensation claims benchmarks.</p><p><a href="resources.html#benchmarks">Browse verified benchmarks</a></p></section>
 <section id="watch"><h2 class="section-title">Regulatory Change Tracker</h2>
 <div class="tracker-filters"><label>Search regulations, agencies or standards<input id="regulation-search" type="search"></label>
 <label>Status<select id="tracker-status"><option value="">All statuses</option></select></label></div>
 <p id="tracker-count" class="meta" role="status"></p><div id="watch-stories"></div></section>
+<section id="deadlines"><h2 class="section-title">Compliance Calendar</h2><div id="calendar"></div></section>
+<section id="digest"><h2 class="section-title">Weekly Risk &amp; Safety Intelligence Brief</h2><p id="digest-dates"></p>
+<div class="brief-actions"><button id="print-weekly" type="button">Print / Save as PDF</button></div><div id="digest-stories"></div><div id="weekly-review"></div></section>
+<section id="research-resources"><h2 class="section-title">Resource Library &amp; Source Monitoring</h2><p><a href="resources.html#library">Browse the resource library</a> · <a href="sources.html#monitor">Check source performance and verification status</a></p></section>
 <section id="latest"><h2 class="section-title" tabindex="-1" id="latest-heading">Latest news &amp; archive</h2><details class="archive-advanced"><summary>More archive filters</summary><div class="controls">
 <label>Jurisdiction<select id="archive-region"><option value="">All jurisdictions</option></select></label>
 <label>Significance<select id="significance"><option value="">All levels</option></select></label>
 <label>Regulatory status<select id="regulatory-status"><option value="">All statuses</option></select></label>
 <label>Published on or after<input id="from-date" type="date"></label><label>Published on or before<input id="to-date" type="date"></label>
 </div></details><p id="count" role="status"></p><div id="stories"></div><button id="more" type="button" hidden>Show more articles</button></section>
-</div><aside>
-<section id="deadlines"><h2 class="section-title">Compliance Calendar</h2><div id="calendar"></div></section>
-<section id="technology"><h2 class="section-title">Emerging risks &amp; technology</h2><div id="tech-stories"></div></section>
-<section id="digest"><h2 class="section-title">Weekly Intelligence Brief</h2><p id="digest-dates"></p>
-<div class="brief-actions"><button id="print-weekly" type="button">Print / Save as PDF</button> <button id="print-button" type="button">Print daily brief</button></div><div id="digest-stories"></div></section>
-</aside></div>
+</div>
 <section id="daily-brief" hidden></section><section id="weekly-brief" hidden></section>
 <dialog id="article-brief" aria-labelledby="brief-title"><form method="dialog"><button>Close</button></form><div id="brief-content"></div></dialog>
 </main>

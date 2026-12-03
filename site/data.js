@@ -13,6 +13,19 @@ window.HUB_DATA = {
   ],
   "articles": [
     {
+      "title": "Report IDs Gaps in Wildfire-Resistant Construction Requirements Across Western States",
+      "url": "https://www.insurancejournal.com/news/west/2026/12/03/894399.htm",
+      "date": "2026-12-03",
+      "source": "Insurance Journal",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "Insurance Journal reported a development related to insurance and workers' compensation. The original publication provides the details.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "retrievedAt": "2026-12-03T17:18:30+00:00"
+    },
+    {
       "title": "New York state deploying more speed cameras in construction work zones",
       "url": "https://www.safetyandhealthmagazine.com/new-york-state-deploying-more-speed-cameras-in-construction-work-zones/",
       "date": "2026-12-02",
@@ -294,7 +307,9 @@ window.HUB_DATA = {
       "comment": "2027-01-19",
       "standard": "29 CFR 1910.137, 1910.269 and 1926 Subpart V",
       "effective": null,
-      "regions": []
+      "regions": [
+        "US"
+      ]
     },
     {
       "title": "Advisory Committee on Construction Safety and Health (ACCSH): Charter Renewal",
@@ -309,7 +324,9 @@ window.HUB_DATA = {
       "effective": null,
       "comment": null,
       "document": "2026-23500",
-      "regions": []
+      "regions": [
+        "US"
+      ]
     },
     {
       "title": "Lawsuits allege inadequate protections before Brooklyn collapse",
@@ -388,6 +405,57 @@ window.HUB_DATA = {
       "regions": []
     },
     {
+      "title": "Drawbridge Operation Regulation; Harlem River, Between the Boroughs of Manhattan and the Bronx, New York City, New York",
+      "url": "https://www.federalregister.gov/documents/2026/11/06/2026-22734/drawbridge-operation-regulation-harlem-river-between-the-boroughs-of-manhattan-and-the-bronx-new",
+      "date": "2026-11-06",
+      "source": "U.S. Coast Guard",
+      "kind": "Proposed rule",
+      "category": "New York and USVI regulatory developments",
+      "summary": "U.S. Coast Guard seeks public input on Drawbridge Operation Regulation; Harlem River, Between the Boroughs of Manhattan and the Bronx, New York City, New York. The publication lists a public comment deadline.",
+      "impact": "Teams working in New York or the USVI can check jurisdiction and project applicability with the issuer.",
+      "standard": "33 CFR 117",
+      "effective": null,
+      "comment": "2026-12-07",
+      "desk": "marine",
+      "regions": [
+        "US"
+      ],
+      "document": "2026-22734",
+      "retrievedAt": "2026-12-03T17:18:30+00:00"
+    },
+    {
+      "title": "NTSB examines crane barge contact with overhead power lines",
+      "url": "https://www.ntsb.gov/investigations/Pages/DCA25FM023.aspx",
+      "date": "2026-11-06",
+      "source": "NTSB",
+      "kind": "Case study",
+      "category": "Electrical safety",
+      "summary": "A crane barge\u2019s lift cable struck four overhead power lines while under tow near Louisville, Kentucky, in March 2025. NTSB reported damage to the power lines and no injuries.",
+      "impact": "Marine operations teams can use the investigation to review transit clearances, crane configuration, and route planning before moving equipment under power lines.",
+      "desk": "marine",
+      "caseStudy": true,
+      "jurisdiction": "Kentucky \u00b7 Federal investigation",
+      "status": "Final investigation report MIR-26-37"
+    },
+    {
+      "title": "Little Giant Recalls Ladders with Rapid Locks Due to Risk of Serious Injury from Fall Hazard",
+      "url": "https://www.cpsc.gov/Recalls/2027/Little-Giant-Recalls-Ladders-with-Rapid-Locks-Due-to-Risk-of-Serious-Injury-from-Fall-Hazard",
+      "date": "2026-11-05",
+      "source": "CPSC",
+      "kind": "Equipment recall",
+      "category": "Emerging technology and safety equipment",
+      "summary": "CPSC issued a product recall covering Little Giant ladders with Rapid Locks. The notice identifies a fall hazard.",
+      "impact": "Check the CPSC notice for affected models and date codes. CPSC directs consumers to stop using affected ladders until they review the recall instructions and contact Little Giant for the repair kit.",
+      "desk": "equipment-recalls",
+      "priority": "High",
+      "significance": "Action Required",
+      "regions": [
+        "US"
+      ],
+      "status": "CPSC recall 27067",
+      "retrievedAt": "2026-12-03T17:18:30+00:00"
+    },
+    {
       "title": "Data centre risks exciting and challenging at same time: Lot",
       "url": "https://www.commercialriskonline.com/data-centre-risks-exciting-and-challenging-at-same-time-lot/",
       "date": "2026-11-04",
@@ -424,7 +492,9 @@ window.HUB_DATA = {
       "effective": null,
       "comment": "2027-01-04",
       "document": "2026-22396",
-      "regions": []
+      "regions": [
+        "US"
+      ]
     },
     {
       "date": "2026-11-02",
@@ -581,7 +651,9 @@ window.HUB_DATA = {
       "effective": null,
       "comment": "2026-12-21",
       "document": "2026-21514",
-      "regions": [],
+      "regions": [
+        "US"
+      ],
       "traffic": "Fleet regulation"
     },
     {
@@ -694,7 +766,9 @@ window.HUB_DATA = {
       "effective": null,
       "comment": "2026-12-07",
       "document": "2026-20524",
-      "regions": [],
+      "regions": [
+        "US"
+      ],
       "traffic": "Fleet regulation"
     },
     {
@@ -735,7 +809,9 @@ window.HUB_DATA = {
       "safetyTrend": true,
       "jurisdiction": "U.S. federal",
       "retrievedAt": "2026-12-02T14:57:03+00:00",
-      "regions": []
+      "regions": [
+        "US"
+      ]
     },
     {
       "title": "Agency Information Collection Activities; New Information Collection: Hours of Service of Drivers: Pilot Program To Allow Commercial Drivers To Pause Their 14-Hour Driving Window",
@@ -750,7 +826,9 @@ window.HUB_DATA = {
       "effective": null,
       "comment": "2026-12-07",
       "document": "2026-20476",
-      "regions": [],
+      "regions": [
+        "US"
+      ],
       "traffic": "Fleet regulation"
     },
     {
@@ -763,7 +841,8 @@ window.HUB_DATA = {
       "kind": "Market outlook",
       "category": "Insurance and workers' compensation",
       "jurisdiction": "U.S.",
-      "regions": []
+      "regions": [],
+      "desk": "market"
     },
     {
       "title": "Aon unveils multiline cover for conventional gas projects",
@@ -972,7 +1051,9 @@ window.HUB_DATA = {
       "category": "Construction safety",
       "summary": "A NIOSH bulletin describes how design decisions made before crews arrive can reduce exposure to fall hazards during construction and maintenance.",
       "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
-      "regions": [],
+      "regions": [
+        "US"
+      ],
       "safetyTrend": true,
       "jurisdiction": "U.S. federal"
     },
@@ -986,7 +1067,8 @@ window.HUB_DATA = {
       "summary": "WAPA announced an eastbound lane closure near the Nisky Lane intersection for its Feeder 9A undergrounding project starting September 10, 2026.",
       "impact": "Fleet managers can check applicability to their vehicles, drivers and operating records.",
       "regions": [
-        "VI"
+        "VI",
+        "STT"
       ],
       "traffic": "Construction delays",
       "status": "September project notice. Check Public Works or WAPA for current restrictions."
@@ -1003,7 +1085,9 @@ window.HUB_DATA = {
       "safetyTrend": true,
       "jurisdiction": "U.S. federal",
       "retrievedAt": "2026-12-02T14:57:03+00:00",
-      "regions": []
+      "regions": [
+        "US"
+      ]
     },
     {
       "title": "Governor Hochul Suspends Construction-Related Lane Closures for Labor Day Weekend   <IMG class=new-window height=14 alt='The preceding external link opens a new browser window' src='/design/images/new-window.gif'",
@@ -1038,6 +1122,29 @@ window.HUB_DATA = {
       "retrievedAt": "2026-12-02T14:57:03+00:00"
     },
     {
+      "title": "EPA proposes a replacement Construction General Permit for 2027",
+      "url": "https://www.epa.gov/npdes/proposed-2027-construction-general-permit-cgp-and-related-documents",
+      "date": "2026-08-03",
+      "source": "EPA",
+      "kind": "Proposed permit",
+      "category": "New York and USVI regulatory developments",
+      "summary": "EPA published a draft permit to replace its 2022 Construction General Permit. The proposal concerns construction stormwater discharges in areas where EPA administers the permit program.",
+      "impact": "Check which agency issues stormwater permits for each project. Continue meeting the conditions of the current permit and use the EPA proposal to plan for potential changes where it applies.",
+      "regulatoryStatus": "Proposed permit",
+      "desk": "environment",
+      "regulatoryWatch": true,
+      "regions": [
+        "US"
+      ],
+      "standard": "Clean Water Act \u00a7 402 \u00b7 Federal Register notice, 91 FR 48862",
+      "relatedSources": [
+        [
+          "Current permit and coverage",
+          "https://www.epa.gov/npdes/stormwater-discharges-construction-activities"
+        ]
+      ]
+    },
+    {
       "title": "PennDOT reports more than 305,000 work-zone speed notices in 2025",
       "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/news-and-media/media-resources/work-zone-safety-toolkit.pdf",
       "date": "2026-08-01",
@@ -1062,7 +1169,8 @@ window.HUB_DATA = {
       "summary": "Federal investigators cited a roofing contractor for repeated and willful fall-protection violations and proposed about $349,000 in penalties.",
       "impact": "Use the case to verify that crews have suitable fall protection in place before roof sheathing begins, including on repeat visits.",
       "regions": [
-        "FL"
+        "FL",
+        "US"
       ],
       "safetyTrend": false,
       "jurisdiction": "U.S. federal",
@@ -1093,7 +1201,9 @@ window.HUB_DATA = {
       "category": "Construction safety",
       "summary": "NIOSH identifies falls from height as the leading cause of work-related death in construction and points employers to demonstrations and training they can use in fall-prevention stand-downs.",
       "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
-      "regions": [],
+      "regions": [
+        "US"
+      ],
       "safetyTrend": true,
       "jurisdiction": "U.S. federal"
     },
@@ -1109,7 +1219,9 @@ window.HUB_DATA = {
       "safetyTrend": true,
       "jurisdiction": "U.S. federal",
       "retrievedAt": "2026-12-02T14:57:03+00:00",
-      "regions": []
+      "regions": [
+        "US"
+      ]
     },
     {
       "title": "Massachusetts utility contractor cited after Yarmouth trench collapse",
@@ -1121,7 +1233,8 @@ window.HUB_DATA = {
       "summary": "OSHA reported seven willful and 33 repeat citations following the collapse of a trench on a water and sewer project in Yarmouth. The agency proposed $4.6 million in penalties.",
       "impact": "Use the case to review trench inspections, protective systems and safe entry with crews.",
       "regions": [
-        "MA"
+        "MA",
+        "US"
       ],
       "safetyTrend": false,
       "jurisdiction": "U.S. federal",
@@ -1138,7 +1251,8 @@ window.HUB_DATA = {
       "summary": "OSHA announced citations involving respirable crystalline silica at Georgia stone product manufacturers. Inspectors also reported overexposure to noise at one employer. The cases are relevant to contractors that source fabricated stone or perform similar cutting work.",
       "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
       "regions": [
-        "GA"
+        "GA",
+        "US"
       ],
       "safetyTrend": true,
       "jurisdiction": "U.S. federal"
@@ -1153,7 +1267,8 @@ window.HUB_DATA = {
       "summary": "OSHA issued citations after a follow-up inspection at a Stamford excavation and proposed about $1.2 million in penalties.",
       "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
       "regions": [
-        "CT"
+        "CT",
+        "US"
       ],
       "safetyTrend": false,
       "jurisdiction": "U.S. federal"
@@ -1219,9 +1334,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -1232,9 +1347,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -1245,9 +1360,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -1258,9 +1373,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -1269,23 +1384,50 @@ window.HUB_DATA = {
       "added": 0
     },
     {
+      "name": "Federal Register \u00b7 EPA",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
+      "website": "https://www.federalregister.gov/",
+      "coverage": "Regulatory Watch",
+      "classification": "Official Authority",
+      "method": "Federal Register API",
+      "collected": 0,
+      "added": 0
+    },
+    {
+      "name": "Federal Register \u00b7 U.S. Coast Guard",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
+      "website": "https://www.federalregister.gov/",
+      "coverage": "Regulatory Watch",
+      "classification": "Official Authority",
+      "method": "Federal Register API",
+      "collected": 1,
+      "added": 1
+    },
+    {
       "name": "OSHA news releases",
       "url": "https://www.osha.gov/news/newsreleases.xml",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-03T15:43:53+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.osha.gov/",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
       "method": "RSS",
-      "error": "HTTP 403"
+      "collected": 2,
+      "added": 0
     },
     {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.constructiondive.com/",
       "coverage": "Construction risk",
       "classification": "Industry Journalism",
@@ -1296,9 +1438,9 @@ window.HUB_DATA = {
     {
       "name": "Utility Dive",
       "url": "https://www.utilitydive.com/feeds/news/",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.utilitydive.com/",
       "coverage": "Utility infrastructure & excavation",
       "classification": "Industry Journalism",
@@ -1309,22 +1451,22 @@ window.HUB_DATA = {
     {
       "name": "Insurance Journal",
       "url": "https://www.insurancejournal.com/rss/news/",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.insurancejournal.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
       "method": "RSS",
-      "collected": 0,
-      "added": 0
+      "collected": 1,
+      "added": 1
     },
     {
       "name": "Business Insurance \u00b7 Construction",
       "url": "https://www.businessinsurance.com/topic/construction/feed/",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.businessinsurance.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
@@ -1335,9 +1477,9 @@ window.HUB_DATA = {
     {
       "name": "Commercial Risk \u00b7 Construction",
       "url": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.commercialriskonline.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
@@ -1348,9 +1490,9 @@ window.HUB_DATA = {
     {
       "name": "Safety+Health",
       "url": "https://www.safetyandhealthmagazine.com/rss",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.safetyandhealthmagazine.com/",
       "coverage": "Health & Safety",
       "classification": "Industry Journalism",
@@ -1361,21 +1503,22 @@ window.HUB_DATA = {
     {
       "name": "U.S. Department of Labor \u00b7 OSHA",
       "url": "https://www.dol.gov/rss/releases.xml",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-03T15:43:53+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.dol.gov/newsroom/releases/OSHA",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
       "method": "RSS",
-      "error": "HTTP 403"
+      "collected": 0,
+      "added": 0
     },
     {
       "name": "Virgin Islands Department of Labor",
       "url": "https://www.vidol.gov/feed/",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.vidol.gov/",
       "coverage": "Regional",
       "classification": "Official Authority",
@@ -1386,9 +1529,9 @@ window.HUB_DATA = {
     {
       "name": "Virgin Islands Department of Public Works",
       "url": "https://dpw.vi.gov/feed/",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://dpw.vi.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
@@ -1399,21 +1542,22 @@ window.HUB_DATA = {
     {
       "name": "NIOSH Science Bulletins",
       "url": "https://www.cdc.gov/niosh/bulletin/newest.html",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-03T15:43:53+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.cdc.gov/niosh/",
       "coverage": "Health & Safety",
       "classification": "Specialist & Research Organization",
       "method": "Official publication index",
-      "error": "HTTP 403"
+      "collected": 4,
+      "added": 0
     },
     {
       "name": "New York State Department of Transportation",
       "url": "https://www.dot.ny.gov/news/press-releases/2026",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.dot.ny.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
@@ -1424,9 +1568,9 @@ window.HUB_DATA = {
     {
       "name": "NYC Department of Buildings",
       "url": "https://www.nyc.gov/site/buildings/dob/weather-advisories.page",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.nyc.gov/site/buildings/",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
@@ -1437,9 +1581,9 @@ window.HUB_DATA = {
     {
       "name": "New York State Workers\u2019 Compensation Board",
       "url": "https://www.wcb.ny.gov/content/main/SubjectNos/subjectNos.jsp",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T16:16:04+00:00",
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://www.wcb.ny.gov/",
       "coverage": "Insurance & Claims",
       "classification": "Official Authority",
@@ -1450,19 +1594,36 @@ window.HUB_DATA = {
     {
       "name": "Federal Highway Administration",
       "url": "https://highways.dot.gov/taxonomy/term/206/feed",
-      "checkedAt": "2026-12-03T16:16:04+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-03T15:43:53+00:00",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
       "website": "https://highways.dot.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
       "method": "RSS",
-      "error": "HTTP 403"
+      "collected": 0,
+      "added": 0
+    },
+    {
+      "name": "CPSC Recalls",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json",
+      "checkedAt": "2026-12-03T17:18:30+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:18:30+00:00",
+      "website": "https://www.cpsc.gov/Recalls",
+      "coverage": "Equipment recalls",
+      "classification": "Official Authority",
+      "method": "CPSC recall API",
+      "collected": 1,
+      "added": 1
     }
   ],
-  "lastAttempt": "2026-12-03T16:16:04+00:00",
-  "lastSuccess": "2026-12-03T16:16:04+00:00",
+  "lastAttempt": "2026-12-03T17:18:30+00:00",
+  "lastSuccess": "2026-12-03T17:18:30+00:00",
   "regions": {
+    "STT": "St. Thomas",
+    "STX": "St. Croix",
+    "US": "Federal United States",
     "LI": "Long Island",
     "NYC": "New York City",
     "NY": "New York",
@@ -1791,6 +1952,84 @@ window.HUB_DATA = {
       "Official Authority",
       "Industry benchmarking",
       "Integration pending \u00b7 reference link"
+    ],
+    [
+      "Zurich North America",
+      "https://www.zurichna.com/",
+      "Specialist & Research Organization",
+      "Insurance & Claims",
+      "Reference only \u00b7 carrier guidance"
+    ],
+    [
+      "The Hartford",
+      "https://www.thehartford.com/",
+      "Specialist & Research Organization",
+      "Insurance & Claims",
+      "Reference only \u00b7 carrier guidance"
+    ],
+    [
+      "WTW",
+      "https://www.wtwco.com/",
+      "Specialist & Research Organization",
+      "Insurance & Claims",
+      "Reference only \u00b7 broker research"
+    ],
+    [
+      "Aon",
+      "https://www.aon.com/",
+      "Specialist & Research Organization",
+      "Insurance & Claims",
+      "Reference only \u00b7 broker research"
+    ],
+    [
+      "New York 811",
+      "https://newyork-811.com/",
+      "Labor & Industry Stakeholder",
+      "Utility damage prevention",
+      "Reference only \u00b7 excavator resources"
+    ],
+    [
+      "UDig NY",
+      "https://udigny.org/",
+      "Labor & Industry Stakeholder",
+      "Utility damage prevention",
+      "Reference only \u00b7 excavator resources"
+    ],
+    [
+      "New York State Comptroller",
+      "https://www.osc.ny.gov/",
+      "Official Authority",
+      "Market & procurement",
+      "Reference only \u00b7 procurement resources"
+    ],
+    [
+      "New Jersey Department of Labor",
+      "https://www.nj.gov/labor/",
+      "Official Authority",
+      "Regional",
+      "Reference only \u00b7 agency website"
+    ],
+    [
+      "Connecticut Department of Labor",
+      "https://portal.ct.gov/dol",
+      "Official Authority",
+      "Regional",
+      "Reference only \u00b7 agency website"
+    ],
+    [
+      "U.S. Coast Guard",
+      "https://www.dco.uscg.mil/Featured-Content/Mariners/Marine-Safety-Alerts/",
+      "Official Authority",
+      "Marine safety",
+      "Reference and manual verification \u00b7 safety alerts"
+    ],
+    [
+      "CISA",
+      "https://www.cisa.gov/stopransomware",
+      "Official Authority",
+      "Construction technology & cybersecurity",
+      "Reference only \u00b7 defensive resources"
     ]
-  ]
+  ],
+  "previousSuccess": "2026-12-03T16:16:04+00:00"
 };

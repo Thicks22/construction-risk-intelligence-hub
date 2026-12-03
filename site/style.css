@@ -44,3 +44,16 @@
   body.print-weekly #weekly-brief{display:block}
   #weekly-brief article{break-inside:avoid}
 }
+
+.tools-nav{background:var(--wash);color:var(--navy);border-bottom:1px solid var(--line);padding:.65rem 0}
+.tools-nav h2{font:700 1.15rem var(--serif);margin:0 0 .4rem}
+.tools-nav ul{display:flex;flex-wrap:wrap;gap:.35rem 1rem;list-style:none;padding:0;margin:0}
+.tools-nav a{font-size:.9rem;font-weight:650}
+.tools-nav a:hover{color:var(--green)}
+.tracker-filters{display:flex;flex-wrap:wrap;gap:.45rem .7rem}
+.tracker-filters label{display:grid;gap:.2rem;max-width:100%}
+.tracker-filters input,.tracker-filters select{max-width:100%;font:inherit;padding:.35rem;border:1px solid var(--line)}
+#regulation-search{margin:0}
+.brief-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem}
+.brief-actions #print-weekly{background:var(--green);color:white}
+.brief-actions #print-button{margin:0}

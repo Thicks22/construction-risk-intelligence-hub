@@ -1,12 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Construction safety, infrastructure and regulatory news.">
-<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=phase2">
-<script defer src="data.js?v=phase2"></script><script defer src="laborpress.js"></script><script defer src="app.js?v=phase2"></script></head>
+<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=tools-nav">
+<script defer src="data.js?v=phase2"></script><script defer src="laborpress.js"></script><script defer src="app.js?v=tools-nav"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="edition"><div class="wrap"><time id="edition-date"></time><span id="status"></span></div></div>
 <div class="wrap masthead"><h1><a class="masthead-brand" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span class="masthead-name">HG Construction Risk <span class="masthead-line">Intelligence Hub</span></span></a></h1><p>Safety, insurance, regulation &amp; infrastructure</p></div>
 <nav aria-label="Sections"><div class="wrap nav"><a href="#latest">Latest</a><a href="#safety">Health &amp; Safety</a><a href="traffic.html">Traffic &amp; Road Risk</a><a href="#regional">Regional</a><a href="#insurance">Insurance &amp; Claims</a><a href="#union-labor">Union &amp; Labor Intelligence</a><a href="#legal">Legal</a><a href="#case-studies">Case Studies</a><a href="#watch">Regulatory Watch</a><a href="#deadlines">Deadlines</a><a href="#technology">Risks &amp; Technology</a><a href="#digest">Weekly Digest</a></div></nav>
+<nav class="tools-nav" aria-labelledby="tools-heading"><div class="wrap">
+<h2 id="tools-heading">Intelligence Tools</h2>
+<ul>
+<li><a href="#legal">Construction Legal Watch</a></li>
+<li><a href="#insurance">Insurance &amp; Contractor Liability</a></li>
+<li><a href="#watch">Regulatory Change Tracker</a></li>
+<li><a href="#case-studies">Industry Incident Watch</a></li>
+<li><a href="resources.html#benchmarks">Industry Risk Statistics &amp; Benchmarking</a></li>
+<li><a href="#deadlines">Compliance Calendar</a></li>
+<li><a href="#digest">Weekly Intelligence Brief</a></li>
+<li><a href="resources.html#library">Resource Library</a></li>
+<li><a href="sources.html#monitor">Source Monitoring &amp; Verification</a></li>
+</ul></div></nav>
 <div class="wrap controls"><label>Search the archive<input id="query" type="search" placeholder="Search headlines, topics or standards"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Source<select id="source-filter"><option value="">All sources</option></select></label><label>Publication year<select id="year"><option value="">All years</option></select></label><button id="search-button" type="button">View results</button></div>
 </header>
 <main class="wrap" id="main">
@@ -25,7 +38,10 @@
 <div class="headline"><a href="https://www.osha.gov/news/newsreleases/osha-national-news-release/20260401">Massachusetts utility contractor cited after Yarmouth trench collapse</a><p class="meta">Enforcement case study · OSHA · Apr 1, 2026</p></div>
 </div></section>
 <section id="insurance"><h2 class="section-title">Insurance &amp; Contractor Liability</h2><label for="insurance-topic">Insurance topic</label> <select id="insurance-topic"><option value="">All topics</option><option>Workers’ compensation</option><option>Commercial auto</option><option>General liability</option><option>Builders risk</option><option>Risk transfer</option><option>Claims</option><option>Market conditions</option></select><div id="insurance-stories"></div></section>
-<section id="watch"><h2 class="section-title">Regulatory Watch</h2><label for="regulation-search">Search Regulatory Watch</label> <input id="regulation-search" type="search"><div id="watch-stories"></div></section>
+<section id="watch"><h2 class="section-title">Regulatory Change Tracker</h2>
+<div class="tracker-filters"><label>Search regulations, agencies or standards<input id="regulation-search" type="search"></label>
+<label>Status<select id="tracker-status"><option value="">All statuses</option></select></label></div>
+<p id="tracker-count" class="meta" role="status"></p><div id="watch-stories"></div></section>
 <section id="latest"><h2 class="section-title" tabindex="-1" id="latest-heading">Latest news &amp; archive</h2><details class="archive-advanced"><summary>More archive filters</summary><div class="controls">
 <label>Jurisdiction<select id="archive-region"><option value="">All jurisdictions</option></select></label>
 <label>Significance<select id="significance"><option value="">All levels</option></select></label>
@@ -35,7 +51,8 @@
 </div><aside>
 <section id="deadlines"><h2 class="section-title">Compliance Calendar</h2><div id="calendar"></div></section>
 <section id="technology"><h2 class="section-title">Emerging risks &amp; technology</h2><div id="tech-stories"></div></section>
-<section id="digest"><h2 class="section-title">Weekly digest</h2><p id="digest-dates"></p><div id="digest-stories"></div><button id="print-button" type="button">Print daily brief</button> <button id="print-weekly" type="button">Print / Save weekly brief as PDF</button></section>
+<section id="digest"><h2 class="section-title">Weekly Intelligence Brief</h2><p id="digest-dates"></p>
+<div class="brief-actions"><button id="print-weekly" type="button">Print / Save as PDF</button> <button id="print-button" type="button">Print daily brief</button></div><div id="digest-stories"></div></section>
 </aside></div>
 <section id="daily-brief" hidden></section><section id="weekly-brief" hidden></section>
 <dialog id="article-brief" aria-labelledby="brief-title"><form method="dialog"><button>Close</button></form><div id="brief-content"></div></dialog>

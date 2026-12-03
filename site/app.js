@@ -118,13 +118,35 @@ function rankedBriefs(entries) {
   }), ...queue.filter((article,index) => queue.findIndex(item => item.category === article.category) !== index)];
 }
 headlines('top',rankedBriefs(articles.filter(article => article !== featured && article.date >= periodStart(30) && article.date <= today)).slice(0,5),'li');
+const trackedRegulations = articles.filter(article => article.regulatoryWatch || regulatoryStatus(article));
+const trackerStatus = article => regulatoryStatus(article) || 'Regulatory reporting';
+for (const status of [...new Set(trackedRegulations.map(trackerStatus))].sort()) {
+  find('tracker-status').add(new Option(status,status));
+}
 function renderWatch() {
-  const query = find('regulation-search').value.trim().toLowerCase();
-  const results = articles.filter(article => (article.regulatoryWatch || regulatoryStatus(article)) &&
-    searchableText(article).includes(query));
-  headlines('watch-stories',rankedBriefs(results).slice(0,query ? 20 : 6));
+  const terms = find('regulation-search').value.trim().toLowerCase().split(/\s+/);
+  const status = find('tracker-status').value;
+  const results = rankedBriefs(trackedRegulations.filter(article =>
+    (!status || trackerStatus(article) === status) &&
+    terms.every(term => searchableText(article).includes(term))));
+  const shown = results.slice(0,terms[0] || status ? 20 : 6);
+  const target = find('watch-stories');
+  target.replaceChildren();
+  for (const article of shown) {
+    const item = node('article','','headline');
+    const facts = [trackerStatus(article),article.source,jurisdiction(article),dateText(article.date)];
+    if (article.effective) facts.push('Effective ' + dateText(article.effective));
+    if (article.comment) facts.push('Comments close ' + dateText(article.comment));
+    item.append(briefLink(article),node('p',facts.join(' · '),'meta'));
+    if (article.standard) item.append(node('p',article.standard,'meta'));
+    target.append(item);
+  }
+  find('tracker-count').textContent = results.length
+    ? 'Showing ' + shown.length + ' of ' + results.length + ' tracked developments'
+    : 'No tracked developments match these filters.';
 }
 find('regulation-search').addEventListener('input',renderWatch);
+find('tracker-status').addEventListener('change',renderWatch);
 renderWatch();
 find('labor-stories').append(...laborArticles.map(story));
 headlines('legal-stories',articles.filter(article => inCategory(article,data.categories[6])));

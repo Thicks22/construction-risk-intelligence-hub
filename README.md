@@ -35,3 +35,9 @@ NYC Buildings weather advisories and New York Workers’ Compensation Board bull
 ### Phase 2 intelligence features
 
 The homepage keeps its existing navigation and cards. New archive controls are under More archive filters. The weekly print button groups the previous seven days by operational area and adds sourced calendar dates. Resources & Benchmarks and Source Monitoring are linked in the footer. Benchmark periods and populations are stated alongside each value; data is an editorial snapshot and reference links provide ongoing access. The NYSDOT and Utility Dive checks are subject to the same URL verification and source monitoring as other feeds. LaborPress remains a curated link source.
+
+## Operational relevance
+
+`operational-profile.json` defines the public description of the operating areas, primary jurisdictions, scoring thresholds, and URL-specific editorial exceptions. The refresh ranks relevance using operational fit (35 points), geography (20), potential impact (25), source authority (10), and timeliness (10). The operational area filter matches any selected area in the archive. The score and suggested departmental review describe potential exposure and do not establish company applicability or regulatory status.
+
+ENR, AGC and RegScan use their public RSS endpoints. New sources share the existing archive and deployment workflow. The initial 90-day window is limited to items the public feeds expose. Source Monitoring lists candidate counts, scope and date exclusions, relevance exclusions, duplicates, and accepted article links for each run. SmartBrief and Appello are manual discovery references. Public SWCA, Enhesa, Origami Risk and Document Crunch resources are reviewed individually.

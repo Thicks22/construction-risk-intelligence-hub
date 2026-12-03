@@ -1,0 +1,172 @@
+{
+  "primaryRegions": [
+    "NY",
+    "NYC",
+    "LI",
+    "NJ",
+    "CT",
+    "VI",
+    "STT",
+    "STX",
+    "US"
+  ],
+  "thresholds": {
+    "High relevance": 80,
+    "Relevant": 60,
+    "Secondary intelligence": 40
+  },
+  "exceptions": {},
+  "impactTopics": "\\b(?:recall|injur\\w*|fatal\\w*|death|collapse|violation\\w*|enforcement|penalt\\w*|lawsuit|proposal|permitting reform|rulemaking|price increase|coverage dispute|bankruptcy|strike|liability|electrocut\\w*)\\b",
+  "areas": [
+    {
+      "name": "Electrical & Energy Infrastructure",
+      "topics": "arc flash|nfpa 70e|energized|electrical (?:contact|utility|shock|hazard|safety|ppe)|electrocut|power ?lines?|transmission lines?|substations?|lockout.tagout|grid modernization",
+      "categories": [
+        "Electrical safety"
+      ],
+      "departments": [
+        "Safety",
+        "Electrical Operations"
+      ],
+      "exposure": "Electrical contact or interruption of critical infrastructure.",
+      "review": "Review energized-work procedures and applicable clearances."
+    },
+    {
+      "name": "Civil & Heavy Highway",
+      "topics": "work[- ]zone|\\bAWZSE\\b|highway (?:work|construction|safety)|excavat|trench|heavy equipment|crane|lifting operation|structural collapse|construction sites?|public contract|project permitting",
+      "categories": [
+        "Construction safety",
+        "Utility infrastructure and excavation",
+        "Fleet safety and DOT regulations",
+        "Construction litigation and contractor liability"
+      ],
+      "departments": [
+        "Operations",
+        "Safety"
+      ],
+      "exposure": "Roadway, excavation, lifting or project-delivery exposures.",
+      "review": "Check affected work plans, permit conditions and field controls."
+    },
+    {
+      "name": "Underground Utilities",
+      "topics": "\\b811\\b|excavat|trench|utility (?:strike|damage|locat)|damage prevention|ground.penetrating radar|underground (?:utility|infrastructure)|pipeline safety",
+      "categories": [
+        "Utility infrastructure and excavation"
+      ],
+      "departments": [
+        "Utility Operations",
+        "Safety"
+      ],
+      "exposure": "Underground strikes, service interruption or excavation injuries.",
+      "review": "Review utility markings, locate requests and excavation plans."
+    },
+    {
+      "name": "US Virgin Islands",
+      "topics": "virgin islands|st\\.? (?:thomas|croix)",
+      "categories": [
+        "New York and USVI regulatory developments"
+      ],
+      "departments": [
+        "Operations",
+        "Compliance"
+      ],
+      "exposure": "Potential changes to territorial permits, infrastructure or continuity plans.",
+      "review": "Check territorial jurisdiction and applicability to individual projects.",
+      "regions": [
+        "VI",
+        "STT",
+        "STX"
+      ]
+    },
+    {
+      "name": "Marine Construction",
+      "topics": "marine construction|waterfront|barge|dredg|coast guard|marine (?:equipment|insurance)|longshore|maritime (?:safety|liability)|vessel safety",
+      "categories": [
+        "Utility infrastructure and excavation",
+        "Electrical safety",
+        "Insurance and workers' compensation",
+        "New York and USVI regulatory developments"
+      ],
+      "departments": [
+        "Marine Operations",
+        "Safety"
+      ],
+      "exposure": "Vessel, waterfront or marine equipment hazards and liability.",
+      "review": "Review vessel and shore-side procedures and permit applicability."
+    },
+    {
+      "name": "Fleet & Transportation",
+      "topics": "work[- ]zone|\\bAWZSE\\b|\\bFMCSA\\b|\\bDVIR\\b|commercial (?:motor vehicle|vehicle|auto)|truck driver|motor carrier|fleet|telematics|distracted driving|hours.of.service|speed camer",
+      "categories": [
+        "Fleet safety and DOT regulations",
+        "Insurance and workers' compensation"
+      ],
+      "departments": [
+        "Fleet",
+        "Risk Management"
+      ],
+      "exposure": "Vehicle crashes, citations or commercial auto claims.",
+      "review": "Check affected drivers, vehicles, routes and records."
+    },
+    {
+      "name": "Materials & Industrial Operations",
+      "topics": "aggregate operation|conveyor|material handling|silica|stormwater|hazardous material|equipment recall|\\bMSHA\\b|industrial equipment|respirator|fall hazard",
+      "categories": [
+        "Construction safety",
+        "New York and USVI regulatory developments",
+        "Emerging technology and safety equipment"
+      ],
+      "departments": [
+        "Safety",
+        "Equipment",
+        "Environmental Compliance"
+      ],
+      "exposure": "Exposure to hazardous materials, equipment defects or discharge violations.",
+      "review": "Check relevant equipment inventory, material controls and environmental permits."
+    },
+    {
+      "name": "Corporate Risk & Insurance",
+      "topics": "workers.? compensation|insurance|general liability|builder.?s risk|additional insured|indemnity|indemnification|surety|bonding|coverage dispute|contractor liability|scaffold law|labor law|negligence|lawsuit|contractor prequalification|cybersecurity|ransomware",
+      "categories": [
+        "Insurance and workers' compensation",
+        "Construction litigation and contractor liability"
+      ],
+      "departments": [
+        "Risk Management",
+        "Legal"
+      ],
+      "exposure": "Potential coverage, claims, contract or litigation exposure.",
+      "review": "Check applicable policy terms, risk transfer and reporting obligations."
+    },
+    {
+      "name": "Health & Safety",
+      "topics": "fall protection|fall hazard|occupational (?:health|safety)|violations?.{0,35}construction|trench|cave.in|jobsite safety|type ii helmets?|hard hats?|silica|asbestos|heat illness|\\bPPE\\b|electrocut|construction fatal|workplace injur|construction safety|worker safety",
+      "categories": [
+        "OSHA regulations and enforcement",
+        "Construction safety",
+        "Electrical safety",
+        "Emerging technology and safety equipment"
+      ],
+      "departments": [
+        "Safety",
+        "Operations"
+      ],
+      "exposure": "Potential worker injury, illness or compliance exposure.",
+      "review": "Review affected tasks, protective equipment and training."
+    },
+    {
+      "name": "Union & Labor",
+      "topics": "prevailing wage|project labor agreement|apprentice|labor agreement|labor shortage|construction (?:employment|job openings)|construction workforce|union (?:workers|construction|contract|strike)|collective bargaining",
+      "categories": [
+        "New York and USVI regulatory developments",
+        "Industry research and best practices"
+      ],
+      "departments": [
+        "Labor Relations",
+        "Human Resources"
+      ],
+      "exposure": "Potential workforce, wage or labor agreement implications.",
+      "review": "Check jurisdiction, workforce needs and relevant agreements."
+    }
+  ]
+}

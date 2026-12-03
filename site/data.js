@@ -23,7 +23,25 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-03T17:18:30+00:00"
+      "retrievedAt": "2026-12-03T17:18:30+00:00",
+      "relevance": {
+        "score": 17,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "New York state deploying more speed cameras in construction work zones",
@@ -76,7 +94,39 @@ window.HUB_DATA = {
         ]
       ],
       "effective": "2026-05-26",
-      "status": "Part G took effect on enactment (May 26, 2026). NYSDOT announced the highway rollout July 20. The separate MTA bridge and tunnel deployment began June 30."
+      "status": "Part G took effect on enactment (May 26, 2026). NYSDOT announced the highway rollout July 20. The separate MTA bridge and tunnel deployment began June 30.",
+      "relevance": {
+        "score": 84,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway, Fleet & Transportation and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "NYC DOB wraps inspection of 167 jobsites tied to Brooklyn building collapse",
@@ -92,7 +142,213 @@ window.HUB_DATA = {
         "NY",
         "NYC"
       ],
-      "retrievedAt": "2026-12-03T15:42:40+00:00"
+      "retrievedAt": "2026-12-03T15:42:40+00:00",
+      "relevance": {
+        "score": 37,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
+    },
+    {
+      "title": "The Simmering Resentment Over Subcontractor Prequalification Platform Fees",
+      "url": "https://www.enr.com/articles/64404-the-simmering-resentment-over-subcontractor-prequalification-platform-fees",
+      "date": "2026-12-02",
+      "source": "Engineering News-Record",
+      "kind": "Industry news",
+      "category": "Insurance and workers' compensation",
+      "summary": "ENR examined objections to fees charged for platforms that contractors use to prequalify subcontractors.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "desk": "market",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "relevance": {
+        "score": 77,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 8,
+          "timeliness": 10
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Corporate Risk & Insurance"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-03T17:44:02+00:00"
+    },
+    {
+      "title": "Construction Employment Grows in 55% of Metro Areas in Past 12 Months",
+      "url": "https://news.agc.org/economics/construction-employment-grows-in-55-of-metro-areas-in-past-12-months/",
+      "date": "2026-12-02",
+      "source": "AGC Construction Risk Insights",
+      "kind": "Industry news",
+      "category": "Industry research and best practices",
+      "summary": "AGC Construction Risk Insights reported on recently released U.S. construction labor data.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "desk": "market",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "relevance": {
+        "score": 76,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [
+          "Union & Labor"
+        ],
+        "departments": [
+          "Labor Relations",
+          "Human Resources"
+        ],
+        "exposure": [
+          "Potential workforce, wage or labor agreement implications."
+        ],
+        "review": [
+          "Check jurisdiction, workforce needs and relevant agreements."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Union & Labor and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Union & Labor"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-03T17:44:02+00:00"
+    },
+    {
+      "title": "OSHA Letter of Interpretation Addresses Selection and Use of Type II Helmets",
+      "url": "https://news.agc.org/safety-health/osha-letter-of-interpretation-addresses-selection-and-use-of-type-ii-helmets/",
+      "date": "2026-12-02",
+      "source": "AGC Construction Risk Insights",
+      "kind": "Industry analysis",
+      "category": "OSHA regulations and enforcement",
+      "summary": "AGC discussed how employers should evaluate workplace head hazards when choosing Type II helmets.",
+      "impact": "Safety and compliance teams can use the source to check which tasks and employers are in scope.",
+      "desk": "",
+      "regulatoryWatch": true,
+      "standard": "29 CFR 1910.132",
+      "relatedSources": [
+        [
+          "OSHA\u2019s original interpretation",
+          "https://www.osha.gov/laws-regs/standardinterpretations/2026-08-17"
+        ]
+      ],
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "relevance": {
+        "score": 76,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Operations"
+        ],
+        "exposure": [
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Health & Safety and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Health & Safety"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-03T17:44:02+00:00"
+    },
+    {
+      "title": "Workplace injuries and illnesses fall for the third year in a row, BLS reports",
+      "url": "https://news.agc.org/safety-health/workplace-injuries-and-illnesses-fall-for-the-third-year-in-a-row-bls-reports/",
+      "date": "2026-12-02",
+      "source": "AGC Construction Risk Insights",
+      "kind": "Industry news",
+      "category": "Construction safety",
+      "summary": "AGC reported that the latest Bureau of Labor Statistics release showed a third straight annual decline in workplace injuries and illnesses.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "desk": "",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "relevance": {
+        "score": 89,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Operations"
+        ],
+        "exposure": [
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Health & Safety and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Health & Safety"
+      ],
+      "relevanceImpactSignal": true,
+      "retrievedAt": "2026-12-03T17:44:02+00:00"
     },
     {
       "title": "Data centre boom adding to climate exposures, warns Hill",
@@ -104,7 +360,25 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 17,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Aon launches $1bn data centre facility for Asian projects",
@@ -116,7 +390,25 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 17,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Florida Roofing Company to Shut Down After Complaints, Lawsuit by Attorney General",
@@ -130,7 +422,179 @@ window.HUB_DATA = {
       "jurisdiction": "Florida",
       "regions": [
         "FL"
-      ]
+      ],
+      "relevance": {
+        "score": 89,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
+    },
+    {
+      "title": "Congress Passes Landmark Project Permitting Reform Bill",
+      "url": "https://www.enr.com/articles/64422-congress-passes-landmark-project-permitting-reform-bill",
+      "date": "2026-12-01",
+      "source": "Engineering News-Record",
+      "kind": "Industry news",
+      "category": "Industry research and best practices",
+      "summary": "Engineering News-Record reported that the U.S. House passed an infrastructure permitting reform bill. Check the legislative record for subsequent action.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "desk": "market",
+      "regulatoryWatch": true,
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "relevance": {
+        "score": 90,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 8,
+          "timeliness": 10
+        },
+        "areas": [
+          "Civil & Heavy Highway"
+        ],
+        "departments": [
+          "Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Civil & Heavy Highway and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Civil & Heavy Highway"
+      ],
+      "relevanceImpactSignal": true,
+      "retrievedAt": "2026-12-03T17:44:02+00:00"
+    },
+    {
+      "title": "Brooklyn Collapse Probe Uncovers Safety Violations at 36 NYC Construction Sites",
+      "url": "https://www.enr.com/articles/64417-brooklyn-collapse-probe-uncovers-safety-violations-at-36-nyc-construction-sites",
+      "date": "2026-12-01",
+      "source": "Engineering News-Record",
+      "kind": "Industry news",
+      "category": "Construction safety",
+      "summary": "ENR reported safety violations at additional New York City sites following the Brooklyn collapse.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "desk": "",
+      "caseStudy": true,
+      "status": "Investigation reporting",
+      "jurisdiction": "New York City, New York",
+      "regions": [
+        "NYC",
+        "NY"
+      ],
+      "relevance": {
+        "score": 98,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 25,
+          "authority": 8,
+          "timeliness": 10
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Health & Safety"
+        ],
+        "departments": [
+          "Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway, Health & Safety and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Civil & Heavy Highway",
+        "Health & Safety"
+      ],
+      "relevanceImpactSignal": true,
+      "retrievedAt": "2026-12-03T17:44:02+00:00"
+    },
+    {
+      "title": "Construction Job Openings Hit Lowest Level Since March",
+      "url": "https://www.enr.com/articles/64420-job-openings-hit-lowest-since-march",
+      "date": "2026-12-01",
+      "source": "Engineering News-Record",
+      "kind": "Industry news",
+      "category": "Industry research and best practices",
+      "summary": "Engineering News-Record reported on recently released U.S. construction labor data.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "desk": "market",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "relevance": {
+        "score": 77,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 8,
+          "timeliness": 10
+        },
+        "areas": [
+          "Union & Labor"
+        ],
+        "departments": [
+          "Labor Relations",
+          "Human Resources"
+        ],
+        "exposure": [
+          "Potential workforce, wage or labor agreement implications."
+        ],
+        "review": [
+          "Check jurisdiction, workforce needs and relevant agreements."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Union & Labor and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Union & Labor"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-03T17:44:02+00:00"
     },
     {
       "title": "As AMA voices support for limiting silica in engineered stone, OSHA questions California\u2019s proposed ban",
@@ -142,7 +606,39 @@ window.HUB_DATA = {
       "summary": "Safety+Health reported a development related to construction safety. The original publication provides the details.",
       "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 76,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [
+          "Materials & Industrial Operations",
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Equipment",
+          "Environmental Compliance",
+          "Operations"
+        ],
+        "exposure": [
+          "Exposure to hazardous materials, equipment defects or discharge violations.",
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Check relevant equipment inventory, material controls and environmental permits.",
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Materials & Industrial Operations, Health & Safety and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Survey of state DOTs yields data on worker PPE use, challenges",
@@ -154,7 +650,34 @@ window.HUB_DATA = {
       "summary": "Safety+Health reported a development related to emerging technology and safety equipment. The original publication provides the details.",
       "impact": "Safety and procurement teams can assess the equipment or method against site hazards and applicable requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 76,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Operations"
+        ],
+        "exposure": [
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Health & Safety and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Texas appeals court allows wrongful-death suit to proceed",
@@ -167,7 +690,80 @@ window.HUB_DATA = {
       "impact": "Identify who is covered under the project\u2019s workers\u2019 compensation arrangements and retain the policies, enrollments and relevant subcontract records.",
       "jurisdiction": "Texas",
       "status": "The lawsuit can proceed. The ruling did not resolve the underlying wrongful-death claim.",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 17,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
+    },
+    {
+      "title": "Brooklyn Collapse Probe Turns to What Was Actually Built at Excavation Site",
+      "url": "https://www.enr.com/articles/64408-brooklyn-collapse-probe-turns-to-what-was-actually-built-at-excavation-site",
+      "date": "2026-11-26",
+      "source": "Engineering News-Record",
+      "kind": "Industry news",
+      "category": "Construction safety",
+      "summary": "ENR reported on investigators\u2019 examination of what had been built at the excavation site. The investigation is ongoing.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "desk": "",
+      "caseStudy": true,
+      "status": "Investigation reporting",
+      "jurisdiction": "New York City, New York",
+      "regions": [
+        "NYC",
+        "NY"
+      ],
+      "relevance": {
+        "score": 98,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 25,
+          "authority": 8,
+          "timeliness": 10
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Underground Utilities"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Utility Operations"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Underground strikes, service interruption or excavation injuries."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Review utility markings, locate requests and excavation plans."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway, Underground Utilities and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Civil & Heavy Highway",
+        "Underground Utilities"
+      ],
+      "relevanceImpactSignal": true,
+      "retrievedAt": "2026-12-03T17:44:02+00:00"
     },
     {
       "title": "AI investment boom raises risks for insurers: Swiss Re",
@@ -179,7 +775,25 @@ window.HUB_DATA = {
       "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 17,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Michigan appeals court upholds dismissal of subcontract defense and indemnity claims",
@@ -193,7 +807,34 @@ window.HUB_DATA = {
       "jurisdiction": "Michigan",
       "status": "Dismissal of the cross-claim affirmed in an unpublished opinion.",
       "standard": "Werth v. The LaSalle Group, No. 375651",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 89,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "I-95 bridge work in South Philadelphia",
@@ -208,7 +849,25 @@ window.HUB_DATA = {
         "PA"
       ],
       "traffic": "Construction delays",
-      "trafficUntil": "2026-12-07"
+      "trafficUntil": "2026-12-07",
+      "relevance": {
+        "score": 17,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Potentially Severe Weather This Thanksgiving Holiday",
@@ -224,7 +883,79 @@ window.HUB_DATA = {
         "NYC"
       ],
       "priority": "Moderate",
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 93,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Civil & Heavy Highway"
+        ],
+        "departments": [
+          "Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway and a primary jurisdiction.",
+        "exception": ""
+      }
+    },
+    {
+      "title": "Competent, Qualified and Certified: What is Required of Crane Operators?",
+      "url": "https://www.enr.com/articles/64397-competent-qualified-and-certified-what-is-required-of-crane-operators",
+      "date": "2026-11-24",
+      "source": "Engineering News-Record",
+      "kind": "Industry news",
+      "category": "Construction safety",
+      "summary": "ENR examined how crane operator qualifications and certification relate to contractor responsibilities.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "desk": "",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "relevance": {
+        "score": 77,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 8,
+          "timeliness": 10
+        },
+        "areas": [
+          "Civil & Heavy Highway"
+        ],
+        "departments": [
+          "Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Civil & Heavy Highway and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Civil & Heavy Highway"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-03T17:44:02+00:00"
     },
     {
       "title": "RiverStone covers NHBC new-home warranty liabilities",
@@ -236,7 +967,25 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 17,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Aon launches surety solution for US data centre developers",
@@ -248,7 +997,34 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 76,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "US construction comp claims cost 52% more than average",
@@ -260,7 +1036,25 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 17,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
@@ -276,7 +1070,34 @@ window.HUB_DATA = {
         "NYC"
       ],
       "priority": "Moderate",
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 93,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Civil & Heavy Highway"
+        ],
+        "departments": [
+          "Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Adopted Amendments to Sections 355.9, 380-2.5, 380-2.6, and 380-5.1 of Title 12 of the NYCRR (PFL Construction Employees)",
@@ -291,7 +1112,25 @@ window.HUB_DATA = {
         "NY"
       ],
       "priority": "High",
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 37,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "OSHA seeks comment on electrical safety paperwork requirements",
@@ -309,7 +1148,34 @@ window.HUB_DATA = {
       "effective": null,
       "regions": [
         "US"
-      ]
+      ],
+      "relevance": {
+        "score": 93,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Electrical & Energy Infrastructure"
+        ],
+        "departments": [
+          "Safety",
+          "Electrical Operations"
+        ],
+        "exposure": [
+          "Electrical contact or interruption of critical infrastructure."
+        ],
+        "review": [
+          "Review energized-work procedures and applicable clearances."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Electrical & Energy Infrastructure and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Advisory Committee on Construction Safety and Health (ACCSH): Charter Renewal",
@@ -326,7 +1192,34 @@ window.HUB_DATA = {
       "document": "2026-23500",
       "regions": [
         "US"
-      ]
+      ],
+      "relevance": {
+        "score": 88,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Operations"
+        ],
+        "exposure": [
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Health & Safety and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Lawsuits allege inadequate protections before Brooklyn collapse",
@@ -342,7 +1235,34 @@ window.HUB_DATA = {
       "regions": [
         "NYC",
         "NY"
-      ]
+      ],
+      "relevance": {
+        "score": 92,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 25,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Corporate Risk & Insurance and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Data centres stretching insurance capacity to the limit warns Australian supervisor",
@@ -354,7 +1274,34 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 71,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "German insurers say new building code will lead to more disputes",
@@ -366,7 +1313,25 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Zurich North American premiums rise 5% as construction business grows",
@@ -378,7 +1343,25 @@ window.HUB_DATA = {
       "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "LEG publishes new construction defects clauses",
@@ -390,7 +1373,25 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "date": "2026-11-09",
@@ -402,7 +1403,25 @@ window.HUB_DATA = {
       "kind": "Sponsored industry analysis",
       "category": "Insurance and workers' compensation",
       "jurisdiction": "U.S.",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Drawbridge Operation Regulation; Harlem River, Between the Boroughs of Manhattan and the Bronx, New York City, New York",
@@ -423,7 +1442,25 @@ window.HUB_DATA = {
         "US"
       ],
       "document": "2026-22734",
-      "retrievedAt": "2026-12-03T17:18:30+00:00"
+      "retrievedAt": "2026-12-03T17:18:30+00:00",
+      "relevance": {
+        "score": 40,
+        "rating": "Secondary intelligence",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "NTSB examines crane barge contact with overhead power lines",
@@ -438,7 +1475,42 @@ window.HUB_DATA = {
       "caseStudy": true,
       "jurisdiction": "Kentucky \u00b7 Federal investigation",
       "status": "Final investigation report MIR-26-37",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Electrical & Energy Infrastructure",
+          "Civil & Heavy Highway",
+          "Marine Construction"
+        ],
+        "departments": [
+          "Safety",
+          "Electrical Operations",
+          "Operations",
+          "Marine Operations"
+        ],
+        "exposure": [
+          "Electrical contact or interruption of critical infrastructure.",
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Vessel, waterfront or marine equipment hazards and liability."
+        ],
+        "review": [
+          "Review energized-work procedures and applicable clearances.",
+          "Check affected work plans, permit conditions and field controls.",
+          "Review vessel and shore-side procedures and permit applicability."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Electrical & Energy Infrastructure, Civil & Heavy Highway, Marine Construction and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Little Giant Recalls Ladders with Rapid Locks Due to Risk of Serious Injury from Fall Hazard",
@@ -456,7 +1528,39 @@ window.HUB_DATA = {
         "US"
       ],
       "status": "CPSC recall 27067",
-      "retrievedAt": "2026-12-03T17:18:30+00:00"
+      "retrievedAt": "2026-12-03T17:18:30+00:00",
+      "relevance": {
+        "score": 95,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 25,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Materials & Industrial Operations",
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Equipment",
+          "Environmental Compliance",
+          "Operations"
+        ],
+        "exposure": [
+          "Exposure to hazardous materials, equipment defects or discharge violations.",
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Check relevant equipment inventory, material controls and environmental permits.",
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Materials & Industrial Operations, Health & Safety and a primary jurisdiction.",
+        "exception": "Verified final rule or product recall"
+      }
     },
     {
       "title": "Data centre risks exciting and challenging at same time: Lot",
@@ -468,7 +1572,25 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Massive data centre risks require underwriting rethink",
@@ -480,7 +1602,25 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Pipeline Safety: Amendments to Liquefied Natural Gas Facilities",
@@ -497,7 +1637,34 @@ window.HUB_DATA = {
       "document": "2026-22396",
       "regions": [
         "US"
-      ]
+      ],
+      "relevance": {
+        "score": 93,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Underground Utilities"
+        ],
+        "departments": [
+          "Utility Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Underground strikes, service interruption or excavation injuries."
+        ],
+        "review": [
+          "Review utility markings, locate requests and excavation plans."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Underground Utilities and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "date": "2026-11-02",
@@ -509,7 +1676,34 @@ window.HUB_DATA = {
       "kind": "Market outlook",
       "category": "Insurance and workers' compensation",
       "jurisdiction": "U.S.",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 71,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "New $200m data centre insurance facility to be launched in Singapore",
@@ -521,7 +1715,34 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 71,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "MAS announces measures to back insurer infrastructure investment",
@@ -533,7 +1754,25 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Adopted Repeal of Part 391 of Title 12 of the NYCRR (EXPRESS NY Regulation Regarding Third-Party Recovery)",
@@ -548,7 +1787,25 @@ window.HUB_DATA = {
         "NY"
       ],
       "priority": "Moderate",
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 32,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "AI use should focus on better decisions, not efficiency: panelists",
@@ -560,7 +1817,25 @@ window.HUB_DATA = {
       "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Parametric solution for gaps in builder\u2019s risk coverage: IRMI panel",
@@ -572,7 +1847,34 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 71,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Parametric insurance fills gaps in builder\u2019s risk coverage: panel",
@@ -584,7 +1886,34 @@ window.HUB_DATA = {
       "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 71,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Data center boom brings premium growth, risks",
@@ -596,7 +1925,25 @@ window.HUB_DATA = {
       "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "VIDOL PROVIDES UPDATE ON UNEMPLOYMENT INSURANCE AND WORKERS\u2019 COMPENSATION BENEFIT PAYMENTS",
@@ -610,7 +1957,39 @@ window.HUB_DATA = {
       "jurisdiction": "U.S. Virgin Islands",
       "regions": [
         "VI"
-      ]
+      ],
+      "relevance": {
+        "score": 79,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "US Virgin Islands",
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance",
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans.",
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects.",
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands, Corporate Risk & Insurance and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Idaho Supreme Court reinstates negligence suit after construction-site fall",
@@ -627,7 +2006,34 @@ window.HUB_DATA = {
       "standard": "Bauer v. Scott Myers and Sons Roofing and Construction, No. 52706",
       "alternateUrls": [
         "https://law.justia.com/cases/idaho/supreme-court-civil/2026/52706.html"
-      ]
+      ],
+      "relevance": {
+        "score": 84,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "OSHA cites Illinois utility contractor over repeat trenching hazards",
@@ -639,7 +2045,41 @@ window.HUB_DATA = {
       "summary": "OSHA reported repeat citations involving trench protection, safe exit access and materials placed too close to an excavation edge.",
       "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
       "standard": "29 CFR 1926 Subpart P",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Underground Utilities",
+          "Health & Safety"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Utility Operations"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Underground strikes, service interruption or excavation injuries.",
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Review utility markings, locate requests and excavation plans.",
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Civil & Heavy Highway, Underground Utilities, Health & Safety and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Agency Information Collection Activities; Renewal of an Approved Information Collection: Training Certification for Entry-Level Commercial Motor Vehicle Operators",
@@ -657,7 +2097,34 @@ window.HUB_DATA = {
       "regions": [
         "US"
       ],
-      "traffic": "Fleet regulation"
+      "traffic": "Fleet regulation",
+      "relevance": {
+        "score": 93,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Fleet & Transportation and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Parametric provider launches data centre suspension cover",
@@ -669,7 +2136,25 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "New York State Workers' Compensation Board Announces the 2027 Assessment Rate",
@@ -684,7 +2169,34 @@ window.HUB_DATA = {
         "NY"
       ],
       "priority": "Moderate",
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 79,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Corporate Risk & Insurance and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Marsh launches road and critical infrastructure construction products",
@@ -696,7 +2208,25 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
@@ -712,7 +2242,34 @@ window.HUB_DATA = {
         "NYC"
       ],
       "priority": "Moderate",
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 88,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Civil & Heavy Highway"
+        ],
+        "departments": [
+          "Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Data centre risk profiles are changing at pace: how to respond?",
@@ -724,7 +2281,25 @@ window.HUB_DATA = {
       "summary": "Commercial Risk \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "New York appeals court rules for worker in scaffold-law dispute",
@@ -739,7 +2314,25 @@ window.HUB_DATA = {
       "status": "Appeal ruling on liability under New York\u2019s scaffold law.",
       "regions": [
         "NY"
-      ]
+      ],
+      "relevance": {
+        "score": 32,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "OSHA cites six contractors over excavation hazards on a New York-area project",
@@ -754,7 +2347,38 @@ window.HUB_DATA = {
       "regions": [
         "NJ",
         "NY"
-      ]
+      ],
+      "relevance": {
+        "score": 95,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 25,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Underground Utilities"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Utility Operations"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Underground strikes, service interruption or excavation injuries."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Review utility markings, locate requests and excavation plans."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway, Underground Utilities and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Agency Information Collection Activities; New Information Collection: Hours of Service of Drivers; Pilot Program To Allow Commercial Drivers To Split Sleeper Berth Time",
@@ -772,7 +2396,34 @@ window.HUB_DATA = {
       "regions": [
         "US"
       ],
-      "traffic": "Fleet regulation"
+      "traffic": "Fleet regulation",
+      "relevance": {
+        "score": 93,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Fleet & Transportation and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "US Department of Labor cites Pennsylvania excavation employer for failing to provide trench protection following fatal trench cave-in",
@@ -786,7 +2437,41 @@ window.HUB_DATA = {
       "regions": [
         "PA"
       ],
-      "caseStudy": true
+      "caseStudy": true,
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Underground Utilities",
+          "Health & Safety"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Utility Operations"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Underground strikes, service interruption or excavation injuries.",
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Review utility markings, locate requests and excavation plans.",
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Civil & Heavy Highway, Underground Utilities, Health & Safety and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Data center boom brings premium growth, aggregation risks",
@@ -798,7 +2483,25 @@ window.HUB_DATA = {
       "summary": "Business Insurance \u00b7 Construction reported a development related to insurance and workers' compensation. The original publication provides the details.",
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Safety in Construction Robotics",
@@ -814,7 +2517,25 @@ window.HUB_DATA = {
       "retrievedAt": "2026-12-02T14:57:03+00:00",
       "regions": [
         "US"
-      ]
+      ],
+      "relevance": {
+        "score": 32,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Agency Information Collection Activities; New Information Collection: Hours of Service of Drivers: Pilot Program To Allow Commercial Drivers To Pause Their 14-Hour Driving Window",
@@ -832,7 +2553,34 @@ window.HUB_DATA = {
       "regions": [
         "US"
       ],
-      "traffic": "Fleet regulation"
+      "traffic": "Fleet regulation",
+      "relevance": {
+        "score": 93,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Fleet & Transportation and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "date": "2026-10-01",
@@ -845,7 +2593,34 @@ window.HUB_DATA = {
       "category": "Insurance and workers' compensation",
       "jurisdiction": "U.S.",
       "regions": [],
-      "desk": "market"
+      "desk": "market",
+      "relevance": {
+        "score": 71,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Aon unveils multiline cover for conventional gas projects",
@@ -858,7 +2633,25 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Risk engineering no longer a reactive function in construction: Medina",
@@ -871,7 +2664,25 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Wee to lead Sompo\u2019s APAC construction market growth",
@@ -884,7 +2695,25 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Data centre owners urged to invest in local power and water resilience",
@@ -897,7 +2726,25 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Asian construction firms urged to view insurance through wider ERM lens",
@@ -910,7 +2757,34 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 71,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Lockton unveils builders risk for data centres",
@@ -923,7 +2797,34 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 71,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
@@ -939,7 +2840,34 @@ window.HUB_DATA = {
         "NYC"
       ],
       "priority": "Moderate",
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 88,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Civil & Heavy Highway"
+        ],
+        "departments": [
+          "Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Lockton unveils builders risk for data centers",
@@ -952,7 +2880,34 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 71,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Munich Re Specialty continues Europe growth with Italy launch",
@@ -965,7 +2920,25 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Weather, conflict and legal risks challenge data centre insurance market: Howden",
@@ -978,7 +2951,34 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 71,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Crum & Forster offers construction wrap-up coverage",
@@ -991,7 +2991,25 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Allianz bolsters multinational construction cover in EEA",
@@ -1004,7 +3022,25 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "MS Amlin expands into onshore construction",
@@ -1017,7 +3053,25 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "QBE exit from French decennial liability market represents significant shift, say brokers",
@@ -1030,7 +3084,25 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Atradius Surety expands beyond Europe into Canada",
@@ -1043,7 +3115,34 @@ window.HUB_DATA = {
       "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
       "jurisdiction": "See original reporting",
       "regions": [],
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 71,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "NIOSH highlights fall prevention through design",
@@ -1058,7 +3157,25 @@ window.HUB_DATA = {
         "US"
       ],
       "safetyTrend": true,
-      "jurisdiction": "U.S. federal"
+      "jurisdiction": "U.S. federal",
+      "relevance": {
+        "score": 32,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "St. Thomas utility work affected Subbase Road and Nisky Lane",
@@ -1074,7 +3191,34 @@ window.HUB_DATA = {
         "STT"
       ],
       "traffic": "Construction delays",
-      "status": "September project notice. Check Public Works or WAPA for current restrictions."
+      "status": "September project notice. Check Public Works or WAPA for current restrictions.",
+      "relevance": {
+        "score": 79,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Preventing Construction Worker Suicide",
@@ -1090,7 +3234,25 @@ window.HUB_DATA = {
       "retrievedAt": "2026-12-02T14:57:03+00:00",
       "regions": [
         "US"
-      ]
+      ],
+      "relevance": {
+        "score": 32,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Governor Hochul Suspends Construction-Related Lane Closures for Labor Day Weekend   <IMG class=new-window height=14 alt='The preceding external link opens a new browser window' src='/design/images/new-window.gif'",
@@ -1106,7 +3268,25 @@ window.HUB_DATA = {
       ],
       "priority": "Moderate",
       "traffic": "Travel advisory",
-      "retrievedAt": "2026-12-03T15:43:53+00:00"
+      "retrievedAt": "2026-12-03T15:43:53+00:00",
+      "relevance": {
+        "score": 32,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
@@ -1122,7 +3302,34 @@ window.HUB_DATA = {
         "NYC"
       ],
       "priority": "Moderate",
-      "retrievedAt": "2026-12-02T14:57:03+00:00"
+      "retrievedAt": "2026-12-02T14:57:03+00:00",
+      "relevance": {
+        "score": 83,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 0
+        },
+        "areas": [
+          "Civil & Heavy Highway"
+        ],
+        "departments": [
+          "Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "EPA proposes a replacement Construction General Permit for 2027",
@@ -1145,7 +3352,25 @@ window.HUB_DATA = {
           "Current permit and coverage",
           "https://www.epa.gov/npdes/stormwater-discharges-construction-activities"
         ]
-      ]
+      ],
+      "relevance": {
+        "score": 30,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 10,
+          "timeliness": 0
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "PennDOT reports more than 305,000 work-zone speed notices in 2025",
@@ -1160,7 +3385,39 @@ window.HUB_DATA = {
         "PA"
       ],
       "traffic": "Work-zone enforcement",
-      "status": "Reporting period: 2025. The source gives an August 2026 update month."
+      "status": "Reporting period: 2025. The source gives an August 2026 update month.",
+      "relevance": {
+        "score": 66,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 0
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Civil & Heavy Highway, Fleet & Transportation and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Florida roofing enforcement centers on repeat fall hazards",
@@ -1178,7 +3435,39 @@ window.HUB_DATA = {
       "safetyTrend": false,
       "jurisdiction": "U.S. federal",
       "caseStudy": true,
-      "status": "OSHA announced citations and proposed penalties. The source describes the agency\u2019s enforcement action."
+      "status": "OSHA announced citations and proposed penalties. The source describes the agency\u2019s enforcement action.",
+      "relevance": {
+        "score": 90,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 25,
+          "authority": 10,
+          "timeliness": 0
+        },
+        "areas": [
+          "Materials & Industrial Operations",
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Equipment",
+          "Environmental Compliance",
+          "Operations"
+        ],
+        "exposure": [
+          "Exposure to hazardous materials, equipment defects or discharge violations.",
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Check relevant equipment inventory, material controls and environmental permits.",
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Materials & Industrial Operations, Health & Safety and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Connecticut names I-95 and Route 2 work zones in speed-camera rollout",
@@ -1193,7 +3482,39 @@ window.HUB_DATA = {
         "CT"
       ],
       "traffic": "Work-zone enforcement",
-      "status": "Initial rollout locations. See CTDOT\u2019s Know the Zone program for current information."
+      "status": "Initial rollout locations. See CTDOT\u2019s Know the Zone program for current information.",
+      "relevance": {
+        "score": 74,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 0
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway, Fleet & Transportation and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Fall prevention remains a construction priority",
@@ -1208,7 +3529,25 @@ window.HUB_DATA = {
         "US"
       ],
       "safetyTrend": true,
-      "jurisdiction": "U.S. federal"
+      "jurisdiction": "U.S. federal",
+      "relevance": {
+        "score": 27,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 0
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Construction Falls: Progress and Prevention",
@@ -1224,7 +3563,25 @@ window.HUB_DATA = {
       "retrievedAt": "2026-12-02T14:57:03+00:00",
       "regions": [
         "US"
-      ]
+      ],
+      "relevance": {
+        "score": 27,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 0
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      }
     },
     {
       "title": "Massachusetts utility contractor cited after Yarmouth trench collapse",
@@ -1242,7 +3599,41 @@ window.HUB_DATA = {
       "safetyTrend": false,
       "jurisdiction": "U.S. federal",
       "caseStudy": true,
-      "status": "OSHA announced citations and proposed penalties. The source describes the agency\u2019s enforcement action."
+      "status": "OSHA announced citations and proposed penalties. The source describes the agency\u2019s enforcement action.",
+      "relevance": {
+        "score": 90,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 25,
+          "authority": 10,
+          "timeliness": 0
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Underground Utilities",
+          "Health & Safety"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Utility Operations"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Underground strikes, service interruption or excavation injuries.",
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Review utility markings, locate requests and excavation plans.",
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway, Underground Utilities, Health & Safety and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Georgia stone fabrication cases highlight silica and noise exposures",
@@ -1258,7 +3649,39 @@ window.HUB_DATA = {
         "US"
       ],
       "safetyTrend": true,
-      "jurisdiction": "U.S. federal"
+      "jurisdiction": "U.S. federal",
+      "relevance": {
+        "score": 90,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 25,
+          "authority": 10,
+          "timeliness": 0
+        },
+        "areas": [
+          "Materials & Industrial Operations",
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Equipment",
+          "Environmental Compliance",
+          "Operations"
+        ],
+        "exposure": [
+          "Exposure to hazardous materials, equipment defects or discharge violations.",
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Check relevant equipment inventory, material controls and environmental permits.",
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Materials & Industrial Operations, Health & Safety and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "Connecticut earthwork follow-up focuses on excavation hazards",
@@ -1274,7 +3697,38 @@ window.HUB_DATA = {
         "US"
       ],
       "safetyTrend": false,
-      "jurisdiction": "U.S. federal"
+      "jurisdiction": "U.S. federal",
+      "relevance": {
+        "score": 90,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 25,
+          "authority": 10,
+          "timeliness": 0
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Underground Utilities"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Utility Operations"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Underground strikes, service interruption or excavation injuries."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Review utility markings, locate requests and excavation plans."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway, Underground Utilities and a primary jurisdiction.",
+        "exception": ""
+      }
     },
     {
       "title": "MassDOT crash portal helps fleets review recurring crash locations",
@@ -1289,7 +3743,34 @@ window.HUB_DATA = {
         "MA"
       ],
       "traffic": "Crash risk",
-      "status": "Historical crash analysis. See the data period and ranking method for the layer you use."
+      "status": "Historical crash analysis. See the data period and ranking method for the layer you use.",
+      "relevance": {
+        "score": 66,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 0
+        },
+        "areas": [
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Fleet & Transportation and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "OSHA final rule expressly requires properly fitting construction PPE",
@@ -1302,7 +3783,34 @@ window.HUB_DATA = {
       "impact": "Safety and procurement teams can assess the equipment or method against site hazards and applicable requirements.",
       "standard": "29 CFR 1926.95(c)",
       "effective": "2025-01-13",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 10,
+          "timeliness": 0
+        },
+        "areas": [
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Operations"
+        ],
+        "exposure": [
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Health & Safety and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "Trench collapse in Oregon: protecting workers before entry",
@@ -1315,7 +3823,41 @@ window.HUB_DATA = {
       "impact": "Use this case for a pre-task discussion about competent-person inspections, protective systems, and how workers can stop an unsafe entry.",
       "jurisdiction": "Oregon",
       "standard": "29 CFR 1926 Subpart P",
-      "regions": []
+      "regions": [],
+      "relevance": {
+        "score": 79,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 7,
+          "timeliness": 0
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Underground Utilities",
+          "Health & Safety"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Utility Operations"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Underground strikes, service interruption or excavation injuries.",
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Review utility markings, locate requests and excavation plans.",
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Civil & Heavy Highway, Underground Utilities, Health & Safety and may offer transferable guidance.",
+        "exception": ""
+      }
     },
     {
       "title": "New Jersey roof work: recognizing skylights as fall hazards",
@@ -1330,295 +3872,470 @@ window.HUB_DATA = {
         "NJ"
       ],
       "jurisdiction": "New Jersey",
-      "standard": "29 CFR 1926.501(b)(4)"
+      "standard": "29 CFR 1926.501(b)(4)",
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 25,
+          "authority": 7,
+          "timeliness": 0
+        },
+        "areas": [
+          "Materials & Industrial Operations",
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Equipment",
+          "Environmental Compliance",
+          "Operations"
+        ],
+        "exposure": [
+          "Exposure to hazardous materials, equipment defects or discharge violations.",
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Check relevant equipment inventory, material controls and environmental permits.",
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Materials & Industrial Operations, Health & Safety and a primary jurisdiction.",
+        "exception": ""
+      }
     }
   ],
   "sources": [
     {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
       "method": "Federal Register API",
+      "discovered": 2,
       "collected": 2,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 2,
+      "outOfScope": 0
     },
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
       "method": "Federal Register API",
+      "discovered": 3,
       "collected": 3,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 3,
+      "outOfScope": 0
     },
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
       "method": "Federal Register API",
+      "discovered": 1,
       "collected": 1,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 1,
+      "outOfScope": 0
     },
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
       "method": "Federal Register API",
+      "discovered": 1,
       "collected": 1,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 1,
+      "outOfScope": 0
     },
     {
       "name": "Federal Register \u00b7 EPA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
       "method": "Federal Register API",
+      "discovered": 0,
       "collected": 0,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 0,
+      "outOfScope": 0
     },
     {
       "name": "Federal Register \u00b7 U.S. Coast Guard",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
       "method": "Federal Register API",
+      "discovered": 1,
       "collected": 1,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 1,
+      "outOfScope": 0
     },
     {
       "name": "OSHA news releases",
       "url": "https://www.osha.gov/news/newsreleases.xml",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-03T17:18:30+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.osha.gov/",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
       "method": "RSS",
-      "error": "HTTP 403"
+      "discovered": 5,
+      "collected": 2,
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 2,
+      "outOfScope": 3
     },
     {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.constructiondive.com/",
       "coverage": "Construction risk",
       "classification": "Industry Journalism",
       "method": "RSS",
+      "discovered": 10,
       "collected": 1,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 1,
+      "outOfScope": 9
     },
     {
       "name": "Utility Dive",
       "url": "https://www.utilitydive.com/feeds/news/",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.utilitydive.com/",
       "coverage": "Utility infrastructure & excavation",
       "classification": "Industry Journalism",
       "method": "RSS",
+      "discovered": 10,
       "collected": 0,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 0,
+      "outOfScope": 10
     },
     {
       "name": "Insurance Journal",
       "url": "https://www.insurancejournal.com/rss/news/",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.insurancejournal.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
       "method": "RSS",
+      "discovered": 30,
       "collected": 1,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 1,
+      "outOfScope": 29
     },
     {
       "name": "Business Insurance \u00b7 Construction",
       "url": "https://www.businessinsurance.com/topic/construction/feed/",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.businessinsurance.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
       "method": "RSS",
+      "discovered": 20,
       "collected": 9,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 9,
+      "outOfScope": 11
     },
     {
       "name": "Commercial Risk \u00b7 Construction",
       "url": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.commercialriskonline.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
       "method": "RSS",
+      "discovered": 100,
       "collected": 28,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 28,
+      "outOfScope": 72
     },
     {
       "name": "Safety+Health",
       "url": "https://www.safetyandhealthmagazine.com/rss",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.safetyandhealthmagazine.com/",
       "coverage": "Health & Safety",
       "classification": "Industry Journalism",
       "method": "RSS",
+      "discovered": 10,
       "collected": 3,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 3,
+      "outOfScope": 7
     },
     {
       "name": "U.S. Department of Labor \u00b7 OSHA",
       "url": "https://www.dol.gov/rss/releases.xml",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-03T17:18:30+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.dol.gov/newsroom/releases/OSHA",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
       "method": "RSS",
-      "error": "HTTP 403"
+      "discovered": 10,
+      "collected": 0,
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 0,
+      "outOfScope": 10
     },
     {
       "name": "Virgin Islands Department of Labor",
       "url": "https://www.vidol.gov/feed/",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.vidol.gov/",
       "coverage": "Regional",
       "classification": "Official Authority",
       "method": "RSS",
+      "discovered": 10,
       "collected": 1,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 1,
+      "outOfScope": 9
     },
     {
       "name": "Virgin Islands Department of Public Works",
       "url": "https://dpw.vi.gov/feed/",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://dpw.vi.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
       "method": "RSS",
+      "discovered": 10,
       "collected": 0,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 0,
+      "outOfScope": 10
     },
     {
       "name": "NIOSH Science Bulletins",
       "url": "https://www.cdc.gov/niosh/bulletin/newest.html",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-03T17:18:30+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.cdc.gov/niosh/",
       "coverage": "Health & Safety",
       "classification": "Specialist & Research Organization",
       "method": "Official publication index",
-      "error": "HTTP 403"
+      "discovered": 4,
+      "collected": 4,
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 4,
+      "outOfScope": 0
     },
     {
       "name": "New York State Department of Transportation",
       "url": "https://www.dot.ny.gov/news/press-releases/2026",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.dot.ny.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
       "method": "Official publication index",
+      "discovered": 1,
       "collected": 1,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 1,
+      "outOfScope": 0
     },
     {
       "name": "NYC Department of Buildings",
       "url": "https://www.nyc.gov/site/buildings/dob/weather-advisories.page",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.nyc.gov/site/buildings/",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
       "method": "Official publication index",
+      "discovered": 4,
       "collected": 4,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 4,
+      "outOfScope": 0
     },
     {
       "name": "New York State Workers\u2019 Compensation Board",
       "url": "https://www.wcb.ny.gov/content/main/SubjectNos/subjectNos.jsp",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.wcb.ny.gov/",
       "coverage": "Insurance & Claims",
       "classification": "Official Authority",
       "method": "Official publication index",
+      "discovered": 3,
       "collected": 3,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 3,
+      "outOfScope": 0
     },
     {
       "name": "Federal Highway Administration",
       "url": "https://highways.dot.gov/taxonomy/term/206/feed",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-03T17:18:30+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://highways.dot.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
       "method": "RSS",
-      "error": "HTTP 403"
+      "discovered": 10,
+      "collected": 0,
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 0,
+      "outOfScope": 10
     },
     {
       "name": "CPSC Recalls",
       "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json",
-      "checkedAt": "2026-12-03T17:20:25+00:00",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-03T17:20:25+00:00",
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
       "website": "https://www.cpsc.gov/Recalls",
       "coverage": "Equipment recalls",
       "classification": "Official Authority",
       "method": "CPSC recall API",
+      "discovered": 1,
       "collected": 1,
-      "added": 0
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 1,
+      "outOfScope": 0
+    },
+    {
+      "name": "Engineering News-Record",
+      "url": "https://www.enr.com/rss/articles",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
+      "website": "https://www.enr.com/rss",
+      "coverage": "Infrastructure & contractor risk",
+      "classification": "Industry Journalism",
+      "method": "RSS",
+      "discovered": 30,
+      "collected": 30,
+      "added": 6,
+      "excluded": 24,
+      "duplicates": 0,
+      "outOfScope": 0
+    },
+    {
+      "name": "AGC Construction Risk Insights",
+      "url": "https://news.agc.org/feed/",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
+      "website": "https://www.agc.org/industry-priorities/risk-management",
+      "coverage": "Construction risk & safety",
+      "classification": "Labor & Industry Stakeholder",
+      "method": "RSS",
+      "discovered": 10,
+      "collected": 8,
+      "added": 3,
+      "excluded": 5,
+      "duplicates": 0,
+      "outOfScope": 2
+    },
+    {
+      "name": "RegScan",
+      "url": "https://www.regscan.com/feed/",
+      "checkedAt": "2026-12-03T17:44:02+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-03T17:44:02+00:00",
+      "website": "https://www.regscan.com/",
+      "coverage": "Regulatory compliance",
+      "classification": "Commercial research",
+      "method": "RSS",
+      "discovered": 10,
+      "collected": 0,
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 0,
+      "outOfScope": 10
     }
   ],
-  "lastAttempt": "2026-12-03T17:20:25+00:00",
-  "lastSuccess": "2026-12-03T17:20:25+00:00",
+  "lastAttempt": "2026-12-03T17:44:02+00:00",
+  "lastSuccess": "2026-12-03T17:44:02+00:00",
   "regions": {
     "STT": "St. Thomas",
     "STX": "St. Croix",
@@ -1692,13 +4409,6 @@ window.HUB_DATA = {
       "Industry Journalism",
       "Utility infrastructure & excavation",
       "Reference only \u00b7 automated publishing permission unverified"
-    ],
-    [
-      "Engineering News-Record",
-      "https://www.enr.com/rss",
-      "Industry Journalism",
-      "Infrastructure & contractor risk",
-      "Reference only \u00b7 public RSS directory; some articles require a subscription and republication rights are unverified"
     ],
     [
       "NTSB",
@@ -2028,7 +4738,61 @@ window.HUB_DATA = {
       "Official Authority",
       "Construction technology & cybersecurity",
       "Reference only \u00b7 defensive resources"
+    ],
+    [
+      "AGC Risk Management SmartBrief",
+      "https://www.agc.org/aggregator/sources/8",
+      "Newsletter aggregator",
+      "Contractor risk",
+      "Manual discovery \u00b7 public index uses SmartBrief summary links; publish original sources after review"
+    ],
+    [
+      "SWCA Regulatory Radar",
+      "https://www.swca.com/regulatory-radar/",
+      "Commercial research",
+      "Environmental permitting",
+      "Manual curation \u00b7 public articles and sign-in areas coexist; review public articles and original dockets individually"
+    ],
+    [
+      "Appello Construction Industry Pulse",
+      "https://www.useappello.com/news",
+      "News aggregator",
+      "Construction industry",
+      "Manual discovery \u00b7 public index points to third-party publishers; automated redistribution terms unverified"
+    ],
+    [
+      "Enhesa",
+      "https://www.enhesa.com/resources",
+      "Commercial research",
+      "EHS and regulatory compliance",
+      "Manual curation \u00b7 public resources mix commentary, events and gated materials"
+    ],
+    [
+      "Origami Risk",
+      "https://www.origamirisk.com/resources/insights/",
+      "Commercial research",
+      "Risk and insurance",
+      "Manual curation \u00b7 public index lacks dependable publication dates"
+    ],
+    [
+      "Document Crunch",
+      "https://www.documentcrunch.com/blog",
+      "Commercial research",
+      "Contract and project risk",
+      "Manual curation \u00b7 feed endpoint explicitly reports no feed available"
     ]
   ],
-  "previousSuccess": "2026-12-03T17:18:30+00:00"
+  "previousSuccess": "2026-12-03T17:20:25+00:00",
+  "operations": [
+    "Electrical & Energy Infrastructure",
+    "Civil & Heavy Highway",
+    "Underground Utilities",
+    "US Virgin Islands",
+    "Marine Construction",
+    "Fleet & Transportation",
+    "Materials & Industrial Operations",
+    "Corporate Risk & Insurance",
+    "Health & Safety",
+    "Union & Labor"
+  ]
 };

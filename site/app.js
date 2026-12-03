@@ -37,7 +37,8 @@ const jurisdiction = article => article.regions?.map(code => data.regions?.[code
 const metadata = article => node('p', [article.source,article.author,dateText(article.date),jurisdiction(article)].filter(Boolean).join(' · '), 'meta');
 const laborCategory = 'Union & Labor Intelligence';
 const laborLinks = (window.LABORPRESS_LINKS || []).map(article => ({
-  ...article, source:'LaborPress', kind:'Curated source link', linkOnly:true
+  ...article, source:'LaborPress', kind:'Curated source link', linkOnly:true,
+  relevance:{areas:['Union & Labor']},
 }));
 const normalizeTitle = title => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const normalizeUrl = url => new URL(url).origin + new URL(url).pathname.replace(/\/$/,'');
@@ -105,11 +106,11 @@ function regulatoryStatus(article) {
 const significance = article => article.significance || (
   ['Final rule','Effective requirement'].includes(regulatoryStatus(article)) ? 'Action Required' :
   article.regulatoryWatch || ['Proposed rule','Enforcement action','Official notice'].includes(regulatoryStatus(article)) ||
-  article.kind.includes('allegations') ? 'Monitor' : 'Industry Intelligence');
+  article.kind.includes('allegations') || article.status === 'Investigation reporting' ? 'Monitor' : 'Industry Intelligence');
 const priorityScore = {High: 2, Moderate: 1, Informational: 0};
 function rankedBriefs(entries) {
   const queue = [...entries].sort((a,b) => priorityScore[riskPriority(b)] - priorityScore[riskPriority(a)] ||
-    b.date.localeCompare(a.date));
+    (b.relevance?.score || 0) - (a.relevance?.score || 0) || b.date.localeCompare(a.date));
   const seen = new Set();
   return [...queue.filter(article => {
     if (seen.has(article.category)) return false;
@@ -148,6 +149,8 @@ function renderWatch() {
 find('regulation-search').addEventListener('input',renderWatch);
 find('tracker-status').addEventListener('change',renderWatch);
 renderWatch();
+headlines('workforce-stories',articles.filter(article =>
+  !article.linkOnly && article.relevance?.areas.includes('Union & Labor')).slice(0,5));
 find('labor-stories').append(...laborArticles.map(story));
 headlines('legal-stories',articles.filter(article => inCategory(article,data.categories[6])));
 headlines('case-study-stories',articles.filter(article => article.caseStudy || article.kind === 'Case study'));
@@ -328,6 +331,18 @@ function searchableText(article) {
 function articleDetails(article) {
   const details = node('details','');
   details.append(node('summary',article.linkOnly ? 'Why This Matters' : 'Why it matters'), node('p',article.impact));
+  const relevance = article.relevance;
+  if (relevance?.score !== undefined) {
+    details.append(node('p','Operational relevance · ' + relevance.rating + ' · ' + relevance.score + '/100. ' + relevance.explanation));
+    const components = relevance.components;
+    details.append(node('p',`Score breakdown · Operations ${components.operation}/35 · Geography ${components.geography}/20 · Impact ${components.impact}/25 · Source ${components.authority}/10 · Timeliness ${components.timeliness}/10`,'meta'));
+    if (relevance.areas.length) details.append(
+      node('p','Operational areas · ' + relevance.areas.join(', ')),
+      node('p','Potentially affected departments · ' + relevance.departments.join(', ')),
+      node('p','Potential business exposure · ' + relevance.exposure.join(' ')),
+      node('p','Recommended review · ' + relevance.review.join(' ')));
+    if (relevance.exception) details.append(node('p','Editorial inclusion · ' + relevance.exception,'meta'));
+  }
   if (article.status) details.append(node('p','Status · ' + article.status));
   if (article.standard) details.append(node('p','Regulation or standard · ' + article.standard));
   if (article.effective) details.append(node('p','Effective · ' + dateText(article.effective)));
@@ -356,7 +371,23 @@ function story(article) {
     node('p',article.category + ' · ' + significance(article) + ' · ' + riskPriority(article),'meta'), articleDetails(article), link('Original publication',article.url));
   return card;
 }
+const operationInputs = [];
+for (const name of data.operations || []) {
+  const label = node('label','');
+  const input = node('input','');
+  input.type = 'checkbox';
+  input.value = name;
+  label.append(input,document.createTextNode(' ' + name));
+  find('operations').append(label);
+  operationInputs.push(input);
+  input.addEventListener('change',() => { limit = 12; render(); });
+}
 let limit = 12;
+find('all-operations').addEventListener('click',() => {
+  operationInputs.forEach(input => { input.checked = false; });
+  limit = 12;
+  render();
+});
 function render() {
   const terms = find('query').value.toLowerCase().trim().split(/\s+/);
   const category = find('category').value;
@@ -367,9 +398,11 @@ function render() {
   const status = find('regulatory-status').value;
   const from = find('from-date').value;
   const to = find('to-date').value;
+  const operations = operationInputs.filter(input => input.checked).map(input => input.value);
   const results = articles.filter(article => {
     const searchable = searchableText(article);
-    return (!category || inCategory(article,category)) && (!source || article.source === source) && (!year || article.date.startsWith(year))
+    return (!operations.length || operations.some(area => article.relevance?.areas.includes(area)))
+      && (!category || inCategory(article,category)) && (!source || article.source === source) && (!year || article.date.startsWith(year))
       && (!region || article.regions?.includes(region))
       && (!level || significance(article) === level) && (!status || regulatoryStatus(article) === status)
       && (!from || article.date >= from) && (!to || article.date <= to)
@@ -404,7 +437,7 @@ const groups = [
   ['Regional developments',a => a.regions?.some(code => code !== 'US')],
   ['Fleet and transportation',a => a.traffic || inCategory(a,data.categories[4])],
   ['OSHA and regulatory developments',a => regulatoryStatus(a) || inCategory(a,data.categories[0])],
-  ['Union and labor developments',a => a.linkOnly],
+  ['Union and labor developments',a => a.linkOnly || a.relevance?.areas.includes('Union & Labor')],
   ['Insurance and liability',a => [5,6].some(i => inCategory(a,data.categories[i]))],
   ['Utility and excavation safety',a => [2,3].some(i => inCategory(a,data.categories[i]))],
   ['Emerging risks and technology',() => true],

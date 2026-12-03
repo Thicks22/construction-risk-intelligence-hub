@@ -4,6 +4,7 @@ import re
 import sys
 import time
 import xml.etree.ElementTree as ET
+from relevance import operational_relevance
 from datetime import date, datetime, timedelta, timezone
 from html import escape, unescape
 from email.utils import parsedate_to_datetime
@@ -29,6 +30,12 @@ WCB_INDEX = "https://www.wcb.ny.gov/content/main/SubjectNos/subjectNos.jsp"
 DOB_INDEX = "https://www.nyc.gov/site/buildings/dob/weather-advisories.page"
 NYSDOT_INDEX = f"https://www.dot.ny.gov/news/press-releases/{date.today().year}"
 FHWA_FEED = "https://highways.dot.gov/taxonomy/term/206/feed"
+COMPETITIVE_FEEDS = {
+    "Engineering News-Record": ("https://www.enr.com/rss/articles", "Industry Journalism"),
+    "AGC Construction Risk Insights": ("https://news.agc.org/feed/", "Labor & Industry Stakeholder"),
+    "RegScan": ("https://www.regscan.com/feed/", "Commercial research"),
+}
+PROFILE = Path(__file__).with_name("operational-profile.json")
 SOURCE_DIRECTORY = Path(__file__).with_name("sources.json")
 REGIONS = {
     "STT": "St. Thomas", "STX": "St. Croix", "US": "Federal United States",
@@ -196,11 +203,27 @@ def regions_for(title, description="", source=""):
     return list(dict.fromkeys(codes))
 
 
-def rss(url, source):
+def competitive_fields(title, context, work_zone):
+    for pattern, category, desk in (
+        (r"work[- ]zone|motor carrier|commercial (?:auto|vehicl)|fleet", 4, ""),
+        (r"stormwater|environmental permit|Section 106|critical habitat", 7, "environment"),
+        (r"marine construction|barge|dredg|waterfront", 1, "marine"),
+        (r"job openings|construction employment|construction spending|permitting reform|subcontractor prequalification", 9, "market"),
+        (r"helmet|fall protection|construction sites?|collapse|construction safety", 1, ""),
+        (r"construction.*(?:contract|risk)|contractor liability", 6, ""),
+    ):
+        if re.search(pattern, title, re.I):
+            return category, desk
+    return (4 if work_zone else category_for(context, 9)), ""
+
+
+def rss(url, source, stats=None):
     channel = ET.fromstring(download(url)).find("channel")
     if channel is None or channel.find("item") is None:
         raise ValueError("RSS feed did not contain entries")
     for item in channel.findall("item"):
+        if stats is not None:
+            stats["discovered"] += 1
         title = item.findtext("title", "").strip()
         description = unescape(re.sub(r"<[^>]*>", " ", item.findtext("description", "")))
         url = item.findtext("link", "").strip()
@@ -250,6 +273,9 @@ def rss(url, source):
                     context, re.I):
                 continue
             category = category_for(context, 2)
+        desk = ""
+        if source in COMPETITIVE_FEEDS:
+            category, desk = competitive_fields(title,context,work_zone)
         if work_zone:
             category = 4
         if category == -1:
@@ -276,7 +302,7 @@ def rss(url, source):
             summary = f"{source} reported a development related to {topic}. The original publication provides the details."
         try:
             published = parsedate_to_datetime(item.findtext("pubDate", "")).date().isoformat()
-            if (source in INSURANCE_FEEDS or source in {"Federal Highway Administration", "Utility Dive"}) and date.fromisoformat(published) < date.today() - timedelta(days=90):
+            if (source in INSURANCE_FEEDS or source in COMPETITIVE_FEEDS or source in {"Federal Highway Administration", "Utility Dive"}) and date.fromisoformat(published) < date.today() - timedelta(days=90):
                 continue
             canonical(url)
         except (ValueError, TypeError):
@@ -297,8 +323,40 @@ def rss(url, source):
             r"investigat|cave.in|collapse|fatal|electrocut", title + " " + description, re.I)
         if investigation:
             traffic["caseStudy"] = True
-        yield record(title, url, published, source, kind, category, summary, **traffic,
-                     jurisdiction=jurisdiction, regions=regions)
+        if source in COMPETITIVE_FEEDS:
+            if not title or re.search(r"^sponsored|\b(?:webinar|register now|appoints|people on the move|course lineup|get them recognized)\b", title, re.I):
+                continue
+            traffic.update(desk=desk)
+            if re.search(r"interpretation.*helmet", title, re.I) and source.startswith("AGC"):
+                kind = "Industry analysis"
+                category = 0
+                summary = "AGC discussed how employers should evaluate workplace head hazards when choosing Type II helmets."
+                traffic.update(
+                    regulatoryWatch=True, standard="29 CFR 1910.132",
+                    relatedSources=[["OSHA’s original interpretation", "https://www.osha.gov/laws-regs/standardinterpretations/2026-08-17"]])
+            elif re.search(r"^Workplace injuries and illnesses fall", title, re.I):
+                category = 1
+                summary = "AGC reported that the latest Bureau of Labor Statistics release showed a third straight annual decline in workplace injuries and illnesses."
+            elif re.search(r"subcontractor prequalification", title, re.I):
+                category = 5
+                summary = "ENR examined objections to fees charged for platforms that contractors use to prequalify subcontractors."
+            elif re.search(r"permitting reform", title, re.I):
+                summary = f"{source} reported that the U.S. House passed an infrastructure permitting reform bill. Check the legislative record for subsequent action."
+                traffic.update(regulatoryWatch=True)
+            elif re.search(r"qualified and certified.*crane", title, re.I):
+                category = 1
+                summary = "ENR examined how crane operator qualifications and certification relate to contractor responsibilities."
+            elif desk == "market" and re.search(r"job openings|employment", title, re.I):
+                summary = f"{source} reported on recently released U.S. construction labor data."
+            elif re.search(r"Brooklyn.*collapse", title, re.I):
+                summary = ("ENR reported safety violations at additional New York City sites following the Brooklyn collapse."
+                           if "violations" in title.lower() else
+                           "ENR reported on investigators’ examination of what had been built at the excavation site. The investigation is ongoing.")
+                traffic.update(caseStudy=True, status="Investigation reporting")
+        article = record(title, url, published, source, kind, category, summary, **traffic,
+                         jurisdiction=jurisdiction, regions=regions)
+        article["_context"] = description
+        yield article
 
 def original_article(url):
     request = Request(url, headers={"User-Agent": "ConstructionRiskHub/1.0 link verification", "Accept": "text/html,application/pdf;q=0.9,*/*;q=0.1"})
@@ -481,12 +539,16 @@ def normalized_title(title):
 
 def refresh():
     data = json.loads(DATA.read_text().removeprefix(PREFIX).removesuffix(";\n"))
+    profile = json.loads(PROFILE.read_text())
     latest = {}
     for article in data["articles"]:
         original = article["url"]
         article["url"] = publisher_url(original)
         inferred = regions_for(article["title"], article.get("jurisdiction", ""), article["source"])
         article["regions"] = list(dict.fromkeys(article.get("regions", []) + inferred + (["US"] if article.get("document") or article.get("jurisdiction") == "U.S. federal" else [])))
+        authority = article.get("relevance", {}).get("components", {}).get("authority",
+                    10 if article.get("document") or article["source"] in {"NTSB", "CPSC", "OSHA", "EPA", "NYC Department of Buildings"} else 7)
+        article["relevance"] = operational_relevance(article, profile, authority)
         latest.setdefault(canonical(original), article)
     alternate_urls = {canonical(url) for article in latest.values() for url in article.get("alternateUrls", [])}
     osha_sources = {"OSHA", "U.S. Department of Labor · OSHA"}
@@ -515,6 +577,8 @@ def refresh():
         ("Federal Highway Administration", FHWA_FEED, rss, (FHWA_FEED, "Federal Highway Administration")),
     ])
     jobs.append(("CPSC Recalls", CPSC_API + "?format=json", cpsc_recalls, ()))
+    jobs += [(name,url,rss,(url,name)) for name,(url,_) in COMPETITIVE_FEEDS.items()]
+    data["operations"] = [area["name"] for area in profile["areas"]]
     data["referenceSources"] = json.loads(SOURCE_DIRECTORY.read_text())["reference"]
     data["regions"] = REGIONS
     source_metadata = {
@@ -535,6 +599,11 @@ def refresh():
         "New York State Workers’ Compensation Board": ("https://www.wcb.ny.gov/", "Insurance & Claims"),
         "Federal Highway Administration": ("https://highways.dot.gov/", "Traffic & Road Risk"),
     }
+    source_metadata.update({
+        "Engineering News-Record": ("https://www.enr.com/rss", "Infrastructure & contractor risk"),
+        "AGC Construction Risk Insights": ("https://www.agc.org/industry-priorities/risk-management", "Construction risk & safety"),
+        "RegScan": ("https://www.regscan.com/", "Regulatory compliance"),
+    })
     checks = []
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for name, url, fetch, args in jobs:
@@ -545,14 +614,20 @@ def refresh():
             classification = "Industry Journalism"
         elif name == "NIOSH Science Bulletins":
             classification = "Specialist & Research Organization"
+        if name in COMPETITIVE_FEEDS:
+            classification = COMPETITIVE_FEEDS[name][1]
         method = "RSS" if fetch is rss else "Federal Register API" if fetch is register else "CPSC recall API" if fetch is cpsc_recalls else "Official publication index"
         check.update(website=website, coverage=coverage, classification=classification, method=method)
         try:
-            records = list(fetch(*args))
-            check.update(collected=len(records), added=0)
+            check.update(discovered=0, collected=0, added=0, excluded=0, duplicates=0)
+            records = list(fetch(*args,stats=check) if fetch is rss else fetch(*args))
+            if fetch is not rss:
+                check["discovered"] = len(records)
+            check.update(collected=len(records), outOfScope=check["discovered"] - len(records))
             for article in records:
                 key = canonical(article["url"])
                 if key in alternate_urls:
+                    check["duplicates"] += 1
                     continue
                 document = article.get("document")
                 previous = latest.get(key)
@@ -564,6 +639,17 @@ def refresh():
                     previous = previous or osha_headlines.get(headline_key)
                     osha_headlines.setdefault(headline_key, previous or article)
                 if previous:
+                    check["duplicates"] += 1
+                    if key != canonical(previous["url"]) and article["source"] != previous["source"]:
+                        try:
+                            reference = [article["source"], original_article(article["url"])]
+                        except (ValueError, OSError):
+                            reference = None
+                        if reference and reference not in previous.setdefault("relatedSources", []):
+                            previous["relatedSources"].append(reference)
+                        if reference:
+                            alternate_urls.add(key)
+                            previous.setdefault("alternateUrls", []).append(reference[1])
                     if key in latest:
                         previous["url"] = article["url"]
                     if article.get("regions"):
@@ -582,6 +668,15 @@ def refresh():
                     if not previous.get("featured") and previous.get("document") and document:
                         previous["summary"] = article["summary"]
                 elif not document or document not in identifiers:
+                    context = article.pop("_context", "")
+                    authority = 10 if classification == "Official Authority" else 8 if classification == "Industry Journalism" else 7
+                    relevance = operational_relevance(article, profile, authority, context)
+                    if relevance["score"] < profile["thresholds"]["Secondary intelligence"] and not relevance["exception"]:
+                        check["excluded"] += 1
+                        continue
+                    article["relevance"] = relevance
+                    article["relevanceSignals"] = relevance["areas"]
+                    article["relevanceImpactSignal"] = relevance["components"]["impact"] == 25
                     try:
                         article["url"] = original_article(article["url"])
                     except (ValueError, OSError) as error:
@@ -594,6 +689,8 @@ def refresh():
                     check["added"] += 1
                     if document:
                         identifiers.add(document)
+                else:
+                    check["duplicates"] += 1
             check.update(ok=True, lastSuccess=now)
         except Exception as error:
             print(f"{name}: {error}", file=sys.stderr)

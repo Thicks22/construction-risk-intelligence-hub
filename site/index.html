@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Construction safety, infrastructure and regulatory news.">
-<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=intelligence">
-<script defer src="data.js?v=intelligence"></script><script defer src="laborpress.js"></script><script defer src="app.js?v=intelligence"></script></head>
+<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=operational">
+<script defer src="data.js?v=operational"></script><script defer src="laborpress.js"></script><script defer src="app.js?v=operational"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="edition"><div class="wrap"><time id="edition-date"></time><span id="status"></span></div></div>
 <div class="wrap masthead"><h1><a class="masthead-brand" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span class="masthead-name">HG Construction Risk <span class="masthead-line">Intelligence Hub</span></span></a></h1><p>Safety, insurance, regulation &amp; infrastructure</p></div>
@@ -21,6 +21,10 @@
 <li><a href="sources.html#monitor">Source Monitoring &amp; Verification</a></li>
 </ul></div></nav>
 <div class="wrap controls"><label>Search the archive<input id="query" type="search" placeholder="Search headlines, topics or standards"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Source<select id="source-filter"><option value="">All sources</option></select></label><label>Publication year<select id="year"><option value="">All years</option></select></label><button id="search-button" type="button">View results</button></div>
+<div class="wrap"><details class="archive-advanced operational-filter"><summary>Filter by Operational Area</summary>
+<fieldset id="operations"><legend>All Operations by default. Select any areas to narrow archive results.</legend></fieldset>
+<button id="all-operations" type="button">Clear selections</button> <a href="#latest">View filtered archive</a>
+</details></div>
 </header>
 <main class="wrap" id="main">
 <section id="critical-alerts"><h2 class="section-title">Critical Developments &amp; Risk Alerts</h2><div id="critical-stories"></div></section>
@@ -37,7 +41,7 @@
 <section id="electrical"><h2 class="section-title">Electrical &amp; Energy Infrastructure Safety</h2><p class="meta"><a href="https://www.osha.gov/electrical">OSHA Electrical</a></p><div id="electrical-stories"></div></section>
 <section id="traffic"><h2 class="section-title">Fleet, Traffic &amp; Transportation Risk</h2><div class="traffic-promo" aria-label="Traffic and road risk"><a href="traffic.html">Traffic &amp; Road Risk</a><span>Work-zone enforcement, crash data and construction delays</span></div><div id="traffic-stories"></div></section>
 <section id="regional"><h2 class="section-title">Regional Regulatory Intelligence</h2><label for="region">Choose a jurisdiction</label><select id="region"></select><div id="region-resources"></div><div id="region-stories"></div></section>
-<section id="union-labor"><h2 class="section-title">Union &amp; Labor Intelligence</h2><p class="meta">Curated links from <a href="https://www.laborpress.org/category/blue-collar-buzz/">LaborPress Construction &amp; Trades</a>, an independent labor news publication.</p><div id="labor-stories"></div></section>
+<section id="union-labor"><h2 class="section-title">Union &amp; Labor Intelligence</h2><p class="meta">Curated links from <a href="https://www.laborpress.org/category/blue-collar-buzz/">LaborPress Construction &amp; Trades</a>, an independent labor news publication.</p><div id="workforce-stories"></div><div id="labor-stories"></div></section>
 <section id="environment"><h2 class="section-title">Environmental &amp; Climate Risk</h2><p class="meta"><a href="https://www.epa.gov/npdes/stormwater-discharges-construction-activities">EPA construction stormwater permits</a> · <a href="https://www.osha.gov/heat-exposure">OSHA heat prevention</a></p><div id="environment-stories"></div></section>
 <section id="marine"><h2 class="section-title">Marine &amp; Waterfront Construction Risk</h2><p class="meta"><a href="https://www.dco.uscg.mil/Investigation/MMSA/">U.S. Coast Guard safety alerts</a> · <a href="https://www.osha.gov/maritime">OSHA maritime resources</a></p><div id="marine-stories"></div></section>
 <section id="case-studies"><h2 class="section-title">Industry Incident Watch &amp; Case Studies</h2><p class="meta">Documented incidents and practical lessons for project teams.</p><div id="case-study-stories">

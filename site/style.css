@@ -62,3 +62,8 @@
 #daily-risk .brief-actions{margin:.35rem 0 .65rem}
 #daily-risk .story,#weekly-review p{max-width:78ch}
 @media print{#critical-alerts,#daily-risk,.intelligence-sections{display:none}}
+
+.operational-filter{margin-top:.65rem;padding-bottom:.7rem}
+.operational-filter fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.45rem .8rem;margin:.65rem 0;border:1px solid var(--line);padding:.6rem .8rem}
+.operational-filter legend{color:var(--muted);font-size:.88rem}
+.operational-filter input{accent-color:var(--green)}

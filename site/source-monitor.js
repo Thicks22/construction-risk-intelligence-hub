@@ -21,13 +21,17 @@ const row = (name,url,lines) => {
   monitor.append(article);
 };
 for (const source of hub.sources) {
-  const status = source.ok ? 'Operational' :
+  const status = source.ok ? (source.discovered && !source.collected ? 'Operational · no in-scope items' : 'Operational') :
     ['HTTP 403','HTTP 401'].includes(source.error) ? 'Access restricted' : 'Temporarily unavailable';
   row(source.name,source.website || source.url,[
     [status,source.classification,source.coverage,source.method,source.error].filter(Boolean).join(' · '),
     'Last attempt · ' + stamp(source.checkedAt || hub.lastAttempt),
     'Last success · ' + stamp(source.lastSuccess),
-    'Articles collected · ' + (source.collected ?? 'Unavailable') + ' · Added to archive · ' + (source.added ?? 'Unavailable'),
+    source.ok ? [
+      ['Discovered',source.discovered],['Accepted',source.added],['Below relevance threshold',source.excluded],
+      ['Outside source scope or date window',source.outOfScope],['Duplicates',source.duplicates],
+      ['Links unavailable or unverified',source.unverifiedLinks ?? 0],
+    ].map(([label,count]) => label + ' · ' + (count ?? 'Unavailable')).join('  |  ') : 'Collection totals unavailable for this attempt.',
   ]);
 }
 for (const [name,url,classification,coverage,status] of hub.referenceSources || []) {

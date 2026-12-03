@@ -36,9 +36,14 @@
 
   const text = document.getElementById('quote-text');
   const author = document.getElementById('quote-author');
-  const theme = document.getElementById('quote-theme');
-  const source = document.getElementById('quote-source');
-  const sourceLink = source.querySelector('a');
+  function formatQuote(value) {
+    let content = value.trim();
+    while (/^["“][\s\S]*["”]$/.test(content)) {
+      content = content.slice(1, -1).trim();
+    }
+    return `“${content}”`;
+  }
+
   let timer;
   let shownDay;
   function display() {
@@ -47,15 +52,8 @@
     if (day !== shownDay) {
       const index = ((day - epoch) % quotes.length + quotes.length) % quotes.length;
       const quote = quotes[index];
-      text.textContent = quote.text;
+      text.textContent = formatQuote(quote.text);
       author.textContent = quote.author;
-      theme.textContent = ' · ' + quote.theme;
-      source.hidden = false;
-      sourceLink.textContent = quote.reference;
-      sourceLink.removeAttribute('href');
-      if (typeof quote.sourceUrl === 'string' && /^https:\/\//i.test(quote.sourceUrl)) {
-        sourceLink.href = quote.sourceUrl;
-      }
       shownDay = day;
     }
     // Find the next Eastern calendar-day boundary, including 23- and 25-hour days.

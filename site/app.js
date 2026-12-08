@@ -37,7 +37,7 @@ const jurisdiction = article => article.regions?.map(code => data.regions?.[code
 const metadata = article => node('p', [article.source,article.author,dateText(article.date),jurisdiction(article)].filter(Boolean).join(' · '), 'meta');
 const laborCategory = 'Union & Labor Intelligence';
 const laborLinks = (window.LABORPRESS_LINKS || []).map(article => ({
-  ...article, source:'LaborPress', kind:'Curated source link', linkOnly:true,
+  ...article, source:'LaborPress', kind:'Trade reporting · curated link', linkOnly:true,
   relevance:{areas:['Union & Labor']},
 }));
 const normalizeTitle = title => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -89,7 +89,7 @@ function headlines(id, entries, tag = 'div') {
   target.replaceChildren();
   for (const article of entries) {
     const item = node(tag,'','headline');
-    item.append(briefLink(article),node('p',article.kind + ' · ' + article.source + ' · ' + dateText(article.date),'meta'));
+    item.append(briefLink(article),node('p',[article.kind,article.source,dateText(article.date),jurisdiction(article)].filter(Boolean).join(' · '),'meta'));
     target.append(item);
   }
   if (!entries.length) target.append(node('p','No matching articles in this edition.','meta'));
@@ -150,7 +150,7 @@ find('regulation-search').addEventListener('input',renderWatch);
 find('tracker-status').addEventListener('change',renderWatch);
 renderWatch();
 headlines('workforce-stories',articles.filter(article =>
-  !article.linkOnly && article.relevance?.areas.includes('Union & Labor')).slice(0,5));
+  !article.linkOnly && (inCategory(article,laborCategory) || article.relevance?.areas.includes('Union & Labor'))).slice(0,5));
 find('labor-stories').append(...laborArticles.map(story));
 headlines('legal-stories',articles.filter(article => inCategory(article,data.categories[6])));
 headlines('case-study-stories',articles.filter(article => article.caseStudy || article.kind === 'Case study'));
@@ -364,7 +364,7 @@ function story(article) {
   const title = node('h3','');
   title.append(briefLink(article));
   if (article.linkOnly) {
-    card.append(node('p',article.risk,'kicker'),metadata(article),title,articleDetails(article),link('Read at LaborPress',article.url));
+    card.append(node('p',[article.kind,article.risk].filter(Boolean).join(' · '),'kicker'),metadata(article),title,articleDetails(article),link('Read at LaborPress',article.url));
     return card;
   }
   card.append(node('span',article.kind,'kicker'), metadata(article), title, node('p',article.summary),
@@ -437,7 +437,7 @@ const groups = [
   ['Regional developments',a => a.regions?.some(code => code !== 'US')],
   ['Fleet and transportation',a => a.traffic || inCategory(a,data.categories[4])],
   ['OSHA and regulatory developments',a => regulatoryStatus(a) || inCategory(a,data.categories[0])],
-  ['Union and labor developments',a => a.linkOnly || a.relevance?.areas.includes('Union & Labor')],
+  ['Union and labor developments',a => inCategory(a,laborCategory) || a.relevance?.areas.includes('Union & Labor')],
   ['Insurance and liability',a => [5,6].some(i => inCategory(a,data.categories[i]))],
   ['Utility and excavation safety',a => [2,3].some(i => inCategory(a,data.categories[i]))],
   ['Emerging risks and technology',() => true],

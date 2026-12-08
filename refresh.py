@@ -28,7 +28,15 @@ VI_PUBLIC_WORKS = "https://dpw.vi.gov/feed/"
 VI_LABOR = "https://www.vidol.gov/feed/"
 WCB_INDEX = "https://www.wcb.ny.gov/content/main/SubjectNos/subjectNos.jsp"
 DOB_INDEX = "https://www.nyc.gov/site/buildings/dob/weather-advisories.page"
-NYSDOT_INDEX = f"https://www.dot.ny.gov/news/press-releases/{date.today().year}"
+NYSDOT_INDEX = "https://dot.ny.gov/news"
+DOB_ENFORCEMENT = "https://www.nyc.gov/site/buildings/dob/press-releases.page"
+NYC_DOT = "https://www.nyc.gov/html/dot/html/about/pr_main.shtml"
+NYSDOL_APPRENTICESHIP = "https://dol.ny.gov/apprenticeship/apprenticeship-announcements"
+USVI_GOVERNOR = "https://www.vi.gov/feed/"
+TRAVELERS = "https://www.travelers.com/resources/business-industries/construction"
+AXA_XL = "https://axaxl.com/fast-fast-forward"
+NYBC_REPORTS = "https://buildingcongress.com/wp-json/wp/v2/report?per_page=12&_fields=date,link,title"
+LABOR_CATEGORY = "Union & Labor Intelligence"
 FHWA_FEED = "https://highways.dot.gov/taxonomy/term/206/feed"
 COMPETITIVE_FEEDS = {
     "Engineering News-Record": ("https://www.enr.com/rss/articles", "Industry Journalism"),
@@ -142,11 +150,11 @@ def record(title, url, published, source, kind, category, summary, **fields):
     return dict(title=title, url=publisher_url(url), date=published, source=source, kind=kind,
                 category=CATEGORIES[category], summary=summary, impact=IMPACTS[category], **fields)
 
-def register(slug, agency, term):
+def register(slug, agency, term, excavation=False):
     fields = ["title", "publication_date", "html_url", "type", "document_number",
               "effective_on", "comments_close_on", "cfr_references"]
     params = [("conditions[agencies][]", slug), ("conditions[term]", term),
-              ("conditions[publication_date][gte]", (date.today() - timedelta(days=90)).isoformat()),
+              ("conditions[publication_date][gte]", (date.today() - timedelta(days=365 if excavation else 90)).isoformat()),
               ("order", "newest"), ("per_page", "100")]
     params.extend(("fields[]", field) for field in fields)
     url = FR + ".json?" + urlencode(params)
@@ -168,6 +176,10 @@ def register(slug, agency, term):
             continue
         if agency == "FMCSA" and re.search(r"exemption|waiver", title, re.I) and not re.search(r"construction|concrete|asphalt|roadwork", title, re.I):
             continue
+        if excavation:
+            if not re.search(r"advisory bulletin.*(?:excavation damage|damage prevention|safe digging)", title, re.I):
+                continue
+            category = 2
         if not kind or (category == 0 and not re.search(r"construction|contractor|work zone", title, re.I)):
             continue
         standard = "; ".join(f'{ref["title"]} CFR {ref["part"]}' for ref in (item.get("cfr_references") or []))
@@ -189,7 +201,7 @@ def regions_for(title, description="", source=""):
     for code, island in (("STT", "Thomas"), ("STX", "Croix")):
         if re.search(r"\b(?:St\.?|Saint)\s+" + island + r"\b", context, re.I):
             codes.extend([code, "VI"])
-    if source in ("Virgin Islands Department of Labor", "Virgin Islands Department of Public Works"):
+    if source in ("Virgin Islands Department of Labor", "Virgin Islands Department of Public Works", "Government of the U.S. Virgin Islands"):
         codes.append("VI")
     if re.search(r"\b(?:Long Island|Nassau County|Suffolk County, N\.?Y\.?)\b", title + " " + description, re.I):
         codes.extend(["LI", "NY"])
@@ -242,6 +254,11 @@ def rss(url, source, stats=None):
             if not re.search(r"\b(?:lane closures?|road closures?|detours?|traffic advisories|traffic advisory)\b", title, re.I):
                 continue
             category = 4
+        if source == "Government of the U.S. Virgin Islands":
+            if urlsplit(url).hostname not in {"vi.gov", "www.vi.gov"} or not re.search(r"funding for WAPA infrastructure|utility (?:construction|repair)|"
+                             r"(?:road|lane) closures?.*(?:construction|repair)|construction permit", title, re.I):
+                continue
+            category = 2 if re.search(r"utility|WAPA", title, re.I) else 7
         if source == "Federal Highway Administration":
             if not work_zone and not re.search(r"work.zone|roadway safety|commercial vehicle|road construction|highway safety", title, re.I):
                 continue
@@ -291,7 +308,7 @@ def rss(url, source, stats=None):
             kind = "Industry news"
         if not is_osha and category == 6:
             kind = "Litigation reporting"
-        if source == "Virgin Islands Department of Labor":
+        if source in {"Virgin Islands Department of Labor", "Government of the U.S. Virgin Islands"}:
             kind = "Agency news"
         topic = CATEGORIES[category].lower()
         if kind == "Enforcement action":
@@ -302,7 +319,7 @@ def rss(url, source, stats=None):
             summary = f"{source} reported a development related to {topic}. The original publication provides the details."
         try:
             published = parsedate_to_datetime(item.findtext("pubDate", "")).date().isoformat()
-            if (source in INSURANCE_FEEDS or source in COMPETITIVE_FEEDS or source in {"Federal Highway Administration", "Utility Dive"}) and date.fromisoformat(published) < date.today() - timedelta(days=90):
+            if (source in INSURANCE_FEEDS or source in COMPETITIVE_FEEDS or source in {"Federal Highway Administration", "Utility Dive", "Government of the U.S. Virgin Islands"}) and date.fromisoformat(published) < date.today() - timedelta(days=90):
                 continue
             canonical(url)
         except (ValueError, TypeError):
@@ -362,6 +379,11 @@ def original_article(url):
     request = Request(url, headers={"User-Agent": "ConstructionRiskHub/1.0 link verification", "Accept": "text/html,application/pdf;q=0.9,*/*;q=0.1"})
     with urlopen(request, timeout=15) as response:
         final = response.geturl()
+        if response.headers.get_content_type() not in {"text/html", "application/pdf", "application/xhtml+xml"}:
+            raise ValueError(f"Unexpected article content type: {url}")
+        if urlsplit(url).path.lower().endswith(".pdf") and response.read(5) != b"%PDF-":
+            raise ValueError(f"Expected a PDF report: {url}")
+    canonical(final)
     incoming = urlsplit(url)
     resolved = urlsplit(final)
     if (resolved.hostname or "").removeprefix("www.") != (incoming.hostname or "").removeprefix("www."):
@@ -374,10 +396,9 @@ def original_article(url):
 def local_notices(url, source):
     page = download(url, accept="text/html").decode("utf-8", errors="replace")
     if source == "New York State Department of Transportation":
-        pattern = (r'<a href="(https://www\.dot\.ny\.gov/news/press-releases/\d{4}/[^"]+)"\s*>'
-                   r'([A-Za-z]+ \d{1,2})</a></td>\s*<td[^>]*>(.*?)</td>')
-        rows = [(day + ", " + url.rsplit("/",1)[-1], path, title)
-                for path, day, title in re.findall(pattern, page, re.S)]
+        pattern = (r'class="field_wc_seo_title"><a href="(/news/[^"]+)"[^>]*>(.*?)</a></div>\s*'
+                   r'<div class="field_wc_publish_date"><b>([^<]+)</b>')
+        rows = [(day, path, title) for path, title, day in re.findall(pattern, page, re.S)]
     elif source == "NYC Department of Buildings":
         pattern = r'<li>\s*<strong>([A-Za-z]+ \d{1,2}, \d{4})\s*-</strong>\s*<a href="(/site/buildings/dob/pr-weather-advisory-[^"]+)">([^<]+)</a>'
         rows = re.findall(pattern, page)
@@ -397,8 +418,8 @@ def local_notices(url, source):
         if source == "New York State Department of Transportation":
             if WORK_ZONE_ENFORCEMENT.search(title):
                 fields.update(traffic="Work-zone enforcement", regulatoryWatch=True, extraCategories=[CATEGORIES[1]])
-            elif re.search(r"lane clos|road clos|detour|travel advis", title, re.I):
-                fields["traffic"] = "Travel advisory"
+            elif re.search(r"lane clos|road clos|detour|travel advis|reopening of (?:state )?route", title, re.I):
+                fields.update(traffic="Travel advisory", _context="highway work and roadway traffic restrictions")
             else:
                 continue
             category, kind, priority = 4, "Agency notice", "Moderate"
@@ -425,8 +446,125 @@ def local_notices(url, source):
                 summary = "The Board issued this bulletin on a workers’ compensation compliance topic. See the original for scope and applicability."
             priority = "High" if "construction employees" in title.lower() else "Moderate"
             regions = ["NY"]
-        yield record(title, urljoin(url, path), published.isoformat(), source, kind, category,
+        publisher = source
+        original = urljoin(url, path)
+        if url == NYSDOT_INDEX and path.startswith("/news/governor-hochul-"):
+            # NYSDOT syndicates these releases under the Governor's identical article path.
+            original = urljoin("https://www.governor.ny.gov/", path)
+            publisher = "New York Governor’s Office"
+            summary = "The Governor’s Office published this notice through the NYSDOT news index. See the original for affected locations and timing."
+        yield record(title, original, published.isoformat(), publisher, kind, category,
                      summary, regions=regions, priority=priority, **fields)
+
+
+def clean_html(value):
+    return " ".join(unescape(re.sub(r"<[^>]*>", " ", value)).split())
+
+
+def dated_notices(url, source):
+    page = download(url).decode("utf-8", errors="replace")
+    date_text = r"[A-Za-z]+ \d{1,2}, \d{4}"
+    if url == DOB_ENFORCEMENT:
+        rows = re.findall(
+            rf'<strong>({date_text})</strong>(?:(?!</li>).)*?'
+            r'<a href="(/assets/buildings/pdf/[^"]+_enforcement_action_bulletin\.pdf)">([^<]+)</a>',
+            page, re.S)
+        fields = dict(regions=["NYC"], regulatoryWatch=True, safetyTrend=True,
+                      _context="enforcement of safety requirements at construction sites")
+        topic, kind = 1, "Enforcement action"
+        summary = "NYC Buildings published its monthly enforcement bulletin. See the original for enforcement actions and related site safety findings."
+    elif url == NYSDOL_APPRENTICESHIP:
+        entries = re.findall(
+            rf'<a href="(/news/[^"]+)">\s*([^<]+)</a>\s*</div>\s*'
+            rf'<div class="news-date-fieldwrapper">\s*<div class="news-listing-date">\s*({date_text})'
+            r'(?:(?!</article>).)*?<div class="webny-card-teaser">\s*Opening Date (\d{1,2}/\d{1,2}/\d{2,4})',
+            page, re.S | re.I)
+        if not entries:
+            raise ValueError("Apprenticeship index did not contain dated announcements")
+        rows = [(day, path, f"Apprenticeship recruitment: {clean_html(title)} (opens {opens})")
+                for path, title, day, opens in entries
+                if re.search(r"roofers?|bricklayers?|carpenters?|electricians?|pipefitters?|plumbers?|"
+                             r"iron workers?|ironworkers?|operating engineers?|steamfitters?|"
+                             r"sheet metal|construction|painters?|glaziers?|laborers", title, re.I)]
+        fields = dict(regions=["NY"], extraCategories=[LABOR_CATEGORY])
+        topic, kind = 9, "Agency apprenticeship notice"
+        summary = "New York State Department of Labor published a building trades apprenticeship recruitment notice with application dates and eligibility requirements."
+    else:
+        sections = re.findall(rf'<h2>({date_text})</h2>(.*?)(?=<h2>|\Z)', page, re.S)
+        if not sections:
+            raise ValueError("NYC DOT index did not contain dated releases")
+        rows = [(day, path, title)
+                for day, section in sections
+                for path, title in re.findall(r'<h3>\s*<a href="(\.\./pr\d{4}/[^"]+\.shtml)">(.+?)</a>', section, re.S)
+                if re.search(r"work[- ]zones?|lane closures?|construction detours?|road closures?", clean_html(title), re.I)]
+        fields = dict(regions=["NYC"], traffic="Work-zone safety", extraCategories=[CATEGORIES[1]])
+        topic, kind = 4, "Agency notice"
+        summary = "NYC DOT published a work-zone notice. See the original for the affected operations or safety instructions."
+    if url == DOB_ENFORCEMENT and not rows:
+        raise ValueError("Official index did not contain dated notices")
+    lookback = 365 if url == NYC_DOT else 90
+    for day, path, title in rows:
+        published = datetime.strptime(day, "%B %d, %Y").date()
+        if date.today() - timedelta(days=lookback) <= published <= date.today():
+            yield record(clean_html(title), urljoin(url, path), published.isoformat(),
+                         source, kind, topic, summary, **fields)
+
+
+def insurer_guidance(index, source):
+    page = download(index).decode("utf-8", errors="replace")
+    if source == "Travelers":
+        prefix = "/resources/business-industries/construction/"
+        publication = r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"'
+        topic = r"liability|pollution|claims?|loss|risk|water.damage|safety|defects?|fall|trench"
+    else:
+        prefix = "/fast-fast-forward/articles/"
+        publication = r'<p[^>]+itemprop="datePublished"[^>]*>\s*([A-Za-z]+ \d{1,2}, \d{4})'
+        topic = r"construction|contractor|builders.?risk"
+    paths = dict.fromkeys(re.findall(r'href="(' + re.escape(prefix) + r'[^"?#]+)"', page))
+    if not paths:
+        raise ValueError("Insurer index did not contain article links")
+    candidates = [path for path in paths if re.search(topic, path, re.I) and not
+                  re.search(r"webinar|podcast|sponsor|insurance-program|award|survey-sign-up", path, re.I)]
+    failures = []
+    for path in candidates[:30]:
+        url = urljoin(index, path)
+        try:
+            article = download(url).decode("utf-8", errors="replace")
+        except OSError as error:
+            failures.append(error)
+            continue
+        day = re.search(publication, article)
+        title = re.search(r'<meta\s+(?:property|name)="og:title"[^>]*?\scontent="([^"]+)"', article, re.I)
+        if not day or not title:
+            continue
+        published = (date.fromisoformat(day[1]) if source == "Travelers"
+                     else datetime.strptime(day[1], "%B %d, %Y").date())
+        if date.today() - timedelta(days=365) <= published <= date.today():
+            headline = re.sub(r" \| Travelers(?: Insurance)?$", "", clean_html(title[1]))
+            yield record(headline, url, published.isoformat(), source, "Insurer guidance", 5,
+                         "The insurer published construction risk and loss-control guidance. See the original for the exposures and practices it discusses.",
+                         jurisdiction="See original guidance",
+                         _context="construction insurance liability risk management loss prevention")
+    if candidates and len(failures) == min(len(candidates), 30):
+        raise failures[0]
+
+
+def building_congress_reports():
+    rows = json.loads(download(NYBC_REPORTS, accept="application/json"))
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("New York Building Congress API did not contain reports")
+    for item in rows:
+        title = clean_html(item["title"]["rendered"])
+        url = item["link"]
+        published = date.fromisoformat(item["date"][:10])
+        if (urlsplit(url).hostname == "buildingcongress.com" and urlsplit(url).path.startswith("/report/")
+                and date.today() - timedelta(days=365) <= published <= date.today()
+                and re.search(r"construction outlook|workforce snapshot|construction employment", title, re.I)):
+            yield record(title, url, published.isoformat(), "New York Building Congress",
+                         "Industry research", 9,
+                         "The New York Building Congress published a construction outlook or workforce report. See the original for spending and employment estimates.",
+                         regions=["NYC", "NY"], desk="market", extraCategories=[LABOR_CATEGORY],
+                         _context="construction workforce and construction employment")
 
 
 def cpsc_recalls():
@@ -493,7 +631,7 @@ def niosh_bulletins():
                                page, re.S)
             if not listed:
                 raise ValueError(f"NIOSH bulletin is missing its publication date: {path}")
-            day = datetime.strptime(listed[1], "%b %d, %Y").date().isoformat()
+            day = datetime.strptime(listed[1].replace("Sept ", "Sep "), "%b %d, %Y").date().isoformat()
         headline = unescape(title[1])
         yield record(headline, origin + path, day, "NIOSH", "Research and prevention",
                      category_for(headline, 9),
@@ -578,6 +716,27 @@ def refresh():
     ])
     jobs.append(("CPSC Recalls", CPSC_API + "?format=json", cpsc_recalls, ()))
     jobs += [(name,url,rss,(url,name)) for name,(url,_) in COMPETITIVE_FEEDS.items()]
+    additional = [
+        ("NYC Buildings enforcement bulletins", DOB_ENFORCEMENT, dated_notices,
+         (DOB_ENFORCEMENT, "NYC Department of Buildings"), "Official Authority", "Health & Safety / Regulatory Watch", "Dated enforcement index"),
+        ("NYC DOT", NYC_DOT, dated_notices, (NYC_DOT, "NYC DOT"),
+         "Official Authority", "Traffic & Road Risk", "Dated work-zone notices"),
+        ("New York State Department of Labor", NYSDOL_APPRENTICESHIP, dated_notices,
+         (NYSDOL_APPRENTICESHIP, "New York State Department of Labor"), "Official Authority", "Union & Labor Intelligence", "Dated apprenticeship index"),
+        ("Government of the U.S. Virgin Islands", USVI_GOVERNOR, rss, (USVI_GOVERNOR, "Government of the U.S. Virgin Islands"),
+         "Official Authority", "Regional / Utility infrastructure", "RSS"),
+        ("Travelers", TRAVELERS, insurer_guidance, (TRAVELERS, "Travelers"),
+         "Insurer guidance", "Insurance & Claims", "Construction index and article metadata"),
+        ("AXA XL", AXA_XL, insurer_guidance, (AXA_XL, "AXA XL"),
+         "Insurer guidance", "Insurance & Claims", "Fast Fast Forward index and article metadata"),
+        ("New York Building Congress", NYBC_REPORTS, building_congress_reports, (),
+         "Industry research", "Union & Labor Intelligence", "WordPress reports API"),
+        ("Federal Register · PHMSA excavation advisories", FR + ".json", register,
+         ("pipeline-and-hazardous-materials-safety-administration", "PHMSA", "excavation damage", True),
+         "Official Authority", "Utility infrastructure & excavation", "Federal Register API"),
+    ]
+    jobs.extend(entry[:4] for entry in additional)
+    additional_metadata = {entry[0]: (entry[1], *entry[4:]) for entry in additional}
     data["operations"] = [area["name"] for area in profile["areas"]]
     data["referenceSources"] = json.loads(SOURCE_DIRECTORY.read_text())["reference"]
     data["regions"] = REGIONS
@@ -617,6 +776,8 @@ def refresh():
         if name in COMPETITIVE_FEEDS:
             classification = COMPETITIVE_FEEDS[name][1]
         method = "RSS" if fetch is rss else "Federal Register API" if fetch is register else "CPSC recall API" if fetch is cpsc_recalls else "Official publication index"
+        if name in additional_metadata:
+            website, classification, coverage, method = additional_metadata[name]
         check.update(website=website, coverage=coverage, classification=classification, method=method)
         try:
             check.update(discovered=0, collected=0, added=0, excluded=0, duplicates=0)
@@ -632,7 +793,7 @@ def refresh():
                 document = article.get("document")
                 previous = latest.get(key)
                 report_key = (article["date"], normalized_title(article["title"]))
-                if len(report_key[1].split()) >= 6:
+                if len(report_key[1].split()) >= 6 and article["kind"] != "Agency apprenticeship notice":
                     previous = previous or reports.get(report_key)
                 headline_key = (article["date"], re.sub(r"[^a-z0-9]", "", article["title"].lower()))
                 if article["source"] in osha_sources:
@@ -640,6 +801,28 @@ def refresh():
                     osha_headlines.setdefault(headline_key, previous or article)
                 if previous:
                     check["duplicates"] += 1
+                    previous_authority = previous.get("relevance", {}).get("components", {}).get("authority")
+                    if (classification == "Official Authority" and previous_authority == 8
+                            and not previous.get("featured") and key != canonical(previous["url"])):
+                        try:
+                            article["url"] = original_article(article["url"])
+                        except (ValueError, OSError):
+                            continue
+                        context = article.pop("_context", "")
+                        article["relevance"] = operational_relevance(article, profile, 10, context)
+                        article["relevanceSignals"] = article["relevance"]["areas"]
+                        article["relevanceImpactSignal"] = article["relevance"]["components"]["impact"] == 25
+                        article["retrievedAt"] = now
+                        article["relatedSources"] = [[previous["source"], previous["url"]], *previous.get("relatedSources", [])]
+                        article["alternateUrls"] = [previous["url"], *previous.get("alternateUrls", [])]
+                        alternate_urls.add(canonical(previous["url"]))
+                        del latest[canonical(previous["url"])]
+                        latest[canonical(article["url"])] = article
+                        reports[report_key] = article
+                        if document:
+                            identifiers.add(document)
+                        check["added"] += 1
+                        continue
                     if key != canonical(previous["url"]) and article["source"] != previous["source"]:
                         try:
                             reference = [article["source"], original_article(article["url"])]

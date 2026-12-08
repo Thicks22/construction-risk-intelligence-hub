@@ -1091,6 +1091,102 @@ window.HUB_DATA = {
       "retrievedAt": "2026-12-03T17:44:02+00:00"
     },
     {
+      "title": "Apprenticeship recruitment: Roofers Local #203 JAC (opens 2/1/27)",
+      "url": "https://dol.ny.gov/news/roofers-local-203-jac-0",
+      "date": "2026-12-01",
+      "source": "New York State Department of Labor",
+      "kind": "Agency apprenticeship notice",
+      "category": "Industry research and best practices",
+      "summary": "New York State Department of Labor published a building trades apprenticeship recruitment notice with application dates and eligibility requirements.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "regions": [
+        "NY"
+      ],
+      "extraCategories": [
+        "Union & Labor Intelligence"
+      ],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Union & Labor"
+        ],
+        "departments": [
+          "Labor Relations",
+          "Human Resources"
+        ],
+        "exposure": [
+          "Potential workforce, wage or labor agreement implications."
+        ],
+        "review": [
+          "Check jurisdiction, workforce needs and relevant agreements."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Union & Labor and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Union & Labor"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
+    },
+    {
+      "title": "Apprenticeship recruitment: International Union of Bricklayers & Allied Craftsmen Local 3 NY... (opens 1/8/27)",
+      "url": "https://dol.ny.gov/news/international-union-bricklayers-allied-craftsmen-local-3-ny-ithaca-chapter-0",
+      "date": "2026-12-01",
+      "source": "New York State Department of Labor",
+      "kind": "Agency apprenticeship notice",
+      "category": "Industry research and best practices",
+      "summary": "New York State Department of Labor published a building trades apprenticeship recruitment notice with application dates and eligibility requirements.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "regions": [
+        "NY"
+      ],
+      "extraCategories": [
+        "Union & Labor Intelligence"
+      ],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Union & Labor"
+        ],
+        "departments": [
+          "Labor Relations",
+          "Human Resources"
+        ],
+        "exposure": [
+          "Potential workforce, wage or labor agreement implications."
+        ],
+        "review": [
+          "Check jurisdiction, workforce needs and relevant agreements."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Union & Labor and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Union & Labor"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
+    },
+    {
       "title": "As AMA voices support for limiting silica in engineered stone, OSHA questions California\u2019s proposed ban",
       "url": "https://www.safetyandhealthmagazine.com/as-ama-voices-support-for-limiting-silica-in-engineered-stone-osha-questions-californias-proposed-ban/",
       "date": "2026-11-30",
@@ -1452,6 +1548,54 @@ window.HUB_DATA = {
       "retrievedAt": "2026-12-03T17:44:02+00:00"
     },
     {
+      "title": "Apprenticeship recruitment: Road and Heavy Construction Laborers LU #1298 (opens 1/5/27)",
+      "url": "https://dol.ny.gov/news/road-and-heavy-construction-laborers-lu-1298",
+      "date": "2026-11-24",
+      "source": "New York State Department of Labor",
+      "kind": "Agency apprenticeship notice",
+      "category": "Industry research and best practices",
+      "summary": "New York State Department of Labor published a building trades apprenticeship recruitment notice with application dates and eligibility requirements.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "regions": [
+        "NY"
+      ],
+      "extraCategories": [
+        "Union & Labor Intelligence"
+      ],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Union & Labor"
+        ],
+        "departments": [
+          "Labor Relations",
+          "Human Resources"
+        ],
+        "exposure": [
+          "Potential workforce, wage or labor agreement implications."
+        ],
+        "review": [
+          "Check jurisdiction, workforce needs and relevant agreements."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Union & Labor and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Union & Labor"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
+    },
+    {
       "title": "RiverStone covers NHBC new-home warranty liabilities",
       "url": "https://www.commercialriskonline.com/riverstone-covers-nhbc-new-home-warranty-liabilities/",
       "date": "2026-11-23",
@@ -1594,6 +1738,198 @@ window.HUB_DATA = {
       }
     },
     {
+      "title": "Apprenticeship recruitment: Plumbers & Steamfitters LU #22 JAC of Western NY (opens 1/5/27)",
+      "url": "https://dol.ny.gov/news/plumbers-steamfitters-lu-22-jac-western-ny-4",
+      "date": "2026-11-20",
+      "source": "New York State Department of Labor",
+      "kind": "Agency apprenticeship notice",
+      "category": "Industry research and best practices",
+      "summary": "New York State Department of Labor published a building trades apprenticeship recruitment notice with application dates and eligibility requirements.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "regions": [
+        "NY"
+      ],
+      "extraCategories": [
+        "Union & Labor Intelligence"
+      ],
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Union & Labor"
+        ],
+        "departments": [
+          "Labor Relations",
+          "Human Resources"
+        ],
+        "exposure": [
+          "Potential workforce, wage or labor agreement implications."
+        ],
+        "review": [
+          "Check jurisdiction, workforce needs and relevant agreements."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Union & Labor and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Union & Labor"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
+    },
+    {
+      "title": "Apprenticeship recruitment: Plumbers & Steamfitters LU #22 JAC of Western NY (opens 2/9/27)",
+      "url": "https://dol.ny.gov/news/plumbers-steamfitters-lu-22-jac-western-ny-3",
+      "date": "2026-11-20",
+      "source": "New York State Department of Labor",
+      "kind": "Agency apprenticeship notice",
+      "category": "Industry research and best practices",
+      "summary": "New York State Department of Labor published a building trades apprenticeship recruitment notice with application dates and eligibility requirements.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "regions": [
+        "NY"
+      ],
+      "extraCategories": [
+        "Union & Labor Intelligence"
+      ],
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Union & Labor"
+        ],
+        "departments": [
+          "Labor Relations",
+          "Human Resources"
+        ],
+        "exposure": [
+          "Potential workforce, wage or labor agreement implications."
+        ],
+        "review": [
+          "Check jurisdiction, workforce needs and relevant agreements."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Union & Labor and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Union & Labor"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
+    },
+    {
+      "title": "Apprenticeship recruitment: Plumbers & Steamfitters LU #22 JAC of Western NY (opens 2/16/27)",
+      "url": "https://dol.ny.gov/news/plumbers-steamfitters-lu-22-jac-western-ny-2",
+      "date": "2026-11-20",
+      "source": "New York State Department of Labor",
+      "kind": "Agency apprenticeship notice",
+      "category": "Industry research and best practices",
+      "summary": "New York State Department of Labor published a building trades apprenticeship recruitment notice with application dates and eligibility requirements.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "regions": [
+        "NY"
+      ],
+      "extraCategories": [
+        "Union & Labor Intelligence"
+      ],
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Union & Labor"
+        ],
+        "departments": [
+          "Labor Relations",
+          "Human Resources"
+        ],
+        "exposure": [
+          "Potential workforce, wage or labor agreement implications."
+        ],
+        "review": [
+          "Check jurisdiction, workforce needs and relevant agreements."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Union & Labor and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Union & Labor"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
+    },
+    {
+      "title": "Apprenticeship recruitment: Plumbers & Steamfitters JAC Local 773 (opens 1/11/27)",
+      "url": "https://dol.ny.gov/news/plumbers-steamfitters-jac-local-773-0",
+      "date": "2026-11-20",
+      "source": "New York State Department of Labor",
+      "kind": "Agency apprenticeship notice",
+      "category": "Industry research and best practices",
+      "summary": "New York State Department of Labor published a building trades apprenticeship recruitment notice with application dates and eligibility requirements.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "regions": [
+        "NY"
+      ],
+      "extraCategories": [
+        "Union & Labor Intelligence"
+      ],
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Union & Labor"
+        ],
+        "departments": [
+          "Labor Relations",
+          "Human Resources"
+        ],
+        "exposure": [
+          "Potential workforce, wage or labor agreement implications."
+        ],
+        "review": [
+          "Check jurisdiction, workforce needs and relevant agreements."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Union & Labor and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Union & Labor"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
+    },
+    {
       "title": "Adopted Amendments to Sections 355.9, 380-2.5, 380-2.6, and 380-5.1 of Title 12 of the NYCRR (PFL Construction Employees)",
       "url": "https://www.wcb.ny.gov/content/main/SubjectNos/sn046_1843.jsp",
       "date": "2026-11-19",
@@ -1625,6 +1961,52 @@ window.HUB_DATA = {
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
       }
+    },
+    {
+      "title": "Governor Bryan Announces $5 Million in Funding for WAPA Infrastructure and Reliability Improvements",
+      "url": "https://www.vi.gov/governor-bryan-announces-5-million-in-funding-for-wapa-infrastructure-and-reliability-improvements/",
+      "date": "2026-11-19",
+      "source": "Government of the U.S. Virgin Islands",
+      "kind": "Agency news",
+      "category": "Utility infrastructure and excavation",
+      "summary": "Government of the U.S. Virgin Islands reported a development related to utility infrastructure and excavation. The original publication provides the details.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "jurisdiction": "U.S. Virgin Islands",
+      "regions": [
+        "VI"
+      ],
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
     },
     {
       "title": "OSHA seeks comment on electrical safety paperwork requirements",
@@ -1828,6 +2210,53 @@ window.HUB_DATA = {
       }
     },
     {
+      "title": "Governor Hochul Announces Reopening of State Route 9J in Columbia County Following Catastrophic Flooding",
+      "url": "https://www.governor.ny.gov/news/governor-hochul-announces-reopening-state-route-9j-columbia-county-following-catastrophic",
+      "date": "2026-11-13",
+      "source": "New York Governor\u2019s Office",
+      "kind": "Agency notice",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "The Governor\u2019s Office published this notice through the NYSDOT news index. See the original for affected locations and timing.",
+      "impact": "Fleet managers can check applicability to their vehicles, drivers and operating records.",
+      "regions": [
+        "NY"
+      ],
+      "priority": "Moderate",
+      "traffic": "Travel advisory",
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Civil & Heavy Highway"
+        ],
+        "departments": [
+          "Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Civil & Heavy Highway"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:52:17+00:00"
+    },
+    {
       "title": "Zurich North American premiums rise 5% as construction business grows",
       "url": "https://www.businessinsurance.com/zurich-north-american-premiums-rise-5-as-construction-business-grows/",
       "date": "2026-11-12",
@@ -2005,6 +2434,53 @@ window.HUB_DATA = {
         "explanation": "Covers Electrical & Energy Infrastructure, Civil & Heavy Highway, Marine Construction and may offer transferable guidance.",
         "exception": ""
       }
+    },
+    {
+      "title": "DOB Issues September Enforcement Bulletin",
+      "url": "https://www.nyc.gov/assets/buildings/pdf/0926_enforcement_action_bulletin.pdf",
+      "date": "2026-11-06",
+      "source": "NYC Department of Buildings",
+      "kind": "Enforcement action",
+      "category": "Construction safety",
+      "summary": "NYC Buildings published its monthly enforcement bulletin. See the original for enforcement actions and related site safety findings.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "NYC"
+      ],
+      "regulatoryWatch": true,
+      "safetyTrend": true,
+      "relevance": {
+        "score": 95,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 25,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Civil & Heavy Highway"
+        ],
+        "departments": [
+          "Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Civil & Heavy Highway"
+      ],
+      "relevanceImpactSignal": true,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
     },
     {
       "title": "Little Giant Recalls Ladders with Rapid Locks Due to Risk of Serious Injury from Fall Hazard",
@@ -2651,6 +3127,56 @@ window.HUB_DATA = {
       }
     },
     {
+      "title": "2026-2028 New York City Construction Outlook Report",
+      "url": "https://buildingcongress.com/report/2026-2028-new-york-city-construction-outlook-report/",
+      "date": "2026-10-21",
+      "source": "New York Building Congress",
+      "kind": "Industry research",
+      "category": "Industry research and best practices",
+      "summary": "The New York Building Congress published a construction outlook or workforce report. See the original for spending and employment estimates.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "regions": [
+        "NY",
+        "NYC"
+      ],
+      "desk": "market",
+      "extraCategories": [
+        "Union & Labor Intelligence"
+      ],
+      "relevance": {
+        "score": 79,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Union & Labor"
+        ],
+        "departments": [
+          "Labor Relations",
+          "Human Resources"
+        ],
+        "exposure": [
+          "Potential workforce, wage or labor agreement implications."
+        ],
+        "review": [
+          "Check jurisdiction, workforce needs and relevant agreements."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Union & Labor and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Union & Labor"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
+    },
+    {
       "title": "New York State Workers' Compensation Board Announces the 2027 Assessment Rate",
       "url": "https://www.wcb.ny.gov/content/main/SubjectNos/sn046_1838.jsp",
       "date": "2026-10-20",
@@ -2875,6 +3401,50 @@ window.HUB_DATA = {
       }
     },
     {
+      "title": "Closing the safety gap for middle market construction firms",
+      "url": "https://axaxl.com/fast-fast-forward/articles/closing-the-safety-gap-for-middle-market-construction-firms",
+      "date": "2026-10-13",
+      "source": "AXA XL",
+      "kind": "Insurer guidance",
+      "category": "Insurance and workers' compensation",
+      "summary": "The insurer published construction risk and loss-control guidance. See the original for the exposures and practices it discusses.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original guidance",
+      "relevance": {
+        "score": 84,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Corporate Risk & Insurance"
+      ],
+      "relevanceImpactSignal": true,
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "regions": []
+    },
+    {
       "title": "Agency Information Collection Activities; New Information Collection: Hours of Service of Drivers; Pilot Program To Allow Commercial Drivers To Split Sleeper Berth Time",
       "url": "https://www.federalregister.gov/documents/2026/10/07/2026-20524/agency-information-collection-activities-new-information-collection-hours-of-service-of-drivers",
       "date": "2026-10-07",
@@ -3075,6 +3645,53 @@ window.HUB_DATA = {
         "explanation": "Covers Fleet & Transportation and a primary jurisdiction.",
         "exception": ""
       }
+    },
+    {
+      "title": "DOB Issues August Enforcement Bulletin",
+      "url": "https://www.nyc.gov/assets/buildings/pdf/0826_enforcement_action_bulletin.pdf",
+      "date": "2026-10-02",
+      "source": "NYC Department of Buildings",
+      "kind": "Enforcement action",
+      "category": "Construction safety",
+      "summary": "NYC Buildings published its monthly enforcement bulletin. See the original for enforcement actions and related site safety findings.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "NYC"
+      ],
+      "regulatoryWatch": true,
+      "safetyTrend": true,
+      "relevance": {
+        "score": 95,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 25,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Civil & Heavy Highway"
+        ],
+        "departments": [
+          "Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Civil & Heavy Highway"
+      ],
+      "relevanceImpactSignal": true,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
     },
     {
       "date": "2026-10-01",
@@ -3964,6 +4581,60 @@ window.HUB_DATA = {
       }
     },
     {
+      "title": "Pipeline Safety: Advisory Bulletin on Preventing Excavation Damage During National Safe Digging Month and Beyond; Correction",
+      "url": "https://www.federalregister.gov/documents/2026/06/22/2026-12505/pipeline-safety-advisory-bulletin-on-preventing-excavation-damage-during-national-safe-digging-month",
+      "date": "2026-06-22",
+      "source": "PHMSA",
+      "kind": "Regulatory notice",
+      "category": "Utility infrastructure and excavation",
+      "summary": "PHMSA published a regulatory notice concerning Pipeline Safety: Advisory Bulletin on Preventing Excavation Damage During National Safe Digging Month and Beyond; Correction.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "standard": "",
+      "effective": null,
+      "comment": null,
+      "regions": [
+        "US"
+      ],
+      "document": "2026-12505",
+      "relevance": {
+        "score": 83,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 0
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Underground Utilities"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Utility Operations"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Underground strikes, service interruption or excavation injuries."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Review utility markings, locate requests and excavation plans."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway, Underground Utilities and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Civil & Heavy Highway",
+        "Underground Utilities"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
+    },
+    {
       "title": "Connecticut names I-95 and Route 2 work zones in speed-camera rollout",
       "url": "https://portal.ct.gov/dot/ctdot-press-releases/2026/ctdot-to-activate-work-zone-speed-cameras-on-june-1",
       "date": "2026-05-29",
@@ -4011,6 +4682,56 @@ window.HUB_DATA = {
       }
     },
     {
+      "title": "2026 Construction Outlook Update \u2013 Workforce Snapshot",
+      "url": "https://buildingcongress.com/report/2026-construction-outlook-update-workforce-snapshot/",
+      "date": "2026-05-05",
+      "source": "New York Building Congress",
+      "kind": "Industry research",
+      "category": "Industry research and best practices",
+      "summary": "The New York Building Congress published a construction outlook or workforce report. See the original for spending and employment estimates.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "regions": [
+        "NY",
+        "NYC"
+      ],
+      "desk": "market",
+      "extraCategories": [
+        "Union & Labor Intelligence"
+      ],
+      "relevance": {
+        "score": 74,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 0
+        },
+        "areas": [
+          "Union & Labor"
+        ],
+        "departments": [
+          "Labor Relations",
+          "Human Resources"
+        ],
+        "exposure": [
+          "Potential workforce, wage or labor agreement implications."
+        ],
+        "review": [
+          "Check jurisdiction, workforce needs and relevant agreements."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Union & Labor and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Union & Labor"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
+    },
+    {
       "title": "Fall prevention remains a construction priority",
       "url": "https://www.cdc.gov/niosh/newsroom/updates/upd-04-30-2026.html",
       "date": "2026-04-30",
@@ -4042,6 +4763,116 @@ window.HUB_DATA = {
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
       }
+    },
+    {
+      "title": "NYC DOT Urges Drivers to Slow Down in Work Zones as Construction Season Begins",
+      "url": "https://www.nyc.gov/html/dot/html/pr2026/nyc-dot-urges-drivers-to-slow-down-in-work-zones.shtml",
+      "date": "2026-04-21",
+      "source": "NYC DOT",
+      "kind": "Agency notice",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "NYC DOT published a work-zone notice. See the original for the affected operations or safety instructions.",
+      "impact": "Fleet managers can check applicability to their vehicles, drivers and operating records.",
+      "regions": [
+        "NY",
+        "NYC"
+      ],
+      "traffic": "Work-zone safety",
+      "extraCategories": [
+        "Construction safety"
+      ],
+      "relevance": {
+        "score": 77,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 0
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway, Fleet & Transportation and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Civil & Heavy Highway",
+        "Fleet & Transportation"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
+    },
+    {
+      "title": "Pipeline Safety: Advisory Bulletin on Preventing Excavation Damage During National Safe Digging Month and Beyond",
+      "url": "https://www.federalregister.gov/documents/2026/04/21/2026-07752/pipeline-safety-advisory-bulletin-on-preventing-excavation-damage-during-national-safe-digging-month",
+      "date": "2026-04-21",
+      "source": "PHMSA",
+      "kind": "Regulatory notice",
+      "category": "Utility infrastructure and excavation",
+      "summary": "PHMSA published a regulatory notice concerning Pipeline Safety: Advisory Bulletin on Preventing Excavation Damage During National Safe Digging Month and Beyond.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "standard": "",
+      "effective": null,
+      "comment": null,
+      "regions": [
+        "US"
+      ],
+      "document": "2026-07752",
+      "relevance": {
+        "score": 83,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 0
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Underground Utilities"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Utility Operations"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Underground strikes, service interruption or excavation injuries."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Review utility markings, locate requests and excavation plans."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Civil & Heavy Highway, Underground Utilities and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Civil & Heavy Highway",
+        "Underground Utilities"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-08T21:51:16+00:00"
     },
     {
       "title": "Construction Falls: Progress and Prevention",
@@ -4176,6 +5007,94 @@ window.HUB_DATA = {
         "explanation": "Covers Materials & Industrial Operations, Health & Safety and a primary jurisdiction.",
         "exception": ""
       }
+    },
+    {
+      "title": "Pollution Liability Risks in High-Growth Construction Sectors",
+      "url": "https://www.travelers.com/resources/business-industries/construction/pollution-liability-in-high-growth-sectors",
+      "date": "2026-03-12",
+      "source": "Travelers",
+      "kind": "Insurer guidance",
+      "category": "Insurance and workers' compensation",
+      "summary": "The insurer published construction risk and loss-control guidance. See the original for the exposures and practices it discusses.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original guidance",
+      "relevance": {
+        "score": 79,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 7,
+          "timeliness": 0
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Corporate Risk & Insurance"
+      ],
+      "relevanceImpactSignal": true,
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "regions": []
+    },
+    {
+      "title": "Modern Construction Delivery & Professional Liability",
+      "url": "https://www.travelers.com/resources/business-industries/construction/modern-project-delivery-methods-risks",
+      "date": "2026-03-09",
+      "source": "Travelers",
+      "kind": "Insurer guidance",
+      "category": "Insurance and workers' compensation",
+      "summary": "The insurer published construction risk and loss-control guidance. See the original for the exposures and practices it discusses.",
+      "impact": "Risk teams can review potential implications for coverage, claims and subcontractor requirements.",
+      "jurisdiction": "See original guidance",
+      "relevance": {
+        "score": 79,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 7,
+          "timeliness": 0
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Corporate Risk & Insurance"
+      ],
+      "relevanceImpactSignal": true,
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "regions": []
     },
     {
       "title": "Connecticut earthwork follow-up focuses on excavation hazards",
@@ -4405,9 +5324,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -4422,9 +5341,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -4439,9 +5358,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -4456,9 +5375,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -4473,9 +5392,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 EPA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -4490,9 +5409,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 U.S. Coast Guard",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -4507,26 +5426,26 @@ window.HUB_DATA = {
     {
       "name": "OSHA news releases",
       "url": "https://www.osha.gov/news/newsreleases.xml",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-03T17:44:02+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.osha.gov/",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
       "method": "RSS",
-      "discovered": 0,
-      "collected": 0,
+      "discovered": 5,
+      "collected": 2,
       "added": 0,
       "excluded": 0,
-      "duplicates": 0,
-      "error": "HTTP 403"
+      "duplicates": 2,
+      "outOfScope": 3
     },
     {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.constructiondive.com/",
       "coverage": "Construction risk",
       "classification": "Industry Journalism",
@@ -4541,9 +5460,9 @@ window.HUB_DATA = {
     {
       "name": "Utility Dive",
       "url": "https://www.utilitydive.com/feeds/news/",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.utilitydive.com/",
       "coverage": "Utility infrastructure & excavation",
       "classification": "Industry Journalism",
@@ -4558,9 +5477,9 @@ window.HUB_DATA = {
     {
       "name": "Insurance Journal",
       "url": "https://www.insurancejournal.com/rss/news/",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.insurancejournal.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
@@ -4575,9 +5494,9 @@ window.HUB_DATA = {
     {
       "name": "Business Insurance \u00b7 Construction",
       "url": "https://www.businessinsurance.com/topic/construction/feed/",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.businessinsurance.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
@@ -4592,60 +5511,60 @@ window.HUB_DATA = {
     {
       "name": "Commercial Risk \u00b7 Construction",
       "url": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-08T17:22:11+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.commercialriskonline.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
       "method": "RSS",
-      "discovered": 0,
-      "collected": 0,
+      "discovered": 100,
+      "collected": 28,
       "added": 0,
       "excluded": 0,
-      "duplicates": 0,
-      "error": "ParseError"
+      "duplicates": 28,
+      "outOfScope": 72
     },
     {
       "name": "Safety+Health",
       "url": "https://www.safetyandhealthmagazine.com/rss",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.safetyandhealthmagazine.com/",
       "coverage": "Health & Safety",
       "classification": "Industry Journalism",
       "method": "RSS",
       "discovered": 10,
       "collected": 1,
-      "added": 1,
+      "added": 0,
       "excluded": 0,
-      "duplicates": 0,
+      "duplicates": 1,
       "outOfScope": 9
     },
     {
       "name": "U.S. Department of Labor \u00b7 OSHA",
       "url": "https://www.dol.gov/rss/releases.xml",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-03T17:44:02+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.dol.gov/newsroom/releases/OSHA",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
       "method": "RSS",
-      "discovered": 0,
+      "discovered": 10,
       "collected": 0,
       "added": 0,
       "excluded": 0,
       "duplicates": 0,
-      "error": "HTTP 403"
+      "outOfScope": 10
     },
     {
       "name": "Virgin Islands Department of Labor",
       "url": "https://www.vidol.gov/feed/",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.vidol.gov/",
       "coverage": "Regional",
       "classification": "Official Authority",
@@ -4660,9 +5579,9 @@ window.HUB_DATA = {
     {
       "name": "Virgin Islands Department of Public Works",
       "url": "https://dpw.vi.gov/feed/",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://dpw.vi.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
@@ -4677,43 +5596,43 @@ window.HUB_DATA = {
     {
       "name": "NIOSH Science Bulletins",
       "url": "https://www.cdc.gov/niosh/bulletin/newest.html",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-03T17:44:02+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.cdc.gov/niosh/",
       "coverage": "Health & Safety",
       "classification": "Specialist & Research Organization",
       "method": "Official publication index",
-      "discovered": 0,
-      "collected": 0,
+      "discovered": 4,
+      "collected": 4,
       "added": 0,
       "excluded": 0,
-      "duplicates": 0,
-      "error": "HTTP 403"
+      "duplicates": 4,
+      "outOfScope": 0
     },
     {
       "name": "New York State Department of Transportation",
-      "url": "https://www.dot.ny.gov/news/press-releases/2026",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-08T09:25:26+00:00",
+      "url": "https://dot.ny.gov/news",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.dot.ny.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
       "method": "Official publication index",
-      "discovered": 0,
-      "collected": 0,
-      "added": 0,
+      "discovered": 1,
+      "collected": 1,
+      "added": 1,
       "excluded": 0,
       "duplicates": 0,
-      "error": "HTTP 404"
+      "outOfScope": 0
     },
     {
       "name": "NYC Department of Buildings",
       "url": "https://www.nyc.gov/site/buildings/dob/weather-advisories.page",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.nyc.gov/site/buildings/",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
@@ -4728,9 +5647,9 @@ window.HUB_DATA = {
     {
       "name": "New York State Workers\u2019 Compensation Board",
       "url": "https://www.wcb.ny.gov/content/main/SubjectNos/subjectNos.jsp",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.wcb.ny.gov/",
       "coverage": "Insurance & Claims",
       "classification": "Official Authority",
@@ -4745,26 +5664,26 @@ window.HUB_DATA = {
     {
       "name": "Federal Highway Administration",
       "url": "https://highways.dot.gov/taxonomy/term/206/feed",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-03T17:44:02+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://highways.dot.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
       "method": "RSS",
-      "discovered": 0,
+      "discovered": 10,
       "collected": 0,
       "added": 0,
       "excluded": 0,
       "duplicates": 0,
-      "error": "HTTP 403"
+      "outOfScope": 10
     },
     {
       "name": "CPSC Recalls",
       "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.cpsc.gov/Recalls",
       "coverage": "Equipment recalls",
       "classification": "Official Authority",
@@ -4779,9 +5698,9 @@ window.HUB_DATA = {
     {
       "name": "Engineering News-Record",
       "url": "https://www.enr.com/rss/articles",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.enr.com/rss",
       "coverage": "Infrastructure & contractor risk",
       "classification": "Industry Journalism",
@@ -4796,9 +5715,9 @@ window.HUB_DATA = {
     {
       "name": "AGC Construction Risk Insights",
       "url": "https://news.agc.org/feed/",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-08T21:03:49+00:00",
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.agc.org/industry-priorities/risk-management",
       "coverage": "Construction risk & safety",
       "classification": "Labor & Industry Stakeholder",
@@ -4813,23 +5732,159 @@ window.HUB_DATA = {
     {
       "name": "RegScan",
       "url": "https://www.regscan.com/feed/",
-      "checkedAt": "2026-12-08T21:03:49+00:00",
-      "ok": false,
-      "lastSuccess": "2026-12-08T17:22:11+00:00",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
       "website": "https://www.regscan.com/",
       "coverage": "Regulatory compliance",
       "classification": "Commercial research",
       "method": "RSS",
-      "discovered": 0,
+      "discovered": 10,
       "collected": 0,
       "added": 0,
       "excluded": 0,
       "duplicates": 0,
-      "error": "URLError"
+      "outOfScope": 10
+    },
+    {
+      "name": "NYC Buildings enforcement bulletins",
+      "url": "https://www.nyc.gov/site/buildings/dob/press-releases.page",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
+      "website": "https://www.nyc.gov/site/buildings/dob/press-releases.page",
+      "coverage": "Health & Safety / Regulatory Watch",
+      "classification": "Official Authority",
+      "method": "Dated enforcement index",
+      "discovered": 2,
+      "collected": 2,
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 2,
+      "outOfScope": 0
+    },
+    {
+      "name": "NYC DOT",
+      "url": "https://www.nyc.gov/html/dot/html/about/pr_main.shtml",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
+      "website": "https://www.nyc.gov/html/dot/html/about/pr_main.shtml",
+      "coverage": "Traffic & Road Risk",
+      "classification": "Official Authority",
+      "method": "Dated work-zone notices",
+      "discovered": 1,
+      "collected": 1,
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 1,
+      "outOfScope": 0
+    },
+    {
+      "name": "New York State Department of Labor",
+      "url": "https://dol.ny.gov/apprenticeship/apprenticeship-announcements",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
+      "website": "https://dol.ny.gov/apprenticeship/apprenticeship-announcements",
+      "coverage": "Union & Labor Intelligence",
+      "classification": "Official Authority",
+      "method": "Dated apprenticeship index",
+      "discovered": 7,
+      "collected": 7,
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 7,
+      "outOfScope": 0
+    },
+    {
+      "name": "Government of the U.S. Virgin Islands",
+      "url": "https://www.vi.gov/feed/",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
+      "website": "https://www.vi.gov/feed/",
+      "coverage": "Regional / Utility infrastructure",
+      "classification": "Official Authority",
+      "method": "RSS",
+      "discovered": 10,
+      "collected": 1,
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 1,
+      "outOfScope": 9
+    },
+    {
+      "name": "Travelers",
+      "url": "https://www.travelers.com/resources/business-industries/construction",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
+      "website": "https://www.travelers.com/resources/business-industries/construction",
+      "coverage": "Insurance & Claims",
+      "classification": "Insurer guidance",
+      "method": "Construction index and article metadata",
+      "discovered": 2,
+      "collected": 2,
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 2,
+      "outOfScope": 0
+    },
+    {
+      "name": "AXA XL",
+      "url": "https://axaxl.com/fast-fast-forward",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
+      "website": "https://axaxl.com/fast-fast-forward",
+      "coverage": "Insurance & Claims",
+      "classification": "Insurer guidance",
+      "method": "Fast Fast Forward index and article metadata",
+      "discovered": 1,
+      "collected": 1,
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 1,
+      "outOfScope": 0
+    },
+    {
+      "name": "New York Building Congress",
+      "url": "https://buildingcongress.com/wp-json/wp/v2/report?per_page=12&_fields=date,link,title",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
+      "website": "https://buildingcongress.com/wp-json/wp/v2/report?per_page=12&_fields=date,link,title",
+      "coverage": "Union & Labor Intelligence",
+      "classification": "Industry research",
+      "method": "WordPress reports API",
+      "discovered": 2,
+      "collected": 2,
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 2,
+      "outOfScope": 0
+    },
+    {
+      "name": "Federal Register \u00b7 PHMSA excavation advisories",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "checkedAt": "2026-12-08T21:52:17+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-08T21:52:17+00:00",
+      "website": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Utility infrastructure & excavation",
+      "classification": "Official Authority",
+      "method": "Federal Register API",
+      "discovered": 2,
+      "collected": 2,
+      "added": 0,
+      "excluded": 0,
+      "duplicates": 2,
+      "outOfScope": 0
     }
   ],
-  "lastAttempt": "2026-12-08T21:03:49+00:00",
-  "lastSuccess": "2026-12-08T21:03:49+00:00",
+  "lastAttempt": "2026-12-08T21:52:17+00:00",
+  "lastSuccess": "2026-12-08T21:52:17+00:00",
   "regions": {
     "STT": "St. Thomas",
     "STX": "St. Croix",
@@ -4937,7 +5992,7 @@ window.HUB_DATA = {
       "https://www.nybuildingtrades.com/",
       "Labor & Industry Stakeholder",
       "Union & Labor Intelligence",
-      "Reference only \u00b7 no reliable structured endpoint verified"
+      "Reference only \u00b7 feed endpoint unavailable"
     ],
     [
       "NYC Central Labor Council",
@@ -4951,7 +6006,7 @@ window.HUB_DATA = {
       "https://www.njbctc.org/",
       "Labor & Industry Stakeholder",
       "Union & Labor Intelligence",
-      "Reference only \u00b7 no reliable structured endpoint verified"
+      "Reference only \u00b7 RSS returned no items"
     ],
     [
       "Construction Industry Council",
@@ -4966,13 +6021,6 @@ window.HUB_DATA = {
       "Official Authority",
       "Legal",
       "Reference only \u00b7 no tested structured feed of relevant decisions"
-    ],
-    [
-      "New York State Department of Labor",
-      "https://dol.ny.gov/bureau-public-work-and-prevailing-wage-enforcement",
-      "Official Authority",
-      "Regulatory Watch",
-      "Reference only \u00b7 no reliable structured endpoint verified"
     ],
     [
       "New York State Department of Financial Services",
@@ -5000,13 +6048,6 @@ window.HUB_DATA = {
       "https://www.marsh.com/",
       "Specialist & Research Organization",
       "Insurance and risk transfer",
-      "Integration pending \u00b7 reference link"
-    ],
-    [
-      "Travelers",
-      "https://www.travelers.com/",
-      "Labor & Industry Stakeholder",
-      "Insurance and loss prevention",
       "Integration pending \u00b7 reference link"
     ],
     [
@@ -5161,7 +6202,7 @@ window.HUB_DATA = {
       "https://www.zurichna.com/",
       "Specialist & Research Organization",
       "Insurance & Claims",
-      "Reference only \u00b7 carrier guidance"
+      "Reference only \u00b7 no reliable dated construction guidance index verified"
     ],
     [
       "The Hartford",
@@ -5189,7 +6230,7 @@ window.HUB_DATA = {
       "https://newyork-811.com/",
       "Labor & Industry Stakeholder",
       "Utility damage prevention",
-      "Reference only \u00b7 excavator resources"
+      "Reference only \u00b7 RSS is mainly event promotion and older posts"
     ],
     [
       "UDig NY",
@@ -5274,9 +6315,23 @@ window.HUB_DATA = {
       "Commercial research",
       "Contract and project risk",
       "Manual curation \u00b7 feed endpoint explicitly reports no feed available"
+    ],
+    [
+      "U.S. Chemical Safety Board",
+      "https://www.csb.gov/news/",
+      "Official Authority",
+      "Health & Safety",
+      "Reference only \u00b7 sampled investigation releases concerned industrial process incidents"
+    ],
+    [
+      "Building and Construction Trades Council of Greater New York",
+      "https://www.nycbuildingtrades.org/",
+      "Labor & Industry Stakeholder",
+      "Union & Labor Intelligence",
+      "Reference only \u00b7 public RSS contains older items"
     ]
   ],
-  "previousSuccess": "2026-12-08T17:22:11+00:00",
+  "previousSuccess": "2026-12-08T21:51:16+00:00",
   "operations": [
     "Electrical & Energy Infrastructure",
     "Civil & Heavy Highway",

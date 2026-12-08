@@ -47,3 +47,22 @@ ENR, AGC and RegScan use their public RSS endpoints. New sources share the exist
 The homepage reads `site/quotes.json` directly. Add new entries at the end with a unique `id`, exact `text`, credited `author` (identify fictional speakers where applicable), `theme`, source `reference`, HTTPS `sourceUrl` when available, and verified `rights`. Use the original work or a reliable edition, and check that the wording and attribution match. The browser skips duplicate IDs and normalized quote text.
 
 The Eastern calendar date determines the rotation. Deploy library changes at the start of a new cycle if maintaining the existing date-to-quote schedule is important, as changing the library length can shift the rotation. The homepage carries a built-in editorial fallback. No change to the news collection schedule is required.
+
+### Expanded source coverage
+
+The pre-expansion refresh checked six agency queries through the Federal Register, the CPSC recall API, and publisher feeds from OSHA, U.S. Department of Labor, Construction Dive, Utility Dive, Insurance Journal, Business Insurance, Commercial Risk, Safety+Health, USVI Labor and Public Works, FHWA, ENR, AGC and RegScan. Dated indexes covered NIOSH Science Bulletins, NYSDOT, NYC Buildings weather advisories and the New York Workers’ Compensation Board. LaborPress used curated original links.
+
+| Publisher | Retrieval and scope |
+| --- | --- |
+| NYC Buildings | The agency’s dated press index links directly to monthly enforcement bulletin PDFs. |
+| NYC DOT | Dated releases linking to NYC DOT’s own work-zone notices go to Traffic & Road Risk and Health & Safety. |
+| NYSDOT | The current statewide news index replaces the former year-based URL. The filter accepts work-zone enforcement and travel restrictions or reopenings. |
+| NYS Department of Labor | The dated recruitment index supplies original notices for building trades apprenticeships. |
+| Government of the U.S. Virgin Islands | The official RSS feed supplies territory-specific construction permits and utility or road work announcements. |
+| Travelers and AXA XL | Publisher article indices and article-level publication metadata supply construction insurance and loss-control items labeled Insurer guidance. |
+| New York Building Congress | The WordPress reports API supplies original construction outlook and workforce research. |
+| PHMSA | A focused Federal Register API query retrieves original excavation damage advisory bulletins and corrections. |
+
+The PHMSA advisories, NYC DOT work-zone releases, insurer articles and Building Congress reports use a one-year discovery window because these publications are less frequent. Other new checks use a 90-day window. Each window is limited to items exposed by its endpoint. Publisher dates control archive order. The same workflow runs at minute 17 every four hours UTC and publishes the refreshed static site.
+
+The existing OSHA, NIOSH and USVI Labor and Public Works checks continue. The Public Works RSS is stale and newer road updates on its news page point to social posts. The Chemical Safety Board news sample focused on industrial process incidents. The Common Ground Alliance site denied automated access during verification. New York 811’s feed was mostly old items or event promotion. Zurich did not expose a verified dated construction guidance index. LaborPress remains curated under the publisher’s access terms. The regional council checks returned a missing, empty or stale feed. New York Building Congress coverage uses original reports from its API, whose news listings also include media pickups and general statements.

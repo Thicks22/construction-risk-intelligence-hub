@@ -567,5 +567,27 @@
       "Port Washington, Nassau County",
       "Manual reference · geographically scoped construction and well projects"
     ]
-  ]
+  ],
+  "manualChecks": {
+    "OSHA news releases": {
+      "website": "https://www.osha.gov/news/newsreleases",
+      "coverage": "OSHA enforcement and press releases",
+      "reason": "RSS and alternate regional index return HTTP 403 from GitHub Actions."
+    },
+    "U.S. Department of Labor · OSHA": {
+      "website": "https://www.dol.gov/newsroom/releases/OSHA",
+      "coverage": "Labor Department releases tagged OSHA",
+      "reason": "Department-wide RSS and OSHA release index return HTTP 403 from GitHub Actions. Release coverage overlaps the OSHA RSS."
+    },
+    "NIOSH Science Bulletins": {
+      "website": "https://www.cdc.gov/niosh/bulletin/newest.html",
+      "coverage": "NIOSH science and prevention bulletins",
+      "reason": "The official bulletin index and alternate FACE index return HTTP 403 from GitHub Actions. FACE is a separate collection."
+    },
+    "Federal Highway Administration": {
+      "website": "https://ops.fhwa.dot.gov/wz/",
+      "coverage": "Federal highway and work-zone safety notices",
+      "reason": "Safety RSS returns HTTP 403 from GitHub Actions. The public work-zone index responds but covers a narrower collection."
+    }
+  }
 }

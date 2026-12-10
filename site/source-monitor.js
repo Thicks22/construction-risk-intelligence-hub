@@ -39,6 +39,21 @@ for (const source of hub.sources) {
     ].map(([label,count]) => label + ' · ' + (count ?? 'Unavailable')).join('  |  ') : 'Collection totals unavailable for this attempt.',
   ]);
 }
+if (hub.manualChecks?.length) {
+  const heading = document.createElement('h2');
+  heading.id = 'manual-checks';
+  heading.textContent = 'Manual verification and coverage gaps';
+  monitor.append(heading);
+  for (const source of hub.manualChecks) {
+    row(source.name,source.website,[
+      'Manual verification · ' + source.coverage,
+      source.reason,
+      'Last automated attempt · ' + stamp(source.checkedAt) + (source.error ? ' · ' + source.error : ''),
+      'Last successful check · ' + stamp(source.lastSuccess),
+      ...(source.url ? ['Previous automated endpoint · ' + source.url] : []),
+    ]);
+  }
+}
 for (const [name,url,classification,coverage,status] of hub.referenceSources || []) {
   row(name,url,[status,classification + ' · ' + coverage]);
 }

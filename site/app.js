@@ -385,6 +385,12 @@ function renderDaily(target, entries = dailyArticles, compact = false) {
       target.append(node('p','Some coverage could not be checked. Previously verified articles remain in the archive.','meta'),affected);
     }
   }
+  const manual = data.manualChecks || [];
+  if (manual.length) {
+    const gaps = node('p',manual.length + ' sources require manual verification. ','meta');
+    gaps.append(link('See coverage gaps','sources.html#manual-checks'));
+    target.append(gaps);
+  }
   for (const article of entries) {
     const item = story(article);
     item.querySelector('details').open = true;
@@ -620,6 +626,8 @@ find('source-check-summary').textContent = data.sources.length
   ? successfulChecks + (successfulChecks === 1 ? ' source' : ' sources') +
     ' checked successfully · ' + unavailableChecks + ' unavailable'
   : 'No automated source results recorded.';
+if (data.manualChecks?.length) find('source-check-summary').append(
+  document.createTextNode(' · ' + data.manualChecks.length + ' manual verification'));
 const sourceDisclosure = find('source-disclosure');
 sourceDisclosure.addEventListener('toggle', () => {
   sourceDisclosure.querySelector('summary').textContent = sourceDisclosure.open ? 'Hide sources' : 'Show all sources';
@@ -633,6 +641,14 @@ for (const source of data.sources) {
     (source.lastSuccess ? ' · Last success ' + stamp(source.lastSuccess) : '')));
   if (source.method) line.append(document.createTextNode(' · ' + source.classification + ' · ' + source.coverage + ' · '), link(source.method,source.url));
   if (source.unverifiedLinks) line.append(document.createTextNode(' · ' + source.unverifiedLinks + ' unverified article links skipped'));
+  find('source-list').append(line);
+}
+for (const source of data.manualChecks || []) {
+  const line = node('li','');
+  line.append(link(source.name,source.website),document.createTextNode(
+    ' · Manual verification · ' + source.coverage + ' · ' + source.reason +
+    (source.checkedAt ? ' · Last automated attempt ' + stamp(source.checkedAt) : '') +
+    (source.lastSuccess ? ' · Last successful check ' + stamp(source.lastSuccess) : '')));
   find('source-list').append(line);
 }
 for (const [name,url,classification,coverage,status] of data.referenceSources || []) {

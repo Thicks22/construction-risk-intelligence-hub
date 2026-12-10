@@ -117,18 +117,20 @@ AGENCIES = {
 }
 KINDS = {"Rule": "Final rule", "Proposed Rule": "Proposed rule", "Notice": "Regulatory notice"}
 
-def download(url, accept=None):
+def download(url, accept=None, *, timeout=20, retry_delays=(2,)):
     request = Request(url, headers={"User-Agent": "ConstructionRiskHub/1.0 source monitor"})
     if accept:
         request.add_header("Accept", accept)
-    for attempt in range(2):
+    for attempt in range(len(retry_delays) + 1):
         try:
-            with urlopen(request, timeout=20) as response:
+            with urlopen(request, timeout=timeout) as response:
                 return response.read(8_000_000)
         except (URLError, TimeoutError) as error:
-            if attempt or (isinstance(error, HTTPError) and error.code not in {429, 500, 502, 503, 504}):
+            if attempt == len(retry_delays) or (isinstance(error, HTTPError) and error.code not in {429, 500, 502, 503, 504}):
                 raise
-            time.sleep(2)
+            delay = retry_delays[attempt]
+            print(f"Retrying {url} in {delay}s after {error}", file=sys.stderr)
+            time.sleep(delay)
 
 def canonical(url):
     parts = urlsplit(url)
@@ -609,10 +611,13 @@ def building_congress_reports():
                          _context="construction workforce and construction employment")
 
 
+def cpsc_endpoint():
+    return CPSC_API + "?" + urlencode({"format": "json", "RecallDateStart": source_start(90).isoformat()})
+
+
 def cpsc_recalls():
-    since = (source_start(90)).isoformat()
-    endpoint = CPSC_API + "?" + urlencode({"format": "json", "RecallDateStart": since})
-    rows = json.loads(download(endpoint))
+    since = source_start(90)
+    rows = json.loads(download(cpsc_endpoint(), timeout=15, retry_delays=(2, 5)))
     if not isinstance(rows, list):
         raise ValueError("Unexpected CPSC recall response")
     for item in rows:
@@ -627,7 +632,7 @@ def cpsc_recalls():
         if urlsplit(url).hostname != "www.cpsc.gov" or not urlsplit(url).path.startswith("/Recalls/"):
             continue
         published = date.fromisoformat(item["RecallDate"][:10])
-        if not date.fromisoformat(since) <= published <= date.today():
+        if not since <= published <= date.today():
             continue
         names = [product.get("Name") for product in products if product.get("Name")]
         models = [product.get("Model") for product in products if product.get("Model")]
@@ -766,7 +771,13 @@ def refresh():
     reports = {(article["date"], normalized_title(article["title"])): article
                for article in latest.values()}
     identifiers = {article["document"] for article in latest.values() if article.get("document")}
-    old_checks = {check["name"]: check for check in data["sources"]}
+    old_checks = {check["name"]: check for check in [*data.get("manualChecks", []), *data["sources"]]}
+    registry = json.loads(SOURCE_DIRECTORY.read_text())
+    manual = registry.get("manualChecks", {})
+    data["manualChecks"] = [
+        {**old_checks.get(name, {}), **entry, "name": name}
+        for name, entry in manual.items()
+    ]
     jobs = [(f"Federal Register · {agency}", FR + ".json", register, (slug, agency, term))
             for slug, (agency, term) in AGENCIES.items()]
     jobs += [("OSHA news releases", OSHA, rss, (OSHA, "OSHA")),
@@ -810,9 +821,10 @@ def refresh():
                     "Official alerts API" if publisher == "NWS New York/Upton" else "Dated publisher newsroom")
                    for publisher,(url,coverage) in LI_PUBLISHERS.items()]
     jobs.extend(entry[:4] for entry in additional)
+    jobs = [job for job in jobs if job[0] not in manual]
     additional_metadata = {entry[0]: (entry[1], *entry[4:]) for entry in additional}
     data["operations"] = [area["name"] for area in profile["areas"]]
-    data["referenceSources"] = json.loads(SOURCE_DIRECTORY.read_text())["reference"]
+    data["referenceSources"] = registry["reference"]
     data["regions"] = REGIONS
     source_metadata = {
         "CPSC Recalls": ("https://www.cpsc.gov/Recalls", "Equipment recalls"),
@@ -860,6 +872,8 @@ def refresh():
             check["pendingVerification"] = not prior.get("lastSuccess")
         token = SOURCE_WATERMARK.set(watermark)
         try:
+            if fetch is cpsc_recalls:
+                check["url"] = cpsc_endpoint()
             check.update(discovered=0, collected=0, added=0, updated=0, excluded=0, duplicates=0)
             records = list(fetch(*args,stats=check) if fetch is rss else fetch(*args))
             if check.get("pendingVerification"):
@@ -979,7 +993,12 @@ def refresh():
                 check["coverageSince"] = check["checkedAt"]
         except Exception as error:
             print(f"{name}: {error}", file=sys.stderr)
-            check["error"] = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+            if isinstance(error, HTTPError):
+                check["error"] = f"HTTP {error.code}"
+            elif isinstance(error, TimeoutError) or isinstance(getattr(error, "reason", None), TimeoutError):
+                check["error"] = "Request timed out"
+            else:
+                check["error"] = type(error).__name__
         finally:
             SOURCE_WATERMARK.reset(token)
         checks.append(check)

@@ -334,14 +334,25 @@ function articleDetails(article) {
   const relevance = article.relevance;
   if (relevance?.score !== undefined) {
     details.append(node('p','Operational relevance · ' + relevance.rating + ' · ' + relevance.score + '/100. ' + relevance.explanation));
-    const components = relevance.components;
-    details.append(node('p',`Score breakdown · Operations ${components.operation}/35 · Geography ${components.geography}/20 · Impact ${components.impact}/25 · Source ${components.authority}/10 · Timeliness ${components.timeliness}/10`,'meta'));
-    if (relevance.areas.length) details.append(
-      node('p','Operational areas · ' + relevance.areas.join(', ')),
-      node('p','Potentially affected departments · ' + relevance.departments.join(', ')),
-      node('p','Potential business exposure · ' + relevance.exposure.join(' ')),
-      node('p','Recommended review · ' + relevance.review.join(' ')));
     if (relevance.exception) details.append(node('p','Editorial inclusion · ' + relevance.exception,'meta'));
+  }
+  const areas = relevance?.areas?.length ? relevance.areas : [article.category].filter(Boolean);
+  const entries = article.fieldApplicability || [];
+  if (areas.length || entries.length) {
+    details.append(node('h4','Operational Areas & Field Applicability'));
+    if (areas.length) details.append(node('p',areas.join(' · ')));
+    if (entries.length) {
+      const crews = node('ul','');
+      for (const entry of entries) {
+        const item = node('li','');
+        item.append(node('strong',entry.crew),
+          node('p','Activity · ' + entry.activity),
+          node('p','Field roles · ' + entry.roles.join(', ')),
+          node('p',entry.relevance));
+        crews.append(item);
+      }
+      details.append(crews);
+    }
   }
   if (article.status) details.append(node('p','Status · ' + article.status));
   if (article.standard) details.append(node('p','Regulation or standard · ' + article.standard));

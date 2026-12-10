@@ -54,7 +54,8 @@ window.HUB_DATA = {
         "Corporate Risk & Insurance"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-09T10:06:31+00:00"
+      "retrievedAt": "2026-12-09T10:06:31+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Markets/Coverages: Marsh Launches $300M Facility for Global Nuclear Energy Expansion",
@@ -98,7 +99,8 @@ window.HUB_DATA = {
         "Corporate Risk & Insurance"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T13:33:16+00:00"
+      "retrievedAt": "2026-12-08T13:33:16+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Data center boom creates supply chain insurance challenges",
@@ -142,7 +144,8 @@ window.HUB_DATA = {
         "Corporate Risk & Insurance"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T13:33:16+00:00"
+      "retrievedAt": "2026-12-08T13:33:16+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Award of Merit, Landscape/Urban Development: Seattle Waterfront Pier 58 Improvements",
@@ -187,7 +190,8 @@ window.HUB_DATA = {
         "Marine Construction"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T17:22:11+00:00"
+      "retrievedAt": "2026-12-08T17:22:11+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "POY Finalist, Best Landscape/Urban Development: Waterfront Seattle Main Corridor",
@@ -232,7 +236,8 @@ window.HUB_DATA = {
         "Marine Construction"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T17:22:11+00:00"
+      "retrievedAt": "2026-12-08T17:22:11+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "CPWR report highlights caught-in/between injury trends in construction",
@@ -276,7 +281,8 @@ window.HUB_DATA = {
         "Health & Safety"
       ],
       "relevanceImpactSignal": true,
-      "retrievedAt": "2026-12-08T21:03:49+00:00"
+      "retrievedAt": "2026-12-08T21:03:49+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "$264M Verdict Against SRS Distribution Exposes Construction Insurance Risks",
@@ -327,7 +333,8 @@ window.HUB_DATA = {
         "Corporate Risk & Insurance"
       ],
       "relevanceImpactSignal": true,
-      "retrievedAt": "2026-12-09T01:35:36+00:00"
+      "retrievedAt": "2026-12-09T01:35:36+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "ICYMI: Four Updated Standards to Know",
@@ -372,7 +379,8 @@ window.HUB_DATA = {
         "Health & Safety"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-07T17:16:04+00:00"
+      "retrievedAt": "2026-12-07T17:16:04+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
@@ -419,7 +427,19 @@ window.HUB_DATA = {
         "Civil & Heavy Highway"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T17:22:11+00:00"
+      "retrievedAt": "2026-12-08T17:22:11+00:00",
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Crane and Lifting Operations",
+          "activity": "Crane and lifting operations",
+          "roles": [
+            "Superintendent",
+            "Crane Operator",
+            "Rigger"
+          ],
+          "relevance": "Lift teams can use the information when reviewing lift planning, crew coordination and nearby hazards."
+        }
+      ]
     },
     {
       "title": "Markets/Coverages: Howden Offers Critical Infrastructure Cover for War Exclusion Gaps",
@@ -463,7 +483,8 @@ window.HUB_DATA = {
         "Corporate Risk & Insurance"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-04T17:17:11+00:00"
+      "retrievedAt": "2026-12-04T17:17:11+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Cybersecurity as Business Infrastructure: What Insurance Agencies Must Get Right",
@@ -507,7 +528,8 @@ window.HUB_DATA = {
         "Corporate Risk & Insurance"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-04T17:17:11+00:00"
+      "retrievedAt": "2026-12-04T17:17:11+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Facing Labor Shortage, Contractors Add 8,000 Workers Overall in November",
@@ -552,7 +574,8 @@ window.HUB_DATA = {
         "Union & Labor"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-04T21:02:16+00:00"
+      "retrievedAt": "2026-12-04T21:02:16+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Report IDs Gaps in Wildfire-Resistant Construction Requirements Across Western States",
@@ -583,7 +606,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "New Jersey Program Connects More Construction Workers to Mental Health Resources",
@@ -630,7 +654,8 @@ window.HUB_DATA = {
         "Health & Safety"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-03T20:48:20+00:00"
+      "retrievedAt": "2026-12-03T20:48:20+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "New York state deploying more speed cameras in construction work zones",
@@ -715,7 +740,19 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Civil & Heavy Highway, Fleet & Transportation and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Work Zone Traffic Control",
+          "activity": "Work zone traffic control",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Traffic Control Crew"
+          ],
+          "relevance": "Traffic control crews can use the information to brief workers on traffic exposure, access and changing roadway conditions."
+        }
+      ]
     },
     {
       "title": "NYC DOB wraps inspection of 167 jobsites tied to Brooklyn building collapse",
@@ -749,7 +786,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "The Simmering Resentment Over Subcontractor Prequalification Platform Fees",
@@ -794,7 +832,8 @@ window.HUB_DATA = {
         "Corporate Risk & Insurance"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-03T17:44:02+00:00"
+      "retrievedAt": "2026-12-03T17:44:02+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Construction Employment Grows in 55% of Metro Areas in Past 12 Months",
@@ -839,7 +878,8 @@ window.HUB_DATA = {
         "Union & Labor"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-03T17:44:02+00:00"
+      "retrievedAt": "2026-12-03T17:44:02+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "OSHA Letter of Interpretation Addresses Selection and Use of Type II Helmets",
@@ -892,7 +932,8 @@ window.HUB_DATA = {
         "Health & Safety"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-03T17:44:02+00:00"
+      "retrievedAt": "2026-12-03T17:44:02+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Workplace injuries and illnesses fall for the third year in a row, BLS reports",
@@ -937,7 +978,8 @@ window.HUB_DATA = {
         "Health & Safety"
       ],
       "relevanceImpactSignal": true,
-      "retrievedAt": "2026-12-03T17:44:02+00:00"
+      "retrievedAt": "2026-12-03T17:44:02+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Data centre boom adding to climate exposures, warns Hill",
@@ -967,7 +1009,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Aon launches $1bn data centre facility for Asian projects",
@@ -997,7 +1040,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Florida Roofing Company to Shut Down After Complaints, Lawsuit by Attorney General",
@@ -1038,7 +1082,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Congress Passes Landmark Project Permitting Reform Bill",
@@ -1084,7 +1129,8 @@ window.HUB_DATA = {
         "Civil & Heavy Highway"
       ],
       "relevanceImpactSignal": true,
-      "retrievedAt": "2026-12-03T17:44:02+00:00"
+      "retrievedAt": "2026-12-03T17:44:02+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Brooklyn Collapse Probe Uncovers Safety Violations at 36 NYC Construction Sites",
@@ -1138,7 +1184,8 @@ window.HUB_DATA = {
         "Health & Safety"
       ],
       "relevanceImpactSignal": true,
-      "retrievedAt": "2026-12-03T17:44:02+00:00"
+      "retrievedAt": "2026-12-03T17:44:02+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Construction Job Openings Hit Lowest Level Since March",
@@ -1183,7 +1230,8 @@ window.HUB_DATA = {
         "Union & Labor"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-03T17:44:02+00:00"
+      "retrievedAt": "2026-12-03T17:44:02+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Apprenticeship recruitment: Roofers Local #203 JAC (opens 2/1/27)",
@@ -1231,7 +1279,8 @@ window.HUB_DATA = {
         "Union & Labor"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Apprenticeship recruitment: International Union of Bricklayers & Allied Craftsmen Local 3 NY... (opens 1/8/27)",
@@ -1279,7 +1328,8 @@ window.HUB_DATA = {
         "Union & Labor"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "As AMA voices support for limiting silica in engineered stone, OSHA questions California\u2019s proposed ban",
@@ -1323,7 +1373,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Materials & Industrial Operations, Health & Safety and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Survey of state DOTs yields data on worker PPE use, challenges",
@@ -1362,7 +1413,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Health & Safety and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Texas appeals court allows wrongful-death suit to proceed",
@@ -1393,7 +1445,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Brooklyn Collapse Probe Turns to What Was Actually Built at Excavation Site",
@@ -1448,7 +1501,20 @@ window.HUB_DATA = {
         "Underground Utilities"
       ],
       "relevanceImpactSignal": true,
-      "retrievedAt": "2026-12-03T17:44:02+00:00"
+      "retrievedAt": "2026-12-03T17:44:02+00:00",
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Excavation and Trenching",
+          "activity": "Excavation and trenching",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Equipment Operator",
+            "Laborer"
+          ],
+          "relevance": "The work involves excavation hazards that crews can address in utility coordination, trench protection and access planning."
+        }
+      ]
     },
     {
       "title": "AI investment boom raises risks for insurers: Swiss Re",
@@ -1478,7 +1544,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Michigan appeals court upholds dismissal of subcontract defense and indemnity claims",
@@ -1519,7 +1586,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "I-95 bridge work in South Philadelphia",
@@ -1552,7 +1620,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Potentially Severe Weather This Thanksgiving Holiday",
@@ -1595,7 +1664,19 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Civil & Heavy Highway and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Crane and Lifting Operations",
+          "activity": "Crane and lifting operations",
+          "roles": [
+            "Superintendent",
+            "Crane Operator",
+            "Rigger"
+          ],
+          "relevance": "Lift teams can use the information when reviewing lift planning, crew coordination and nearby hazards."
+        }
+      ]
     },
     {
       "title": "Competent, Qualified and Certified: What is Required of Crane Operators?",
@@ -1640,7 +1721,19 @@ window.HUB_DATA = {
         "Civil & Heavy Highway"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-03T17:44:02+00:00"
+      "retrievedAt": "2026-12-03T17:44:02+00:00",
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Crane and Lifting Operations",
+          "activity": "Crane and lifting operations",
+          "roles": [
+            "Superintendent",
+            "Crane Operator",
+            "Rigger"
+          ],
+          "relevance": "Lift teams can use the information when reviewing lift planning, crew coordination and nearby hazards."
+        }
+      ]
     },
     {
       "title": "Apprenticeship recruitment: Road and Heavy Construction Laborers LU #1298 (opens 1/5/27)",
@@ -1688,7 +1781,8 @@ window.HUB_DATA = {
         "Union & Labor"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "RiverStone covers NHBC new-home warranty liabilities",
@@ -1718,7 +1812,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Aon launches surety solution for US data centre developers",
@@ -1757,7 +1852,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "US construction comp claims cost 52% more than average",
@@ -1787,7 +1883,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
@@ -1830,7 +1927,19 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Civil & Heavy Highway and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Crane and Lifting Operations",
+          "activity": "Crane and lifting operations",
+          "roles": [
+            "Superintendent",
+            "Crane Operator",
+            "Rigger"
+          ],
+          "relevance": "Lift teams can use the information when reviewing lift planning, crew coordination and nearby hazards."
+        }
+      ]
     },
     {
       "title": "Apprenticeship recruitment: Plumbers & Steamfitters LU #22 JAC of Western NY (opens 1/5/27)",
@@ -1878,7 +1987,8 @@ window.HUB_DATA = {
         "Union & Labor"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Apprenticeship recruitment: Plumbers & Steamfitters LU #22 JAC of Western NY (opens 2/9/27)",
@@ -1926,7 +2036,8 @@ window.HUB_DATA = {
         "Union & Labor"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Apprenticeship recruitment: Plumbers & Steamfitters LU #22 JAC of Western NY (opens 2/16/27)",
@@ -1974,7 +2085,8 @@ window.HUB_DATA = {
         "Union & Labor"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Apprenticeship recruitment: Plumbers & Steamfitters JAC Local 773 (opens 1/11/27)",
@@ -2022,7 +2134,8 @@ window.HUB_DATA = {
         "Union & Labor"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Adopted Amendments to Sections 355.9, 380-2.5, 380-2.6, and 380-5.1 of Title 12 of the NYCRR (PFL Construction Employees)",
@@ -2055,7 +2168,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Governor Bryan Announces $5 Million in Funding for WAPA Infrastructure and Reliability Improvements",
@@ -2101,7 +2215,20 @@ window.HUB_DATA = {
         "US Virgin Islands"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Excavation and Trenching",
+          "activity": "Excavation and trenching",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Equipment Operator",
+            "Laborer"
+          ],
+          "relevance": "The work involves excavation hazards that crews can address in utility coordination, trench protection and access planning."
+        }
+      ]
     },
     {
       "title": "OSHA seeks comment on electrical safety paperwork requirements",
@@ -2146,7 +2273,18 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Electrical & Energy Infrastructure and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Electrical / Electrical Safety",
+          "activity": "Electrical work and worker protection",
+          "roles": [
+            "Electrical Foreman",
+            "Electrician"
+          ],
+          "relevance": "Electrical crews can use this information to understand how the publication relates to their work and protective equipment."
+        }
+      ]
     },
     {
       "title": "Advisory Committee on Construction Safety and Health (ACCSH): Charter Renewal",
@@ -2190,7 +2328,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Health & Safety and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Lawsuits allege inadequate protections before Brooklyn collapse",
@@ -2233,7 +2372,20 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Corporate Risk & Insurance and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Excavation and Trenching",
+          "activity": "Excavation and trenching",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Equipment Operator",
+            "Laborer"
+          ],
+          "relevance": "The work involves excavation hazards that crews can address in utility coordination, trench protection and access planning."
+        }
+      ]
     },
     {
       "title": "Data centres stretching insurance capacity to the limit warns Australian supervisor",
@@ -2272,7 +2424,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "German insurers say new building code will lead to more disputes",
@@ -2302,7 +2455,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Governor Hochul Announces Reopening of State Route 9J in Columbia County Following Catastrophic Flooding",
@@ -2349,7 +2503,8 @@ window.HUB_DATA = {
         "Civil & Heavy Highway"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:52:17+00:00"
+      "retrievedAt": "2026-12-08T21:52:17+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Zurich North American premiums rise 5% as construction business grows",
@@ -2379,7 +2534,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "LEG publishes new construction defects clauses",
@@ -2409,7 +2565,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "date": "2026-11-09",
@@ -2439,7 +2596,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Drawbridge Operation Regulation; Harlem River, Between the Boroughs of Manhattan and the Bronx, New York City, New York",
@@ -2478,7 +2636,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "NTSB examines crane barge contact with overhead power lines",
@@ -2528,7 +2687,28 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Electrical & Energy Infrastructure, Civil & Heavy Highway, Marine Construction and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Electrical / Overhead Linework",
+          "activity": "Work near overhead electric lines",
+          "roles": [
+            "Electrical Foreman",
+            "Lineworker"
+          ],
+          "relevance": "Line crews can use the information when coordinating with nearby operations that may encroach on overhead line clearances."
+        },
+        {
+          "crew": "Marine / Crane and Barge Operations",
+          "activity": "Marine lifting and barge transit",
+          "roles": [
+            "Marine Superintendent",
+            "Crane Operator",
+            "Barge Crew"
+          ],
+          "relevance": "Marine crews can use the information when reviewing vessel movements, lift equipment and transit clearances."
+        }
+      ]
     },
     {
       "title": "DOB Issues September Enforcement Bulletin",
@@ -2575,7 +2755,8 @@ window.HUB_DATA = {
         "Civil & Heavy Highway"
       ],
       "relevanceImpactSignal": true,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Little Giant Recalls Ladders with Rapid Locks Due to Risk of Serious Injury from Fall Hazard",
@@ -2625,7 +2806,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Materials & Industrial Operations, Health & Safety and a primary jurisdiction.",
         "exception": "Verified final rule or product recall"
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Data centre risks exciting and challenging at same time: Lot",
@@ -2655,7 +2837,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Massive data centre risks require underwriting rethink",
@@ -2685,7 +2868,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Pipeline Safety: Amendments to Liquefied Natural Gas Facilities",
@@ -2729,7 +2913,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Underground Utilities and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "date": "2026-11-02",
@@ -2768,7 +2953,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "New $200m data centre insurance facility to be launched in Singapore",
@@ -2807,7 +2993,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "MAS announces measures to back insurer infrastructure investment",
@@ -2837,7 +3024,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Adopted Repeal of Part 391 of Title 12 of the NYCRR (EXPRESS NY Regulation Regarding Third-Party Recovery)",
@@ -2870,7 +3058,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "AI use should focus on better decisions, not efficiency: panelists",
@@ -2900,7 +3089,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Parametric solution for gaps in builder\u2019s risk coverage: IRMI panel",
@@ -2939,7 +3129,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Parametric insurance fills gaps in builder\u2019s risk coverage: panel",
@@ -2978,7 +3169,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Data center boom brings premium growth, risks",
@@ -3008,7 +3200,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "VIDOL PROVIDES UPDATE ON UNEMPLOYMENT INSURANCE AND WORKERS\u2019 COMPENSATION BENEFIT PAYMENTS",
@@ -3054,7 +3247,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers US Virgin Islands, Corporate Risk & Insurance and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Idaho Supreme Court reinstates negligence suit after construction-site fall",
@@ -3098,7 +3292,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "OSHA cites Illinois utility contractor over repeat trenching hazards",
@@ -3144,7 +3339,20 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Civil & Heavy Highway, Underground Utilities, Health & Safety and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Excavation and Trenching",
+          "activity": "Excavation and trenching",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Equipment Operator",
+            "Laborer"
+          ],
+          "relevance": "The work involves excavation hazards that crews can address in utility coordination, trench protection and access planning."
+        }
+      ]
     },
     {
       "title": "Agency Information Collection Activities; Renewal of an Approved Information Collection: Training Certification for Entry-Level Commercial Motor Vehicle Operators",
@@ -3189,7 +3397,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Fleet & Transportation and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Parametric provider launches data centre suspension cover",
@@ -3219,7 +3428,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "2026-2028 New York City Construction Outlook Report",
@@ -3269,7 +3479,8 @@ window.HUB_DATA = {
         "Union & Labor"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "New York State Workers' Compensation Board Announces the 2027 Assessment Rate",
@@ -3311,7 +3522,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Corporate Risk & Insurance and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Marsh launches road and critical infrastructure construction products",
@@ -3341,7 +3553,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
@@ -3384,7 +3597,19 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Civil & Heavy Highway and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Crane and Lifting Operations",
+          "activity": "Crane and lifting operations",
+          "roles": [
+            "Superintendent",
+            "Crane Operator",
+            "Rigger"
+          ],
+          "relevance": "Lift teams can use the information when reviewing lift planning, crew coordination and nearby hazards."
+        }
+      ]
     },
     {
       "title": "Data centre risk profiles are changing at pace: how to respond?",
@@ -3414,7 +3639,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "New York appeals court rules for worker in scaffold-law dispute",
@@ -3447,7 +3673,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "OSHA cites six contractors over excavation hazards on a New York-area project",
@@ -3493,7 +3720,20 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Civil & Heavy Highway, Underground Utilities and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Excavation and Trenching",
+          "activity": "Excavation and trenching",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Equipment Operator",
+            "Laborer"
+          ],
+          "relevance": "The work involves excavation hazards that crews can address in utility coordination, trench protection and access planning."
+        }
+      ]
     },
     {
       "title": "Closing the safety gap for middle market construction firms",
@@ -3537,7 +3777,8 @@ window.HUB_DATA = {
       ],
       "relevanceImpactSignal": true,
       "retrievedAt": "2026-12-08T21:51:16+00:00",
-      "regions": []
+      "regions": [],
+      "fieldApplicability": []
     },
     {
       "title": "Agency Information Collection Activities; New Information Collection: Hours of Service of Drivers; Pilot Program To Allow Commercial Drivers To Split Sleeper Berth Time",
@@ -3582,7 +3823,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Fleet & Transportation and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "US Department of Labor cites Pennsylvania excavation employer for failing to provide trench protection following fatal trench cave-in",
@@ -3630,7 +3872,20 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Civil & Heavy Highway, Underground Utilities, Health & Safety and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Excavation and Trenching",
+          "activity": "Excavation and trenching",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Equipment Operator",
+            "Laborer"
+          ],
+          "relevance": "The work involves excavation hazards that crews can address in utility coordination, trench protection and access planning."
+        }
+      ]
     },
     {
       "title": "Data center boom brings premium growth, aggregation risks",
@@ -3660,7 +3915,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Safety in Construction Robotics",
@@ -3694,7 +3950,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Agency Information Collection Activities; New Information Collection: Hours of Service of Drivers: Pilot Program To Allow Commercial Drivers To Pause Their 14-Hour Driving Window",
@@ -3739,7 +3996,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Fleet & Transportation and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "DOB Issues August Enforcement Bulletin",
@@ -3786,7 +4044,8 @@ window.HUB_DATA = {
         "Civil & Heavy Highway"
       ],
       "relevanceImpactSignal": true,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": []
     },
     {
       "date": "2026-10-01",
@@ -3826,7 +4085,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Aon unveils multiline cover for conventional gas projects",
@@ -3857,7 +4117,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Risk engineering no longer a reactive function in construction: Medina",
@@ -3888,7 +4149,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Wee to lead Sompo\u2019s APAC construction market growth",
@@ -3919,7 +4181,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Data centre owners urged to invest in local power and water resilience",
@@ -3950,7 +4213,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Asian construction firms urged to view insurance through wider ERM lens",
@@ -3990,7 +4254,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Lockton unveils builders risk for data centres",
@@ -4030,7 +4295,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
@@ -4073,7 +4339,19 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Civil & Heavy Highway and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Crane and Lifting Operations",
+          "activity": "Crane and lifting operations",
+          "roles": [
+            "Superintendent",
+            "Crane Operator",
+            "Rigger"
+          ],
+          "relevance": "Lift teams can use the information when reviewing lift planning, crew coordination and nearby hazards."
+        }
+      ]
     },
     {
       "title": "Lockton unveils builders risk for data centers",
@@ -4113,7 +4391,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Munich Re Specialty continues Europe growth with Italy launch",
@@ -4144,7 +4423,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Weather, conflict and legal risks challenge data centre insurance market: Howden",
@@ -4184,7 +4464,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Crum & Forster offers construction wrap-up coverage",
@@ -4215,7 +4496,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Allianz bolsters multinational construction cover in EEA",
@@ -4246,7 +4528,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "MS Amlin expands into onshore construction",
@@ -4277,7 +4560,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "QBE exit from French decennial liability market represents significant shift, say brokers",
@@ -4308,7 +4592,8 @@ window.HUB_DATA = {
         "geography": "See original reporting",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Atradius Surety expands beyond Europe into Canada",
@@ -4348,7 +4633,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "NIOSH highlights fall prevention through design",
@@ -4381,7 +4667,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "St. Thomas utility work affected Subbase Road and Nisky Lane",
@@ -4424,7 +4711,19 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Work Zone Traffic Control",
+          "activity": "Work zone traffic control",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Traffic Control Crew"
+          ],
+          "relevance": "Traffic control crews can use the information to brief workers on traffic exposure, access and changing roadway conditions."
+        }
+      ]
     },
     {
       "title": "Preventing Construction Worker Suicide",
@@ -4458,7 +4757,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Governor Hochul Suspends Construction-Related Lane Closures for Labor Day Weekend   <IMG class=new-window height=14 alt='The preceding external link opens a new browser window' src='/design/images/new-window.gif'",
@@ -4492,7 +4792,19 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Work Zone Traffic Control",
+          "activity": "Work zone traffic control",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Traffic Control Crew"
+          ],
+          "relevance": "Traffic control crews can use the information to brief workers on traffic exposure, access and changing roadway conditions."
+        }
+      ]
     },
     {
       "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
@@ -4535,7 +4847,19 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Civil & Heavy Highway and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Crane and Lifting Operations",
+          "activity": "Crane and lifting operations",
+          "roles": [
+            "Superintendent",
+            "Crane Operator",
+            "Rigger"
+          ],
+          "relevance": "Lift teams can use the information when reviewing lift planning, crew coordination and nearby hazards."
+        }
+      ]
     },
     {
       "title": "EPA proposes a replacement Construction General Permit for 2027",
@@ -4576,7 +4900,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "PennDOT reports more than 305,000 work-zone speed notices in 2025",
@@ -4623,7 +4948,19 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Civil & Heavy Highway, Fleet & Transportation and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Work Zone Traffic Control",
+          "activity": "Work zone traffic control",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Traffic Control Crew"
+          ],
+          "relevance": "Traffic control crews can use the information to brief workers on traffic exposure, access and changing roadway conditions."
+        }
+      ]
     },
     {
       "title": "Florida roofing enforcement centers on repeat fall hazards",
@@ -4673,7 +5010,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Materials & Industrial Operations, Health & Safety and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Pipeline Safety: Advisory Bulletin on Preventing Excavation Damage During National Safe Digging Month and Beyond; Correction",
@@ -4727,7 +5065,20 @@ window.HUB_DATA = {
         "Underground Utilities"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Excavation and Trenching",
+          "activity": "Excavation and trenching",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Equipment Operator",
+            "Laborer"
+          ],
+          "relevance": "The work involves excavation hazards that crews can address in utility coordination, trench protection and access planning."
+        }
+      ]
     },
     {
       "title": "Connecticut names I-95 and Route 2 work zones in speed-camera rollout",
@@ -4774,7 +5125,19 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Civil & Heavy Highway, Fleet & Transportation and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Work Zone Traffic Control",
+          "activity": "Work zone traffic control",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Traffic Control Crew"
+          ],
+          "relevance": "Traffic control crews can use the information to brief workers on traffic exposure, access and changing roadway conditions."
+        }
+      ]
     },
     {
       "title": "2026 Construction Outlook Update \u2013 Workforce Snapshot",
@@ -4824,7 +5187,8 @@ window.HUB_DATA = {
         "Union & Labor"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": []
     },
     {
       "title": "Fall prevention remains a construction priority",
@@ -4857,7 +5221,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "NYC DOT Urges Drivers to Slow Down in Work Zones as Construction Season Begins",
@@ -4913,7 +5278,19 @@ window.HUB_DATA = {
         "Fleet & Transportation"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Work Zone Traffic Control",
+          "activity": "Work zone traffic control",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Traffic Control Crew"
+          ],
+          "relevance": "Traffic control crews can use the information to brief workers on traffic exposure, access and changing roadway conditions."
+        }
+      ]
     },
     {
       "title": "Pipeline Safety: Advisory Bulletin on Preventing Excavation Damage During National Safe Digging Month and Beyond",
@@ -4967,7 +5344,20 @@ window.HUB_DATA = {
         "Underground Utilities"
       ],
       "relevanceImpactSignal": false,
-      "retrievedAt": "2026-12-08T21:51:16+00:00"
+      "retrievedAt": "2026-12-08T21:51:16+00:00",
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Excavation and Trenching",
+          "activity": "Excavation and trenching",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Equipment Operator",
+            "Laborer"
+          ],
+          "relevance": "The work involves excavation hazards that crews can address in utility coordination, trench protection and access planning."
+        }
+      ]
     },
     {
       "title": "Construction Falls: Progress and Prevention",
@@ -5001,7 +5391,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "No specific operational topic was substantiated.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Massachusetts utility contractor cited after Yarmouth trench collapse",
@@ -5053,7 +5444,20 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Civil & Heavy Highway, Underground Utilities, Health & Safety and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Excavation and Trenching",
+          "activity": "Excavation and trenching",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Equipment Operator",
+            "Laborer"
+          ],
+          "relevance": "The work involves excavation hazards that crews can address in utility coordination, trench protection and access planning."
+        }
+      ]
     },
     {
       "title": "Georgia stone fabrication cases highlight silica and noise exposures",
@@ -5101,7 +5505,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Materials & Industrial Operations, Health & Safety and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Pollution Liability Risks in High-Growth Construction Sectors",
@@ -5145,7 +5550,8 @@ window.HUB_DATA = {
       ],
       "relevanceImpactSignal": true,
       "retrievedAt": "2026-12-08T21:51:16+00:00",
-      "regions": []
+      "regions": [],
+      "fieldApplicability": []
     },
     {
       "title": "Modern Construction Delivery & Professional Liability",
@@ -5189,7 +5595,8 @@ window.HUB_DATA = {
       ],
       "relevanceImpactSignal": true,
       "retrievedAt": "2026-12-08T21:51:16+00:00",
-      "regions": []
+      "regions": [],
+      "fieldApplicability": []
     },
     {
       "title": "Connecticut earthwork follow-up focuses on excavation hazards",
@@ -5236,7 +5643,20 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Civil & Heavy Highway, Underground Utilities and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Excavation and Trenching",
+          "activity": "Excavation and trenching",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Equipment Operator",
+            "Laborer"
+          ],
+          "relevance": "The work involves excavation hazards that crews can address in utility coordination, trench protection and access planning."
+        }
+      ]
     },
     {
       "title": "MassDOT crash portal helps fleets review recurring crash locations",
@@ -5278,7 +5698,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Fleet & Transportation and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "OSHA final rule expressly requires properly fitting construction PPE",
@@ -5318,7 +5739,8 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Health & Safety and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     },
     {
       "title": "Trench collapse in Oregon: protecting workers before entry",
@@ -5365,7 +5787,20 @@ window.HUB_DATA = {
         "geography": "Transferable or industry-wide",
         "explanation": "Covers Civil & Heavy Highway, Underground Utilities, Health & Safety and may offer transferable guidance.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Excavation and Trenching",
+          "activity": "Excavation and trenching",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Equipment Operator",
+            "Laborer"
+          ],
+          "relevance": "The work involves excavation hazards that crews can address in utility coordination, trench protection and access planning."
+        }
+      ]
     },
     {
       "title": "New Jersey roof work: recognizing skylights as fall hazards",
@@ -5412,7 +5847,8 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Materials & Industrial Operations, Health & Safety and a primary jurisdiction.",
         "exception": ""
-      }
+      },
+      "fieldApplicability": []
     }
   ],
   "sources": [

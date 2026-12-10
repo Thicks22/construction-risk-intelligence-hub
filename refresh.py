@@ -5,6 +5,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from relevance import operational_relevance
+from field_applicability import field_applicability
 from datetime import date, datetime, timedelta, timezone
 from html import escape, unescape
 from email.utils import parsedate_to_datetime
@@ -687,6 +688,8 @@ def refresh():
         authority = article.get("relevance", {}).get("components", {}).get("authority",
                     10 if article.get("document") or article["source"] in {"NTSB", "CPSC", "OSHA", "EPA", "NYC Department of Buildings"} else 7)
         article["relevance"] = operational_relevance(article, profile, authority)
+        if "fieldApplicability" not in article:
+            article["fieldApplicability"] = field_applicability(article)
         latest.setdefault(canonical(original), article)
     alternate_urls = {canonical(url) for article in latest.values() for url in article.get("alternateUrls", [])}
     osha_sources = {"OSHA", "U.S. Department of Labor · OSHA"}
@@ -809,6 +812,7 @@ def refresh():
                         except (ValueError, OSError):
                             continue
                         context = article.pop("_context", "")
+                        article["fieldApplicability"] = field_applicability(article, context)
                         article["relevance"] = operational_relevance(article, profile, 10, context)
                         article["relevanceSignals"] = article["relevance"]["areas"]
                         article["relevanceImpactSignal"] = article["relevance"]["components"]["impact"] == 25
@@ -850,6 +854,10 @@ def refresh():
                             previous[field] = article[field]
                     if not previous.get("featured") and previous.get("document") and document:
                         previous["summary"] = article["summary"]
+                    if key in latest:
+                        entries = field_applicability(previous, article.get("_context", ""))
+                        if entries:
+                            previous["fieldApplicability"] = entries
                 elif not document or document not in identifiers:
                     context = article.pop("_context", "")
                     authority = 10 if classification == "Official Authority" else 8 if classification == "Industry Journalism" else 7
@@ -857,6 +865,7 @@ def refresh():
                     if relevance["score"] < profile["thresholds"]["Secondary intelligence"] and not relevance["exception"]:
                         check["excluded"] += 1
                         continue
+                    article["fieldApplicability"] = field_applicability(article, context)
                     article["relevance"] = relevance
                     article["relevanceSignals"] = relevance["areas"]
                     article["relevanceImpactSignal"] = relevance["components"]["impact"] == 25

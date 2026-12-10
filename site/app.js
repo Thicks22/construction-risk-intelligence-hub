@@ -579,14 +579,6 @@ for (const [heading,match] of groups) {
     weekly.append(entry);
   }
 }
-function renderWeeklyReview(target) {
-  target.append(node('h3','Recommended departmental review'));
-  const departments = new Map(weeklyArticles.map(reviewFor));
-  if (!departments.size) target.append(node('p','No departmental reviews identified in this period.','meta'));
-  for (const [department,nextStep] of departments) target.append(node('p',department + ' · ' + nextStep));
-}
-renderWeeklyReview(find('weekly-review'));
-renderWeeklyReview(weekly);
 weekly.append(node('h2','Upcoming compliance deadlines'));
 for (const entry of deadlines.slice(0,6)) {
   const item = node('p',dateText(entry.date) + ' · ' + entry.type + ' · ');

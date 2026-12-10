@@ -150,7 +150,7 @@ find('regulation-search').addEventListener('input',renderWatch);
 find('tracker-status').addEventListener('change',renderWatch);
 renderWatch();
 headlines('workforce-stories',articles.filter(article =>
-  !article.linkOnly && (inCategory(article,laborCategory) || article.relevance?.areas.includes('Union & Labor'))).slice(0,5));
+  !article.linkOnly && (inCategory(article,laborCategory) || article.relevance?.areas?.includes('Union & Labor'))).slice(0,5));
 find('labor-stories').append(...laborArticles.map(story));
 headlines('legal-stories',articles.filter(article => inCategory(article,data.categories[6])));
 headlines('case-study-stories',articles.filter(article => article.caseStudy || article.kind === 'Case study'));
@@ -277,12 +277,51 @@ function reviewFor(article) {
   return reviewGuidance[data.categories.indexOf(article.category)] ||
     ['Project Management and Safety','Review the source for applicability to the work underway.'];
 }
-const dailyArticles = data.previousSuccess && data.lastSuccess ? rankedBriefs(articles.filter(article =>
-  !article.linkOnly && article.retrievedAt > data.previousSuccess && article.retrievedAt <= data.lastSuccess &&
-  article.date >= periodStart(7) && article.date <= today &&
-  (riskPriority(article) === 'High' || ['Action Required','Monitor'].includes(significance(article))))) : [];
+function briefingEligible(article) {
+  const title = article.title;
+  const subject = title + ' ' + article.summary;
+  const field = Boolean(article.fieldApplicability?.length);
+  if (article.linkOnly || /\b(?:awarded? (?:a |the )?contract|wins? (?:a |the )?contract|project award|appoints|hires|acquires)\b/i.test(title)) return false;
+  if (article.category === data.categories[5] || article.kind === 'Broker analysis') {
+    return /construction|contractor|builder.?s risk|work.?zone/i.test(subject)
+      && /coverage|casualty|commercial auto|builder.?s risk|renewal|claim|workers.? comp|verdict/i.test(subject);
+  }
+  return Boolean(regulatoryStatus(article) || article.regulatoryWatch || article.caseStudy ||
+    (field && /safety|hazard|strike|recall|injur|fatal|enforcement|compliance|violat/i.test(subject)) ||
+    (article.category === data.categories[6] && /contractor|construction|worksite/i.test(subject)));
+}
+function briefingEvent(article) {
+  return article.eventId || (article.document && 'document:' + article.document)
+    || article.date + ':' + normalizeTitle(article.title.replace(/\b(?:centre|centres)\b/gi, word => word.replace(/re/i,'er')));
+}
+function groupBriefing(entries) {
+  const groups = new Map();
+  for (const article of entries) {
+    const key = briefingEvent(article);
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(article);
+  }
+  return [...groups.values()].map(items => {
+    const [lead,...other] = [...items].sort((a,b) =>
+      (b.relevance?.components?.authority || 0) - (a.relevance?.components?.authority || 0));
+    const related = new Map();
+    for (const article of [lead,...other]) {
+      if (article !== lead && article.url !== lead.url) related.set(article.url,article.source + ' · ' + article.title);
+      for (const [label,url] of article.relatedSources || []) {
+        if (url !== lead.url && !related.has(url)) related.set(url,label);
+      }
+    }
+    return {...lead,relatedSources:[...related].map(([url,label]) => [label,url])};
+  });
+}
+const freshBriefing = data.previousSuccess && data.lastSuccess ? articles.filter(article =>
+  article.retrievedAt > data.previousSuccess && article.retrievedAt <= data.lastSuccess &&
+  article.date >= periodStart(7) && article.date <= today && briefingEligible(article)) : [];
+const recentEvents = new Set(freshBriefing.map(briefingEvent));
+const dailyArticles = rankedBriefs(groupBriefing(articles.filter(article =>
+  recentEvents.has(briefingEvent(article)) && briefingEligible(article))));
 const dailyEmpty = data.previousSuccess
-  ? 'No significant developments were verified in the latest update.'
+  ? 'No qualifying development was found in the sources checked successfully.'
   : 'A comparison will be available after two successful source updates.';
 const upcomingLimit = new Date(today + 'T00:00:00Z');
 upcomingLimit.setUTCDate(upcomingLimit.getUTCDate() + 14);
@@ -303,11 +342,16 @@ function renderDaily(target) {
   if (data.previousSuccess && data.lastSuccess) target.append(node('p',
     'Latest update window · ' + stamp(data.previousSuccess) + ' to ' + stamp(data.lastSuccess),'meta'));
   if (!dailyArticles.length) target.append(node('p',dailyEmpty));
-  const unavailable = data.sources.filter(source => !source.ok).length;
-  if (unavailable) {
-    const coverage = node('p',unavailable + ' source checks failed in the last attempt. ','meta');
+  const unavailable = data.sources.filter(source => !source.ok);
+  if (unavailable.length) {
+    const coverage = node('p','Some coverage could not be checked. Previously verified articles remain in the archive. ','meta');
     coverage.append(link('See source status','sources.html#monitor'));
     target.append(coverage);
+    const affected = node('ul','','meta');
+    for (const source of unavailable) affected.append(node('li',
+      source.name + ' · ' + source.coverage + ' · Last successful check ' +
+      (source.lastSuccess ? stamp(source.lastSuccess) : 'not recorded')));
+    target.append(affected);
   }
   for (const article of dailyArticles) {
     const item = story(article);
@@ -331,29 +375,6 @@ function searchableText(article) {
 function articleDetails(article) {
   const details = node('details','');
   details.append(node('summary',article.linkOnly ? 'Why This Matters' : 'Why it matters'), node('p',article.impact));
-  const relevance = article.relevance;
-  if (relevance?.score !== undefined) {
-    details.append(node('p','Operational relevance · ' + relevance.rating + ' · ' + relevance.score + '/100. ' + relevance.explanation));
-    if (relevance.exception) details.append(node('p','Editorial inclusion · ' + relevance.exception,'meta'));
-  }
-  const areas = relevance?.areas?.length ? relevance.areas : [article.category].filter(Boolean);
-  const entries = article.fieldApplicability || [];
-  if (areas.length || entries.length) {
-    details.append(node('h4','Operational Areas & Field Applicability'));
-    if (areas.length) details.append(node('p',areas.join(' · ')));
-    if (entries.length) {
-      const crews = node('ul','');
-      for (const entry of entries) {
-        const item = node('li','');
-        item.append(node('strong',entry.crew),
-          node('p','Activity · ' + entry.activity),
-          node('p','Field roles · ' + entry.roles.join(', ')),
-          node('p',entry.relevance));
-        crews.append(item);
-      }
-      details.append(crews);
-    }
-  }
   if (article.status) details.append(node('p','Status · ' + article.status));
   if (article.standard) details.append(node('p','Regulation or standard · ' + article.standard));
   if (article.effective) details.append(node('p','Effective · ' + dateText(article.effective)));
@@ -393,9 +414,40 @@ for (const name of data.operations || []) {
   operationInputs.push(input);
   input.addEventListener('change',() => { limit = 12; render(); });
 }
+const fieldFilters = ['trade-filter','activity-filter','role-filter'].map(find);
+const fieldLabels = ['All trades','All field activities','All field roles'];
+function fieldValues(entry) {
+  const [trade,activity] = entry.crew.split(' / ');
+  return [trade,activity,entry.roles.map(role => role === 'Lineworker' ? ['Lineworker','Line Crew'] :
+    role === 'Electrical Foreman' ? ['Foreman',role] : [role]).flat()];
+}
+const fieldEntries = new Map(articles.map(article => [article,(article.fieldApplicability || []).map(fieldValues)]));
+const allFieldEntries = [...fieldEntries.values()].flat();
+function matchesField(entry,selections) {
+  return selections.every((value,index) => !value ||
+    (index === 2 ? entry[index].includes(value) : entry[index] === value));
+}
+function updateFieldOptions() {
+  for (const [index,input] of fieldFilters.entries()) {
+    const prior = input.value;
+    const parent = fieldFilters.slice(0,index).map(select => select.value);
+    const choices = [...new Set(allFieldEntries.filter(entry => matchesField(entry,parent))
+      .flatMap(entry => entry[index]).filter(Boolean))].sort();
+    input.replaceChildren(new Option(fieldLabels[index],''),...choices.map(choice => new Option(choice,choice)));
+    if (choices.includes(prior)) input.value = prior;
+  }
+}
+updateFieldOptions();
+for (const input of fieldFilters) input.addEventListener('change',() => {
+  updateFieldOptions();
+  limit = 12;
+  render();
+});
 let limit = 12;
 find('all-operations').addEventListener('click',() => {
   operationInputs.forEach(input => { input.checked = false; });
+  fieldFilters.forEach(input => { input.value = ''; });
+  updateFieldOptions();
   limit = 12;
   render();
 });
@@ -410,9 +462,11 @@ function render() {
   const from = find('from-date').value;
   const to = find('to-date').value;
   const operations = operationInputs.filter(input => input.checked).map(input => input.value);
+  const fieldSelections = fieldFilters.map(input => input.value);
   const results = articles.filter(article => {
     const searchable = searchableText(article);
-    return (!operations.length || operations.some(area => article.relevance?.areas.includes(area)))
+    return (!fieldSelections.some(Boolean) || fieldEntries.get(article).some(entry => matchesField(entry,fieldSelections)))
+      && (!operations.length || operations.some(area => article.relevance?.areas?.includes(area)))
       && (!category || inCategory(article,category)) && (!source || article.source === source) && (!year || article.date.startsWith(year))
       && (!region || article.regions?.includes(region))
       && (!level || significance(article) === level) && (!status || regulatoryStatus(article) === status)
@@ -448,7 +502,7 @@ const groups = [
   ['Regional developments',a => a.regions?.some(code => code !== 'US')],
   ['Fleet and transportation',a => a.traffic || inCategory(a,data.categories[4])],
   ['OSHA and regulatory developments',a => regulatoryStatus(a) || inCategory(a,data.categories[0])],
-  ['Union and labor developments',a => inCategory(a,laborCategory) || a.relevance?.areas.includes('Union & Labor')],
+  ['Union and labor developments',a => inCategory(a,laborCategory) || a.relevance?.areas?.includes('Union & Labor')],
   ['Insurance and liability',a => [5,6].some(i => inCategory(a,data.categories[i]))],
   ['Utility and excavation safety',a => [2,3].some(i => inCategory(a,data.categories[i]))],
   ['Emerging risks and technology',() => true],

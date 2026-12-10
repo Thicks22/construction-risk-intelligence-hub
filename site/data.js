@@ -1508,6 +1508,7 @@ window.HUB_DATA = {
           "activity": "Excavation and trenching",
           "roles": [
             "Superintendent",
+            "General Foreman",
             "Foreman",
             "Equipment Operator",
             "Laborer"
@@ -2222,6 +2223,7 @@ window.HUB_DATA = {
           "activity": "Excavation and trenching",
           "roles": [
             "Superintendent",
+            "General Foreman",
             "Foreman",
             "Equipment Operator",
             "Laborer"
@@ -2379,6 +2381,7 @@ window.HUB_DATA = {
           "activity": "Excavation and trenching",
           "roles": [
             "Superintendent",
+            "General Foreman",
             "Foreman",
             "Equipment Operator",
             "Laborer"
@@ -2707,6 +2710,17 @@ window.HUB_DATA = {
             "Barge Crew"
           ],
           "relevance": "Marine crews can use the information when reviewing vessel movements, lift equipment and transit clearances."
+        },
+        {
+          "crew": "Civil / Equipment Near Power Lines",
+          "activity": "Equipment operation near overhead utilities",
+          "roles": [
+            "General Foreman",
+            "Foreman",
+            "Equipment Operator",
+            "Laborer"
+          ],
+          "relevance": "Civil crews can use this material to address equipment movement and proximity to overhead electric lines."
         }
       ]
     },
@@ -2806,6 +2820,46 @@ window.HUB_DATA = {
         "geography": "Primary jurisdiction",
         "explanation": "Covers Materials & Industrial Operations, Health & Safety and a primary jurisdiction.",
         "exception": "Verified final rule or product recall"
+      },
+      "fieldApplicability": []
+    },
+    {
+      "title": "Aligning specialty contractor insurance programs with risk realities",
+      "url": "https://www.marsh.com/en/industries/construction/insights/aligning-speciality-contractor-insurance-programs-risk-realities.html",
+      "date": "2026-11-05",
+      "source": "Marsh",
+      "kind": "Broker analysis",
+      "category": "Insurance and workers' compensation",
+      "summary": "Marsh discusses designing specialty contractor insurance around contractual obligations and the contractor\u2019s actual operations, including how changes in work can affect coverage.",
+      "impact": "Contractors can compare the broker\u2019s observations with their own coverage, loss experience and renewal terms.",
+      "jurisdiction": "United States",
+      "curated": true,
+      "relevance": {
+        "score": 71,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [
+          "Corporate Risk & Insurance"
+        ],
+        "departments": [
+          "Risk Management",
+          "Legal"
+        ],
+        "exposure": [
+          "Potential coverage, claims, contract or litigation exposure."
+        ],
+        "review": [
+          "Check applicable policy terms, risk transfer and reporting obligations."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Corporate Risk & Insurance and may offer transferable guidance.",
+        "exception": ""
       },
       "fieldApplicability": []
     },
@@ -3346,6 +3400,7 @@ window.HUB_DATA = {
           "activity": "Excavation and trenching",
           "roles": [
             "Superintendent",
+            "General Foreman",
             "Foreman",
             "Equipment Operator",
             "Laborer"
@@ -3727,6 +3782,7 @@ window.HUB_DATA = {
           "activity": "Excavation and trenching",
           "roles": [
             "Superintendent",
+            "General Foreman",
             "Foreman",
             "Equipment Operator",
             "Laborer"
@@ -3879,6 +3935,7 @@ window.HUB_DATA = {
           "activity": "Excavation and trenching",
           "roles": [
             "Superintendent",
+            "General Foreman",
             "Foreman",
             "Equipment Operator",
             "Laborer"
@@ -4862,6 +4919,37 @@ window.HUB_DATA = {
       ]
     },
     {
+      "title": "Rethinking Auto Liability for Civil Construction Contractors",
+      "url": "https://www.amwins.com/resources-and-insights/market-insights/article/rethinking-auto-liability-for-civil-construction-contractors",
+      "date": "2026-08-24",
+      "source": "Amwins",
+      "kind": "Broker analysis",
+      "category": "Insurance and workers' compensation",
+      "summary": "Amwins examines commercial auto liability for civil construction contractors, including fleet safety technology, loss data and alternative ways to finance risk.",
+      "impact": "Contractors can compare the broker\u2019s observations with their own coverage, loss experience and renewal terms.",
+      "jurisdiction": "United States",
+      "curated": true,
+      "relevance": {
+        "score": 7,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 0
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "fieldApplicability": []
+    },
+    {
       "title": "EPA proposes a replacement Construction General Permit for 2027",
       "url": "https://www.epa.gov/npdes/proposed-2027-construction-general-permit-cgp-and-related-documents",
       "date": "2026-08-03",
@@ -5072,6 +5160,7 @@ window.HUB_DATA = {
           "activity": "Excavation and trenching",
           "roles": [
             "Superintendent",
+            "General Foreman",
             "Foreman",
             "Equipment Operator",
             "Laborer"
@@ -5351,6 +5440,7 @@ window.HUB_DATA = {
           "activity": "Excavation and trenching",
           "roles": [
             "Superintendent",
+            "General Foreman",
             "Foreman",
             "Equipment Operator",
             "Laborer"
@@ -5451,6 +5541,7 @@ window.HUB_DATA = {
           "activity": "Excavation and trenching",
           "roles": [
             "Superintendent",
+            "General Foreman",
             "Foreman",
             "Equipment Operator",
             "Laborer"
@@ -5650,6 +5741,7 @@ window.HUB_DATA = {
           "activity": "Excavation and trenching",
           "roles": [
             "Superintendent",
+            "General Foreman",
             "Foreman",
             "Equipment Operator",
             "Laborer"
@@ -5743,6 +5835,67 @@ window.HUB_DATA = {
       "fieldApplicability": []
     },
     {
+      "title": "Overhead Powerline Safety",
+      "url": "https://www.esfi.org/overhead-powerline-safety/",
+      "date": "2021-06-03",
+      "source": "ESFI",
+      "kind": "Safety guidance",
+      "category": "Electrical safety",
+      "summary": "ESFI provides separate overhead power line guidance for construction and other work settings. The construction material covers operating equipment near overhead power lines and coordinating with utilities.",
+      "impact": "Electrical contractors can check whether the publication affects their energized-work procedures, protective equipment or recordkeeping.",
+      "jurisdiction": "United States",
+      "curated": true,
+      "relevance": {
+        "score": 66,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 0
+        },
+        "areas": [
+          "Electrical & Energy Infrastructure"
+        ],
+        "departments": [
+          "Safety",
+          "Electrical Operations"
+        ],
+        "exposure": [
+          "Electrical contact or interruption of critical infrastructure."
+        ],
+        "review": [
+          "Review energized-work procedures and applicable clearances."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Electrical & Energy Infrastructure and may offer transferable guidance.",
+        "exception": ""
+      },
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Equipment Near Power Lines",
+          "activity": "Equipment operation near overhead utilities",
+          "roles": [
+            "General Foreman",
+            "Foreman",
+            "Equipment Operator",
+            "Laborer"
+          ],
+          "relevance": "Civil crews can use this material to address equipment movement and proximity to overhead electric lines."
+        },
+        {
+          "crew": "Electrical / Overhead Linework",
+          "activity": "Work near overhead electric lines",
+          "roles": [
+            "Electrical Foreman",
+            "Lineworker"
+          ],
+          "relevance": "Line crews can use the information when coordinating with nearby operations that may encroach on overhead line clearances."
+        }
+      ]
+    },
+    {
       "title": "Trench collapse in Oregon: protecting workers before entry",
       "url": "https://stacks.cdc.gov/view/cdc/164952",
       "date": "2018-10-01",
@@ -5794,6 +5947,7 @@ window.HUB_DATA = {
           "activity": "Excavation and trenching",
           "roles": [
             "Superintendent",
+            "General Foreman",
             "Foreman",
             "Equipment Operator",
             "Laborer"
@@ -6577,10 +6731,10 @@ window.HUB_DATA = {
     ],
     [
       "Marsh",
-      "https://www.marsh.com/",
-      "Specialist & Research Organization",
-      "Insurance and risk transfer",
-      "Integration pending \u00b7 reference link"
+      "https://www.marsh.com/en/industries/construction/insights/aligning-speciality-contractor-insurance-programs-risk-realities.html",
+      "Broker analysis",
+      "Specialty contractor insurance and renewal planning",
+      "Manually curated \u00b7 original analysis dated November 5, 2026"
     ],
     [
       "CNA",
@@ -6861,6 +7015,55 @@ window.HUB_DATA = {
       "Labor & Industry Stakeholder",
       "Union & Labor Intelligence",
       "Reference only \u00b7 public RSS contains older items"
+    ],
+    [
+      "OSHA regional release verification",
+      "https://www.osha.gov/news/newsreleases?field_affiliated_states_target_id=64287",
+      "Official Authority",
+      "New York and regional enforcement",
+      "Manual verification \u00b7 use the OSHA release index and state selector"
+    ],
+    [
+      "NIOSH FACE investigations",
+      "https://www.cdc.gov/niosh/face/topics/",
+      "Official research",
+      "Fatal injury investigations",
+      "Manual verification \u00b7 official topic index"
+    ],
+    [
+      "FHWA Work Zone Management",
+      "https://ops.fhwa.dot.gov/wz/",
+      "Official Authority",
+      "Work-zone traffic and struck-by prevention",
+      "Manual verification \u00b7 official work-zone index"
+    ],
+    [
+      "CGA DIRT annual report",
+      "https://dirt.commongroundalliance.com/Portals/9/Common-Ground-Alliance-DIRT-Report-2024.pdf",
+      "Industry research",
+      "Excavation and utility strikes",
+      "Manually curated \u00b7 original 2024 report released August 2025"
+    ],
+    [
+      "CPWR toolbox talks",
+      "https://www.cpwr.com/research/research-to-practice-r2p/r2p-library/toolbox-talks/",
+      "Safety research",
+      "Trenching, power lines, traffic and struck-by prevention",
+      "Manually curated \u00b7 selected talks in the Resource Library"
+    ],
+    [
+      "ESFI",
+      "https://www.esfi.org/overhead-powerline-safety/",
+      "Industry safety guidance",
+      "Construction around overhead electrical infrastructure",
+      "Manually curated \u00b7 original workplace guidance; automation unverified"
+    ],
+    [
+      "Amwins",
+      "https://www.amwins.com/resources-and-insights/market-insights/article/rethinking-auto-liability-for-civil-construction-contractors",
+      "Broker analysis",
+      "Civil construction commercial auto and renewals",
+      "Manually curated \u00b7 original analysis dated August 24, 2026"
     ]
   ],
   "previousSuccess": "2026-12-10T14:02:52+00:00",

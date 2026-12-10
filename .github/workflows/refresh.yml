@@ -21,6 +21,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Check alternate official source endpoints
+        if: github.event_name != 'schedule'
+        run: |
+          probe() {
+            curl --silent --show-error --location --max-time 15 --retry 0 \
+              --user-agent 'ConstructionRiskHub/1.0' --output /dev/null \
+              --write-out "$1 HTTP %{http_code} · %{url_effective}\n" "$2" || true
+          }
+          probe OSHA-regional 'https://www.osha.gov/news/newsreleases?field_affiliated_states_target_id=64287' &
+          probe OSHA-DOL 'https://www.dol.gov/newsroom/releases/OSHA' &
+          probe NIOSH-FACE 'https://www.cdc.gov/niosh/face/topics/' &
+          probe FHWA-workzones 'https://ops.fhwa.dot.gov/wz/' &
+          wait
       - name: Check feeds and APIs
         id: refresh
         continue-on-error: true

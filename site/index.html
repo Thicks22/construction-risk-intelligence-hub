@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Construction safety, infrastructure and regulatory news.">
 <title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=quote-panel">
-<script defer src="data.js?v=field-applicability"></script><script defer src="laborpress.js"></script><script defer src="app.js?v=field-applicability"></script><script defer src="quote.js?v=2"></script></head>
+<script defer src="data.js?v=archive-fields"></script><script defer src="laborpress.js"></script><script defer src="app.js?v=archive-fields"></script><script defer src="quote.js?v=2"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="edition"><div class="wrap"><time id="edition-date"></time><span id="status"></span></div></div>
 <div class="wrap masthead"><h1><a class="masthead-brand" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span class="masthead-name">HG Construction Risk <span class="masthead-line">Intelligence Hub</span></span></a></h1><p>Safety, insurance, regulation &amp; infrastructure</p></div>
@@ -30,6 +30,11 @@
 <div class="wrap controls"><label>Search the archive<input id="query" type="search" placeholder="Search headlines, topics or standards"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Source<select id="source-filter"><option value="">All sources</option></select></label><label>Publication year<select id="year"><option value="">All years</option></select></label><button id="search-button" type="button">View results</button></div>
 <div class="wrap"><details class="archive-advanced operational-filter"><summary>Filter by Operational Area</summary>
 <fieldset id="operations"><legend>All Operations by default. Select any areas to narrow archive results.</legend></fieldset>
+<div class="controls">
+<label>Trade<select id="trade-filter"></select></label>
+<label>Field activity<select id="activity-filter"></select></label>
+<label>Field role<select id="role-filter"></select></label>
+</div>
 <button id="all-operations" type="button">Clear selections</button> <a href="#latest">View filtered archive</a>
 </details></div>
 </header>

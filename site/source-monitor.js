@@ -21,7 +21,7 @@ const row = (name,url,lines) => {
   monitor.append(article);
 };
 for (const source of hub.sources) {
-  const status = source.ok ? (source.discovered && !source.collected ? 'Operational · no in-scope items' : 'Operational') :
+  const status = source.ok ? (!source.added ? 'Checked · no qualifying new archive item' : 'Checked · new items accepted') :
     ['HTTP 403','HTTP 401'].includes(source.error) ? 'Access restricted' : 'Temporarily unavailable';
   row(source.name,source.website || source.url,[
     [status,source.classification,source.coverage,source.method,source.error].filter(Boolean).join(' · '),

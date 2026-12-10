@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['site/**', 'refresh.py', 'relevance.py', 'field_applicability.py', 'operational-profile.json', 'sources.json', '.github/workflows/refresh.yml']
+    paths: ['site/**', 'refresh.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', '.github/workflows/refresh.yml']
   schedule:
     - cron: '0 6 * * *'
       timezone: America/New_York
@@ -35,6 +35,10 @@ jobs:
           probe NIOSH-FACE 'https://www.cdc.gov/niosh/face/topics/' &
           probe FHWA-workzones 'https://ops.fhwa.dot.gov/wz/' &
           wait
+      - name: Verify Long Island source candidates
+        if: github.event_name != 'schedule'
+        continue-on-error: true
+        run: python3 refresh.py --verify-long-island
       - name: Check feeds and APIs
         id: refresh
         continue-on-error: true

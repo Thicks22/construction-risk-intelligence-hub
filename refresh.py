@@ -8,6 +8,7 @@ import time
 import xml.etree.ElementTree as ET
 from relevance import operational_relevance
 from field_applicability import field_applicability
+import long_island
 from datetime import date, datetime, timedelta, timezone
 from html import escape, unescape
 from email.utils import parsedate_to_datetime
@@ -50,7 +51,7 @@ PROFILE = Path(__file__).with_name("operational-profile.json")
 SOURCE_DIRECTORY = Path(__file__).with_name("sources.json")
 REGIONS = {
     "STT": "St. Thomas", "STX": "St. Croix", "US": "Federal United States",
-    "LI": "Long Island", "NYC": "New York City", "NY": "New York",
+    "LI": "Long Island", "NASSAU": "Nassau County", "SUFFOLK": "Suffolk County", "NYC": "New York City", "NY": "New York",
     "NJ": "New Jersey", "CT": "Connecticut", "VI": "U.S. Virgin Islands",
     "FL": "Florida", "PA": "Pennsylvania",
     "MA": "Massachusetts", "OH": "Ohio",
@@ -239,9 +240,13 @@ def regions_for(title, description="", source=""):
         codes.extend(["NYC", "NY"])
     for code, name in REGIONS.items():
         name = name.removeprefix("U.S. ")
+        if code == "SUFFOLK" and re.search(r"\bSuffolk County,? (?:Massachusetts|MA)\b", title, re.I):
+            continue
         if (re.search(r"\b" + name + r"\b", title, re.I)
                 or re.match(r"^[^–—\n]{1,60},\s*" + code + r"\s*[–—-]", description.strip())):
             codes.append(code)
+    if set(codes).intersection({"NASSAU", "SUFFOLK"}):
+        codes.extend(["LI", "NY"])
     return list(dict.fromkeys(codes))
 
 
@@ -409,7 +414,10 @@ def original_article(url):
     request = Request(url, headers={"User-Agent": "ConstructionRiskHub/1.0 link verification", "Accept": "text/html,application/pdf;q=0.9,*/*;q=0.1"})
     with urlopen(request, timeout=15) as response:
         final = response.geturl()
-        if response.headers.get_content_type() not in {"text/html", "application/pdf", "application/xhtml+xml"}:
+        allowed = {"text/html", "application/pdf", "application/xhtml+xml"}
+        if urlsplit(url).hostname == "api.weather.gov" and urlsplit(url).path.startswith("/alerts/urn:"):
+            allowed.update({"application/geo+json", "application/ld+json", "application/json"})
+        if response.headers.get_content_type() not in allowed:
             raise ValueError(f"Unexpected article content type: {url}")
         if urlsplit(url).path.lower().endswith(".pdf") and response.read(5) != b"%PDF-":
             raise ValueError(f"Expected a PDF report: {url}")
@@ -705,6 +713,22 @@ def normalized_title(title):
     return " ".join(re.findall(r"\w+", unescape(title).casefold()))
 
 
+def verify_long_island():
+    for publisher in ("PSEG Long Island", "Suffolk County Water Authority"):
+        records = list(long_island.releases(download, record, source_start, publisher))
+        if not records:
+            raise ValueError(f"{publisher}: no dated Long Island examples")
+        sample = records[0]
+        original_article(sample["url"])
+        print(publisher, sample["date"], sample["regions"], sample["url"], flush=True)
+    active = list(long_island.weather(download, record))
+    historical = list(long_island.weather(download, record, long_island.NWS_HISTORY, active=False))
+    if not historical:
+        raise ValueError("NWS: no dated Upton alerts in the verification sample")
+    original_article(historical[0]["url"])
+    print("NWS", len(active), "active alerts; verified dated sample", historical[0]["date"], historical[0]["url"], flush=True)
+
+
 def refresh():
     data = json.loads(DATA.read_text().removeprefix(PREFIX).removesuffix(";\n"))
     profile = json.loads(PROFILE.read_text())
@@ -949,4 +973,7 @@ def refresh():
     return 0 if succeeded == len(checks) else 2
 
 if __name__ == "__main__":
-    sys.exit(refresh())
+    if sys.argv[1:] == ["--verify-long-island"]:
+        verify_long_island()
+    else:
+        sys.exit(refresh())

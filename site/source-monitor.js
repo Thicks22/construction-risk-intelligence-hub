@@ -4,6 +4,8 @@ const hub = window.HUB_DATA;
 const stamp = value => value ? new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short',
 }).format(new Date(value)) + ' ET' : 'No result recorded';
+document.getElementById('source-completed').textContent =
+  'Last completed source check · ' + stamp(hub.lastCompleted || hub.lastAttempt);
 const row = (name,url,lines) => {
   const article = document.createElement('article');
   article.className = 'headline';
@@ -21,14 +23,17 @@ const row = (name,url,lines) => {
   monitor.append(article);
 };
 for (const source of hub.sources) {
-  const status = source.ok ? (!source.added ? 'Checked · no qualifying new archive item' : 'Checked · new items accepted') :
-    ['HTTP 403','HTTP 401'].includes(source.error) ? 'Access restricted' : 'Temporarily unavailable';
+  const changes = (source.added || 0) + (source.updated || 0);
+  const status = source.ok
+    ? changes ? 'Checked · new or updated qualifying items'
+      : source.unverifiedLinks ? 'Checked · candidate links awaiting verification' : 'Checked · no qualifying updates'
+    : 'Could not be checked';
   row(source.name,source.website || source.url,[
     [status,source.classification,source.coverage,source.method,source.error].filter(Boolean).join(' · '),
     'Last attempt · ' + stamp(source.checkedAt || hub.lastAttempt),
-    'Last success · ' + stamp(source.lastSuccess),
+    'Last successful check · ' + stamp(source.lastSuccess),
     source.ok ? [
-      ['Discovered',source.discovered],['Accepted',source.added],['Below relevance threshold',source.excluded],
+      ['Discovered',source.discovered],['New',source.added],['Updated',source.updated ?? 0],['Below relevance threshold',source.excluded],
       ['Outside source scope or date window',source.outOfScope],['Duplicates',source.duplicates],
       ['Links unavailable or unverified',source.unverifiedLinks ?? 0],
     ].map(([label,count]) => label + ' · ' + (count ?? 'Unavailable')).join('  |  ') : 'Collection totals unavailable for this attempt.',

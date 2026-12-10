@@ -60,7 +60,25 @@ const parts = Object.fromEntries(todayFormatter.formatToParts(new Date()).map(({
 const today = [parts.year,parts.month,parts.day].join('-');
 find('edition-date').dateTime = today;
 find('edition-date').textContent = dateText(today,{dateStyle:'full'});
-find('status').textContent = data.lastSuccess ? 'Last successful update · ' + stamp(data.lastSuccess) : 'Source update pending';
+const completedCheck = data.lastCompleted || data.lastAttempt;
+find('status').textContent = completedCheck
+  ? 'Last completed source check · ' + stamp(completedCheck) : 'No completed source check recorded';
+function easternClock(timestamp) {
+  const formatter = new Intl.DateTimeFormat('en-US',{
+    timeZone:'America/New_York', year:'numeric', month:'numeric', day:'numeric',
+    hour:'numeric', minute:'numeric', hourCycle:'h23'
+  });
+  const {year,month,day,hour,minute} = Object.fromEntries(
+    formatter.formatToParts(new Date(timestamp)).map(({type,value}) => [type,Number(value)]));
+  return Date.UTC(year,month-1,day,hour,minute);
+}
+function briefingIsStale() {
+  const clock = easternClock(Date.now());
+  const due = new Date(clock);
+  if (due.getUTCHours() < 6) due.setUTCDate(due.getUTCDate()-1);
+  due.setUTCHours(6,0,0,0);
+  return !completedCheck || easternClock(completedCheck) < +due;
+}
 const featured = articles.find(article => article.featured && article.date >= periodStart(30)) ?? articles[0];
 if (featured) {
   const hero = node('article', '', 'hero');
@@ -315,8 +333,10 @@ function groupBriefing(entries) {
   });
 }
 const freshBriefing = data.previousSuccess && data.lastSuccess ? articles.filter(article =>
-  article.retrievedAt > data.previousSuccess && article.retrievedAt <= data.lastSuccess &&
-  article.date >= periodStart(7) && article.date <= today && briefingEligible(article)) : [];
+  (article.updatedAt || article.retrievedAt) > data.previousSuccess
+    && (article.updatedAt || article.retrievedAt) <= data.lastSuccess
+    && article.date <= today && (article.updatedAt || article.date >= periodStart(7))
+    && briefingEligible(article)) : [];
 const recentEvents = new Set(freshBriefing.map(briefingEvent));
 const dailyArticles = rankedBriefs(groupBriefing(articles.filter(article =>
   recentEvents.has(briefingEvent(article)) && briefingEligible(article))));
@@ -339,9 +359,13 @@ for (const entry of urgentDates) {
 }
 if (!critical.children.length) critical.append(node('p','No critical developments or mandatory deadlines within 14 days were identified in the sources checked.','meta'));
 function renderDaily(target) {
+  if (briefingIsStale()) target.append(node('p',
+    'Stale briefing · the 6:00 a.m. Eastern source check is overdue. ' +
+    (completedCheck ? 'Last confirmed check · ' + stamp(completedCheck) : 'No confirmed check has been published.'),
+    'meta'));
   if (data.previousSuccess && data.lastSuccess) target.append(node('p',
     'Latest update window · ' + stamp(data.previousSuccess) + ' to ' + stamp(data.lastSuccess),'meta'));
-  if (!dailyArticles.length) target.append(node('p',dailyEmpty));
+  if (!dailyArticles.length) target.append(node('p',data.sources.some(source => source.ok) ? dailyEmpty : 'No automated source could be checked on the last attempt.'));
   const unavailable = data.sources.filter(source => !source.ok);
   if (unavailable.length) {
     const coverage = node('p','Some coverage could not be checked. Previously verified articles remain in the archive. ','meta');
@@ -543,7 +567,7 @@ find('print-weekly').addEventListener('click',() => {
   window.print();
 });
 window.addEventListener('afterprint',() => document.body.classList.remove('print-weekly'));
-find('attempt').textContent = data.lastAttempt ? 'Last check completed · ' + stamp(data.lastAttempt) : 'Source checks have not run.';
+find('attempt').textContent = completedCheck ? 'Last completed source check · ' + stamp(completedCheck) : 'Source checks have not run.';
 for (const source of data.sources) {
   const line = node('li','');
   line.append(link(source.name,source.website || source.url), document.createTextNode(' · ' +

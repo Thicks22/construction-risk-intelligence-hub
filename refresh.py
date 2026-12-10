@@ -1,5 +1,7 @@
 """Refresh the source-linked archive using only the Python standard library."""
 import json
+import os
+from contextvars import ContextVar
 import re
 import sys
 import time
@@ -151,18 +153,45 @@ def record(title, url, published, source, kind, category, summary, **fields):
     return dict(title=title, url=publisher_url(url), date=published, source=source, kind=kind,
                 category=CATEGORIES[category], summary=summary, impact=IMPACTS[category], **fields)
 
+# Keep each adapter's normal history window and extend it across source outages.
+SOURCE_WATERMARK = ContextVar("source_watermark", default=None)
+
+
+def source_start(days):
+    baseline = date.today() - timedelta(days=days)
+    last_success = SOURCE_WATERMARK.get()
+    if not last_success:
+        return baseline
+    overlap = datetime.fromisoformat(last_success).astimezone(ZoneInfo("America/New_York")).date()
+    return min(baseline, overlap - timedelta(days=1))
+
+
+def utc_stamp():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def federal_register_pages(params):
+    page = 1
+    while True:
+        url = FR + ".json?" + urlencode([*params, ("page", page)])
+        payload = json.loads(download(url))
+        if not isinstance(payload.get("results"), list):
+            raise ValueError("Unexpected Federal Register result")
+        yield from payload["results"]
+        if page >= payload.get("total_pages", 0):
+            return
+        page += 1
+
+
 def register(slug, agency, term, excavation=False):
     fields = ["title", "publication_date", "html_url", "type", "document_number",
               "effective_on", "comments_close_on", "cfr_references"]
     params = [("conditions[agencies][]", slug), ("conditions[term]", term),
-              ("conditions[publication_date][gte]", (date.today() - timedelta(days=365 if excavation else 90)).isoformat()),
+              ("conditions[publication_date][gte]", source_start(365 if excavation else 90).isoformat()),
               ("order", "newest"), ("per_page", "100")]
     params.extend(("fields[]", field) for field in fields)
-    url = FR + ".json?" + urlencode(params)
-    items = json.loads(download(url))
-    if "results" not in items or items.get("total_pages", 0) > 1:
-        raise ValueError("Unexpected or incomplete Federal Register result")
-    for item in items["results"]:
+    items = federal_register_pages(params)
+    for item in items:
         title = item["title"]
         kind = KINDS.get(item["type"])
         category = category_for(title, 4 if agency == "FMCSA" else 0)
@@ -320,7 +349,7 @@ def rss(url, source, stats=None):
             summary = f"{source} reported a development related to {topic}. The original publication provides the details."
         try:
             published = parsedate_to_datetime(item.findtext("pubDate", "")).date().isoformat()
-            if (source in INSURANCE_FEEDS or source in COMPETITIVE_FEEDS or source in {"Federal Highway Administration", "Utility Dive", "Government of the U.S. Virgin Islands"}) and date.fromisoformat(published) < date.today() - timedelta(days=90):
+            if (source in INSURANCE_FEEDS or source in COMPETITIVE_FEEDS or source in {"Federal Highway Administration", "Utility Dive", "Government of the U.S. Virgin Islands"}) and date.fromisoformat(published) < source_start(90):
                 continue
             canonical(url)
         except (ValueError, TypeError):
@@ -410,7 +439,7 @@ def local_notices(url, source):
         raise ValueError("Official index did not contain dated notices")
     for day, path, headline in rows:
         published = datetime.strptime(day, "%B %d, %Y").date()
-        if not date.today() - timedelta(days=90) <= published <= date.today():
+        if not source_start(90) <= published <= date.today():
             continue
         title = unescape(re.sub(r"<[^>]+>", "", headline)).strip()
         if not title:
@@ -506,7 +535,7 @@ def dated_notices(url, source):
     lookback = 365 if url == NYC_DOT else 90
     for day, path, title in rows:
         published = datetime.strptime(day, "%B %d, %Y").date()
-        if date.today() - timedelta(days=lookback) <= published <= date.today():
+        if source_start(lookback) <= published <= date.today():
             yield record(clean_html(title), urljoin(url, path), published.isoformat(),
                          source, kind, topic, summary, **fields)
 
@@ -540,7 +569,7 @@ def insurer_guidance(index, source):
             continue
         published = (date.fromisoformat(day[1]) if source == "Travelers"
                      else datetime.strptime(day[1], "%B %d, %Y").date())
-        if date.today() - timedelta(days=365) <= published <= date.today():
+        if source_start(365) <= published <= date.today():
             headline = re.sub(r" \| Travelers(?: Insurance)?$", "", clean_html(title[1]))
             yield record(headline, url, published.isoformat(), source, "Insurer guidance", 5,
                          "The insurer published construction risk and loss-control guidance. See the original for the exposures and practices it discusses.",
@@ -559,7 +588,7 @@ def building_congress_reports():
         url = item["link"]
         published = date.fromisoformat(item["date"][:10])
         if (urlsplit(url).hostname == "buildingcongress.com" and urlsplit(url).path.startswith("/report/")
-                and date.today() - timedelta(days=365) <= published <= date.today()
+                and source_start(365) <= published <= date.today()
                 and re.search(r"construction outlook|workforce snapshot|construction employment", title, re.I)):
             yield record(title, url, published.isoformat(), "New York Building Congress",
                          "Industry research", 9,
@@ -569,7 +598,7 @@ def building_congress_reports():
 
 
 def cpsc_recalls():
-    since = (date.today() - timedelta(days=90)).isoformat()
+    since = (source_start(90)).isoformat()
     endpoint = CPSC_API + "?" + urlencode({"format": "json", "RecallDateStart": since})
     rows = json.loads(download(endpoint))
     if not isinstance(rows, list):
@@ -767,9 +796,12 @@ def refresh():
         "RegScan": ("https://www.regscan.com/", "Regulatory compliance"),
     })
     checks = []
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    now = utc_stamp()
     for name, url, fetch, args in jobs:
-        check = dict(name=name, url=url, checkedAt=now, ok=False, lastSuccess=old_checks.get(name, {}).get("lastSuccess"))
+        prior = old_checks.get(name, {})
+        check = dict(name=name, url=url, checkedAt=utc_stamp(), ok=False, lastSuccess=prior.get("lastSuccess"))
+        watermark = prior.get("coverageSince", prior.get("lastSuccess"))
+        check["coverageSince"] = watermark
         website, coverage = source_metadata.get(name, ("https://www.federalregister.gov/", "Regulatory Watch"))
         classification = "Official Authority"
         if name in INSURANCE_FEEDS or name in {"Construction Dive", "Safety+Health", "Utility Dive"}:
@@ -782,8 +814,9 @@ def refresh():
         if name in additional_metadata:
             website, classification, coverage, method = additional_metadata[name]
         check.update(website=website, coverage=coverage, classification=classification, method=method)
+        token = SOURCE_WATERMARK.set(watermark)
         try:
-            check.update(discovered=0, collected=0, added=0, excluded=0, duplicates=0)
+            check.update(discovered=0, collected=0, added=0, updated=0, excluded=0, duplicates=0)
             records = list(fetch(*args,stats=check) if fetch is rss else fetch(*args))
             if fetch is not rss:
                 check["discovered"] = len(records)
@@ -837,8 +870,6 @@ def refresh():
                         if reference:
                             alternate_urls.add(key)
                             previous.setdefault("alternateUrls", []).append(reference[1])
-                    if key in latest:
-                        previous["url"] = article["url"]
                     if article.get("regions"):
                         previous["regions"] = sorted(set(previous.get("regions", []) + article["regions"]))
                     for field in ("caseStudy", "safetyTrend", "regulatoryWatch"):
@@ -848,12 +879,20 @@ def refresh():
                         previous["extraCategories"] = sorted(set(previous.get("extraCategories", []) + article["extraCategories"]))
                     if article.get("traffic"):
                         previous.setdefault("traffic", article["traffic"])
-                    # Preserve editorial text while refreshing structured regulatory dates.
-                    for field in ("effective", "comment"):
-                        if field in article:
-                            previous[field] = article[field]
-                    if not previous.get("featured") and previous.get("document") and document:
-                        previous["summary"] = article["summary"]
+                    # A different publisher's duplicate should never revise the original record.
+                    if key in latest and previous["source"] == article["source"]:
+                        material = ("effective", "comment", "regulatoryStatus", "standard", "status",
+                                    "trafficUntil", "trafficFrom")
+                        if (previous.get("retrievedAt") and not previous.get("featured") and not previous.get("curated")):
+                            material += ("title", "kind")
+                            if document or article["kind"] == "Equipment recall":
+                                material += ("summary",)
+                        changes = {field: article[field] for field in material
+                                   if field in article and (article[field] or previous.get(field))
+                                   and previous.get(field) != article[field]}
+                        if changes:
+                            previous.update(changes, updatedAt=now)
+                            check["updated"] += 1
                     if key in latest:
                         entries = field_applicability(previous, article.get("_context", ""))
                         if entries:
@@ -883,16 +922,22 @@ def refresh():
                         identifiers.add(document)
                 else:
                     check["duplicates"] += 1
-            check.update(ok=True, lastSuccess=now)
+            check.update(ok=True, lastSuccess=utc_stamp())
+            if not check.get("unverifiedLinks"):
+                check["coverageSince"] = check["checkedAt"]
         except Exception as error:
             print(f"{name}: {error}", file=sys.stderr)
             check["error"] = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+        finally:
+            SOURCE_WATERMARK.reset(token)
         checks.append(check)
+    completed = utc_stamp()
     data.update(articles=sorted(latest.values(), key=lambda article: article["date"], reverse=True),
-                sources=checks, lastAttempt=now)
+                sources=checks, lastAttempt=completed, lastCompleted=completed,
+                refreshRun=os.environ.get("GITHUB_RUN_ID"))
     if any(check["ok"] for check in checks):
         data["previousSuccess"] = data.get("lastSuccess")
-        data["lastSuccess"] = now
+        data["lastSuccess"] = completed
     temporary = DATA.with_suffix(".tmp")
     temporary.write_text(PREFIX + json.dumps(data, ensure_ascii=True, indent=2) + ";\n")
     temporary.replace(DATA)

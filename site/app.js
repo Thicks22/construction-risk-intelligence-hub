@@ -614,10 +614,22 @@ find('print-weekly').addEventListener('click',() => {
 });
 window.addEventListener('afterprint',() => document.body.classList.remove('print-weekly'));
 find('attempt').textContent = completedCheck ? 'Last completed source check · ' + stamp(completedCheck) : 'Source checks have not run.';
+const successfulChecks = data.sources.filter(source => source.ok).length;
+const unavailableChecks = data.sources.length - successfulChecks;
+find('source-check-summary').textContent = data.sources.length
+  ? successfulChecks + (successfulChecks === 1 ? ' source' : ' sources') +
+    ' checked successfully · ' + unavailableChecks + ' unavailable'
+  : 'No automated source results recorded.';
+const sourceDisclosure = find('source-disclosure');
+sourceDisclosure.addEventListener('toggle', () => {
+  sourceDisclosure.querySelector('summary').textContent = sourceDisclosure.open ? 'Hide sources' : 'Show all sources';
+});
 for (const source of data.sources) {
   const line = node('li','');
   line.append(link(source.name,source.website || source.url), document.createTextNode(' · ' +
-    (source.ok ? 'Active' : 'Unavailable · ' + source.error) +
+    (source.ok ? 'Active' : source.pendingVerification
+      ? 'Automation candidate · verification incomplete · ' + source.error : 'Unavailable · ' + source.error) +
+    (source.checkedAt ? ' · Last attempt ' + stamp(source.checkedAt) : '') +
     (source.lastSuccess ? ' · Last success ' + stamp(source.lastSuccess) : '')));
   if (source.method) line.append(document.createTextNode(' · ' + source.classification + ' · ' + source.coverage + ' · '), link(source.method,source.url));
   if (source.unverifiedLinks) line.append(document.createTextNode(' · ' + source.unverifiedLinks + ' unverified article links skipped'));

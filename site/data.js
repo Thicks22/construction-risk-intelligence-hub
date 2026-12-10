@@ -1073,6 +1073,46 @@ window.HUB_DATA = {
       "fieldApplicability": []
     },
     {
+      "title": "Suffolk County Water Authority approves North Fork water main findings",
+      "url": "https://www.scwa.com/suffolk-county-water-authority-approves-final-findings-statement-for-north-fork-water-main-project-construction-to-begin-in-2027/",
+      "date": "2026-12-02",
+      "source": "Suffolk County Water Authority",
+      "kind": "Project announcement",
+      "category": "Utility infrastructure and excavation",
+      "summary": "SCWA issued final findings completing environmental review for its North Fork water main. Construction is anticipated to begin in 2027, subject to final permits.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "LI",
+        "NY",
+        "SUFFOLK"
+      ],
+      "localPlaces": [
+        "North Fork",
+        "Southold"
+      ],
+      "status": "Project announced \u00b7 final permits still required",
+      "curated": true,
+      "relevance": {
+        "score": 40,
+        "rating": "Secondary intelligence",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "fieldApplicability": []
+    },
+    {
       "title": "Data centre boom adding to climate exposures, warns Hill",
       "url": "https://www.commercialriskonline.com/data-centre-boom-adding-to-climate-exposures-warns-hill/",
       "date": "2026-12-01",

@@ -719,7 +719,6 @@ def normalized_title(title):
 
 LI_PUBLISHERS = {
     "PSEG Long Island": (long_island.PSEG, "Long Island electrical distribution"),
-    "Suffolk County Water Authority": (long_island.SCWA, "Long Island water mains and excavation"),
     "NWS New York/Upton": (long_island.NWS, "Nassau and Suffolk weather alerts"),
 }
 

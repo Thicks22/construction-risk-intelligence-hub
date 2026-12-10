@@ -463,6 +463,10 @@ def local_notices(url, source):
             category, kind, priority = 4, "Agency notice", "Moderate"
             summary = "NYSDOT published this notice. See the original for affected locations, timing and operating instructions."
             regions = regions_for(title)
+            counties, places = long_island.locations(title)
+            if counties:
+                regions.extend(["LI", *counties])
+                fields["localPlaces"] = places
             if "NY" not in regions:
                 regions.append("NY")
         elif source == "NYC Department of Buildings":
@@ -713,20 +717,32 @@ def normalized_title(title):
     return " ".join(re.findall(r"\w+", unescape(title).casefold()))
 
 
-def verify_long_island():
-    for publisher in ("PSEG Long Island", "Suffolk County Water Authority"):
-        records = list(long_island.releases(download, record, source_start, publisher))
-        if not records:
-            raise ValueError(f"{publisher}: no dated Long Island examples")
-        sample = records[0]
-        original_article(sample["url"])
-        print(publisher, sample["date"], sample["regions"], sample["url"], flush=True)
-    active = list(long_island.weather(download, record))
-    historical = list(long_island.weather(download, record, long_island.NWS_HISTORY, active=False))
+LI_PUBLISHERS = {
+    "PSEG Long Island": (long_island.PSEG, "Long Island electrical distribution"),
+    "Suffolk County Water Authority": (long_island.SCWA, "Long Island water mains and excavation"),
+    "NWS New York/Upton": (long_island.NWS, "Nassau and Suffolk weather alerts"),
+}
+
+
+def long_island_notices(publisher):
+    if publisher == "NWS New York/Upton":
+        return long_island.weather(download, record)
+    return long_island.releases(download, record, source_start, publisher)
+
+
+def verify_long_island_sample(publisher, records):
+    historical = (list(long_island.weather(download, record, long_island.NWS_HISTORY, active=False))
+                  if publisher == "NWS New York/Upton" and not records else records)
     if not historical:
-        raise ValueError("NWS: no dated Upton alerts in the verification sample")
-    original_article(historical[0]["url"])
-    print("NWS", len(active), "active alerts; verified dated sample", historical[0]["date"], historical[0]["url"], flush=True)
+        raise ValueError(f"{publisher}: no dated Long Island examples")
+    sample = historical[0]
+    original_article(sample["url"])
+    print(publisher, sample["date"], sample["regions"], sample["url"], flush=True)
+
+
+def verify_long_island():
+    for publisher in LI_PUBLISHERS:
+        verify_long_island_sample(publisher, list(long_island_notices(publisher)))
 
 
 def refresh():
@@ -791,6 +807,9 @@ def refresh():
          ("pipeline-and-hazardous-materials-safety-administration", "PHMSA", "excavation damage", True),
          "Official Authority", "Utility infrastructure & excavation", "Federal Register API"),
     ]
+    additional += [(publisher,url,long_island_notices,(publisher,), "Official publisher",coverage,
+                    "Official alerts API" if publisher == "NWS New York/Upton" else "Dated publisher newsroom")
+                   for publisher,(url,coverage) in LI_PUBLISHERS.items()]
     jobs.extend(entry[:4] for entry in additional)
     additional_metadata = {entry[0]: (entry[1], *entry[4:]) for entry in additional}
     data["operations"] = [area["name"] for area in profile["areas"]]
@@ -838,10 +857,15 @@ def refresh():
         if name in additional_metadata:
             website, classification, coverage, method = additional_metadata[name]
         check.update(website=website, coverage=coverage, classification=classification, method=method)
+        if name in LI_PUBLISHERS:
+            check["pendingVerification"] = not prior.get("lastSuccess")
         token = SOURCE_WATERMARK.set(watermark)
         try:
             check.update(discovered=0, collected=0, added=0, updated=0, excluded=0, duplicates=0)
             records = list(fetch(*args,stats=check) if fetch is rss else fetch(*args))
+            if check.get("pendingVerification"):
+                verify_long_island_sample(name, records)
+                check["pendingVerification"] = False
             if fetch is not rss:
                 check["discovered"] = len(records)
             check.update(collected=len(records), outOfScope=check["discovered"] - len(records))
@@ -925,7 +949,8 @@ def refresh():
                     context = article.pop("_context", "")
                     authority = 10 if classification == "Official Authority" else 8 if classification == "Industry Journalism" else 7
                     relevance = operational_relevance(article, profile, authority, context)
-                    if relevance["score"] < profile["thresholds"]["Secondary intelligence"] and not relevance["exception"]:
+                    if (name not in LI_PUBLISHERS and relevance["score"] < profile["thresholds"]["Secondary intelligence"]
+                            and not relevance["exception"]):
                         check["excluded"] += 1
                         continue
                     article["fieldApplicability"] = field_applicability(article, context)
@@ -946,6 +971,10 @@ def refresh():
                         identifiers.add(document)
                 else:
                     check["duplicates"] += 1
+            if name == "NWS New York/Upton":
+                data["activeWeather"] = [latest[canonical(a["url"])]["url"]
+                                         for a in records if canonical(a["url"]) in latest]
+                check["activeItems"] = len(data["activeWeather"])
             check.update(ok=True, lastSuccess=utc_stamp())
             if not check.get("unverifiedLinks"):
                 check["coverageSince"] = check["checkedAt"]

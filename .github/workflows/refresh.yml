@@ -35,10 +35,6 @@ jobs:
           probe NIOSH-FACE 'https://www.cdc.gov/niosh/face/topics/' &
           probe FHWA-workzones 'https://ops.fhwa.dot.gov/wz/' &
           wait
-      - name: Verify Long Island source candidates
-        if: github.event_name != 'schedule'
-        continue-on-error: true
-        run: python3 refresh.py --verify-long-island
       - name: Check feeds and APIs
         id: refresh
         continue-on-error: true

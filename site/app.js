@@ -52,7 +52,9 @@ const laborArticles = laborLinks.filter(article => {
   archivedTitles.add(title);
   return true;
 });
-const articles = [...data.articles,...laborArticles].sort((a,b) => b.date.localeCompare(a.date));
+const weatherActive = article => !article.weatherAlert ||
+  (Date.parse(article.expires) > Date.now() && data.activeWeather?.includes(article.url));
+const articles = [...data.articles,...laborArticles].filter(weatherActive).sort((a,b) => b.date.localeCompare(a.date));
 const inCategory = (article, category) => article.category === category ||
   article.extraCategories?.includes(category) || (article.linkOnly && category === laborCategory);
 const todayFormatter = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -198,6 +200,9 @@ const compensation = {LI:"https://www.wcb.ny.gov/",NYC:"https://www.wcb.ny.gov/"
   ME:'https://www.maine.gov/wcb/'
 };
 for (const [code,name] of Object.entries(data.regions)) find('region').add(new Option(name,code));
+const requestedRegion = new URLSearchParams(location.search).get('region');
+if (Object.hasOwn(data.regions,requestedRegion)) find('region').value = requestedRegion;
+const longIslandRegions = new Set(['LI','NASSAU','SUFFOLK']);
 function showRegion() {
   const code = find('region').value;
   const resources = find('region-resources');
@@ -223,9 +228,19 @@ function showRegion() {
   };
   if (localResources[code]) links.append(document.createTextNode(' · '), link(...localResources[code]));
   resources.replaceChildren(node('p',scope,'meta'),links);
+  if (longIslandRegions.has(code)) {
+    const weather = data.sources.find(source => source.name === 'NWS New York/Upton');
+    const notes = node('p',weather?.checkedAt ? 'Daily weather check · ' + stamp(weather.checkedAt) +
+      (weather.ok ? '' : ' · Check failed') + '. ' : 'Daily weather check unavailable. ','meta');
+    notes.append(link('Current NWS alerts','https://www.weather.gov/okx/'),
+      document.createTextNode(' · '),link('Long Island field references','resources.html#library'));
+    resources.append(notes);
+  }
+  const viewAll = document.querySelector('#regional .view-all');
+  viewAll.href = '?topic=regional&region=' + encodeURIComponent(code) + '#latest';
 }
 const week = periodStart(7);
-const weeklyStory = article => article.date >= week && article.date <= today;
+const weeklyStory = article => !article.weatherAlert && article.date >= week && article.date <= today;
 find('digest-dates').textContent = dateText(week) + ' to ' + dateText(today);
 const weeklyArticles = rankedBriefs(articles.filter(weeklyStory)).slice(0,12);
 const deadlines = articles.flatMap(article => [
@@ -381,10 +396,10 @@ function renderDaily(target, entries = dailyArticles, compact = false) {
 renderDaily(find('daily-stories'),morningStories,true);
 
 const leadCandidates = articles.filter(article => article.featured && article.date >= periodStart(30));
-const [featured] = primaryStories([...leadCandidates,...articles],1);
+const [featured] = primaryStories([...leadCandidates,...articles.filter(article => !article.weatherAlert)],1);
 renderFeatured(featured);
 headlines('top',primaryStories(rankedBriefs(articles.filter(article =>
-  article.date >= periodStart(30) && article.date <= today)),5),'li');
+  !article.weatherAlert && article.date >= periodStart(30) && article.date <= today)),5),'li');
 
 const topicStories = {
   safety: safetyStory,
@@ -416,9 +431,10 @@ function renderTopics() {
       continue;
     }
     const target = ({regional:'region','union-labor':'workforce','case-studies':'case-study',technology:'tech'})[topic] || topic;
-    const matchesControls = article => (topic !== 'regional' || article.regions?.includes(region)) &&
+    const matchesControls = article => weatherActive(article) && (!article.weatherAlert || topic === 'regional') && (topic !== 'regional' || article.regions?.includes(region)) &&
       (topic !== 'insurance' || !insurancePattern || insurancePattern.test(searchableText(article)));
     const entries = topic === 'digest' ? weeklyArticles : articles.filter(article => matches(article) && matchesControls(article));
+    if (topic === 'regional') entries.sort((a,b) => Number(Boolean(b.weatherAlert)) - Number(Boolean(a.weatherAlert)));
     headlines(target + '-stories',select(entries));
   }
 }
@@ -436,6 +452,8 @@ function searchableText(article) {
 function articleDetails(article) {
   const details = node('details','');
   details.append(node('summary',article.linkOnly ? 'Why This Matters' : 'Why it matters'), node('p',article.impact));
+  if (article.localPlaces?.length) details.append(node('p','Location · ' + article.localPlaces.join(', ')));
+  if (article.expires) details.append(node('p','Expires · ' + stamp(article.expires)));
   if (article.status) details.append(node('p','Status · ' + article.status));
   if (article.standard) details.append(node('p','Regulation or standard · ' + article.standard));
   if (article.effective) details.append(node('p','Effective · ' + dateText(article.effective)));
@@ -523,7 +541,8 @@ function render() {
   const fieldSelections = fieldFilters.map(input => input.value);
   const results = articles.filter(article => {
     const searchable = searchableText(article);
-    return (!archiveTopic || archiveTopic(article)) && (!fieldSelections.some(Boolean) || fieldEntries.get(article).some(entry => matchesField(entry,fieldSelections)))
+    return weatherActive(article) && (!archiveTopic || archiveTopic(article))
+      && (requestedTopic !== 'regional' || !Object.hasOwn(data.regions,requestedRegion) || article.regions?.includes(requestedRegion)) && (!fieldSelections.some(Boolean) || fieldEntries.get(article).some(entry => matchesField(entry,fieldSelections)))
       && (!operations.length || operations.some(area => article.relevance?.areas?.includes(area)))
       && (!category || inCategory(article,category)) && (!source || article.source === source) && (!year || article.date.startsWith(year))
       && terms.every(term => searchable.includes(term));
@@ -618,3 +637,10 @@ function revealArchive() {
 window.addEventListener('hashchange',revealArchive);
 revealArchive();
 render();
+
+for (const article of articles.filter(item => item.weatherAlert)) {
+  const remaining = Date.parse(article.expires) - Date.now();
+  if (remaining > 0 && remaining <= 2_147_483_647) {
+    setTimeout(() => { renderTopics(); render(); },remaining + 1);
+  }
+}

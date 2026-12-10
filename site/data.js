@@ -58,6 +58,97 @@ window.HUB_DATA = {
       "fieldApplicability": []
     },
     {
+      "title": "Oyster Bay \u00b7 The Creek Club wetlands application",
+      "url": "https://dec.ny.gov/news/environmental-notice-bulletin/2026-12-09/completed-application/town-of-oyster-bay-the-creek-club",
+      "date": "2026-12-09",
+      "source": "NYSDEC",
+      "kind": "Permit application",
+      "category": "New York and USVI regulatory developments",
+      "summary": "NYSDEC published a completed application for invasive-plant management near Frost Creek at 1 Horse Hollow Road. The proposal covers about one acre of regulated wetlands.",
+      "impact": "Teams working in New York or the USVI can check jurisdiction and project applicability with the issuer.",
+      "regions": [
+        "LI",
+        "NY",
+        "NASSAU"
+      ],
+      "desk": "environment",
+      "localPlaces": [
+        "Oyster Bay",
+        "Lattingtown",
+        "Horse Hollow Road"
+      ],
+      "status": "Completed application \u00b7 comment deadline below",
+      "standard": "ECL Articles 24 and 25",
+      "comment": "2026-12-24",
+      "regulatoryWatch": true,
+      "regulatoryStatus": "Permit application",
+      "curated": true,
+      "relevance": {
+        "score": 40,
+        "rating": "Secondary intelligence",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "fieldApplicability": []
+    },
+    {
+      "title": "Riverhead \u00b7 Fire Chicken Farms irrigation well application",
+      "url": "https://dec.ny.gov/news/environmental-notice-bulletin/2026-12-09/completed-application/town-of-riverhead-fire-chicken-farms-llc",
+      "date": "2026-12-09",
+      "source": "NYSDEC",
+      "kind": "Permit application",
+      "category": "New York and USVI regulatory developments",
+      "summary": "NYSDEC published a completed application for a proposed irrigation well at 1653 Middle Road in Riverhead.",
+      "impact": "Teams working in New York or the USVI can check jurisdiction and project applicability with the issuer.",
+      "regions": [
+        "LI",
+        "NY",
+        "SUFFOLK"
+      ],
+      "desk": "environment",
+      "localPlaces": [
+        "Riverhead",
+        "Middle Road"
+      ],
+      "status": "Completed application \u00b7 comment deadline below",
+      "standard": "ECL Article 15, Title 15",
+      "comment": "2026-12-24",
+      "regulatoryWatch": true,
+      "regulatoryStatus": "Permit application",
+      "curated": true,
+      "relevance": {
+        "score": 40,
+        "rating": "Secondary intelligence",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "fieldApplicability": []
+    },
+    {
       "title": "Markets/Coverages: Marsh Launches $300M Facility for Global Nuclear Energy Expansion",
       "url": "https://www.insurancejournal.com/news/international/2026/12/08/894936.htm",
       "date": "2026-12-08",

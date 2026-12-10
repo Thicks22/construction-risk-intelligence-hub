@@ -56,10 +56,11 @@ def releases(download, record, source_start, publisher):
         counties, places = locations(title if electrical else title.removeprefix("Suffolk County Water Authority"))
         if not counties:
             continue
+        place = ", ".join(places or [county.title() + " County" for county in counties])
         if electrical:
-            summary = "PSEG Long Island announced distribution reliability work in " + ", ".join(places) + ". See the original notice for affected streets and the planned work window."
+            summary = "PSEG Long Island announced distribution reliability work in " + place + ". See the original notice for affected streets and the planned work window."
         else:
-            summary = "Suffolk County Water Authority published a water infrastructure project update for " + ", ".join(places) + ". See the original for the project phase, permit conditions and expected construction timing."
+            summary = "Suffolk County Water Authority published a water infrastructure project update for " + place + ". See the original for the project phase, permit conditions and expected construction timing."
         yield record(title,urljoin(index,path),published.isoformat(),publisher,"Project announcement",3 if electrical else 2,
                      summary, regions=["LI","NY",*counties], localPlaces=places,
                      status="Announced project · check the original notice for field impacts",

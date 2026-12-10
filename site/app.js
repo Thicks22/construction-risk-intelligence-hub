@@ -425,18 +425,11 @@ function renderTopics() {
 for (const id of ['region','insurance-topic','tracker-status','regulation-search']) {
   find(id).addEventListener('input',renderTopics);
 }
-for (const anchor of document.querySelectorAll('.view-all')) {
-  const label = anchor.closest('section').querySelector('h2').textContent;
-  find('archive-topic').add(new Option(label,anchor.dataset.topic));
-}
 renderTopics();
 for (const category of [...data.categories,laborCategory]) find('category').add(new Option(category,category));
 const sourceNames = new Set([...articles.map(article => article.source),'LaborPress']);
 for (const source of [...sourceNames].sort()) find('source-filter').add(new Option(source,source));
 for (const year of new Set(articles.map(article => article.date.slice(0,4)))) find('year').add(new Option(year,year));
-for (const [code,name] of Object.entries(data.regions)) find('archive-region').add(new Option(name,code));
-for (const label of ['Action Required','Monitor','Industry Intelligence']) find('significance').add(new Option(label,label));
-for (const label of [...new Set(articles.map(regulatoryStatus).filter(Boolean))].sort()) find('regulatory-status').add(new Option(label,label));
 function searchableText(article) {
   return [...Object.values(article),jurisdiction(article)].join(' ').toLowerCase();
 }
@@ -511,6 +504,8 @@ for (const input of fieldFilters) input.addEventListener('change',() => {
   limit = 12;
   render();
 });
+const requestedTopic = new URLSearchParams(location.search).get('topic');
+const archiveTopic = Object.hasOwn(topicStories,requestedTopic) ? topicStories[requestedTopic] : null;
 let limit = 12;
 find('all-operations').addEventListener('click',() => {
   operationInputs.forEach(input => { input.checked = false; });
@@ -522,34 +517,25 @@ find('all-operations').addEventListener('click',() => {
 function render() {
   const terms = find('query').value.toLowerCase().trim().split(/\s+/);
   const category = find('category').value;
-  const topic = topicStories[find('archive-topic').value];
   const year = find('year').value;
   const source = find('source-filter').value;
-  const region = find('archive-region').value;
-  const level = find('significance').value;
-  const status = find('regulatory-status').value;
-  const from = find('from-date').value;
-  const to = find('to-date').value;
   const operations = operationInputs.filter(input => input.checked).map(input => input.value);
   const fieldSelections = fieldFilters.map(input => input.value);
   const results = articles.filter(article => {
     const searchable = searchableText(article);
-    return (!topic || topic(article)) && (!fieldSelections.some(Boolean) || fieldEntries.get(article).some(entry => matchesField(entry,fieldSelections)))
+    return (!archiveTopic || archiveTopic(article)) && (!fieldSelections.some(Boolean) || fieldEntries.get(article).some(entry => matchesField(entry,fieldSelections)))
       && (!operations.length || operations.some(area => article.relevance?.areas?.includes(area)))
       && (!category || inCategory(article,category)) && (!source || article.source === source) && (!year || article.date.startsWith(year))
-      && (!region || article.regions?.includes(region))
-      && (!level || significance(article) === level) && (!status || regulatoryStatus(article) === status)
-      && (!from || article.date >= from) && (!to || article.date <= to)
       && terms.every(term => searchable.includes(term));
   });
-  if (topic || terms[0] || category || source || year || region || level || status || from || to || operations.length || fieldSelections.some(Boolean)) {
+  if (archiveTopic || terms[0] || category || source || year || operations.length || fieldSelections.some(Boolean)) {
     find('archive-results').open = true;
   }
   find('stories').replaceChildren(...results.slice(0,limit).map(story));
   find('count').textContent = results.length ? results.length + ' articles · Newest first' : 'No articles match these filters.';
   find('more').hidden = results.length <= limit;
 }
-for (const id of ['query','category','source-filter','year','archive-topic','archive-region','significance','regulatory-status','from-date','to-date']) find(id).addEventListener('input', () => {limit = 12; render();});
+for (const id of ['query','category','source-filter','year']) find(id).addEventListener('input', () => {limit = 12; render();});
 find('more').addEventListener('click', () => {limit += 12; render();});
 function showResults() {
   find('archive-results').open = true;
@@ -634,8 +620,6 @@ for (const [name,url,classification,coverage,status] of data.referenceSources ||
 const laborSource = node('li','');
 laborSource.append(link('LaborPress','https://www.laborpress.org/'),document.createTextNode(' · Curated links, reviewed Dec 2, 2026'));
 if (!data.referenceSources) find('source-list').append(laborSource);
-const requestedTopic = new URLSearchParams(location.search).get('topic');
-if (Object.hasOwn(topicStories,requestedTopic)) find('archive-topic').value = requestedTopic;
 function revealArchive() {
   if (location.hash === '#latest') find('archive-results').open = true;
 }

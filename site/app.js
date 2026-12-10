@@ -79,8 +79,8 @@ function briefingIsStale() {
   due.setUTCHours(6,0,0,0);
   return !completedCheck || easternClock(completedCheck) < +due;
 }
-const featured = articles.find(article => article.featured && article.date >= periodStart(30)) ?? articles[0];
-if (featured) {
+function renderFeatured(featured) {
+  if (!featured) return;
   const hero = node('article', '', 'hero');
   const photo = node('figure','');
   const image = node('img','');
@@ -103,7 +103,6 @@ function periodStart(days) {
 }
 function headlines(id, entries, tag = 'div') {
   const target = find(id);
-  if (!entries.length && ['legal-stories','case-study-stories'].includes(id) && target.children.length) return;
   target.replaceChildren();
   for (const article of entries) {
     const item = node(tag,'','headline');
@@ -136,19 +135,18 @@ function rankedBriefs(entries) {
     return true;
   }), ...queue.filter((article,index) => queue.findIndex(item => item.category === article.category) !== index)];
 }
-headlines('top',rankedBriefs(articles.filter(article => article !== featured && article.date >= periodStart(30) && article.date <= today)).slice(0,5),'li');
 const trackedRegulations = articles.filter(article => article.regulatoryWatch || regulatoryStatus(article));
 const trackerStatus = article => regulatoryStatus(article) || 'Regulatory reporting';
 for (const status of [...new Set(trackedRegulations.map(trackerStatus))].sort()) {
   find('tracker-status').add(new Option(status,status));
 }
-function renderWatch() {
+function renderWatch(select) {
   const terms = find('regulation-search').value.trim().toLowerCase().split(/\s+/);
   const status = find('tracker-status').value;
   const results = rankedBriefs(trackedRegulations.filter(article =>
     (!status || trackerStatus(article) === status) &&
     terms.every(term => searchableText(article).includes(term))));
-  const shown = results.slice(0,terms[0] || status ? 20 : 6);
+  const shown = select(results);
   const target = find('watch-stories');
   target.replaceChildren();
   for (const article of shown) {
@@ -164,14 +162,6 @@ function renderWatch() {
     ? 'Showing ' + shown.length + ' of ' + results.length + ' tracked developments'
     : 'No tracked developments match these filters.';
 }
-find('regulation-search').addEventListener('input',renderWatch);
-find('tracker-status').addEventListener('change',renderWatch);
-renderWatch();
-headlines('workforce-stories',articles.filter(article =>
-  !article.linkOnly && (inCategory(article,laborCategory) || article.relevance?.areas?.includes('Union & Labor'))).slice(0,5));
-find('labor-stories').append(...laborArticles.map(story));
-headlines('legal-stories',articles.filter(article => inCategory(article,data.categories[6])));
-headlines('case-study-stories',articles.filter(article => article.caseStudy || article.kind === 'Case study'));
 const insurancePatterns = {
   'Workers’ compensation': /workers.? compensation|compensation board|work injury/i,
   'Commercial auto': /commercial auto|fleet|truck/i,
@@ -181,15 +171,8 @@ const insurancePatterns = {
   'Claims': /claim|lawsuit|loss/i,
   'Market conditions': /market|premium|capacity|renewal|rate/i,
 };
-function renderInsurance() {
-  const pattern = insurancePatterns[find('insurance-topic').value];
-  const entries = articles.filter(article => (inCategory(article,data.categories[5]) ||
-    (article.kind === 'Appeal ruling' && /liability|insur|compensation|scaffold.law/i.test(searchableText(article)))) &&
-    (!pattern || pattern.test(searchableText(article))));
-  headlines('insurance-stories',entries);
-}
-find('insurance-topic').addEventListener('change',renderInsurance);
-renderInsurance();
+const insuranceStory = article => inCategory(article,data.categories[5]) ||
+  (article.kind === 'Appeal ruling' && /liability|insur|compensation|scaffold.law/i.test(searchableText(article)));
 const desks = {
   utility: article => inCategory(article,data.categories[2]),
   electrical: article => inCategory(article,data.categories[3]),
@@ -203,17 +186,9 @@ const desks = {
   tech: article => article.desk === 'cyber' || inCategory(article,data.categories[8]) ||
     /ransomware|cybersecurity|cyberattack/i.test(article.title),
 };
-for (const [desk,matches] of Object.entries(desks)) {
-  headlines(desk + '-stories',articles.filter(matches).slice(0,5));
-}
 const safetyCategories = [0,1,2,3,8].map(index => data.categories[index]);
-headlines('safety-stories',articles.filter(article =>
-  article.source === 'Safety+Health' || safetyCategories.some(category => inCategory(article,category))).slice(0,8));
-for (const article of articles.filter(article => article.safetyTrend)) {
-  const item = node('div','','headline');
-  item.append(briefLink(article),metadata(article),node('p',article.summary));
-  find('safety-trends').append(item);
-}
+const safetyStory = article => article.safetyTrend || article.source === 'Safety+Health' ||
+  safetyCategories.some(category => inCategory(article,category));
 const publicPlans = {LI:"ny",NYC:"ny",NY:"ny",MA:'ma',CT:'ct',NJ:'nj',ME:'me',VI:'vi',STT:'vi',STX:'vi'};
 const compensation = {LI:"https://www.wcb.ny.gov/",NYC:"https://www.wcb.ny.gov/",NY:"https://www.wcb.ny.gov/",
   FL:'https://www.myfloridacfo.com/division/wc', PA:'https://www.pa.gov/agencies/dli/programs-services/workers-compensation.html',
@@ -248,14 +223,11 @@ function showRegion() {
   };
   if (localResources[code]) links.append(document.createTextNode(' · '), link(...localResources[code]));
   resources.replaceChildren(node('p',scope,'meta'),links);
-  headlines('region-stories',articles.filter(article => article.regions?.includes(code)));
 }
-find('region').addEventListener('change',showRegion);
-showRegion();
 const week = periodStart(7);
+const weeklyStory = article => article.date >= week && article.date <= today;
 find('digest-dates').textContent = dateText(week) + ' to ' + dateText(today);
-const weeklyArticles = rankedBriefs(articles.filter(article => article.date >= week && article.date <= today)).slice(0,12);
-headlines('digest-stories',weeklyArticles);
+const weeklyArticles = rankedBriefs(articles.filter(weeklyStory)).slice(0,12);
 const deadlines = articles.flatMap(article => [
   {article, date:article.comment, type:'Public comment deadline'},
   {article, date:article.effective, type:'Effective date'}
@@ -349,35 +321,56 @@ const urgentDates = deadlines.filter(entry => entry.date <= upcomingLimit.toISOS
   (entry.type.startsWith('Mandatory') ||
    (entry.type === 'Effective date' && regulatoryStatus(entry.article) === 'Final rule')));
 const alerts = dailyArticles.filter(article => significance(article) === 'Action Required' && riskPriority(article) === 'High');
-headlines('critical-stories',alerts);
-const critical = find('critical-stories');
-if (!alerts.length) critical.replaceChildren();
-for (const entry of urgentDates) {
-  const item = node('div','','headline');
-  item.append(briefLink(entry.article),node('p',entry.type + ' · ' + dateText(entry.date),'meta'));
-  critical.append(item);
+const criticalSection = find('critical-alerts');
+criticalSection.hidden = !alerts.length && !urgentDates.length;
+const placed = new Set();
+function primaryStories(entries, limit, seen = placed) {
+  const selected = [];
+  for (const article of entries) {
+    if (selected.length >= limit) break;
+    const keys = [normalizeUrl(article.url),briefingEvent(article)];
+    if (keys.some(key => seen.has(key))) continue;
+    keys.forEach(key => seen.add(key));
+    selected.push(article);
+  }
+  return selected;
 }
-if (!critical.children.length) critical.append(node('p','No critical developments or mandatory deadlines within 14 days were identified in the sources checked.','meta'));
-function renderDaily(target) {
+if (!criticalSection.hidden) {
+  const active = primaryStories(alerts,Infinity);
+  if (active.length) headlines('critical-stories',active);
+  for (const entry of urgentDates) {
+    if (!primaryStories([entry.article],1).length) continue;
+    const item = node('div','','headline');
+    item.append(briefLink(entry.article),node('p',entry.type + ' · ' + dateText(entry.date),'meta'));
+    find('critical-stories').append(item);
+  }
+}
+const morningStories = primaryStories(dailyArticles,Infinity);
+function renderDaily(target, entries = dailyArticles, compact = false) {
   if (briefingIsStale()) target.append(node('p',
     'Stale briefing · the 6:00 a.m. Eastern source check is overdue. ' +
     (completedCheck ? 'Last confirmed check · ' + stamp(completedCheck) : 'No confirmed check has been published.'),
     'meta'));
-  if (data.previousSuccess && data.lastSuccess) target.append(node('p',
+  if (!compact && data.previousSuccess && data.lastSuccess) target.append(node('p',
     'Latest update window · ' + stamp(data.previousSuccess) + ' to ' + stamp(data.lastSuccess),'meta'));
-  if (!dailyArticles.length) target.append(node('p',data.sources.some(source => source.ok) ? dailyEmpty : 'No automated source could be checked on the last attempt.'));
+  if (!entries.length) target.append(node('p',dailyArticles.length ? 'See Critical Developments above.' :
+    data.sources.some(source => source.ok) ? dailyEmpty : 'No automated source could be checked on the last attempt.',
+    compact ? 'briefing-quiet' : ''));
   const unavailable = data.sources.filter(source => !source.ok);
   if (unavailable.length) {
-    const coverage = node('p','Some coverage could not be checked. Previously verified articles remain in the archive. ','meta');
-    coverage.append(link('See source status','sources.html#monitor'));
-    target.append(coverage);
     const affected = node('ul','','meta');
     for (const source of unavailable) affected.append(node('li',
       source.name + ' · ' + source.coverage + ' · Last successful check ' +
       (source.lastSuccess ? stamp(source.lastSuccess) : 'not recorded')));
-    target.append(affected);
+    if (compact) {
+      const coverage = node('details','','meta');
+      coverage.append(node('summary',unavailable.length + ' source checks could not be completed'),affected);
+      target.append(coverage);
+    } else {
+      target.append(node('p','Some coverage could not be checked. Previously verified articles remain in the archive.','meta'),affected);
+    }
   }
-  for (const article of dailyArticles) {
+  for (const article of entries) {
     const item = story(article);
     item.querySelector('details').open = true;
     const [department,nextStep] = reviewFor(article);
@@ -385,7 +378,58 @@ function renderDaily(target) {
     target.append(item);
   }
 }
-renderDaily(find('daily-stories'));
+renderDaily(find('daily-stories'),morningStories,true);
+
+const leadCandidates = articles.filter(article => article.featured && article.date >= periodStart(30));
+const [featured] = primaryStories([...leadCandidates,...articles],1);
+renderFeatured(featured);
+headlines('top',primaryStories(rankedBriefs(articles.filter(article =>
+  article.date >= periodStart(30) && article.date <= today)),5),'li');
+
+const topicStories = {
+  safety: safetyStory,
+  traffic: desks.traffic,
+  insurance: insuranceStory,
+  regional: article => article.regions?.length > 0,
+  'union-labor': article => inCategory(article,laborCategory) || article.relevance?.areas?.includes('Union & Labor'),
+  legal: article => inCategory(article,data.categories[6]),
+  utility: desks.utility,
+  electrical: desks.electrical,
+  environment: desks.environment,
+  marine: desks.marine,
+  'case-studies': article => article.caseStudy || article.kind === 'Case study',
+  technology: desks.tech,
+  market: desks.market,
+  'equipment-recalls': desks['equipment-recalls'],
+  watch: article => article.regulatoryWatch || regulatoryStatus(article),
+  digest: weeklyStory
+};
+function renderTopics() {
+  const seen = new Set(placed);
+  const select = entries => primaryStories(entries,3,seen);
+  showRegion();
+  const insurancePattern = insurancePatterns[find('insurance-topic').value];
+  const region = find('region').value;
+  for (const [topic,matches] of Object.entries(topicStories)) {
+    if (topic === 'watch') {
+      renderWatch(select);
+      continue;
+    }
+    const target = ({regional:'region','union-labor':'workforce','case-studies':'case-study',technology:'tech'})[topic] || topic;
+    const matchesControls = article => (topic !== 'regional' || article.regions?.includes(region)) &&
+      (topic !== 'insurance' || !insurancePattern || insurancePattern.test(searchableText(article)));
+    const entries = topic === 'digest' ? weeklyArticles : articles.filter(article => matches(article) && matchesControls(article));
+    headlines(target + '-stories',select(entries));
+  }
+}
+for (const id of ['region','insurance-topic','tracker-status','regulation-search']) {
+  find(id).addEventListener('input',renderTopics);
+}
+for (const anchor of document.querySelectorAll('.view-all')) {
+  const label = anchor.closest('section').querySelector('h2').textContent;
+  find('archive-topic').add(new Option(label,anchor.dataset.topic));
+}
+renderTopics();
 for (const category of [...data.categories,laborCategory]) find('category').add(new Option(category,category));
 const sourceNames = new Set([...articles.map(article => article.source),'LaborPress']);
 for (const source of [...sourceNames].sort()) find('source-filter').add(new Option(source,source));
@@ -478,6 +522,7 @@ find('all-operations').addEventListener('click',() => {
 function render() {
   const terms = find('query').value.toLowerCase().trim().split(/\s+/);
   const category = find('category').value;
+  const topic = topicStories[find('archive-topic').value];
   const year = find('year').value;
   const source = find('source-filter').value;
   const region = find('archive-region').value;
@@ -489,7 +534,7 @@ function render() {
   const fieldSelections = fieldFilters.map(input => input.value);
   const results = articles.filter(article => {
     const searchable = searchableText(article);
-    return (!fieldSelections.some(Boolean) || fieldEntries.get(article).some(entry => matchesField(entry,fieldSelections)))
+    return (!topic || topic(article)) && (!fieldSelections.some(Boolean) || fieldEntries.get(article).some(entry => matchesField(entry,fieldSelections)))
       && (!operations.length || operations.some(area => article.relevance?.areas?.includes(area)))
       && (!category || inCategory(article,category)) && (!source || article.source === source) && (!year || article.date.startsWith(year))
       && (!region || article.regions?.includes(region))
@@ -497,13 +542,17 @@ function render() {
       && (!from || article.date >= from) && (!to || article.date <= to)
       && terms.every(term => searchable.includes(term));
   });
+  if (topic || terms[0] || category || source || year || region || level || status || from || to || operations.length || fieldSelections.some(Boolean)) {
+    find('archive-results').open = true;
+  }
   find('stories').replaceChildren(...results.slice(0,limit).map(story));
   find('count').textContent = results.length ? results.length + ' articles · Newest first' : 'No articles match these filters.';
   find('more').hidden = results.length <= limit;
 }
-for (const id of ['query','category','source-filter','year','archive-region','significance','regulatory-status','from-date','to-date']) find(id).addEventListener('input', () => {limit = 12; render();});
+for (const id of ['query','category','source-filter','year','archive-topic','archive-region','significance','regulatory-status','from-date','to-date']) find(id).addEventListener('input', () => {limit = 12; render();});
 find('more').addEventListener('click', () => {limit += 12; render();});
 function showResults() {
+  find('archive-results').open = true;
   find('latest-heading').focus();
   find('latest').scrollIntoView();
 }
@@ -585,4 +634,11 @@ for (const [name,url,classification,coverage,status] of data.referenceSources ||
 const laborSource = node('li','');
 laborSource.append(link('LaborPress','https://www.laborpress.org/'),document.createTextNode(' · Curated links, reviewed Dec 2, 2026'));
 if (!data.referenceSources) find('source-list').append(laborSource);
+const requestedTopic = new URLSearchParams(location.search).get('topic');
+if (Object.hasOwn(topicStories,requestedTopic)) find('archive-topic').value = requestedTopic;
+function revealArchive() {
+  if (location.hash === '#latest') find('archive-results').open = true;
+}
+window.addEventListener('hashchange',revealArchive);
+revealArchive();
 render();

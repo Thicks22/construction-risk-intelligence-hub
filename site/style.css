@@ -92,3 +92,8 @@
   overflow-wrap:anywhere;
 }
 .daily-quote figcaption{color:var(--green-tint);font-size:.95rem;font-weight:650;margin-top:.65rem}
+
+.briefing-meta{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:.1rem 0 .65rem}
+#daily-risk .briefing-quiet{margin:.45rem 0}
+#research-resources .tools-nav{padding-inline:.75rem}
+@media print{#quote-of-the-day{display:none}}

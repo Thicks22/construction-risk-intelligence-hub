@@ -72,3 +72,9 @@ The existing OSHA, NIOSH and USVI Labor and Public Works checks continue. The Pu
 Edit `site/toolbox-talks.json` to add a topic or resource. Give each topic a unique, stable, lowercase hyphenated `id`, a `title`, `category`, an original `description`, and a `keywords` array with trade names and common aliases. Add each verified resource to `resources` with its `title`, `publisher`, and direct `url`. Set `format` to `PDF` for a direct PDF, and set `related` to `true` when the resource covers only part of the topic. An empty `resources` array displays “Talk needed.”
 
 Verify the final URL and the title or first PDF page before adding external material. For a future approved company-authored talk, use a relative path to a public, publishable file under `site/` and credit its authoring organization. The GitHub Pages site is public. The directory republishes summaries and links, with publisher terms governing the source material.
+
+### Safety Videos directory
+
+Edit `site/safety-videos.json` to add a video. Use a stable hyphenated `id`, a task-based `title`, `publisher`, direct video `url`, `category`, an original one-sentence `description`, search `keywords`, and the `linkChecked` date (YYYY-MM-DD). Add `equipment` when the demonstration depends on specific gear. Add `runtime`, a timestamped URL with `startTime`, and `publisherReference` when verified. Leave unavailable metadata blank. Use `talkIds` from the Toolbox Talks directory for links in both directions.
+
+Open the publisher’s video and check the demonstration before adding or updating an entry. If assigning a start time, verify that the timestamp opens at the right point. Use the manufacturer’s model name where visible and identify reconstructions as incident reviews.

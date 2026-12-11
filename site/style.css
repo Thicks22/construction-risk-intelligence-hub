@@ -112,3 +112,5 @@
 .toolbox-directory .story h3{font-size:1.25rem}
 .toolbox-directory ul{margin:.25rem 0;padding-inline-start:1.25rem}
 @media(max-width:760px){.toolbox-directory .controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+@media(min-width:761px){.video-directory .controls{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto}}

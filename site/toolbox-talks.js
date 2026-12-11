@@ -22,6 +22,18 @@
     count.textContent = 'The toolbox talks directory could not load. Refresh to try again.';
     return;
   }
+  const videoTopics = new Set();
+  try {
+    const response = await fetch('safety-videos.json');
+    if (response.ok) {
+      const videos = await response.json();
+      for (const video of videos) {
+        for (const id of video.talkIds) videoTopics.add(id);
+      }
+    }
+  } catch {
+    // The talks directory can still render when the video catalog is unavailable.
+  }
   for (const name of [...new Set(talks.map(talk => talk.category))].sort()) {
     category.add(new Option(name,name));
   }
@@ -34,18 +46,26 @@
     article.append(element('h3',talk.title),element('p',talk.category,'meta'),element('p',talk.description));
     if (!talk.resources.length) {
       article.append(element('p','Talk needed','meta'));
-      return article;
+    } else {
+      const resources = element('ul','');
+      for (const resource of talk.resources) {
+        const item = element('li','');
+        const label = [resource.title || 'Open talk',resource.format].filter(Boolean).join(' · ');
+        const anchor = element('a',label);
+        anchor.href = resource.url;
+        item.append(anchor,element('span',' · ' + resource.publisher + (resource.related ? ' · Related resource' : ''),'meta'));
+        resources.append(item);
+      }
+      article.append(resources);
     }
-    const resources = element('ul','');
-    for (const resource of talk.resources) {
-      const item = element('li','');
-      const label = [resource.title || 'Open talk',resource.format].filter(Boolean).join(' · ');
-      const anchor = element('a',label);
-      anchor.href = resource.url;
-      item.append(anchor,element('span',' · ' + resource.publisher + (resource.related ? ' · Related resource' : ''),'meta'));
-      resources.append(item);
+    if (videoTopics.has(talk.id)) {
+      const related = element('p','');
+      const link = element('a','Related videos');
+      link.href = 'safety-videos.html?topic=' + encodeURIComponent(talk.id);
+      link.setAttribute('aria-label','Related videos: ' + talk.title);
+      related.append(link);
+      article.append(related);
     }
-    article.append(resources);
     return article;
   }
   function render() {

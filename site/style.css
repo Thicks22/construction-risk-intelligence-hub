@@ -105,3 +105,10 @@
 
 .edition-source-status{display:flex;flex-wrap:wrap;gap:.15rem .8rem}
 .edition-source-status a{color:inherit}
+
+.nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:.3em}
+.toolbox-directory .controls{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,.65fr) auto}
+.toolbox-directory .story{padding:.7rem 0}
+.toolbox-directory .story h3{font-size:1.25rem}
+.toolbox-directory ul{margin:.25rem 0;padding-inline-start:1.25rem}
+@media(max-width:760px){.toolbox-directory .controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}

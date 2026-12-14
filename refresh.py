@@ -900,7 +900,9 @@ def refresh():
     registry = json.loads(SOURCE_DIRECTORY.read_text())
     history = load_history()
     data["statistics"] = collect_statistics(data.get("statistics", {}), history, download, utc_stamp())
-    review_requests = {**registry.get("verificationRequests", {}), **data["statistics"]["reviewRequests"]}
+    map_snapshot = DATA.with_name("work-zone-cameras.geojson")
+    map_reviews = json.loads(map_snapshot.read_text()).get("reviewRequests", {}) if map_snapshot.exists() else {}
+    review_requests = {**registry.get("verificationRequests", {}), **data["statistics"]["reviewRequests"], **map_reviews}
     data["sourceReviews"], held_sources = review_state(review_requests, history, old_checks)
     manual = registry.get("manualChecks", {})
     data["manualChecks"] = [
@@ -965,7 +967,7 @@ def refresh():
     data["pausedSources"] = [
         {**old_checks.get(name, {}), "name": name,
          "website": review_requests[name]["website"], "hold": reason}
-        for name, reason in held_sources.items() if name not in manual and name not in data["statistics"]["reviewRequests"]
+        for name, reason in held_sources.items() if name not in manual and name not in data["statistics"]["reviewRequests"] and name not in map_reviews
     ]
     jobs = [job for job in jobs if job[0] not in manual and job[0] not in held_sources]
     additional_metadata = {entry[0]: (entry[1], *entry[4:]) for entry in additional}

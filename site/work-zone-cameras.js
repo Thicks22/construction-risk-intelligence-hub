@@ -7,22 +7,23 @@
   const results = find('camera-results');
   const mapStatus = find('camera-map-status');
   const controls = [...document.querySelectorAll('[data-camera-region]')];
-  const counties = {
-    li: ['nassau', 'suffolk'],
-    nyc: ['bronx', 'kings', 'new york', 'queens', 'richmond']
+  const layerInputs = [...document.querySelectorAll('.camera-layers input')];
+  const countyGroups = {
+    li: ['nassau','suffolk'],
+    nyc: ['bronx','kings','new york','queens','richmond']
   };
-  const dateFormatter = new Intl.DateTimeFormat('en-US', {dateStyle:'medium', timeZone:'UTC'});
-  const clockFormatter = new Intl.DateTimeFormat('en-US', {
-    dateStyle:'medium', timeStyle:'short', timeZone:'America/New_York'
-  });
-  const easternDay = new Intl.DateTimeFormat('en-CA', {
-    year:'numeric', month:'2-digit', day:'2-digit', timeZone:'America/New_York'
+  const labels = {workzone:'NYSDOT work-zone schedule',school:'NYC published school zones',roadwork:'NYC DOT closure permits'};
+  const colors = {workzone:'#234f73',school:'#446e3c',roadwork:'#714d18'};
+  const dateFormatter = new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'});
+  const clockFormatter = new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/New_York'});
+  const easternDay = new Intl.DateTimeFormat('en-CA',{
+    year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/New_York'
   });
   const today = () => {
     const parts = Object.fromEntries(easternDay.formatToParts(new Date()).map(({type,value}) => [type,value]));
     return [parts.year,parts.month,parts.day].join('-');
   };
-  const formattedDate = value => dateFormatter.format(new Date(value));
+  const dateText = value => dateFormatter.format(new Date(value));
   const timestamp = value => value ? clockFormatter.format(new Date(value)) + ' ET' : 'Not recorded';
   const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const create = (tag,text,className) => {
@@ -31,18 +32,25 @@
     if (className) node.className = className;
     return node;
   };
+  const link = (text,address) => {
+    const node = create('a',text);
+    node.href = address;
+    return node;
+  };
 
   let mode = 'today';
   let region = 'all';
   let snapshot;
   let selected;
+  let limit = 30;
+  let matches = [];
   let map;
   let shapes;
   let loading = false;
   let tileFailure = false;
-  let mapsUnavailable = false;
   const layers = new Map();
   const cards = new Map();
+  const more = find('camera-more');
 
   if (window.L) {
     map = L.map('camera-map',{scrollWheelZoom:false}).setView([42.9,-75.4],6);
@@ -53,115 +61,196 @@
     shapes = L.featureGroup().addTo(map);
     tiles.on('tileerror',() => {
       tileFailure = true;
-      mapStatus.textContent = 'Some base map tiles are unavailable. Schedule markers and the directory still work.';
+      mapStatus.textContent = 'Some base map tiles are unavailable. Mapped locations and the directory still work.';
     });
   } else {
-    mapsUnavailable = true;
     find('camera-map').hidden = true;
     mapStatus.textContent = 'Map unavailable. Use the schedule directory.';
   }
 
   function select(id, fromMap) {
     selected = id;
-    for (const [key,layer] of layers) {
-      layer.setStyle({color:key === id ? '#973426' : '#234f73', weight:key === id ? 5 : 3});
+    if (fromMap && !cards.has(id)) {
+      limit = Math.max(limit,matches.findIndex(feature => feature.id === id)+1);
+      renderDirectory();
+    }
+    for (const [key,{layer,p}] of layers) {
+      layer.setStyle({color:key === id ? '#973426' : colors[p.layer],weight:key === id ? 6 : 3});
       if (key === id) layer.bringToFront();
     }
     for (const [key,button] of cards) button.setAttribute('aria-pressed',String(key === id));
-    const layer = layers.get(id);
+    const mapped = layers.get(id)?.layer;
     if (fromMap) {
       const button = cards.get(id);
       if (button) {
         button.focus({preventScroll:true});
         button.scrollIntoView({block:'center'});
       }
-    } else if (layer && map) {
-      if (layer.getBounds) map.fitBounds(layer.getBounds(),{maxZoom:14,padding:[24,24]});
-      else map.setView(layer.getLatLng(),13);
-      if (matchMedia('(max-width: 800px)').matches) {
-        find('camera-map-section').scrollIntoView({block:'start'});
-      }
+    } else if (mapped && map) {
+      if (mapped.getBounds) map.fitBounds(mapped.getBounds(),{maxZoom:15,padding:[24,24]});
+      else map.setView(mapped.getLatLng(),13);
+      if (matchMedia('(max-width:800px)').matches) find('camera-map-section').scrollIntoView({block:'start'});
     }
+  }
+
+  function renderDirectory() {
+    results.replaceChildren();
+    cards.clear();
+    for (const feature of matches.slice(0,limit)) {
+      const p = feature.properties;
+      const item = create('article','','headline camera-entry');
+      item.append(create('h4',p.route + ' · ' + p.county),
+        create('p',[p.status,p.municipality,p.direction].filter(Boolean).join(' · '),'meta'),
+        create('p',p.location));
+      if (p.start) item.append(create('p',dateText(p.start) +
+        (p.end === p.start ? '' : ' – ' + dateText(p.end)),'meta'));
+      if (p.note) item.append(create('p',p.note,'meta'));
+      item.append(link('Official source',p.source));
+      if (feature.geometry) {
+        if (p.precision) item.append(create('p',p.precision,'meta'));
+        if (map) {
+          const button = create('button','Highlight on map');
+          button.type = 'button';
+          button.setAttribute('aria-label','Highlight on map: ' + p.route + ' · ' + p.location);
+          button.setAttribute('aria-pressed',String(feature.id === selected));
+          button.addEventListener('click',() => select(feature.id,false));
+          cards.set(feature.id,button);
+          item.append(button);
+        }
+      } else item.append(create('p','Location not verified for mapping','meta'));
+      results.append(item);
+    }
+    more.hidden = matches.length <= limit;
+  }
+
+  function showMapEntry(feature, point) {
+    const group = feature.properties.mapGroup;
+    const peers = group ? matches.filter(item => item.properties.mapGroup === group) : [];
+    if (peers.length < 2) {
+      select(feature.id,true);
+      return;
+    }
+    const choices = create('div','');
+    for (const peer of peers) {
+      const button = create('button',peer.properties.direction || peer.properties.location);
+      button.type = 'button';
+      button.addEventListener('click',() => {
+        map.closePopup();
+        select(peer.id,true);
+      });
+      choices.append(button);
+    }
+    L.popup().setLatLng(point).setContent(choices).openOn(map);
   }
 
   function render() {
     if (!snapshot) return;
-    const date = mode === 'today' ? today() : dateInput.value;
+    const day = today();
+    const date = mode === 'today' ? day : dateInput.value;
     if (mode === 'today') dateInput.value = date;
-    const searchWords = normalize(search.value).split(' ').filter(Boolean);
-    const dateMatches = snapshot.features.filter(({properties:p}) => mode === 'upcoming'
-      ? p.end > today() : p.start <= date && p.end >= date);
-    const matches = dateMatches.filter(({properties:p}) => {
-      const route = p.route || '';
-      const alternate = route.replace(/^I-/, 'Interstate ').replace(/^NY /,'State Route ');
-      const text = normalize([p.county,route,alternate,p.location].join(' '));
-      return (region === 'all' || counties[region].includes(p.county.toLowerCase())) &&
-        searchWords.every(word => text.includes(word));
+    const enabled = new Set(layerInputs.filter(input => input.checked).map(input => input.value));
+    const words = normalize(search.value).split(' ').filter(Boolean);
+    const all = [...snapshot.features,...Object.values(snapshot.layers || {}).flatMap(layer => layer.features)];
+    const dated = all.filter(({properties:p}) => enabled.has(p.layer) &&
+      (!p.start || (mode === 'upcoming' ? p.end > day : p.start <= date && p.end >= date)));
+    const area = dated.filter(({properties:p}) => region === 'all' || countyGroups[region].includes(p.county.toLowerCase()));
+    matches = area.filter(({properties:p}) => {
+      const alternate = p.route.replace(/^I-/, 'Interstate ').replace(/^NY /,'State Route ');
+      const text = normalize([p.county,p.municipality,p.route,alternate,p.location,p.direction].join(' '));
+      return words.every(word => text.includes(word));
     });
-    results.replaceChildren();
-    cards.clear();
+
     layers.clear();
     shapes?.clearLayers();
-    for (const feature of matches) {
-      const p = feature.properties;
-      const item = create('article','','headline camera-entry');
-      const title = create('h4',p.route + ' · ' + p.county);
-      item.append(title,create('p',p.location),create('p',
-        formattedDate(p.start) + (p.end === p.start ? '' : ' – ' + formattedDate(p.end)),'meta'));
-      if (feature.geometry && map) {
-        const button = create('button','Highlight on map');
-        button.type = 'button';
-        button.setAttribute('aria-label','Highlight on map: ' + p.route + ' · ' + p.location);
-        button.setAttribute('aria-pressed','false');
-        button.addEventListener('click',() => select(feature.id,false));
-        cards.set(feature.id,button);
-        item.append(create('p',p.precision,'meta'),button);
+    if (map) {
+      for (const feature of matches.filter(item => item.geometry)) {
+        const color = colors[feature.properties.layer];
         L.geoJSON(feature,{
-          style:{color:'#234f73',weight:3},
-          pointToLayer:(_,latlng) => L.circleMarker(latlng,{radius:8,color:'#234f73',fillOpacity:.65,weight:3}),
+          style:{color,weight:3},
+          pointToLayer:(_,latlng) => L.circleMarker(latlng,{radius:8,color,fillOpacity:.65,weight:3}),
           onEachFeature:(_,layer) => {
-            layers.set(feature.id,layer);
-            layer.on('click',() => select(feature.id,true));
+            layers.set(feature.id,{layer,p:feature.properties});
+            layer.on('click',event => showMapEntry(feature,event.latlng));
           }
         }).eachLayer(layer => shapes.addLayer(layer));
-      } else if (!feature.geometry) item.append(create('p','Location not verified for mapping','meta'));
-      results.append(item);
-    }
-    if (map && !mapsUnavailable) {
-      if (!tileFailure) mapStatus.textContent = layers.size + ' mapped of ' + matches.length + ' matching entries';
-      if (layers.size) map.fitBounds(shapes.getBounds(),{maxZoom:12,padding:[26,26]});
-      if (layers.has(selected)) {
-        const layer = layers.get(selected);
-        layer.setStyle({color:'#973426',weight:5});
-        layer.bringToFront();
-        cards.get(selected).setAttribute('aria-pressed','true');
       }
+      if (layers.size) map.fitBounds(shapes.getBounds(),{maxZoom:13,padding:[26,26]});
+      const active = layers.get(selected);
+      if (active) {
+        active.layer.setStyle({color:'#973426',weight:6});
+        active.layer.bringToFront();
+      }
+      if (!tileFailure) mapStatus.textContent = layers.size + ' mapped of ' + matches.length + ' matching entries';
     }
-    const checked = snapshot.schedule.status === 'verified';
-    const message = matches.length ? matches.length + (matches.length === 1 ? ' schedule entry' : ' schedule entries') :
-      dateMatches.length ? 'No entries match the selected region or search.' :
-      mode === 'upcoming'
-        ? (checked ? 'The latest official posting lists no upcoming schedule entries.' : 'The last verified posting has no upcoming entries.')
-        : (checked ? 'The official posting has no schedule for ' : 'The last verified posting has no schedule for ') + formattedDate(date) + '.';
-    find('camera-results-status').textContent = message;
+    renderDirectory();
+    const inSchedule = mode === 'upcoming'
+      ? snapshot.schedule.lastDate > day
+      : snapshot.schedule.firstDate <= date && date <= snapshot.schedule.lastDate;
+    const message = [];
+    if (enabled.has('workzone') && !inSchedule) message.push(snapshot.schedule.status === 'verified'
+      ? (mode === 'upcoming' ? 'No published upcoming NYSDOT schedule is available.' : 'No published schedule available for this date.')
+      : 'The last verified NYSDOT posting has no schedule for this selection.');
+    if (!enabled.size) message.push('Select at least one layer.');
+    else if (!area.length || (enabled.has('school') && !area.some(item => item.properties.layer === 'school'))) {
+      if (enabled.has('school') && area.length) message.push('School zones: No verified location data for this area.');
+      else message.push('No verified location data for this area.');
+    }
+    if (area.length && !matches.length) message.push('No entries match your search.');
+    if (matches.length) message.push(matches.length + (matches.length === 1 ? ' matching entry.' : ' matching entries.'));
+    find('camera-results-status').textContent = message.join(' ');
   }
 
+  function resetSelection() {
+    selected = null;
+    limit = 30;
+    render();
+  }
   function changeMode(next) {
     mode = next;
     find('camera-today').setAttribute('aria-pressed',String(mode === 'today'));
     find('camera-upcoming').setAttribute('aria-pressed',String(mode === 'upcoming'));
-    render();
+    resetSelection();
   }
   dateInput.value = today();
   find('camera-today').addEventListener('click',() => changeMode('today'));
   find('camera-upcoming').addEventListener('click',() => changeMode('upcoming'));
   dateInput.addEventListener('change',() => changeMode(dateInput.value ? 'date' : 'today'));
-  search.addEventListener('input',render);
+  search.addEventListener('input',resetSelection);
+  for (const input of layerInputs) input.addEventListener('change',resetSelection);
   for (const control of controls) control.addEventListener('click',() => {
     region = control.dataset.cameraRegion;
     for (const button of controls) button.setAttribute('aria-pressed',String(button === control));
-    render();
+    resetSelection();
   });
+  more.addEventListener('click',() => {
+    limit += 30;
+    renderDirectory();
+  });
+
+  function sourceStatus(next) {
+    const meta = next.schedule;
+    find('camera-pdf').replaceChildren();
+    if (meta.pdf) find('camera-pdf').append(' · ',link('Read posted schedule PDF',meta.pdf));
+    find('camera-schedule-status').textContent = [
+      meta.firstDate ? 'NYSDOT posted dates ' + dateText(meta.firstDate) + ' – ' + dateText(meta.lastDate) : 'No schedule verified yet',
+      'Last checked · ' + timestamp(meta.lastChecked),
+      'Data last changed · ' + timestamp(meta.lastChanged),
+      meta.status === 'unavailable' ? 'Official posting unavailable; showing the last verified schedule.' : '',
+      meta.lastDate && meta.lastDate < today() ? 'The last posted schedule has expired.' : ''
+    ].filter(Boolean).join(' | ');
+    const list = find('camera-layer-sources');
+    list.replaceChildren();
+    for (const [key,metadata] of [['workzone',meta],...Object.entries(next.layers || {}).map(([key,value]) => [key,value.metadata])]) {
+      const item = create('li','');
+      item.append(link(labels[key],metadata.source), ' · Last checked ' + timestamp(metadata.lastChecked) +
+        ' · Data last changed ' + timestamp(metadata.lastChanged));
+      if (metadata.status === 'unavailable') item.append(' · Stale: latest check failed');
+      if (key === 'roadwork' && metadata.lastChecked && easternDay.format(new Date(metadata.lastChecked)) !== easternDay.format(new Date())) {
+        item.append(' · Last checked before today');
+      }
+      list.append(item);
+    }
+  }
 
   async function load() {
     if (loading) return;
@@ -171,23 +260,11 @@
       if (!response.ok) throw new Error('Schedule snapshot unavailable');
       const next = await response.json();
       if (next.type !== 'FeatureCollection' || !Array.isArray(next.features) || !next.schedule) throw new Error('Invalid snapshot');
-      const previousDay = dateInput.value;
       const changed = !snapshot || JSON.stringify(next.features) !== JSON.stringify(snapshot.features) ||
-        next.schedule.status !== snapshot.schedule.status || (mode === 'today' && previousDay !== today());
+        next.schedule.status !== snapshot.schedule.status || (mode === 'today' && dateInput.value !== today()) ||
+        ['school','roadwork'].some(key => next.layers?.[key]?.metadata.signature !== snapshot.layers?.[key]?.metadata.signature);
       snapshot = next;
-      const meta = next.schedule;
-      find('camera-pdf').replaceChildren();
-      if (meta.pdf) {
-        const link = create('a','Read posted schedule PDF');
-        link.href = meta.pdf;
-        find('camera-pdf').append(' · ', link);
-      }
-      find('camera-schedule-status').textContent = [
-        meta.firstDate ? 'Posted dates ' + formattedDate(meta.firstDate) + ' – ' + formattedDate(meta.lastDate) : 'No schedule verified yet',
-        'Last checked · ' + timestamp(meta.lastChecked),
-        'Schedule last changed · ' + timestamp(meta.lastChanged),
-        meta.status === 'unavailable' ? 'Official posting could not be verified. Showing the last verified schedule when available.' : ''
-      ].filter(Boolean).join(' | ');
+      sourceStatus(next);
       if (changed) render();
     } catch {
       find('camera-schedule-status').textContent = snapshot

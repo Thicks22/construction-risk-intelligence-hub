@@ -145,3 +145,11 @@
 #camera-map{height:clamp(20rem,65vh,42rem);background:var(--wash)}
 .camera-map-jump{display:none}
 @media(max-width:800px){.camera-layout{grid-template-columns:minmax(0,1fr)}.camera-map-jump{display:block}}
+
+.camera-layers{margin:.6rem 0;padding:.55rem .75rem;border:1px solid var(--line)}
+.camera-layers label{display:block}
+.camera-sources{margin:0 0 1rem}
+.camera-sources summary{cursor:pointer}
+.camera-entry a{display:inline-block;margin-bottom:.25rem}
+.camera-entry button{display:block}
+.camera-page .leaflet-popup-content button{display:block;margin:.25rem}

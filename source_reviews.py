@@ -60,6 +60,9 @@ if __name__ == "__main__":
                           .removeprefix("window.HUB_DATA = ").removesuffix(";\n"))
     statistical_requests = snapshot.get("statistics", {}).get("reviewRequests", {})
     requests.update(statistical_requests)
+    map_snapshot = ROOT / "site" / "work-zone-cameras.geojson"
+    if map_snapshot.exists():
+        requests.update(json.loads(map_snapshot.read_text()).get("reviewRequests", {}))
     pending, _ = review_state(statistical_requests, load_history(), {})
     key = os.environ["REVIEW_ID"]
     if os.environ["REVIEW_DECISION"] == "approve" and any(item["id"] == key for item in pending["pending"]):

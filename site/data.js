@@ -266,6 +266,146 @@ window.HUB_DATA = {
       "retrievedAt": "2026-12-14T17:45:12+00:00"
     },
     {
+      "title": "Arizona to begin work on heat standard after commission\u2019s unanimous approval",
+      "url": "https://www.safetyandhealthmagazine.com/arizona-to-begin-work-on-heat-standard-after-commissions-unanimous-approval/",
+      "date": "2026-12-14",
+      "source": "Safety+Health",
+      "kind": "Trade coverage",
+      "category": "Construction safety",
+      "summary": "Safety+Health reported a development related to construction safety. The original publication provides the details.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 90,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 25,
+          "authority": 8,
+          "timeliness": 10
+        },
+        "areas": [
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Operations"
+        ],
+        "exposure": [
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Health & Safety and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Health & Safety"
+      ],
+      "relevanceImpactSignal": true,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
+      "title": "Time is Running Out to Save on Registration and Accommodations",
+      "url": "https://news.agc.org/safety-health/time-is-running-out-to-save-on-registration-and-accommodations/",
+      "date": "2026-12-14",
+      "source": "AGC Construction Risk Insights",
+      "kind": "Industry news",
+      "category": "Emerging technology and safety equipment",
+      "summary": "AGC Construction Risk Insights reported a development related to emerging technology and safety equipment. The original publication provides the details.",
+      "impact": "Safety and procurement teams can assess the equipment or method against site hazards and applicable requirements.",
+      "desk": "",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 76,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Operations"
+        ],
+        "exposure": [
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Health & Safety and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Health & Safety"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
+      "title": "WAPA Reports Increased Generation; Reduced Outages in the St. Thomas-St. John District",
+      "url": "https://www.viwapa.vi/news-information/press-releases/press-release-details/2026/12/14/wapa-reports-increased-generation-reduced-outages-in-the-st.-thomas-st.-john-district",
+      "date": "2026-12-14",
+      "source": "Virgin Islands Water and Power Authority",
+      "kind": "Official notice",
+      "category": "Utility infrastructure and excavation",
+      "summary": "Virgin Islands Water and Power Authority issued a notice about utility service or infrastructure. See the original for the affected locations and details.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "STT",
+        "VI",
+        "STJ"
+      ],
+      "jurisdiction": "St. Thomas, U.S. Virgin Islands, St. John",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
       "title": "OSHA Renews Charter for Construction Safety Advisory Committee",
       "url": "https://news.agc.org/safety-health/osha-renews-charter-for-construction-safety-advisory-committee/",
       "date": "2026-12-13",
@@ -396,6 +536,148 @@ window.HUB_DATA = {
       "relevanceSignals": [],
       "relevanceImpactSignal": false,
       "retrievedAt": "2026-12-11T12:22:40+00:00"
+    },
+    {
+      "title": "WAPA Schedules Feeder 1A Service Interruption for Queen Street Undergrounding Work",
+      "url": "https://www.viwapa.vi/news-information/press-releases/press-release-details/2026/12/10/wapa-schedules-feeder-1a-service-interruption-for-queen-street-undergrounding-work",
+      "date": "2026-12-10",
+      "source": "Virgin Islands Water and Power Authority",
+      "kind": "Official notice",
+      "category": "Utility infrastructure and excavation",
+      "summary": "Virgin Islands Water and Power Authority issued a notice about utility service or infrastructure. See the original for the affected locations and details.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "VI"
+      ],
+      "jurisdiction": "U.S. Virgin Islands",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
+      "title": "More Power Is on the Way: WAPA Pushes Forward on Three Generation Initiatives",
+      "url": "https://www.viwapa.vi/news-information/press-releases/press-release-details/2026/12/10/more-power-is-on-the-way-wapa-pushes-forward-on-three-generation-initiatives",
+      "date": "2026-12-10",
+      "source": "Virgin Islands Water and Power Authority",
+      "kind": "Official notice",
+      "category": "Utility infrastructure and excavation",
+      "summary": "Virgin Islands Water and Power Authority issued a notice about utility service or infrastructure. See the original for the affected locations and details.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "VI"
+      ],
+      "jurisdiction": "U.S. Virgin Islands",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
+      "title": "St. Thomas CZM Committee Meeting-Monday, December 14, 2026, at 4:00pm",
+      "url": "https://dpnr.vi.gov/public_notices/st-thomas-czm-committee-meeting-monday-december-14-2026-at-400pm/",
+      "date": "2026-12-10",
+      "source": "USVI DPNR \u00b7 Public notices",
+      "kind": "Official notice",
+      "category": "New York and USVI regulatory developments",
+      "summary": "USVI DPNR \u00b7 Public notices issued a notice about a regional infrastructure, permitting or environmental development. See the original for the affected locations and details.",
+      "impact": "Teams working in New York or the USVI can check jurisdiction and project applicability with the issuer.",
+      "regions": [
+        "STT",
+        "VI"
+      ],
+      "jurisdiction": "St. Thomas, U.S. Virgin Islands",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
     },
     {
       "title": "Data centre boom creates supply chain insurance challenges",
@@ -532,6 +814,53 @@ window.HUB_DATA = {
         "exception": ""
       },
       "fieldApplicability": []
+    },
+    {
+      "title": "WAPA Reports on Next Steps to Generation Restoration, Standby Power and Advanced Metering Initiatives",
+      "url": "https://www.viwapa.vi/news-information/press-releases/press-release-details/2026/12/09/wapa-reports-on-next-steps-to-generation-restoration-standby-power-and-advanced-metering-initiatives",
+      "date": "2026-12-09",
+      "source": "Virgin Islands Water and Power Authority",
+      "kind": "Official notice",
+      "category": "Utility infrastructure and excavation",
+      "summary": "Virgin Islands Water and Power Authority issued a notice about utility service or infrastructure. See the original for the affected locations and details.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "VI"
+      ],
+      "jurisdiction": "U.S. Virgin Islands",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
     },
     {
       "title": "Markets/Coverages: Marsh Launches $300M Facility for Global Nuclear Energy Expansion",
@@ -950,6 +1279,53 @@ window.HUB_DATA = {
       "fieldApplicability": []
     },
     {
+      "title": "WAPA SHARES UPDATED STATUS OF GENERATION RESTORATION EFFORTS",
+      "url": "https://www.viwapa.vi/news-information/press-releases/press-release-details/2026/12/07/wapa-shares-updated-status-of-generation-restoration-efforts",
+      "date": "2026-12-07",
+      "source": "Virgin Islands Water and Power Authority",
+      "kind": "Official notice",
+      "category": "Utility infrastructure and excavation",
+      "summary": "Virgin Islands Water and Power Authority issued a notice about utility service or infrastructure. See the original for the affected locations and details.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "VI"
+      ],
+      "jurisdiction": "U.S. Virgin Islands",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
       "title": "Department of Buildings Advises Property Owners, Contractors, & Crane Operators to Take Precautionary Measures During Severe Weather",
       "url": "https://www.nyc.gov/site/buildings/dob/pr-weather-advisory-120626.page",
       "date": "2026-12-06",
@@ -1143,6 +1519,102 @@ window.HUB_DATA = {
       "relevanceImpactSignal": false,
       "retrievedAt": "2026-12-04T21:02:16+00:00",
       "fieldApplicability": []
+    },
+    {
+      "title": "WAPA Progresses on Multiple Efforts to Improve Generation Capacity for St. Thomas and St. John Customers",
+      "url": "https://www.viwapa.vi/news-information/press-releases/press-release-details/2026/12/04/wapa-progresses-on-multiple-efforts-to-improve-generation-capacity-for-st.-thomas-and-st.-john-customers",
+      "date": "2026-12-04",
+      "source": "Virgin Islands Water and Power Authority",
+      "kind": "Official notice",
+      "category": "Utility infrastructure and excavation",
+      "summary": "Virgin Islands Water and Power Authority issued a notice about utility service or infrastructure. See the original for the affected locations and details.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "STT",
+        "VI",
+        "STJ"
+      ],
+      "jurisdiction": "St. Thomas, U.S. Virgin Islands, St. John",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
+      "title": "DPNR DIVISION OF BUILDING PERMITS TO CLOSE TEMPORARILY FOR STAFF TRAINING",
+      "url": "https://dpnr.vi.gov/press_releases/dpnr-division-of-building-permits-to-close-temporarily-for-staff-training/",
+      "date": "2026-12-04",
+      "source": "USVI DPNR \u00b7 Press releases",
+      "kind": "Official notice",
+      "category": "New York and USVI regulatory developments",
+      "summary": "USVI DPNR \u00b7 Press releases issued a notice about a regional infrastructure, permitting or environmental development. See the original for the affected locations and details.",
+      "impact": "Teams working in New York or the USVI can check jurisdiction and project applicability with the issuer.",
+      "regions": [
+        "VI"
+      ],
+      "jurisdiction": "U.S. Virgin Islands",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
     },
     {
       "title": "Report IDs Gaps in Wildfire-Resistant Construction Requirements Across Western States",
@@ -1587,6 +2059,51 @@ window.HUB_DATA = {
         "exception": ""
       },
       "fieldApplicability": []
+    },
+    {
+      "title": "Assessing Robot Safety for Construction Sites",
+      "url": "https://www.ehstoday.com/construction/blog/55421964/assessing-robot-safety-for-construction-sites",
+      "date": "2026-12-02",
+      "source": "EHS Today \u00b7 Construction",
+      "kind": "Trade coverage",
+      "category": "Construction safety",
+      "summary": "EHS Today \u00b7 Construction reported a development related to construction safety. The original publication provides the details.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 77,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 8,
+          "timeliness": 10
+        },
+        "areas": [
+          "Civil & Heavy Highway"
+        ],
+        "departments": [
+          "Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Civil & Heavy Highway and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Civil & Heavy Highway"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
     },
     {
       "title": "Data centre boom adding to climate exposures, warns Hill",
@@ -2097,6 +2614,55 @@ window.HUB_DATA = {
       "fieldApplicability": []
     },
     {
+      "title": "WAPA Advances Multiple Generation Solutions to Bring Relief to St. Thomas-St. John; Additional 10 MW Expected to Significantly Reduce Rotational Outages",
+      "url": "https://www.viwapa.vi/news-information/press-releases/press-release-details/2026/11/29/wapa-advances-multiple-generation-solutions-to-bring-relief-to-st.-thomas-st.-john-additional-10-mw-expected-to-significantly-reduce-rotational-outages",
+      "date": "2026-11-29",
+      "source": "Virgin Islands Water and Power Authority",
+      "kind": "Official notice",
+      "category": "Utility infrastructure and excavation",
+      "summary": "Virgin Islands Water and Power Authority issued a notice about utility service or infrastructure. See the original for the affected locations and details.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "STT",
+        "VI",
+        "STJ"
+      ],
+      "jurisdiction": "St. Thomas, U.S. Virgin Islands, St. John",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
       "title": "Brooklyn Collapse Probe Turns to What Was Actually Built at Excavation Site",
       "url": "https://www.enr.com/articles/64408-brooklyn-collapse-probe-turns-to-what-was-actually-built-at-excavation-site",
       "date": "2026-11-26",
@@ -2432,6 +2998,54 @@ window.HUB_DATA = {
       "relevanceImpactSignal": false,
       "retrievedAt": "2026-12-08T21:51:16+00:00",
       "fieldApplicability": []
+    },
+    {
+      "title": "WAPA Updates St. Croix Customers on Power Supply Challenges; Rotating Outages Expected Tonight",
+      "url": "https://www.viwapa.vi/news-information/press-releases/press-release-details/2026/11/24/wapa-updates-st.-croix-customers-on-power-supply-challenges-rotating-outages-expected-tonight",
+      "date": "2026-11-24",
+      "source": "Virgin Islands Water and Power Authority",
+      "kind": "Official notice",
+      "category": "Utility infrastructure and excavation",
+      "summary": "Virgin Islands Water and Power Authority issued a notice about utility service or infrastructure. See the original for the affected locations and details.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "STX",
+        "VI"
+      ],
+      "jurisdiction": "St. Croix, U.S. Virgin Islands",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
     },
     {
       "title": "RiverStone covers NHBC new-home warranty liabilities",
@@ -2881,6 +3495,54 @@ window.HUB_DATA = {
       ]
     },
     {
+      "title": "WAPA Provides Community Update on Generation Challenges and Restoration Efforts Across the Territory",
+      "url": "https://www.viwapa.vi/news-information/press-releases/press-release-details/2026/11/19/wapa-provides-community-update-on-generation-challenges-and-restoration-efforts-across-the-territory",
+      "date": "2026-11-19",
+      "source": "Virgin Islands Water and Power Authority",
+      "kind": "Official notice",
+      "category": "Utility infrastructure and excavation",
+      "summary": "Virgin Islands Water and Power Authority issued a notice about utility service or infrastructure. See the original for the affected locations and details.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "VI",
+        "VIT"
+      ],
+      "jurisdiction": "U.S. Virgin Islands, Territory-wide",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
       "title": "OSHA seeks comment on electrical safety paperwork requirements",
       "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23486/electric-power-generation-transmission-and-distribution-standards-for-construction-and-general",
       "date": "2026-11-18",
@@ -3218,6 +3880,53 @@ window.HUB_DATA = {
         "exception": ""
       },
       "fieldApplicability": []
+    },
+    {
+      "title": "Traffic Adjustments Planned Along Crown Bay Road for Feeder 9A Undergrounding Project",
+      "url": "https://www.viwapa.vi/news-information/press-releases/press-release-details/2026/11/10/traffic-adjustments-planned-along-crown-bay-road-for-feeder-9a-undergrounding-project",
+      "date": "2026-11-10",
+      "source": "Virgin Islands Water and Power Authority",
+      "kind": "Official notice",
+      "category": "Utility infrastructure and excavation",
+      "summary": "Virgin Islands Water and Power Authority issued a notice about utility service or infrastructure. See the original for the affected locations and details.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "VI"
+      ],
+      "jurisdiction": "U.S. Virgin Islands",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
     },
     {
       "date": "2026-11-09",
@@ -3620,6 +4329,51 @@ window.HUB_DATA = {
       "fieldApplicability": []
     },
     {
+      "title": "7 Ways to Improve Construction Safety",
+      "url": "https://www.ehstoday.com/construction/blog/55415930/7-ways-to-improve-construction-safety",
+      "date": "2026-11-03",
+      "source": "EHS Today \u00b7 Construction",
+      "kind": "Trade coverage",
+      "category": "Construction safety",
+      "summary": "EHS Today \u00b7 Construction reported a development related to construction safety. The original publication provides the details.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 72,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 8,
+          "timeliness": 5
+        },
+        "areas": [
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Operations"
+        ],
+        "exposure": [
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Health & Safety and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Health & Safety"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
       "date": "2026-11-02",
       "source": "Seubert",
       "title": "2026 Construction Insurance Outlook: 5 Trends for Contractors",
@@ -3765,6 +4519,88 @@ window.HUB_DATA = {
       "fieldApplicability": []
     },
     {
+      "title": "Protecting Workers from Struck-By Incidents",
+      "url": "https://www.cpwr.com/update_newsletter/november-protecting-workers-from-struck-by-incidents/",
+      "date": "2026-11-01",
+      "source": "CPWR Update",
+      "kind": "Research update",
+      "category": "Construction safety",
+      "summary": "CPWR shares construction safety research and prevention resources on this topic.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "datePrecision": "month",
+      "safetyTrend": true,
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "relevanceSignals": [],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
+      "title": "PUBLIC HEARING ON PROPOSED ZONING MAP AMENDMENT \u2013 ST.THOMAS",
+      "url": "https://dpnr.vi.gov/public_notices/public-hearing-on-proposed-zoning-map-amendment-st-thomas-2/",
+      "date": "2026-10-30",
+      "source": "USVI DPNR \u00b7 Public notices",
+      "kind": "Official notice",
+      "category": "New York and USVI regulatory developments",
+      "summary": "USVI DPNR \u00b7 Public notices issued a notice about a regional infrastructure, permitting or environmental development. See the original for the affected locations and details.",
+      "impact": "Teams working in New York or the USVI can check jurisdiction and project applicability with the issuer.",
+      "regions": [
+        "STT",
+        "VI"
+      ],
+      "jurisdiction": "St. Thomas, U.S. Virgin Islands",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
       "title": "AI use should focus on better decisions, not efficiency: panelists",
       "url": "https://www.businessinsurance.com/ai-use-should-focus-on-better-decisions-not-efficiency-panelists/",
       "date": "2026-10-29",
@@ -3834,6 +4670,54 @@ window.HUB_DATA = {
         "exception": ""
       },
       "fieldApplicability": []
+    },
+    {
+      "title": "DPNR ANNOUNCES RENOVATIONS TO BOATING ACCESS DOCKS ON ST. CROIX",
+      "url": "https://dpnr.vi.gov/press_releases/dpnr-announces-renovations-to-boating-access-docks-on-st-croix/",
+      "date": "2026-10-29",
+      "source": "USVI DPNR \u00b7 Press releases",
+      "kind": "Official notice",
+      "category": "New York and USVI regulatory developments",
+      "summary": "USVI DPNR \u00b7 Press releases issued a notice about a regional infrastructure, permitting or environmental development. See the original for the affected locations and details.",
+      "impact": "Teams working in New York or the USVI can check jurisdiction and project applicability with the issuer.",
+      "regions": [
+        "STX",
+        "VI"
+      ],
+      "jurisdiction": "St. Croix, U.S. Virgin Islands",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
     },
     {
       "title": "Parametric insurance fills gaps in builder\u2019s risk coverage: panel",
@@ -4754,6 +5638,54 @@ window.HUB_DATA = {
       "fieldApplicability": []
     },
     {
+      "title": "PUBLIC HEARING ON PROPOSED ZONING MAP AMENDMENT-ST. THOMAS",
+      "url": "https://dpnr.vi.gov/public_notices/public-hearing-on-proposed-zoning-map-amendment-st-thomas/",
+      "date": "2026-10-02",
+      "source": "USVI DPNR \u00b7 Public notices",
+      "kind": "Official notice",
+      "category": "New York and USVI regulatory developments",
+      "summary": "USVI DPNR \u00b7 Public notices issued a notice about a regional infrastructure, permitting or environmental development. See the original for the affected locations and details.",
+      "impact": "Teams working in New York or the USVI can check jurisdiction and project applicability with the issuer.",
+      "regions": [
+        "STT",
+        "VI"
+      ],
+      "jurisdiction": "St. Thomas, U.S. Virgin Islands",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 82,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "US Virgin Islands"
+        ],
+        "departments": [
+          "Operations",
+          "Compliance"
+        ],
+        "exposure": [
+          "Potential changes to territorial permits, infrastructure or continuity plans."
+        ],
+        "review": [
+          "Check territorial jurisdiction and applicability to individual projects."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers US Virgin Islands and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "US Virgin Islands"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
       "date": "2026-10-01",
       "source": "WTW",
       "title": "Insurance Marketplace Realities 2027 \u2013 Construction",
@@ -4793,6 +5725,40 @@ window.HUB_DATA = {
         "exception": ""
       },
       "fieldApplicability": []
+    },
+    {
+      "title": "New Data Bulletin Examines Caught-In/Between Injuries",
+      "url": "https://www.cpwr.com/update_newsletter/october-new-data-bulletin-examines-caught-in-between-injuries/",
+      "date": "2026-10-01",
+      "source": "CPWR Update",
+      "kind": "Research update",
+      "category": "Construction safety",
+      "summary": "CPWR shares construction safety research and prevention resources on this topic.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "datePrecision": "month",
+      "safetyTrend": true,
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 12,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 7,
+          "timeliness": 5
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "relevanceSignals": [],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
     },
     {
       "title": "Aon unveils multiline cover for conventional gas projects",
@@ -5752,6 +6718,68 @@ window.HUB_DATA = {
       "fieldApplicability": []
     },
     {
+      "title": "Work Zones are Becoming More Dangerous, Survey Finds",
+      "url": "https://www.ehstoday.com/construction/news/55387349/work-zones-are-becoming-more-dangerous-survey-finds",
+      "date": "2026-06-29",
+      "source": "EHS Today \u00b7 Construction",
+      "kind": "Trade coverage",
+      "category": "Industry research and best practices",
+      "summary": "EHS Today \u00b7 Construction reported a development related to industry research and best practices. The original publication provides the details.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "fieldApplicability": [
+        {
+          "crew": "Civil / Work Zone Traffic Control",
+          "activity": "Work zone traffic control",
+          "roles": [
+            "Superintendent",
+            "Foreman",
+            "Traffic Control Crew"
+          ],
+          "relevance": "Traffic control crews can use the information to brief workers on traffic exposure, access and changing roadway conditions."
+        }
+      ],
+      "relevance": {
+        "score": 67,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 8,
+          "timeliness": 0
+        },
+        "areas": [
+          "Civil & Heavy Highway",
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Operations",
+          "Safety",
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Roadway, excavation, lifting or project-delivery exposures.",
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected work plans, permit conditions and field controls.",
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Civil & Heavy Highway, Fleet & Transportation and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Civil & Heavy Highway",
+        "Fleet & Transportation"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
       "title": "Pipeline Safety: Advisory Bulletin on Preventing Excavation Damage During National Safe Digging Month and Beyond; Correction",
       "url": "https://www.federalregister.gov/documents/2026/06/22/2026-12505/pipeline-safety-advisory-bulletin-on-preventing-excavation-damage-during-national-safe-digging-month",
       "date": "2026-06-22",
@@ -5962,6 +6990,51 @@ window.HUB_DATA = {
         "exception": ""
       },
       "fieldApplicability": []
+    },
+    {
+      "title": "Construction Safety Week and the Risk Hiding in Plain Sight",
+      "url": "https://www.ehstoday.com/construction/article/55370989/construction-safety-week-and-the-risk-hiding-in-plain-sight",
+      "date": "2026-04-30",
+      "source": "EHS Today \u00b7 Construction",
+      "kind": "Trade coverage",
+      "category": "Construction safety",
+      "summary": "EHS Today \u00b7 Construction reported a development related to construction safety. The original publication provides the details.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 67,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 8,
+          "timeliness": 0
+        },
+        "areas": [
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Operations"
+        ],
+        "exposure": [
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Health & Safety and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Health & Safety"
+      ],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
     },
     {
       "title": "NYC DOT Urges Drivers to Slow Down in Work Zones as Construction Season Begins",
@@ -6248,6 +7321,40 @@ window.HUB_DATA = {
         "exception": ""
       },
       "fieldApplicability": []
+    },
+    {
+      "title": "The Importance of Conducting Comprehensive Hazard Assessments for Safe Electrical Work",
+      "url": "https://www.ehstoday.com/safety/article/55365001/the-importance-of-conducting-comprehensive-hazard-assessments-for-safe-electrical-work",
+      "date": "2026-03-19",
+      "source": "EHS Today \u00b7 Construction",
+      "kind": "Trade coverage",
+      "category": "Electrical safety",
+      "summary": "EHS Today \u00b7 Construction reported a development related to electrical safety. The original publication provides the details.",
+      "impact": "Electrical contractors can check whether the publication affects their energized-work procedures, protective equipment or recordkeeping.",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 8,
+        "rating": "Below feed threshold",
+        "components": {
+          "operation": 0,
+          "geography": 0,
+          "impact": 0,
+          "authority": 8,
+          "timeliness": 0
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "See original reporting",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "relevanceSignals": [],
+      "relevanceImpactSignal": false,
+      "retrievedAt": "2026-12-14T17:55:02+00:00"
     },
     {
       "title": "Pollution Liability Risks in High-Growth Construction Sectors",
@@ -6660,10 +7767,10 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T17:46:13+00:00",
+      "checkedAt": "2026-12-14T17:55:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:13+00:00",
-      "coverageSince": "2026-12-14T17:46:13+00:00",
+      "lastSuccess": "2026-12-14T17:55:02+00:00",
+      "coverageSince": "2026-12-14T17:55:02+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -6680,9 +7787,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T17:46:13+00:00",
+      "checkedAt": "2026-12-14T17:55:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:14+00:00",
+      "lastSuccess": "2026-12-14T17:55:03+00:00",
       "coverageSince": "2026-12-10T16:30:13+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
@@ -6701,10 +7808,10 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T17:46:14+00:00",
+      "checkedAt": "2026-12-14T17:55:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:14+00:00",
-      "coverageSince": "2026-12-14T17:46:14+00:00",
+      "lastSuccess": "2026-12-14T17:55:03+00:00",
+      "coverageSince": "2026-12-14T17:55:03+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -6721,10 +7828,10 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T17:46:14+00:00",
+      "checkedAt": "2026-12-14T17:55:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:15+00:00",
-      "coverageSince": "2026-12-14T17:46:14+00:00",
+      "lastSuccess": "2026-12-14T17:55:03+00:00",
+      "coverageSince": "2026-12-14T17:55:03+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -6741,10 +7848,10 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 EPA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T17:46:15+00:00",
+      "checkedAt": "2026-12-14T17:55:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:15+00:00",
-      "coverageSince": "2026-12-14T17:46:15+00:00",
+      "lastSuccess": "2026-12-14T17:55:04+00:00",
+      "coverageSince": "2026-12-14T17:55:03+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -6761,10 +7868,10 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 U.S. Coast Guard",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T17:46:15+00:00",
+      "checkedAt": "2026-12-14T17:55:04+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:15+00:00",
-      "coverageSince": "2026-12-14T17:46:15+00:00",
+      "lastSuccess": "2026-12-14T17:55:04+00:00",
+      "coverageSince": "2026-12-14T17:55:04+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -6781,10 +7888,10 @@ window.HUB_DATA = {
     {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
-      "checkedAt": "2026-12-14T17:46:15+00:00",
+      "checkedAt": "2026-12-14T17:55:04+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:15+00:00",
-      "coverageSince": "2026-12-14T17:46:15+00:00",
+      "lastSuccess": "2026-12-14T17:55:04+00:00",
+      "coverageSince": "2026-12-14T17:55:04+00:00",
       "website": "https://www.constructiondive.com/",
       "coverage": "Construction risk",
       "classification": "Industry Journalism",
@@ -6801,10 +7908,10 @@ window.HUB_DATA = {
     {
       "name": "Utility Dive",
       "url": "https://www.utilitydive.com/feeds/news/",
-      "checkedAt": "2026-12-14T17:46:15+00:00",
+      "checkedAt": "2026-12-14T17:55:04+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:15+00:00",
-      "coverageSince": "2026-12-14T17:46:15+00:00",
+      "lastSuccess": "2026-12-14T17:55:04+00:00",
+      "coverageSince": "2026-12-14T17:55:04+00:00",
       "website": "https://www.utilitydive.com/",
       "coverage": "Utility infrastructure & excavation",
       "classification": "Industry Journalism",
@@ -6821,10 +7928,10 @@ window.HUB_DATA = {
     {
       "name": "Insurance Journal",
       "url": "https://www.insurancejournal.com/rss/news/",
-      "checkedAt": "2026-12-14T17:46:15+00:00",
+      "checkedAt": "2026-12-14T17:55:04+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:16+00:00",
-      "coverageSince": "2026-12-14T17:46:15+00:00",
+      "lastSuccess": "2026-12-14T17:55:04+00:00",
+      "coverageSince": "2026-12-14T17:55:04+00:00",
       "website": "https://www.insurancejournal.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
@@ -6841,10 +7948,10 @@ window.HUB_DATA = {
     {
       "name": "Business Insurance \u00b7 Construction",
       "url": "https://www.businessinsurance.com/topic/construction/feed/",
-      "checkedAt": "2026-12-14T17:46:16+00:00",
+      "checkedAt": "2026-12-14T17:55:04+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:16+00:00",
-      "coverageSince": "2026-12-14T17:46:16+00:00",
+      "lastSuccess": "2026-12-14T17:55:05+00:00",
+      "coverageSince": "2026-12-14T17:55:04+00:00",
       "website": "https://www.businessinsurance.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
@@ -6861,10 +7968,10 @@ window.HUB_DATA = {
     {
       "name": "Commercial Risk \u00b7 Construction",
       "url": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
-      "checkedAt": "2026-12-14T17:46:16+00:00",
+      "checkedAt": "2026-12-14T17:55:05+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:17+00:00",
-      "coverageSince": "2026-12-14T17:46:16+00:00",
+      "lastSuccess": "2026-12-14T17:55:07+00:00",
+      "coverageSince": "2026-12-14T17:55:05+00:00",
       "website": "https://www.commercialriskonline.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
@@ -6881,30 +7988,30 @@ window.HUB_DATA = {
     {
       "name": "Safety+Health",
       "url": "https://www.safetyandhealthmagazine.com/rss",
-      "checkedAt": "2026-12-14T17:46:17+00:00",
+      "checkedAt": "2026-12-14T17:55:07+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:19+00:00",
-      "coverageSince": "2026-12-14T17:46:17+00:00",
+      "lastSuccess": "2026-12-14T17:55:08+00:00",
+      "coverageSince": "2026-12-14T17:55:07+00:00",
       "website": "https://www.safetyandhealthmagazine.com/",
       "coverage": "Health & Safety",
-      "classification": "Industry Journalism",
+      "classification": "Trade coverage",
       "method": "RSS",
       "discovered": 10,
       "collected": 1,
-      "added": 0,
+      "added": 1,
       "updated": 0,
-      "excluded": 1,
+      "excluded": 0,
       "duplicates": 0,
       "outOfScope": 9,
-      "outcome": "no-updates"
+      "outcome": "updated"
     },
     {
       "name": "Virgin Islands Department of Labor",
       "url": "https://www.vidol.gov/feed/",
-      "checkedAt": "2026-12-14T17:46:19+00:00",
+      "checkedAt": "2026-12-14T17:55:08+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:19+00:00",
-      "coverageSince": "2026-12-14T17:46:19+00:00",
+      "lastSuccess": "2026-12-14T17:55:09+00:00",
+      "coverageSince": "2026-12-14T17:55:08+00:00",
       "website": "https://www.vidol.gov/",
       "coverage": "Regional",
       "classification": "Official Authority",
@@ -6919,32 +8026,12 @@ window.HUB_DATA = {
       "outcome": "no-updates"
     },
     {
-      "name": "Virgin Islands Department of Public Works",
-      "url": "https://dpw.vi.gov/feed/",
-      "checkedAt": "2026-12-14T17:46:19+00:00",
-      "ok": true,
-      "lastSuccess": "2026-12-14T17:46:20+00:00",
-      "coverageSince": "2026-12-14T17:46:19+00:00",
-      "website": "https://dpw.vi.gov/",
-      "coverage": "Traffic & Road Risk",
-      "classification": "Official Authority",
-      "method": "RSS",
-      "discovered": 10,
-      "collected": 0,
-      "added": 0,
-      "updated": 0,
-      "excluded": 0,
-      "duplicates": 0,
-      "outOfScope": 10,
-      "outcome": "no-updates"
-    },
-    {
       "name": "New York State Department of Transportation",
       "url": "https://dot.ny.gov/news",
-      "checkedAt": "2026-12-14T17:46:20+00:00",
+      "checkedAt": "2026-12-14T17:55:09+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:20+00:00",
-      "coverageSince": "2026-12-14T17:46:20+00:00",
+      "lastSuccess": "2026-12-14T17:55:09+00:00",
+      "coverageSince": "2026-12-14T17:55:09+00:00",
       "website": "https://www.dot.ny.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
@@ -6961,10 +8048,10 @@ window.HUB_DATA = {
     {
       "name": "NYC Department of Buildings",
       "url": "https://www.nyc.gov/site/buildings/dob/weather-advisories.page",
-      "checkedAt": "2026-12-14T17:46:20+00:00",
+      "checkedAt": "2026-12-14T17:55:09+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:20+00:00",
-      "coverageSince": "2026-12-14T17:46:20+00:00",
+      "lastSuccess": "2026-12-14T17:55:09+00:00",
+      "coverageSince": "2026-12-14T17:55:09+00:00",
       "website": "https://www.nyc.gov/site/buildings/",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
@@ -6981,10 +8068,10 @@ window.HUB_DATA = {
     {
       "name": "New York State Workers\u2019 Compensation Board",
       "url": "https://www.wcb.ny.gov/content/main/SubjectNos/subjectNos.jsp",
-      "checkedAt": "2026-12-14T17:46:20+00:00",
+      "checkedAt": "2026-12-14T17:55:09+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:21+00:00",
-      "coverageSince": "2026-12-14T17:46:20+00:00",
+      "lastSuccess": "2026-12-14T17:55:10+00:00",
+      "coverageSince": "2026-12-14T17:55:09+00:00",
       "website": "https://www.wcb.ny.gov/",
       "coverage": "Insurance & Claims",
       "classification": "Official Authority",
@@ -7001,10 +8088,10 @@ window.HUB_DATA = {
     {
       "name": "CPSC Recalls",
       "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-09-15",
-      "checkedAt": "2026-12-14T17:46:21+00:00",
+      "checkedAt": "2026-12-14T17:55:10+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:22+00:00",
-      "coverageSince": "2026-12-14T17:46:21+00:00",
+      "lastSuccess": "2026-12-14T17:55:10+00:00",
+      "coverageSince": "2026-12-14T17:55:10+00:00",
       "website": "https://www.cpsc.gov/Recalls",
       "coverage": "Equipment recalls",
       "classification": "Official Authority",
@@ -7021,10 +8108,10 @@ window.HUB_DATA = {
     {
       "name": "Engineering News-Record",
       "url": "https://www.enr.com/rss/articles",
-      "checkedAt": "2026-12-14T17:46:22+00:00",
+      "checkedAt": "2026-12-14T17:55:10+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:22+00:00",
-      "coverageSince": "2026-12-14T17:46:22+00:00",
+      "lastSuccess": "2026-12-14T17:55:11+00:00",
+      "coverageSince": "2026-12-14T17:55:10+00:00",
       "website": "https://www.enr.com/rss",
       "coverage": "Infrastructure & contractor risk",
       "classification": "Industry Journalism",
@@ -7041,30 +8128,30 @@ window.HUB_DATA = {
     {
       "name": "AGC Construction Risk Insights",
       "url": "https://news.agc.org/feed/",
-      "checkedAt": "2026-12-14T17:46:22+00:00",
+      "checkedAt": "2026-12-14T17:55:11+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:22+00:00",
-      "coverageSince": "2026-12-14T17:46:22+00:00",
+      "lastSuccess": "2026-12-14T17:55:11+00:00",
+      "coverageSince": "2026-12-14T17:55:11+00:00",
       "website": "https://www.agc.org/industry-priorities/risk-management",
       "coverage": "Construction risk & safety",
       "classification": "Labor & Industry Stakeholder",
       "method": "RSS",
       "discovered": 10,
       "collected": 10,
-      "added": 0,
+      "added": 1,
       "updated": 0,
-      "excluded": 6,
+      "excluded": 5,
       "duplicates": 4,
       "outOfScope": 0,
-      "outcome": "no-updates"
+      "outcome": "updated"
     },
     {
       "name": "RegScan",
       "url": "https://www.regscan.com/feed/",
-      "checkedAt": "2026-12-14T17:46:22+00:00",
+      "checkedAt": "2026-12-14T17:55:11+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:23+00:00",
-      "coverageSince": "2026-12-14T17:46:22+00:00",
+      "lastSuccess": "2026-12-14T17:55:34+00:00",
+      "coverageSince": "2026-12-14T17:55:11+00:00",
       "website": "https://www.regscan.com/",
       "coverage": "Regulatory compliance",
       "classification": "Commercial research",
@@ -7081,10 +8168,10 @@ window.HUB_DATA = {
     {
       "name": "NYC Buildings enforcement bulletins",
       "url": "https://www.nyc.gov/site/buildings/dob/press-releases.page",
-      "checkedAt": "2026-12-14T17:46:23+00:00",
+      "checkedAt": "2026-12-14T17:55:34+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:24+00:00",
-      "coverageSince": "2026-12-14T17:46:23+00:00",
+      "lastSuccess": "2026-12-14T17:55:34+00:00",
+      "coverageSince": "2026-12-14T17:55:34+00:00",
       "website": "https://www.nyc.gov/site/buildings/dob/press-releases.page",
       "coverage": "Health & Safety / Regulatory Watch",
       "classification": "Official Authority",
@@ -7101,10 +8188,10 @@ window.HUB_DATA = {
     {
       "name": "NYC DOT",
       "url": "https://www.nyc.gov/html/dot/html/about/pr_main.shtml",
-      "checkedAt": "2026-12-14T17:46:24+00:00",
+      "checkedAt": "2026-12-14T17:55:34+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:24+00:00",
-      "coverageSince": "2026-12-14T17:46:24+00:00",
+      "lastSuccess": "2026-12-14T17:55:35+00:00",
+      "coverageSince": "2026-12-14T17:55:34+00:00",
       "website": "https://www.nyc.gov/html/dot/html/about/pr_main.shtml",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
@@ -7121,10 +8208,10 @@ window.HUB_DATA = {
     {
       "name": "New York State Department of Labor",
       "url": "https://dol.ny.gov/apprenticeship/apprenticeship-announcements",
-      "checkedAt": "2026-12-14T17:46:24+00:00",
+      "checkedAt": "2026-12-14T17:55:35+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:24+00:00",
-      "coverageSince": "2026-12-14T17:46:24+00:00",
+      "lastSuccess": "2026-12-14T17:55:35+00:00",
+      "coverageSince": "2026-12-14T17:55:35+00:00",
       "website": "https://dol.ny.gov/apprenticeship/apprenticeship-announcements",
       "coverage": "Union & Labor Intelligence",
       "classification": "Official Authority",
@@ -7141,10 +8228,10 @@ window.HUB_DATA = {
     {
       "name": "Travelers",
       "url": "https://www.travelers.com/resources/business-industries/construction",
-      "checkedAt": "2026-12-14T17:46:24+00:00",
+      "checkedAt": "2026-12-14T17:55:35+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:30+00:00",
-      "coverageSince": "2026-12-14T17:46:24+00:00",
+      "lastSuccess": "2026-12-14T17:55:41+00:00",
+      "coverageSince": "2026-12-14T17:55:35+00:00",
       "website": "https://www.travelers.com/resources/business-industries/construction",
       "coverage": "Insurance & Claims",
       "classification": "Insurer guidance",
@@ -7161,10 +8248,10 @@ window.HUB_DATA = {
     {
       "name": "AXA XL",
       "url": "https://axaxl.com/fast-fast-forward",
-      "checkedAt": "2026-12-14T17:46:30+00:00",
+      "checkedAt": "2026-12-14T17:55:41+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:31+00:00",
-      "coverageSince": "2026-12-14T17:46:30+00:00",
+      "lastSuccess": "2026-12-14T17:55:41+00:00",
+      "coverageSince": "2026-12-14T17:55:41+00:00",
       "website": "https://axaxl.com/fast-fast-forward",
       "coverage": "Insurance & Claims",
       "classification": "Insurer guidance",
@@ -7181,10 +8268,10 @@ window.HUB_DATA = {
     {
       "name": "New York Building Congress",
       "url": "https://buildingcongress.com/wp-json/wp/v2/report?per_page=12&_fields=date,link,title",
-      "checkedAt": "2026-12-14T17:46:31+00:00",
+      "checkedAt": "2026-12-14T17:55:41+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:33+00:00",
-      "coverageSince": "2026-12-14T17:46:31+00:00",
+      "lastSuccess": "2026-12-14T17:55:43+00:00",
+      "coverageSince": "2026-12-14T17:55:41+00:00",
       "website": "https://buildingcongress.com/wp-json/wp/v2/report?per_page=12&_fields=date,link,title",
       "coverage": "Union & Labor Intelligence",
       "classification": "Industry research",
@@ -7201,10 +8288,10 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 PHMSA excavation advisories",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T17:46:33+00:00",
+      "checkedAt": "2026-12-14T17:55:43+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:34+00:00",
-      "coverageSince": "2026-12-14T17:46:33+00:00",
+      "lastSuccess": "2026-12-14T17:55:43+00:00",
+      "coverageSince": "2026-12-14T17:55:43+00:00",
       "website": "https://www.federalregister.gov/api/v1/documents.json",
       "coverage": "Utility infrastructure & excavation",
       "classification": "Official Authority",
@@ -7219,12 +8306,132 @@ window.HUB_DATA = {
       "outcome": "no-updates"
     },
     {
+      "name": "Virgin Islands Water and Power Authority",
+      "url": "https://www.viwapa.vi/news-information/press-releases",
+      "checkedAt": "2026-12-14T17:55:43+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-14T17:55:49+00:00",
+      "coverageSince": "2026-12-14T17:55:43+00:00",
+      "website": "https://www.viwapa.vi/news-information/press-releases",
+      "coverage": "USVI utility and infrastructure notices",
+      "classification": "Official Authority",
+      "method": "Dated publisher newsroom",
+      "discovered": 10,
+      "collected": 10,
+      "added": 10,
+      "updated": 0,
+      "excluded": 0,
+      "duplicates": 0,
+      "outOfScope": 0,
+      "outcome": "updated"
+    },
+    {
+      "name": "USVI DPNR \u00b7 Public notices",
+      "url": "https://dpnr.vi.gov/wp-json/wp/v2/public_notices?per_page=40&_fields=date,link,title,excerpt,content",
+      "checkedAt": "2026-12-14T17:55:49+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-14T17:55:50+00:00",
+      "coverageSince": "2026-12-14T17:55:49+00:00",
+      "website": "https://dpnr.vi.gov/public-notices/",
+      "coverage": "USVI environmental and permitting notices",
+      "classification": "Official Authority",
+      "method": "WordPress REST API",
+      "discovered": 3,
+      "collected": 3,
+      "added": 3,
+      "updated": 0,
+      "excluded": 0,
+      "duplicates": 0,
+      "outOfScope": 0,
+      "outcome": "updated"
+    },
+    {
+      "name": "USVI DPNR \u00b7 Press releases",
+      "url": "https://dpnr.vi.gov/wp-json/wp/v2/press_releases?per_page=40&_fields=date,link,title,excerpt,content",
+      "checkedAt": "2026-12-14T17:55:50+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-14T17:55:51+00:00",
+      "coverageSince": "2026-12-14T17:55:50+00:00",
+      "website": "https://dpnr.vi.gov/press-releases/",
+      "coverage": "USVI environmental and permitting notices",
+      "classification": "Official Authority",
+      "method": "WordPress REST API",
+      "discovered": 2,
+      "collected": 2,
+      "added": 2,
+      "updated": 0,
+      "excluded": 0,
+      "duplicates": 0,
+      "outOfScope": 0,
+      "outcome": "updated"
+    },
+    {
+      "name": "Virgin Islands Source",
+      "url": "https://stthomassource.com/feed/",
+      "checkedAt": "2026-12-14T17:55:51+00:00",
+      "ok": false,
+      "lastSuccess": null,
+      "coverageSince": null,
+      "website": "https://stthomassource.com/",
+      "coverage": "USVI infrastructure and disruptions",
+      "classification": "Local reporting",
+      "method": "RSS",
+      "discovered": 0,
+      "collected": 0,
+      "added": 0,
+      "updated": 0,
+      "excluded": 0,
+      "duplicates": 0,
+      "outcome": "fetch-failed",
+      "error": "HTTP 403"
+    },
+    {
+      "name": "EHS Today \u00b7 Construction",
+      "url": "https://www.ehstoday.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22construction%22%7D",
+      "checkedAt": "2026-12-14T17:55:51+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-14T17:55:53+00:00",
+      "coverageSince": "2026-12-14T17:55:51+00:00",
+      "website": "https://www.ehstoday.com/construction",
+      "coverage": "Construction safety",
+      "classification": "Trade coverage",
+      "method": "Construction RSS",
+      "discovered": 25,
+      "collected": 5,
+      "added": 5,
+      "updated": 0,
+      "excluded": 0,
+      "duplicates": 0,
+      "outOfScope": 20,
+      "outcome": "updated"
+    },
+    {
+      "name": "CPWR Update",
+      "url": "https://www.cpwr.com/news-and-events/cpwr-updates/",
+      "checkedAt": "2026-12-14T17:55:53+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-14T17:55:53+00:00",
+      "coverageSince": "2026-12-14T17:55:53+00:00",
+      "website": "https://www.cpwr.com/news-and-events/cpwr-updates/",
+      "coverage": "Construction safety",
+      "classification": "Research organization",
+      "method": "Dated newsletter archive",
+      "discovered": 2,
+      "collected": 2,
+      "added": 2,
+      "updated": 0,
+      "excluded": 0,
+      "duplicates": 0,
+      "outOfScope": 0,
+      "outcome": "updated"
+    },
+    {
       "name": "PSEG Long Island",
       "url": "https://www.psegliny.com/newsroom",
-      "checkedAt": "2026-12-14T17:46:34+00:00",
+      "checkedAt": "2026-12-14T17:55:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:34+00:00",
-      "coverageSince": "2026-12-14T17:46:34+00:00",
+      "lastSuccess": "2026-12-14T17:55:54+00:00",
+      "coverageSince": "2026-12-14T17:55:53+00:00",
       "website": "https://www.psegliny.com/newsroom",
       "coverage": "Long Island electrical distribution",
       "classification": "Official publisher",
@@ -7242,10 +8449,10 @@ window.HUB_DATA = {
     {
       "name": "NWS New York/Upton",
       "url": "https://api.weather.gov/alerts/active?zone=NYZ176,NYZ177,NYZ078,NYZ079,NYZ080,NYZ081",
-      "checkedAt": "2026-12-14T17:46:34+00:00",
+      "checkedAt": "2026-12-14T17:55:54+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T17:46:34+00:00",
-      "coverageSince": "2026-12-14T17:46:34+00:00",
+      "lastSuccess": "2026-12-14T17:55:54+00:00",
+      "coverageSince": "2026-12-14T17:55:54+00:00",
       "website": "https://api.weather.gov/alerts/active?zone=NYZ176,NYZ177,NYZ078,NYZ079,NYZ080,NYZ081",
       "coverage": "Nassau and Suffolk weather alerts",
       "classification": "Official publisher",
@@ -7262,11 +8469,13 @@ window.HUB_DATA = {
       "outcome": "no-updates"
     }
   ],
-  "lastAttempt": "2026-12-14T17:46:34+00:00",
-  "lastSuccess": "2026-12-14T17:46:34+00:00",
+  "lastAttempt": "2026-12-14T17:55:54+00:00",
+  "lastSuccess": "2026-12-14T17:55:54+00:00",
   "regions": {
     "STT": "St. Thomas",
     "STX": "St. Croix",
+    "STJ": "St. John",
+    "VIT": "Territory-wide",
     "US": "Federal United States",
     "LI": "Long Island",
     "NASSAU": "Nassau County",
@@ -7284,6 +8493,20 @@ window.HUB_DATA = {
     "ME": "Maine"
   },
   "referenceSources": [
+    [
+      "Alert VI signup",
+      "https://member.everbridge.net/index/892807736729008#/login",
+      "Official Authority",
+      "USVI emergency alerts",
+      "Official VITEMA quick link \u00b7 public signup"
+    ],
+    [
+      "VITEMA",
+      "https://vitema.vi.gov/",
+      "Official Authority",
+      "USVI emergency management",
+      "Quick link \u00b7 agency RSS is a news feed rather than an Alert VI feed"
+    ],
     [
       "IRMI",
       "https://www.irmi.com/",
@@ -7852,7 +9075,7 @@ window.HUB_DATA = {
       "Manual reference \u00b7 geographically scoped construction and well projects"
     ]
   ],
-  "previousSuccess": "2026-12-14T17:45:33+00:00",
+  "previousSuccess": "2026-12-14T17:46:34+00:00",
   "operations": [
     "Electrical & Energy Infrastructure",
     "Civil & Heavy Highway",
@@ -7865,13 +9088,34 @@ window.HUB_DATA = {
     "Health & Safety",
     "Union & Labor"
   ],
-  "lastCompleted": "2026-12-14T17:46:34+00:00",
-  "refreshRun": "49351533414",
+  "lastCompleted": "2026-12-14T17:55:54+00:00",
+  "refreshRun": "49353452267",
   "activeWeather": [
     "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0b26eaff55083b41bb5f4cc0a422f48e3b8d4d76.001.1",
     "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9026b5f6792d6600e5a16fd1e526bfb25d8f7b5f.001.1"
   ],
   "manualChecks": [
+    {
+      "name": "Virgin Islands Department of Public Works",
+      "url": "https://dpw.vi.gov/feed/",
+      "checkedAt": "2026-12-14T17:46:19+00:00",
+      "ok": true,
+      "lastSuccess": "2026-12-14T17:46:20+00:00",
+      "coverageSince": "2026-12-14T17:46:19+00:00",
+      "website": "https://dpw.vi.gov/news/",
+      "coverage": "USVI road and lane closures",
+      "classification": "Official Authority",
+      "method": "RSS",
+      "discovered": 10,
+      "collected": 0,
+      "added": 0,
+      "updated": 0,
+      "excluded": 0,
+      "duplicates": 0,
+      "outOfScope": 10,
+      "outcome": "manual",
+      "reason": "Current notices appear as social posts on the official news page. The publisher RSS did not provide current closure notices."
+    },
     {
       "name": "Government of the U.S. Virgin Islands",
       "url": "https://www.vi.gov/feed/",
@@ -7900,7 +9144,7 @@ window.HUB_DATA = {
       "ok": false,
       "lastSuccess": "2026-12-08T21:52:17+00:00",
       "coverageSince": "2026-12-08T21:52:17+00:00",
-      "website": "https://www.osha.gov/news/newsreleases",
+      "website": "https://www.osha.gov/news/newsreleases/search",
       "coverage": "OSHA enforcement and press releases",
       "classification": "Official Authority",
       "method": "RSS",

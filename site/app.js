@@ -286,11 +286,11 @@ for (const [index,entry] of deadlines.entries()) {
     body.append(node('p',entry.action));
   }
   row.append(time,body);
-  find(index < 6 ? 'calendar' : 'calendar-overflow').append(row);
+  find(index === 0 ? 'calendar-preview' : 'calendar').append(row);
 }
-if (deadlines.length <= 6) find('calendar-overflow').append(
-  node('p','All verified dates through ' + dateText(calendarEnd) + ' are shown above.','meta'));
-if (!deadlines.length) find('calendar').append(node('p','No major upcoming compliance dates verified.','muted'));
+if (deadlines.length <= 1) find('calendar').append(
+  node('p','No additional verified dates through ' + dateText(calendarEnd) + '.','meta'));
+if (!deadlines.length) find('calendar-preview').append(node('p','No major upcoming compliance dates verified.','muted'));
 
 for (const update of fieldWatch.updates) {
   const item = node('article','','headline');
@@ -306,7 +306,11 @@ for (const update of fieldWatch.updates) {
   }
   find('regulatory-updates').append(item);
 }
-const calendarDisclosure = find('deadlines');
+const calendarDisclosure = find('calendar-more');
+calendarDisclosure.addEventListener('toggle', () => {
+  calendarDisclosure.querySelector('summary').textContent = calendarDisclosure.open
+    ? 'Hide full calendar' : 'View full calendar';
+});
 function revealCalendarLink() {
   if (location.hash === '#deadlines' || location.hash.startsWith('#regulatory-')) {
     calendarDisclosure.open = true;

@@ -119,8 +119,8 @@
 #one-number{padding:1rem;border:1px solid var(--line);background:var(--wash)}
 #weekly-statistic p{margin:.3rem 0 .6rem}
 #weekly-statistic .weekly-stat-value{font:700 clamp(2rem,4vw,2.8rem) var(--serif);color:var(--navy)}
-#deadlines > summary{cursor:pointer}
-#deadlines > summary h2{display:inline;font:inherit}
+#calendar-more > summary{display:inline-block;list-style:none;cursor:pointer;color:var(--navy);font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+#calendar-more > summary::-webkit-details-marker{display:none}
 #deadlines h3{margin-bottom:.4rem}
 #regulatory-updates .headline p{margin:.25rem 0}
 @media(max-width:760px){.osha-desk{grid-template-columns:minmax(0,1fr)}}

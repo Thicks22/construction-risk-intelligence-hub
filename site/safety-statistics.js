@@ -46,12 +46,14 @@
   }
 
   function renderRecord(record, includeDetails) {
+    const publisher = data.sources.find(source => source.metrics.includes(record.metric));
+    const unit = record.value === 1 ? ({fatalities:'fatality', injuries:'injury', incidents:'incident'}[record.unit] || record.unit) : record.unit;
     const card = element('article','','stat-card');
-    card.append(element('h3',record.measure),element('p',record.value.toLocaleString('en-US') + ' ' + record.unit,'stat-value'),
+    card.append(element('h3',record.measure),element('p',record.value.toLocaleString('en-US') + ' ' + unit,'stat-value'),
       element('p',[record.period,record.geography,record.agency].join(' · '),'meta'),
       element('p','Release or source snapshot · ' + releaseDate(record),'meta'),
       element('p',record.population),element('p',record.status,'meta'),element('p',record.takeaway),
-      link('Original agency source',record.url));
+      link('Original agency source',publisher?.url || record.url));
     if (!includeDetails) return card;
 
     const versions = data.records.filter(other => other.metric === record.metric &&

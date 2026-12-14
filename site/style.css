@@ -133,3 +133,15 @@
 .stat-card meter{width:100%}
 .statistics-filters{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:760px){.statistics-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.camera-page{padding-block:1.5rem}
+.camera-layout{display:grid;grid-template-columns:minmax(17rem,2fr) minmax(0,3fr);gap:1.4rem}
+.camera-layout h3{margin:.5rem 0}
+.camera-choices{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.65rem 0}
+.camera-choices button[aria-pressed="true"],.camera-entry button[aria-pressed="true"]{background:var(--navy);color:white}
+#camera-search{width:100%}
+.camera-entry h4,.camera-entry p{margin:.28rem 0}
+.camera-entry button{margin:.3rem 0}
+#camera-map{height:clamp(20rem,65vh,42rem);background:var(--wash)}
+.camera-map-jump{display:none}
+@media(max-width:800px){.camera-layout{grid-template-columns:minmax(0,1fr)}.camera-map-jump{display:block}}

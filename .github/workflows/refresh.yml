@@ -15,7 +15,7 @@ on:
         type: string
   push:
     branches: [main]
-    paths: ['site/**', 'refresh.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', 'source_reviews.py', 'safety_statistics.py', 'statistics-sources.json', 'statistics-seed.json', 'source-reviews.json', '.github/workflows/refresh.yml']
+    paths: ['site/**', 'refresh.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', 'source_reviews.py', 'safety_statistics.py', 'camera_schedule.py', 'camera-locations.json', 'statistics-sources.json', 'statistics-seed.json', 'source-reviews.json', '.github/workflows/refresh.yml']
   schedule:
     - cron: '0 6 * * *'
       timezone: America/New_York
@@ -74,11 +74,18 @@ jobs:
           else
             exit "$status"
           fi
+      - name: Refresh NYSDOT work-zone camera schedule
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+          python3 camera_schedule.py
       - name: Save the archive and source check results
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data.js site/traffic.html
+          git add site/data.js site/traffic.html site/work-zone-cameras.geojson
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh construction risk archive'
             git push

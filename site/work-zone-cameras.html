@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYSDOT Work Zone Camera Schedule | HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=camera-schedule">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script defer src="work-zone-cameras.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap masthead"><p><a class="masthead-brand masthead-brand-small" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span>HG Construction Risk Intelligence Hub</span></a></p>
+<h1>NYSDOT Work Zone Camera Schedule</h1></div>
+<nav aria-label="Sections"><div class="wrap nav"><a href="./">Home</a><a href="toolbox-talks.html">Toolbox Talks</a><a href="safety-videos.html">Safety Videos</a><a href="safety-statistics.html">Safety Statistics</a><a href="traffic.html">Traffic &amp; Road Risk</a><a href="work-zone-cameras.html" aria-current="page">Camera Schedule</a><a href="./#regional">Regional</a><a href="./#latest">Latest news</a></div></nav></header>
+<main class="wrap camera-page" id="main">
+<section aria-labelledby="schedule-heading">
+<h2 class="section-title" id="schedule-heading">Latest published schedule</h2>
+<p id="camera-source"><a href="https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program">Official NYSDOT schedule page</a><span id="camera-pdf"></span></p>
+<p id="camera-schedule-status" class="meta" role="status">Loading the published schedule…</p>
+<p class="meta">The schedule can change. Follow posted signs in work zones. Approximate markers show nearby road features.</p>
+<div class="camera-layout">
+<section aria-labelledby="camera-directory">
+<h3 id="camera-directory">Schedule directory</h3>
+<div class="camera-choices" role="group" aria-label="Schedule view">
+<button type="button" id="camera-today" aria-pressed="true">Today</button>
+<button type="button" id="camera-upcoming" aria-pressed="false">Upcoming</button>
+<label for="camera-date">Choose a date <input id="camera-date" type="date"></label>
+</div>
+<div class="camera-choices" role="group" aria-label="Region">
+<button type="button" data-camera-region="all" aria-pressed="true">Statewide</button>
+<button type="button" data-camera-region="li" aria-pressed="false">Long Island</button>
+<button type="button" data-camera-region="nyc" aria-pressed="false">NYC</button>
+</div>
+<label for="camera-search">Search by county or route</label>
+<input id="camera-search" type="search" placeholder="e.g., Suffolk or NY 27">
+<p class="camera-map-jump"><a href="#camera-map-section">Open map</a></p>
+<p class="meta" id="camera-results-status" role="status"></p>
+<div id="camera-results"></div>
+</section>
+<section id="camera-map-section" aria-labelledby="camera-map-heading">
+<h3 id="camera-map-heading">Schedule map</h3>
+<p class="meta" id="camera-map-status" role="status"></p>
+<div id="camera-map" aria-label="Map of published schedule locations"></div>
+<p class="meta">Road references: New York State Roadway Inventory and NYS Exits</p>
+<p class="camera-map-jump"><a href="#camera-directory">Back to directory</a></p>
+</section>
+</div>
+</section>
+</main>
+<footer><div class="wrap foot"><p><a href="traffic.html">Traffic &amp; Road Risk</a> · <a href="./">HG Construction Risk Intelligence Hub</a></p></div></footer>
+</body></html>

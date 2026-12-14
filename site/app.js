@@ -245,25 +245,32 @@ const week = periodStart(7);
 const weeklyStory = article => !article.weatherAlert && article.datePrecision !== 'month' && article.date >= week && article.date <= today;
 find('digest-dates').textContent = dateText(week) + ' to ' + dateText(today);
 const weeklyArticles = rankedBriefs(articles.filter(weeklyStory)).slice(0,12);
-const deadlines = articles.flatMap(article => [
-  {article, date:article.comment, type:'Public comment deadline'},
-  {article, date:article.effective, type:'Effective date'}
-]).concat([
-  {date: today.slice(0,4) + '-03-02' >= today ? today.slice(0,4) + '-03-02' : (+today.slice(0,4)+1) + '-03-02',
-   type:'Mandatory for covered establishments', article:{title:'OSHA injury and illness electronic submission',url:'https://www.osha.gov/laws-regs/regulations/standardnumber/1904/1904.41',linkOnly:true}},
-  {date:'2027-08-09', type:'Voluntary event · August 9–15',
-   article:{title:'OSHA Safe + Sound Week',url:'https://www.osha.gov/safeandsoundweek/',linkOnly:true}},
-]).filter(entry => entry.date && entry.date >= today).sort((a,b) => a.date.localeCompare(b.date));
+// Add only agency-verified dates that call for action in the operating footprint.
+const reportingYear = Number(today.slice(0,4)) + (today.slice(5) > '03-02' ? 1 : 0);
+const deadlines = [
+  {
+    date: reportingYear + '-03-02',
+    type: 'Mandatory filing',
+    jurisdiction: 'U.S. · Covered establishments',
+    action: 'Risk & Safety should confirm which establishments are covered and submit their required prior-year OSHA records through the Injury Tracking Application.',
+    article: {
+      title: 'OSHA injury and illness electronic submission',
+      url: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1904/1904.41',
+      linkOnly: true
+    }
+  },
+].filter(entry => entry.date >= today).sort((a,b) => a.date.localeCompare(b.date)).slice(0,5);
 for (const entry of deadlines) {
   const row = node('div', '', 'deadline');
   const time = node('time', dateText(entry.date,{month:'short',day:'numeric'}));
   time.dateTime = entry.date;
   const body = node('div','');
-  body.append(node('p', entry.type + ' · ' + entry.date.slice(0,4)), briefLink(entry.article));
+  body.append(node('p', entry.jurisdiction + ' · ' + entry.date.slice(0,4), 'meta'),
+    link(entry.article.title,entry.article.url), node('p',entry.action));
   row.append(time,body);
   find('calendar').append(row);
 }
-if (!deadlines.length) find('calendar').append(node('p','No upcoming dates in tracked publications.','muted'));
+if (!deadlines.length) find('calendar').append(node('p','No major upcoming compliance dates verified.','muted'));
 const reviewGuidance = {
   0: ['Safety and Compliance','Check which crews, sites, and written procedures the publication covers.'],
   1: ['Safety and Field Operations','Review affected tasks and the controls described by the source.'],

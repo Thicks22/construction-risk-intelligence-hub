@@ -114,3 +114,11 @@
 @media(max-width:760px){.toolbox-directory .controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 
 @media(min-width:761px){.video-directory .controls{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto}}
+
+.osha-desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,24rem);gap:1.25rem;margin:1.6rem 0 2rem;align-items:start}
+#one-number{padding:1rem;border:1px solid var(--line);background:var(--wash)}
+#weekly-statistic p{margin:.3rem 0 .6rem}
+#weekly-statistic .weekly-stat-value{font:700 clamp(2rem,4vw,2.8rem) var(--serif);color:var(--navy)}
+#deadlines h3{margin-bottom:.4rem}
+#regulatory-updates .headline p{margin:.25rem 0}
+@media(max-width:760px){.osha-desk{grid-template-columns:minmax(0,1fr)}}

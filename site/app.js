@@ -245,32 +245,67 @@ const week = periodStart(7);
 const weeklyStory = article => !article.weatherAlert && article.datePrecision !== 'month' && article.date >= week && article.date <= today;
 find('digest-dates').textContent = dateText(week) + ' to ' + dateText(today);
 const weeklyArticles = rankedBriefs(articles.filter(weeklyStory)).slice(0,12);
-// Add only agency-verified dates that call for action in the operating footprint.
-const reportingYear = Number(today.slice(0,4)) + (today.slice(5) > '03-02' ? 1 : 0);
-const deadlines = [
-  {
-    date: reportingYear + '-03-02',
-    type: 'Mandatory filing',
-    jurisdiction: 'U.S. · Covered establishments',
-    action: 'Risk & Safety should confirm which establishments are covered and submit their required prior-year OSHA records through the Injury Tracking Application.',
-    article: {
-      title: 'OSHA injury and illness electronic submission',
-      url: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1904/1904.41',
-      linkOnly: true
-    }
-  },
-].filter(entry => entry.date >= today).sort((a,b) => a.date.localeCompare(b.date)).slice(0,5);
-for (const entry of deadlines) {
-  const row = node('div', '', 'deadline');
-  const time = node('time', dateText(entry.date,{month:'short',day:'numeric'}));
+const fieldWatch = window.FIELD_WATCH || {statistics: [], dates: [], updates: []};
+const weekLength = 7 * 86_400_000;
+// Use the Eastern calendar date and a Monday anchor so devices agree at the weekly boundary.
+const weekIndex = Math.floor((Date.parse(today) - Date.UTC(2026,11,14)) / weekLength);
+const stats = fieldWatch.statistics;
+if (stats.length) {
+  const stat = stats[((weekIndex % stats.length) + stats.length) % stats.length];
+  find('weekly-statistic').append(
+    node('p',stat.value,'weekly-stat-value'), node('p',stat.measure),
+    node('p',stat.period + ' · ' + stat.geography,'meta'), node('p',stat.takeaway),
+    link('Original data or report',stat.url)
+  );
+}
+
+const [currentYear, currentMonth, currentDay] = today.split('-').map(Number);
+const lastDayNextYear = new Date(Date.UTC(currentYear + 1,currentMonth,0)).getUTCDate();
+const calendarEnd = new Date(Date.UTC(currentYear + 1,currentMonth - 1,
+  Math.min(currentDay,lastDayNextYear))).toISOString().slice(0,10);
+const deadlines = [...fieldWatch.dates,...fieldWatch.updates.filter(entry => entry.date)]
+  .map(entry => {
+    const year = currentYear + (today.slice(5) > entry.monthDay ? 1 : 0);
+    return {...entry, date:entry.date || year + '-' + entry.monthDay,
+      article:{title:entry.title,url:entry.url,linkOnly:true}};
+  })
+  .filter(entry => entry.date >= today && entry.date <= calendarEnd)
+  .sort((a,b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+
+for (const [index,entry] of deadlines.entries()) {
+  const row = node('div','','deadline');
+  const time = node('time',dateText(entry.date,{month:'short',day:'numeric'}));
   time.dateTime = entry.date;
   const body = node('div','');
-  body.append(node('p', entry.jurisdiction + ' · ' + entry.date.slice(0,4), 'meta'),
-    link(entry.article.title,entry.article.url), node('p',entry.action));
+  body.append(node('p', [entry.type,entry.jurisdiction,entry.date.slice(0,4)].join(' · '),'meta'),
+    link(entry.title,entry.url));
+  if (entry.id) {
+    body.append(node('p',entry.calendarAction),
+      link('Read the regulatory update','#regulatory-' + entry.id));
+  } else {
+    body.append(node('p',entry.action));
+  }
   row.append(time,body);
-  find('calendar').append(row);
+  find(index < 6 ? 'calendar' : 'calendar-overflow').append(row);
 }
+if (deadlines.length <= 6) find('calendar-overflow').append(
+  node('p','All verified dates through ' + dateText(calendarEnd) + ' are shown above.','meta'));
 if (!deadlines.length) find('calendar').append(node('p','No major upcoming compliance dates verified.','muted'));
+
+for (const update of fieldWatch.updates) {
+  const item = node('article','','headline');
+  item.id = 'regulatory-' + update.id;
+  item.append(node('p',update.status + ' · ' + update.jurisdiction,'meta'),
+    link(update.title,update.url),node('p',update.action));
+  if (update.date >= today && update.date <= calendarEnd) {
+    const date = node('time',dateText(update.date));
+    date.dateTime = update.date;
+    const caption = node('p',update.type + ' · ','meta');
+    caption.append(date);
+    item.append(caption);
+  }
+  find('regulatory-updates').append(item);
+}
 const reviewGuidance = {
   0: ['Safety and Compliance','Check which crews, sites, and written procedures the publication covers.'],
   1: ['Safety and Field Operations','Review affected tasks and the controls described by the source.'],

@@ -84,3 +84,9 @@ Open the publisher’s video and check the demonstration before adding or updati
 Add a human decision to `verificationRequests` in `sources.json` using the exact source name from the refresh configuration. Provide the category, publisher and inspection URLs, reason, date flagged, and scope (`new` or `existing`). Update the request URLs or reason when the decision changes materially. Routine fetch failures stay in Source Monitoring.
 
 Reviewers with repository write access can use the existing Refresh source archive workflow or copy its prefilled GitHub CLI command from the queue. The workflow records the authenticated GitHub actor and UTC timestamp in `source-reviews.json` before publishing. Names and notes are public. A decline requires a reason. Pending new sources and declined sources are held out of automated collection, with previously published articles retained. Approval clears the review hold while existing manual-only settings and automated health remain independent.
+
+### Homepage statistics and regulatory dates
+
+Maintain One Number to Know and the Compliance Calendar in `site/field-watch.js`. The statistic changes on Monday in America/New_York. Include the source, data period, geography, and the measured population or denominator where applicable.
+
+Calendar dates use an ISO date or a verified annual `monthDay` deadline. Include the issuing agency link, jurisdiction, date type, and action. Put undated items in `updates`. A dated update also appears in the calendar with a short `calendarAction` and a link back to the full update. Remove or revise entries when an agency supersedes a date or proposal.

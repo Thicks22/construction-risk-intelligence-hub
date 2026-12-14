@@ -1,4 +1,5 @@
 """Collect independently versioned measures from official public releases."""
+import hashlib
 import json
 import re
 from datetime import date, datetime, timezone
@@ -153,10 +154,42 @@ def workzone(source, page, download):
                "Walk the traffic-control boundary and identify where crews can move if a vehicle enters it.", "New York")
 
 
+def construction_events(source, page, download):
+    links = re.findall(r'href="(/iif/fatal-injuries-tables/fatal-occupational-injuries-table-a-9-(20\d{2})\.htm)"', page)
+    if not links:
+        raise ReviewRequired("BLS did not expose a recognizable industry-by-exposure table.")
+    path, year = max(links, key=lambda item: item[1])
+    url = urljoin(source["endpoint"], path)
+    table = download(url).decode("utf-8", errors="replace")
+    column = match(r'<th\b[^>]*id="([^"]+)"[^>]*>Construction</th>', table)[1]
+    date_ = match(r'<meta name="date" content="(\d{4}-\d{2}-\d{2})"', table)[1]
+    status = "Revised and final" if "revised and final" in text(table).lower() else None
+    rows = [
+        ("Exposure to electricity", "Electrical hazards", "Fatal exposure to electricity in private construction",
+         "Confirm isolation, testing and required clearances before electrical work."),
+        ("Pedestrian struck by vehicle in road work zone", "Fleet and work zones",
+         "Private construction workers fatally struck by vehicles as pedestrians in road work zones",
+         "Check pedestrian routes and traffic controls before crews enter the work zone."),
+        ("Exposure to environmental heat", "Occupational heat", "Fatal exposure to environmental heat in private construction",
+         "Review water, rest, shade and acclimatization provisions before heat exposure."),
+    ]
+    for index, (label, topic, measure, takeaway) in enumerate(rows):
+        row = next((row for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>', table, re.S)
+                    if f">{label}</p>" in row), "")
+        cell = match(r'<td headers="[^"]*' + re.escape(column) + r'"><span class="datavalue">' + COUNTS, row)
+        yield fact(source, index, number(cell[1]), "fatalities", year, date_, topic, measure,
+                   "Private construction sector, BLS CFOI event or exposure classification", takeaway,
+                   url=url, status=status)
+
+
 def citation_review(source, page, download):
-    path = match(r'href="([^"]*FY\d{2}_top_ten_eng\.[a-z]+)"', page)[1]
-    raise ReviewRequired("Verify the fiscal year, citation counts and revision status in OSHA’s graphic before publishing.",
-                         urljoin(source["endpoint"], path))
+    path = match(r'src="([^"]*FY\d{2}_top_ten_(?:prelim_)?eng\.[a-z]+)"', page)[1]
+    url = urljoin(source["endpoint"], path)
+    digest = hashlib.sha256(download(url)).hexdigest()
+    if source.get("verifiedGraphic") == {"url": url, "sha256": digest}:
+        return []
+    raise ReviewRequired("Verify the fiscal year, citation counts and revision status in OSHA’s revised graphic (" +
+                         digest[:12] + ") before publishing.", url)
 
 
 def niosh_review(source, page, download):
@@ -167,8 +200,35 @@ def niosh_review(source, page, download):
     return []
 
 
+def usvi(source, page, download):
+    # The public API's default recent window omits older territorial observations.
+    year = date.today().year
+    url = source["endpoint"] + "?" + urlencode({"startyear": year - 9, "endyear": year})
+    data = json.loads(download(url, accept="application/json"))
+    if data.get("status") != "REQUEST_SUCCEEDED":
+        raise ReviewRequired("The BLS API did not return a successful response.")
+    series = data["Results"]["series"]
+    if len(series) != 1 or series[0]["seriesID"] != "FWU00X00000080S52":
+        raise ReviewRequired("The BLS territorial series identity could not be confirmed.")
+    for row in sorted(series[0]["data"], key=lambda item: item["year"]):
+        if row["period"] == "A01" and row["value"].isdigit():
+            yield fact(source, 0, int(row["value"]), "fatalities", row["year"], None, "Workplace fatalities",
+                       "Fatal occupational injuries across all industries", "BLS CFOI territorial series; all industries, published years only",
+                       "Use this as historical territorial context and assess current job hazards separately.",
+                       "U.S. Virgin Islands", url=url)
+
+
+def pocket_review(source, page, download):
+    links = re.findall(r'<a\b[^>]*href="([^"]+\.pdf)"[^>]*>\s*(20\d{2}) Pocket Guide to Large Truck', page, re.I)
+    if not links:
+        raise ReviewRequired("FMCSA’s publication index changed. Verify the Pocket Guide tables before publishing.")
+    path, edition = max(links, key=lambda item: item[1])
+    raise ReviewRequired("Check the Pocket Guide tables for their original reporting periods, definitions and overlap with published FARS measures before adding figures.",
+                         urljoin(source["endpoint"], path))
+
+
 ADAPTERS = {fn.__name__: fn for fn in (national, injuries, regional, dob, inspections, trucks, workzone,
-                                      citation_review, niosh_review)}
+                                      citation_review, niosh_review, construction_events, usvi, pocket_review)}
 
 
 def load_registry():
@@ -200,7 +260,7 @@ def collect(previous, history, download, now, registry=None, seed=None):
     registry = registry if registry is not None else load_registry()
     seed = seed if seed is not None else json.loads(SEED.read_text())
     records, changed = merge_versions(previous.get("records", []), seed, now)
-    checks, requests = {}, dict(previous.get("reviewRequests", {}))
+    checks, requests = {}, {**registry.get("initialReviewRequests", {}), **previous.get("reviewRequests", {})}
     for source in registry["sources"]:
         key = source["id"]
         if "adapter" not in source:

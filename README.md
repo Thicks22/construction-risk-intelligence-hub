@@ -78,3 +78,9 @@ Verify the final URL and the title or first PDF page before adding external mate
 Edit `site/safety-videos.json` to add a video. Use a stable hyphenated `id`, a task-based `title`, `publisher`, direct video `url`, `category`, an original one-sentence `description`, search `keywords`, and the `linkChecked` date (YYYY-MM-DD). Add `equipment` when the demonstration depends on specific gear. Add `runtime`, a timestamped URL with `startTime`, and `publisherReference` when verified. Leave unavailable metadata blank. Use `talkIds` from the Toolbox Talks directory for links in both directions.
 
 Open the publisher’s video and check the demonstration before adding or updating an entry. If assigning a start time, verify that the timestamp opens at the right point. Use the manufacturer’s model name where visible and identify reconstructions as incident reviews.
+
+### Manual source verification
+
+Add a human decision to `verificationRequests` in `sources.json` using the exact source name from the refresh configuration. Provide the category, publisher and inspection URLs, reason, date flagged, and scope (`new` or `existing`). Update the request URLs or reason when the decision changes materially. Routine fetch failures stay in Source Monitoring.
+
+Reviewers with repository write access can use the existing Refresh source archive workflow or copy its prefilled GitHub CLI command from the queue. The workflow records the authenticated GitHub actor and UTC timestamp in `source-reviews.json` before publishing. Names and notes are public. A decline requires a reason. Pending new sources and declined sources are held out of automated collection, with previously published articles retained. Approval clears the review hold while existing manual-only settings and automated health remain independent.

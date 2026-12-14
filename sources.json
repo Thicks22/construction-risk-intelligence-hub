@@ -582,6 +582,16 @@
       "Manual reference · geographically scoped construction and well projects"
     ]
   ],
+  "verificationRequests": {
+    "Virgin Islands Source": {
+      "category": "Local reporting · USVI infrastructure",
+      "website": "https://stthomassource.com/",
+      "inspectUrl": "https://stthomassource.com/feed/",
+      "reason": "Confirm whether the publisher should be verified for manual use. The feed returned relevant reporting during local testing, while GitHub Actions received HTTP 403.",
+      "flaggedAt": "2026-12-14",
+      "scope": "existing"
+    }
+  },
   "manualChecks": {
     "Virgin Islands Source": {
       "website": "https://stthomassource.com/",

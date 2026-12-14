@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from relevance import operational_relevance
 from field_applicability import field_applicability
 import long_island
+from source_reviews import load_history, review_state
 from datetime import date, datetime, timedelta, timezone
 from html import escape, unescape
 from email.utils import parsedate_to_datetime
@@ -894,8 +895,10 @@ def refresh():
     reports = {(article["date"], normalized_title(article["title"])): article
                for article in latest.values()}
     identifiers = {article["document"] for article in latest.values() if article.get("document")}
-    old_checks = {check["name"]: check for check in [*data.get("manualChecks", []), *data["sources"]]}
+    old_checks = {check["name"]: check for check in [*data.get("pausedSources", []), *data.get("manualChecks", []), *data["sources"]]}
     registry = json.loads(SOURCE_DIRECTORY.read_text())
+    data["sourceReviews"], held_sources = review_state(
+        registry.get("verificationRequests", {}), load_history(), old_checks)
     manual = registry.get("manualChecks", {})
     data["manualChecks"] = [
         {**old_checks.get(name, {}), **entry, "name": name, "outcome": "manual"}
@@ -955,7 +958,13 @@ def refresh():
                     "Official alerts API" if publisher == "NWS New York/Upton" else "Dated publisher newsroom")
                    for publisher,(url,coverage) in LI_PUBLISHERS.items()]
     jobs.extend(entry[:4] for entry in additional)
-    jobs = [job for job in jobs if job[0] not in manual]
+    data["reviewHolds"] = held_sources
+    data["pausedSources"] = [
+        {**old_checks.get(name, {}), "name": name,
+         "website": registry["verificationRequests"][name]["website"], "hold": reason}
+        for name, reason in held_sources.items() if name not in manual
+    ]
+    jobs = [job for job in jobs if job[0] not in manual and job[0] not in held_sources]
     additional_metadata = {entry[0]: (entry[1], *entry[4:]) for entry in additional}
     additional_metadata.update({
         name: (website, *additional_metadata[name][1:])

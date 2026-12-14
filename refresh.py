@@ -45,6 +45,7 @@ USVI_OFFICIAL = {
 USVI_LOCAL = "Virgin Islands Source"
 SAFETY_TRADE = {"EHS Today · Construction", "Safety+Health"}
 USVI_FOCUSED = USVI_OFFICIAL | {USVI_LOCAL}
+TOPIC_FILTERED = USVI_FOCUSED | {"CPWR Update", "EHS Today · Construction"}
 SAFETY_PRIORITY = re.compile(
     r"excavat|trench|utility strikes?|electri(?:cal|cution)|power lines?|fleet|work[- ]zones?|"
     r"heavy equipment|lift(?:ing|s)|rigging|cranes?|falls?\b|fall protection|heat (?:stress|illness|standard|exposure)|"
@@ -477,6 +478,8 @@ def rss(url, source, stats=None):
         try:
             published = parsedate_to_datetime(item.findtext("pubDate", "")).date().isoformat()
             if (source in INSURANCE_FEEDS or source in COMPETITIVE_FEEDS or source in {"Federal Highway Administration", "Utility Dive", "Government of the U.S. Virgin Islands"}) and date.fromisoformat(published) < source_start(90):
+                continue
+            if source == "EHS Today · Construction" and not source_start(365) <= date.fromisoformat(published) <= date.today():
                 continue
             canonical(url)
         except (ValueError, TypeError):
@@ -1107,7 +1110,7 @@ def refresh():
                     context = article.pop("_context", "")
                     authority = 10 if classification == "Official Authority" else 8 if classification in {"Industry Journalism", "Trade coverage", "Local reporting"} else 7
                     relevance = operational_relevance(article, profile, authority, context)
-                    if (name not in LI_PUBLISHERS and name not in USVI_FOCUSED and relevance["score"] < profile["thresholds"]["Secondary intelligence"]
+                    if (name not in LI_PUBLISHERS and name not in TOPIC_FILTERED and relevance["score"] < profile["thresholds"]["Secondary intelligence"]
                             and not relevance["exception"]):
                         check["excluded"] += 1
                         continue

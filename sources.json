@@ -583,6 +583,12 @@
     ]
   ],
   "manualChecks": {
+    "Virgin Islands Source": {
+      "website": "https://stthomassource.com/",
+      "url": "https://stthomassource.com/feed/",
+      "coverage": "Local reporting on USVI infrastructure and disruptions",
+      "reason": "The public RSS returned relevant articles locally, but GitHub Actions received HTTP 403. Use the publisher site for manual review."
+    },
     "Virgin Islands Department of Public Works": {
       "website": "https://dpw.vi.gov/news/",
       "coverage": "USVI road and lane closures",
@@ -596,7 +602,7 @@
     "OSHA news releases": {
       "website": "https://www.osha.gov/news/newsreleases/search",
       "coverage": "OSHA enforcement and press releases",
-      "reason": "RSS and alternate regional index return HTTP 403 from GitHub Actions."
+      "reason": "The official RSS, release search and alternate regional index return HTTP 403 from GitHub Actions."
     },
     "U.S. Department of Labor · OSHA": {
       "website": "https://www.dol.gov/newsroom/releases/OSHA",

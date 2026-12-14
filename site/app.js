@@ -306,6 +306,17 @@ for (const update of fieldWatch.updates) {
   }
   find('regulatory-updates').append(item);
 }
+const calendarDisclosure = find('deadlines');
+function revealCalendarLink() {
+  if (location.hash === '#deadlines' || location.hash.startsWith('#regulatory-')) {
+    calendarDisclosure.open = true;
+  }
+}
+revealCalendarLink();
+window.addEventListener('hashchange',revealCalendarLink);
+for (const anchor of document.querySelectorAll('a[href="#deadlines"]')) {
+  anchor.addEventListener('click',() => { calendarDisclosure.open = true; });
+}
 const reviewGuidance = {
   0: ['Safety and Compliance','Check which crews, sites, and written procedures the publication covers.'],
   1: ['Safety and Field Operations','Review affected tasks and the controls described by the source.'],

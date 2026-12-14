@@ -9,6 +9,8 @@ const node = (tag, content, className) => {
 };
 const dateText = (date, options = {dateStyle:'medium'}) =>
   new Intl.DateTimeFormat('en-US', {...options,timeZone:'UTC'}).format(new Date(date));
+const articleDate = article => article.datePrecision === 'month'
+  ? dateText(article.date,{year:'numeric',month:'long'}) : dateText(article.date);
 const stamp = date => new Intl.DateTimeFormat('en-US', {
   dateStyle:'medium', timeStyle:'short', timeZone:'America/New_York'
 }).format(new Date(date)) + ' ET';
@@ -34,7 +36,7 @@ function briefLink(article) {
   return anchor;
 }
 const jurisdiction = article => article.regions?.map(code => data.regions?.[code]).filter(Boolean).join(", ") || article.jurisdiction || (article.source === 'Construction Dive' ? 'See original reporting' : 'U.S. federal');
-const metadata = article => node('p', [article.source,article.author,dateText(article.date),jurisdiction(article)].filter(Boolean).join(' · '), 'meta');
+const metadata = article => node('p', [article.source,article.author,articleDate(article),jurisdiction(article)].filter(Boolean).join(' · '), 'meta');
 const laborCategory = 'Union & Labor Intelligence';
 const laborLinks = (window.LABORPRESS_LINKS || []).map(article => ({
   ...article, source:'LaborPress', kind:'Trade reporting · curated link', linkOnly:true,
@@ -108,7 +110,7 @@ function headlines(id, entries, tag = 'div') {
   target.replaceChildren();
   for (const article of entries) {
     const item = node(tag,'','headline');
-    item.append(briefLink(article),node('p',[article.kind,article.source,dateText(article.date),jurisdiction(article)].filter(Boolean).join(' · '),'meta'));
+    item.append(briefLink(article),node('p',[article.kind,article.source,articleDate(article),jurisdiction(article)].filter(Boolean).join(' · '),'meta'));
     target.append(item);
   }
   if (!entries.length) target.append(node('p','No matching articles in this edition.','meta'));
@@ -240,7 +242,7 @@ function showRegion() {
   viewAll.href = '?topic=regional&region=' + encodeURIComponent(code) + '#latest';
 }
 const week = periodStart(7);
-const weeklyStory = article => !article.weatherAlert && article.date >= week && article.date <= today;
+const weeklyStory = article => !article.weatherAlert && article.datePrecision !== 'month' && article.date >= week && article.date <= today;
 find('digest-dates').textContent = dateText(week) + ' to ' + dateText(today);
 const weeklyArticles = rankedBriefs(articles.filter(weeklyStory)).slice(0,12);
 const deadlines = articles.flatMap(article => [

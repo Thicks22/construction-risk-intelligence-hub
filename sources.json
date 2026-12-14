@@ -1,6 +1,20 @@
 {
   "reference": [
     [
+      "Alert VI signup",
+      "https://member.everbridge.net/index/892807736729008#/login",
+      "Official Authority",
+      "USVI emergency alerts",
+      "Official VITEMA quick link · public signup"
+    ],
+    [
+      "VITEMA",
+      "https://vitema.vi.gov/",
+      "Official Authority",
+      "USVI emergency management",
+      "Quick link · agency RSS is a news feed rather than an Alert VI feed"
+    ],
+    [
       "IRMI",
       "https://www.irmi.com/",
       "Specialist & Research Organization",
@@ -569,13 +583,18 @@
     ]
   ],
   "manualChecks": {
+    "Virgin Islands Department of Public Works": {
+      "website": "https://dpw.vi.gov/news/",
+      "coverage": "USVI road and lane closures",
+      "reason": "Current notices appear as social posts on the official news page. The publisher RSS did not provide current closure notices."
+    },
     "Government of the U.S. Virgin Islands": {
       "website": "https://www.vi.gov/",
       "coverage": "Regional / Utility infrastructure",
       "reason": "The government RSS endpoint returned HTTP 404. The public homepage is available for manual review. No dependable replacement feed or pressroom index was verified."
     },
     "OSHA news releases": {
-      "website": "https://www.osha.gov/news/newsreleases",
+      "website": "https://www.osha.gov/news/newsreleases/search",
       "coverage": "OSHA enforcement and press releases",
       "reason": "RSS and alternate regional index return HTTP 403 from GitHub Actions."
     },

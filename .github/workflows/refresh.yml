@@ -30,6 +30,8 @@ jobs:
               --user-agent 'ConstructionRiskHub/1.0' --output /dev/null \
               --write-out "$1 HTTP %{http_code} · %{url_effective}\n" "$2" || true
           }
+          probe OSHA-search 'https://www.osha.gov/news/newsreleases/search' &
+          probe OSHA-RSS 'https://www.osha.gov/news/newsreleases.xml' &
           probe OSHA-regional 'https://www.osha.gov/news/newsreleases?field_affiliated_states_target_id=64287' &
           probe OSHA-DOL 'https://www.dol.gov/newsroom/releases/OSHA' &
           probe NIOSH-FACE 'https://www.cdc.gov/niosh/face/topics/' &

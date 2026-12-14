@@ -30,6 +30,34 @@ DOL_RELEASES = "https://www.dol.gov/rss/releases.xml"
 NIOSH_BULLETINS = "https://www.cdc.gov/niosh/bulletin/newest.html"
 VI_PUBLIC_WORKS = "https://dpw.vi.gov/feed/"
 VI_LABOR = "https://www.vidol.gov/feed/"
+WAPA_INDEX = "https://www.viwapa.vi/news-information/press-releases"
+DPNR_API = "https://dpnr.vi.gov/wp-json/wp/v2/"
+DPNR_FIELDS = "?per_page=40&_fields=date,link,title,excerpt,content"
+CPWR_UPDATE = "https://www.cpwr.com/news-and-events/cpwr-updates/"
+EHS_CONSTRUCTION = "https://www.ehstoday.com/__rss/website-scheduled-content.xml?" + urlencode({
+    "input": '{"sectionAlias":"construction"}',
+})
+VI_SOURCE = "https://stthomassource.com/feed/"
+USVI_OFFICIAL = {
+    "Virgin Islands Water and Power Authority", "USVI DPNR · Public notices", "USVI DPNR · Press releases",
+    "Virgin Islands Department of Public Works",
+}
+USVI_LOCAL = "Virgin Islands Source"
+SAFETY_TRADE = {"EHS Today · Construction", "Safety+Health"}
+USVI_FOCUSED = USVI_OFFICIAL | {USVI_LOCAL}
+SAFETY_PRIORITY = re.compile(
+    r"excavat|trench|utility strikes?|electri(?:cal|cution)|power lines?|fleet|work[- ]zones?|"
+    r"heavy equipment|lift(?:ing|s)|rigging|cranes?|falls?\b|fall protection|heat (?:stress|illness|standard|exposure)|"
+    r"struck[- ]by|caught[- /]in|jobsite safety|construction safety|safety for construction", re.I)
+USVI_TOPICS = (
+    (4, r"(?:road|lane|street) closures?|traffic advisories|traffic advisory|roadwork|detours?|road repairs?"),
+    (2, r"(?:power|water|rolling|rotating|rotational) outages?|reduced outages|generation (?:restoration|capacity|initiatives|challenges)|"
+        r"power supply|undergrounding|water mains?|electrical grid|drinking.water|clean.water|water service interruption"),
+    (7, r"flood(?:ing|waters?)|storm damage|storm impacts?|storm surge|zoning map|building permits?|construction permits?|"
+        r"coastal zone management|\bCZM (?:committee|permit)|environmental (?:impact|notice|permit)|"
+        r"(?:port|dock|terminal|harbor|ferry).{0,35}(?:closure|disruption|renovat|repair)|"
+        r"(?:renovat|repair).{0,35}(?:docks?|piers?)|boat ramps?|construction (?:halted|suspended)|material deliver(?:y|ies)|infrastructure (?:project|improvement|work)|infrastructure law"),
+)
 WCB_INDEX = "https://www.wcb.ny.gov/content/main/SubjectNos/subjectNos.jsp"
 DOB_INDEX = "https://www.nyc.gov/site/buildings/dob/weather-advisories.page"
 NYSDOT_INDEX = "https://dot.ny.gov/news"
@@ -50,7 +78,7 @@ COMPETITIVE_FEEDS = {
 PROFILE = Path(__file__).with_name("operational-profile.json")
 SOURCE_DIRECTORY = Path(__file__).with_name("sources.json")
 REGIONS = {
-    "STT": "St. Thomas", "STX": "St. Croix", "US": "Federal United States",
+    "STT": "St. Thomas", "STX": "St. Croix", "STJ": "St. John", "VIT": "Territory-wide", "US": "Federal United States",
     "LI": "Long Island", "NASSAU": "Nassau County", "SUFFOLK": "Suffolk County", "NYC": "New York City", "NY": "New York",
     "NJ": "New Jersey", "CT": "Connecticut", "VI": "U.S. Virgin Islands",
     "FL": "Florida", "PA": "Pennsylvania",
@@ -231,9 +259,16 @@ def register(slug, agency, term, excavation=False):
 def regions_for(title, description="", source=""):
     context = title + " " + description
     codes = []
-    for code, island in (("STT", "Thomas"), ("STX", "Croix")):
-        if re.search(r"\b(?:St\.?|Saint)\s+" + island + r"\b", context, re.I):
+    usvi_source = source in USVI_FOCUSED
+    for code, island in (("STT", "Thomas"), ("STX", "Croix"), ("STJ", "John")):
+        if code == "STJ" and not (usvi_source or re.search(r"Virgin Islands|St\.\s*(?:Thomas|Croix)", context, re.I)):
+            continue
+        if re.search(r"\b(?:St\.\s*|St\s+|Saint\s+)" + island + r"\b", context, re.I):
             codes.extend([code, "VI"])
+    if usvi_source:
+        codes.append("VI")
+        if re.search(r"\b(?:territory[- ]wide|across the territory|all three islands)\b", title, re.I):
+            codes.append("VIT")
     if source in ("Virgin Islands Department of Labor", "Virgin Islands Department of Public Works", "Government of the U.S. Virgin Islands"):
         codes.append("VI")
     if re.search(r"\b(?:Long Island|Nassau County|Suffolk County, N\.?Y\.?)\b", title + " " + description, re.I):
@@ -242,6 +277,8 @@ def regions_for(title, description="", source=""):
         codes.extend(["NYC", "NY"])
     for code, name in REGIONS.items():
         name = name.removeprefix("U.S. ")
+        if code in {"STJ", "VIT"}:
+            continue
         if code == "SUFFOLK" and re.search(r"\bSuffolk County,? (?:Massachusetts|MA)\b", title, re.I):
             continue
         if (re.search(r"\b" + name + r"\b", title, re.I)
@@ -266,6 +303,71 @@ def competitive_fields(title, context, work_zone):
     return (4 if work_zone else category_for(context, 9)), ""
 
 
+def clean_text(value):
+    return " ".join(unescape(re.sub(r"<[^>]*>", " ", value)).split())
+
+
+def usvi_item(title, url, published, source, context=""):
+    category = next((code for code, pattern in USVI_TOPICS if re.search(pattern, title, re.I)), None)
+    if category is None:
+        return None
+    regions = regions_for(title, context, source)
+    scope = ", ".join(REGIONS[code] for code in regions)
+    official = source in USVI_OFFICIAL
+    kind = "Official notice" if official else "Local reporting"
+    action = {4: "road restrictions or work", 2: "utility service or infrastructure",
+              7: "a regional infrastructure, permitting or environmental development"}[category]
+    summary = f"{source} {'issued a notice' if official else 'reported'} about {action}. See the original for the affected locations and details."
+    return record(title, url, published, source, kind, category, summary, regions=regions, jurisdiction=scope,
+                  **({"traffic": "Travel advisory"} if category == 4 else {}))
+
+
+def wapa_releases(url):
+    page = download(url).decode("utf-8", errors="replace")
+    rows = re.findall(r'<a\b[^>]*href="([^"]*/press-release-details/(\d{4})/(\d{2})/(\d{2})/[^"]+)"[^>]*>(.*?)</a>', page, re.S)
+    if not rows:
+        raise ValueError("WAPA newsroom did not contain dated releases")
+    for path, year, month, day, title in rows:
+        published = f"{year}-{month}-{day}"
+        if source_start(90) <= date.fromisoformat(published) <= date.today():
+            article = usvi_item(clean_text(title), urljoin(url, unescape(path)), published, "Virgin Islands Water and Power Authority")
+            if article:
+                yield article
+
+
+def dpnr_releases(url, source):
+    rows = json.loads(download(url, accept="application/json"))
+    if not isinstance(rows, list):
+        raise ValueError("DPNR API did not return a list")
+    for item in rows:
+        published = date.fromisoformat(item["date"][:10])
+        if source_start(90) <= published <= date.today():
+            article = usvi_item(clean_text(item["title"]["rendered"]), item["link"], published.isoformat(), source)
+            if article:
+                yield article
+
+
+def cpwr_issues(url):
+    page = download(url).decode("utf-8", errors="replace")
+    editions = re.findall(r'<h4 class="heading-text">(\d{4})</h4>(.*?)(?=<h4 class="heading-text">|$)', page, re.S)
+    if not editions:
+        raise ValueError("CPWR archive did not contain issue years")
+    for year, listings in editions:
+        for path, label in re.findall(r'<a href="(/update_newsletter/[^"]+)"[^>]*>(.*?)</a>', listings, re.S):
+            title = clean_text(label)
+            month, separator, subject = title.partition(":")
+            if not separator or not SAFETY_PRIORITY.search(subject):
+                continue
+            try:
+                published = datetime.strptime(f"{year} {month}", "%Y %B").date()
+            except ValueError:
+                continue
+            if source_start(180) <= published <= date.today():
+                yield record(subject.strip(), urljoin(url, path), published.isoformat(), "CPWR Update",
+                             "Research update", 1, "CPWR shares construction safety research and prevention resources on this topic.",
+                             datePrecision="month", safetyTrend=True)
+
+
 def rss(url, source, stats=None):
     channel = ET.fromstring(download(url)).find("channel")
     if channel is None:
@@ -277,6 +379,23 @@ def rss(url, source, stats=None):
         description = unescape(re.sub(r"<[^>]*>", " ", item.findtext("description", "")))
         url = item.findtext("link", "").strip()
         context = title + " " + description
+        if source == USVI_LOCAL:
+            # Prefer reported stories to event promotions, contributed releases and announcements.
+            author = item.findtext("{http://purl.org/dc/elements/1.1/}creator", "").strip()
+            if not author or re.search(r"press release|^(?:VI|Virgin Islands) Source$|authority|department", author, re.I):
+                continue
+            try:
+                published = parsedate_to_datetime(item.findtext("pubDate", "")).date()
+                canonical(url)
+            except (ValueError, TypeError):
+                continue
+            if source_start(90) <= published <= date.today():
+                lead = re.split(r"(?<!St)(?<!U.S)\.\s+(?=[A-Z])", clean_text(description), maxsplit=1)[0]
+                article = usvi_item(title, url.split("?", 1)[0], published.isoformat(), source, lead)
+                if article:
+                    article["author"] = author
+                    yield article
+            continue
         work_zone = bool(WORK_ZONE_ENFORCEMENT.search(context))
         if source == "U.S. Department of Labor · OSHA":
             if "/releases/osha/" not in url.lower():
@@ -300,9 +419,8 @@ def rss(url, source, stats=None):
             if not work_zone and not re.search(r"work.zone|roadway safety|commercial vehicle|road construction|highway safety", title, re.I):
                 continue
             category = 4
-        if source == "Safety+Health":
-            if not (work_zone or re.search(CONSTRUCTION_TOPIC, title, re.I) or
-                    re.search(r"silica|state DOTs.*PPE|fall protection|trenching|scaffold|heat illness", title, re.I)):
+        if source in SAFETY_TRADE:
+            if not (work_zone or SAFETY_PRIORITY.search(title)):
                 continue
             category = category_for(title, 1)
         if source == "Virgin Islands Department of Labor":
@@ -343,6 +461,8 @@ def rss(url, source, stats=None):
                 kind = "Agency news"
         else:
             kind = "Industry news"
+        if source in SAFETY_TRADE:
+            kind = "Trade coverage"
         if not is_osha and category == 6:
             kind = "Litigation reporting"
         if source in {"Virgin Islands Department of Labor", "Government of the U.S. Virgin Islands"}:
@@ -817,12 +937,32 @@ def refresh():
          ("pipeline-and-hazardous-materials-safety-administration", "PHMSA", "excavation damage", True),
          "Official Authority", "Utility infrastructure & excavation", "Federal Register API"),
     ]
+    additional += [
+        ("Virgin Islands Water and Power Authority", WAPA_INDEX, wapa_releases, (WAPA_INDEX,),
+         "Official Authority", "USVI utility and infrastructure notices", "Dated publisher newsroom"),
+        *[(name, DPNR_API + route + DPNR_FIELDS, dpnr_releases, (DPNR_API + route + DPNR_FIELDS, name),
+           "Official Authority", "USVI environmental and permitting notices", "WordPress REST API")
+          for name, route in (("USVI DPNR · Public notices", "public_notices"), ("USVI DPNR · Press releases", "press_releases"))],
+        (USVI_LOCAL, VI_SOURCE, rss, (VI_SOURCE, USVI_LOCAL), "Local reporting", "USVI infrastructure and disruptions", "RSS"),
+        ("EHS Today · Construction", EHS_CONSTRUCTION, rss, (EHS_CONSTRUCTION, "EHS Today · Construction"),
+         "Trade coverage", "Construction safety", "Construction RSS"),
+        ("CPWR Update", CPWR_UPDATE, cpwr_issues, (CPWR_UPDATE,), "Research organization", "Construction safety", "Dated newsletter archive"),
+    ]
     additional += [(publisher,url,long_island_notices,(publisher,), "Official publisher",coverage,
                     "Official alerts API" if publisher == "NWS New York/Upton" else "Dated publisher newsroom")
                    for publisher,(url,coverage) in LI_PUBLISHERS.items()]
     jobs.extend(entry[:4] for entry in additional)
     jobs = [job for job in jobs if job[0] not in manual]
     additional_metadata = {entry[0]: (entry[1], *entry[4:]) for entry in additional}
+    additional_metadata.update({
+        name: (website, *additional_metadata[name][1:])
+        for name, website in {
+            "USVI DPNR · Public notices": "https://dpnr.vi.gov/public-notices/",
+            "USVI DPNR · Press releases": "https://dpnr.vi.gov/press-releases/",
+            USVI_LOCAL: "https://stthomassource.com/",
+            "EHS Today · Construction": "https://www.ehstoday.com/construction",
+        }.items()
+    })
     data["operations"] = [area["name"] for area in profile["areas"]]
     data["referenceSources"] = registry["reference"]
     data["regions"] = REGIONS
@@ -858,7 +998,9 @@ def refresh():
         check["coverageSince"] = watermark
         website, coverage = source_metadata.get(name, ("https://www.federalregister.gov/", "Regulatory Watch"))
         classification = "Official Authority"
-        if name in INSURANCE_FEEDS or name in {"Construction Dive", "Safety+Health", "Utility Dive"}:
+        if name == "Safety+Health":
+            classification = "Trade coverage"
+        elif name in INSURANCE_FEEDS or name in {"Construction Dive", "Utility Dive"}:
             classification = "Industry Journalism"
         elif name == "NIOSH Science Bulletins":
             classification = "Specialist & Research Organization"
@@ -898,6 +1040,9 @@ def refresh():
                     osha_headlines.setdefault(headline_key, previous or article)
                 if previous:
                     check["duplicates"] += 1
+                    if (name == USVI_LOCAL and previous["source"] in USVI_OFFICIAL
+                            and normalized_title(previous["title"]) == report_key[1]):
+                        continue
                     previous_authority = previous.get("relevance", {}).get("components", {}).get("authority")
                     if (classification == "Official Authority" and previous_authority == 8
                             and not previous.get("featured") and key != canonical(previous["url"])):
@@ -960,9 +1105,9 @@ def refresh():
                             previous["fieldApplicability"] = entries
                 elif not document or document not in identifiers:
                     context = article.pop("_context", "")
-                    authority = 10 if classification == "Official Authority" else 8 if classification == "Industry Journalism" else 7
+                    authority = 10 if classification == "Official Authority" else 8 if classification in {"Industry Journalism", "Trade coverage", "Local reporting"} else 7
                     relevance = operational_relevance(article, profile, authority, context)
-                    if (name not in LI_PUBLISHERS and relevance["score"] < profile["thresholds"]["Secondary intelligence"]
+                    if (name not in LI_PUBLISHERS and name not in USVI_FOCUSED and relevance["score"] < profile["thresholds"]["Secondary intelligence"]
                             and not relevance["exception"]):
                         check["excluded"] += 1
                         continue

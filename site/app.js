@@ -619,6 +619,8 @@ find('print-weekly').addEventListener('click',() => {
   window.print();
 });
 window.addEventListener('afterprint',() => document.body.classList.remove('print-weekly'));
+find('last-updated').textContent = data.lastSuccess ? 'Last Updated · ' + stamp(data.lastSuccess)
+  : 'No successful archive refresh recorded';
 find('attempt').textContent = completedCheck ? 'Last completed source check · ' + stamp(completedCheck) : 'Source checks have not run.';
 const successfulChecks = data.sources.filter(source => source.ok).length;
 const unavailableChecks = data.sources.length - successfulChecks;
@@ -635,7 +637,10 @@ sourceDisclosure.addEventListener('toggle', () => {
 for (const source of data.sources) {
   const line = node('li','');
   line.append(link(source.name,source.website || source.url), document.createTextNode(' · ' +
-    (source.ok ? 'Active' : source.pendingVerification
+    (source.ok ? (source.added || source.updated ? 'Checked · new or updated qualifying items'
+      : source.unverifiedLinks ? 'Checked · candidate links awaiting verification' : 'Checked · no qualifying updates')
+      : source.outcome === 'parse-failed' ? 'Could not parse source response · ' + source.error
+      : source.outcome === 'processing-failed' ? 'Source processing failed · ' + source.error : source.pendingVerification
       ? 'Automation candidate · verification incomplete · ' + source.error : 'Unavailable · ' + source.error) +
     (source.checkedAt ? ' · Last attempt ' + stamp(source.checkedAt) : '') +
     (source.lastSuccess ? ' · Last success ' + stamp(source.lastSuccess) : '')));

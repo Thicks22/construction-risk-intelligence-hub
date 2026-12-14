@@ -268,8 +268,8 @@ def competitive_fields(title, context, work_zone):
 
 def rss(url, source, stats=None):
     channel = ET.fromstring(download(url)).find("channel")
-    if channel is None or channel.find("item") is None:
-        raise ValueError("RSS feed did not contain entries")
+    if channel is None:
+        raise ValueError("RSS response did not contain a channel")
     for item in channel.findall("item"):
         if stats is not None:
             stats["discovered"] += 1
@@ -775,7 +775,7 @@ def refresh():
     registry = json.loads(SOURCE_DIRECTORY.read_text())
     manual = registry.get("manualChecks", {})
     data["manualChecks"] = [
-        {**old_checks.get(name, {}), **entry, "name": name}
+        {**old_checks.get(name, {}), **entry, "name": name, "outcome": "manual"}
         for name, entry in manual.items()
     ]
     jobs = [(f"Federal Register · {agency}", FR + ".json", register, (slug, agency, term))
@@ -988,17 +988,23 @@ def refresh():
                 data["activeWeather"] = [latest[canonical(a["url"])]["url"]
                                          for a in records if canonical(a["url"]) in latest]
                 check["activeItems"] = len(data["activeWeather"])
-            check.update(ok=True, lastSuccess=utc_stamp())
+            outcome = ("updated" if check["added"] or check["updated"] else
+                       "links-unverified" if check.get("unverifiedLinks") else "no-updates")
+            check.update(ok=True, lastSuccess=utc_stamp(), outcome=outcome)
             if not check.get("unverifiedLinks"):
                 check["coverageSince"] = check["checkedAt"]
         except Exception as error:
-            print(f"{name}: {error}", file=sys.stderr)
+            print(f"{name} ({check['url']}): {type(error).__name__}: {error}", file=sys.stderr)
             if isinstance(error, HTTPError):
-                check["error"] = f"HTTP {error.code}"
+                check.update(outcome="fetch-failed", error=f"HTTP {error.code}")
             elif isinstance(error, TimeoutError) or isinstance(getattr(error, "reason", None), TimeoutError):
-                check["error"] = "Request timed out"
+                check.update(outcome="fetch-failed", error="Request timed out")
+            elif isinstance(error, OSError):
+                check.update(outcome="fetch-failed", error=type(error).__name__)
+            elif isinstance(error, (ET.ParseError, ValueError)):
+                check.update(outcome="parse-failed", error=type(error).__name__)
             else:
-                check["error"] = type(error).__name__
+                check.update(outcome="processing-failed", error=type(error).__name__)
         finally:
             SOURCE_WATERMARK.reset(token)
         checks.append(check)

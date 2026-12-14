@@ -569,6 +569,11 @@
     ]
   ],
   "manualChecks": {
+    "Government of the U.S. Virgin Islands": {
+      "website": "https://www.vi.gov/",
+      "coverage": "Regional / Utility infrastructure",
+      "reason": "The government RSS endpoint returned HTTP 404. The public homepage is available for manual review. No dependable replacement feed or pressroom index was verified."
+    },
     "OSHA news releases": {
       "website": "https://www.osha.gov/news/newsreleases",
       "coverage": "OSHA enforcement and press releases",

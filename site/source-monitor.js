@@ -27,7 +27,9 @@ for (const source of hub.sources) {
   const status = source.ok
     ? changes ? 'Checked · new or updated qualifying items'
       : source.unverifiedLinks ? 'Checked · candidate links awaiting verification' : 'Checked · no qualifying updates'
-    : source.pendingVerification ? 'Automation candidate · verification incomplete' : 'Could not be checked';
+    : source.outcome === 'parse-failed' ? 'Could not parse source response'
+      : source.outcome === 'processing-failed' ? 'Source processing failed'
+      : source.pendingVerification ? 'Automation candidate · verification incomplete' : 'Could not be checked';
   row(source.name,source.website || source.url,[
     [status,source.classification,source.coverage,source.method,source.error].filter(Boolean).join(' · '),
     'Last attempt · ' + stamp(source.checkedAt || hub.lastAttempt),

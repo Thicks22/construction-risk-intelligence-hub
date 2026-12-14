@@ -54,7 +54,20 @@ def record_decision(requests, history, review_id, decision, note, reviewer):
 
 if __name__ == "__main__":
     requests = json.loads((ROOT / "sources.json").read_text()).get("verificationRequests", {})
-    history = record_decision(requests, load_history(), os.environ["REVIEW_ID"],
+    from safety_statistics import load_registry, merge_versions
+
+    snapshot = json.loads((ROOT / "site" / "data.js").read_text()
+                          .removeprefix("window.HUB_DATA = ").removesuffix(";\n"))
+    statistical_requests = snapshot.get("statistics", {}).get("reviewRequests", {})
+    requests.update(statistical_requests)
+    pending, _ = review_state(statistical_requests, load_history(), {})
+    key = os.environ["REVIEW_ID"]
+    if os.environ["REVIEW_DECISION"] == "approve" and any(item["id"] == key for item in pending["pending"]):
+        staged = load_registry()["manualRecords"].get(key)
+        if not staged:
+            raise ValueError("Stage the verified figure in statistics-sources.json before approving this release.")
+        merge_versions([], staged, datetime.now(timezone.utc).isoformat())
+    history = record_decision(requests, load_history(), key,
                               os.environ["REVIEW_DECISION"], os.environ["REVIEW_NOTE"],
                               os.environ["REVIEWER"])
     LEDGER.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n")

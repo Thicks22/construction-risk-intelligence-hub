@@ -90,3 +90,9 @@ Reviewers with repository write access can use the existing Refresh source archi
 Maintain One Number to Know and the Compliance Calendar in `site/field-watch.js`. The statistic changes on Monday in America/New_York. Include the source, data period, geography, and the measured population or denominator where applicable.
 
 Calendar dates use an ISO date or a verified annual `monthDay` deadline. Include the issuing agency link, jurisdiction, date type, and action. Put undated items in `updates`. A dated update also appears in the calendar with a short `calendarAction` and a link back to the full update. Remove or revise entries when an agency supersedes a date or proposal.
+
+### Safety Statistics
+
+`statistics-sources.json` lists each official endpoint, adapter, measures, and rotation order. `statistics-seed.json` stores source-verified historical records. The normal refresh stores versioned results in the published snapshot. Reporting periods determine period selection, while release dates order the latest releases. Undated pages are labeled accordingly. NYC DOB values are closed-calendar-year totals from a live dataset and can be revised.
+
+An ambiguous release enters Source Monitoring for review. Match the displayed review ID to a `manualRecords` key in `statistics-sources.json`, add the verified record(s) using the seed schema, then approve in the existing review workflow. The workflow rejects statistics approval without staged figures. The staged values become public statistics only after approval and refresh. Use the same metric ID for revisions and a new ID for a changed definition. Keep genuinely comparable populations and units together.

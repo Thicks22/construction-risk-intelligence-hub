@@ -15,7 +15,7 @@ on:
         type: string
   push:
     branches: [main]
-    paths: ['site/**', 'refresh.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', 'source_reviews.py', 'source-reviews.json', '.github/workflows/refresh.yml']
+    paths: ['site/**', 'refresh.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', 'source_reviews.py', 'safety_statistics.py', 'statistics-sources.json', 'statistics-seed.json', 'source-reviews.json', '.github/workflows/refresh.yml']
   schedule:
     - cron: '0 6 * * *'
       timezone: America/New_York

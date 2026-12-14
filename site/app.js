@@ -249,11 +249,18 @@ const fieldWatch = window.FIELD_WATCH || {statistics: [], dates: [], updates: []
 const weekLength = 7 * 86_400_000;
 // Use the Eastern calendar date and a Monday anchor so devices agree at the weekly boundary.
 const weekIndex = Math.floor((Date.parse(today) - Date.UTC(2026,11,14)) / weekLength);
-const stats = fieldWatch.statistics;
+const verifiedStats = new Map();
+for (const record of data.statistics?.records || []) {
+  const previous = verifiedStats.get(record.metric);
+  if (!previous || record.period.localeCompare(previous.period, 'en', {numeric:true}) >= 0) {
+    verifiedStats.set(record.metric,record);
+  }
+}
+const stats = (data.statistics?.rotation || []).map(metric => verifiedStats.get(metric)).filter(Boolean);
 if (stats.length) {
   const stat = stats[((weekIndex % stats.length) + stats.length) % stats.length];
   find('weekly-statistic').append(
-    node('p',stat.value,'weekly-stat-value'), node('p',stat.measure),
+    node('p',stat.value.toLocaleString('en-US'),'weekly-stat-value'), node('p',stat.measure + (stat.unit.includes(' per ') ? ' · ' + stat.unit : '')),
     node('p',stat.period + ' · ' + stat.geography,'meta'), node('p',stat.takeaway),
     link('Original data or report',stat.url)
   );

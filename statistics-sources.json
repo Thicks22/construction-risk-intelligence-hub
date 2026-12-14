@@ -1,0 +1,19 @@
+{
+  "rotation": ["ny-work-zone", "ny-construction-fatal", "nyc-construction-falls", "trench-fatal", "us-transport-rate", "us-construction-falls", "niosh-backing", "dob-incidents", "heat-fatal"],
+  "sources": [
+    {"id":"bls-us","agency":"BLS","endpoint":"https://www.bls.gov/news.release/cfoi.nr0.htm","method":"National CFOI release","adapter":"national","metrics":["us-construction-fatal","us-construction-falls","us-transport-rate"]},
+    {"id":"bls-injuries","agency":"BLS","endpoint":"https://www.bls.gov/news.release/osh.nr0.htm","method":"National SOII release","adapter":"injuries","metrics":["us-private-injuries"]},
+    {"id":"bls-ny","agency":"BLS","endpoint":"https://www.bls.gov/regions/northeast/news-release/fatalworkinjuries_newyork.htm","method":"Regional CFOI release","adapter":"regional","geography":"New York State, including NYC","metrics":["ny-construction-fatal","ny-construction-falls"]},
+    {"id":"bls-nyc","agency":"BLS","endpoint":"https://www.bls.gov/regions/northeast/news-release/fatalworkinjuries_newyorkcity.htm","method":"Regional CFOI release","adapter":"regional","geography":"New York City","metrics":["nyc-construction-fatal","nyc-construction-falls"]},
+    {"id":"dob","agency":"NYC DOB","endpoint":"https://data.cityofnewyork.us/api/views/bf97-mjsy.json","url":"https://data.cityofnewyork.us/d/bf97-mjsy","method":"Socrata metadata and grouped incident records","adapter":"dob","metrics":["dob-incidents","dob-injuries","dob-fatalities"]},
+    {"id":"osha-inspections","agency":"OSHA","endpoint":"https://www.osha.gov/enforcement/current-enforcement-summary","method":"Enforcement summary table","adapter":"inspections","metrics":["osha-inspections"]},
+    {"id":"fmcsa","agency":"FMCSA","endpoint":"https://www.fmcsa.dot.gov/safety/data-and-statistics/large-truck-and-bus-crash-facts","method":"Agency report index and facts release","adapter":"trucks","metrics":["large-trucks-fatal-crashes"]},
+    {"id":"osha-citations","agency":"OSHA","endpoint":"https://www.osha.gov/top10citedstandards","method":"Detect fiscal-year citation graphics for manual review","adapter":"citation_review","metrics":["OSHA commonly cited standards"]},
+    {"id":"niosh","agency":"CDC/NIOSH","endpoint":"https://www.cdc.gov/niosh/publications/numbered/2014-125.html","method":"Manually verified historical publication; detect replacement PDF links","adapter":"niosh_review","metrics":["niosh-backing"]},
+    {"id":"ny-work-zone","agency":"NY State / NYSDOT","endpoint":"https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program","method":"NY State work-zone incident summary","adapter":"workzone","metrics":["ny-work-zone"]},
+    {"id":"heat-and-excavation","agency":"OSHA","endpoint":"https://www.osha.gov/enforcement/directives/cpl-02-00-161","method":"Curated historical OSHA directive and Federal Register rulemaking tables","metrics":["trench-fatal","heat-fatal"]},
+    {"id":"usvi","agency":"Territorial agencies / BLS","endpoint":"https://www.vidol.gov/","method":"Manual discovery; no verified comparable USVI series in this registry","metrics":["USVI occupational injury and enforcement statistics"]},
+    {"id":"fhwa","agency":"FHWA / NHTSA","endpoint":"https://ops.fhwa.dot.gov/wz/resources/facts_stats.htm","method":"Manual discovery; national work-zone data require definition and version checks","metrics":["Work-zone crashes and fatalities"]}
+  ],
+  "manualRecords": {}
+}

@@ -10,6 +10,7 @@ from relevance import operational_relevance
 from field_applicability import field_applicability
 import long_island
 from source_reviews import load_history, review_state
+from safety_statistics import collect as collect_statistics
 from datetime import date, datetime, timedelta, timezone
 from html import escape, unescape
 from email.utils import parsedate_to_datetime
@@ -897,8 +898,10 @@ def refresh():
     identifiers = {article["document"] for article in latest.values() if article.get("document")}
     old_checks = {check["name"]: check for check in [*data.get("pausedSources", []), *data.get("manualChecks", []), *data["sources"]]}
     registry = json.loads(SOURCE_DIRECTORY.read_text())
-    data["sourceReviews"], held_sources = review_state(
-        registry.get("verificationRequests", {}), load_history(), old_checks)
+    history = load_history()
+    data["statistics"] = collect_statistics(data.get("statistics", {}), history, download, utc_stamp())
+    review_requests = {**registry.get("verificationRequests", {}), **data["statistics"]["reviewRequests"]}
+    data["sourceReviews"], held_sources = review_state(review_requests, history, old_checks)
     manual = registry.get("manualChecks", {})
     data["manualChecks"] = [
         {**old_checks.get(name, {}), **entry, "name": name, "outcome": "manual"}
@@ -961,8 +964,8 @@ def refresh():
     data["reviewHolds"] = held_sources
     data["pausedSources"] = [
         {**old_checks.get(name, {}), "name": name,
-         "website": registry["verificationRequests"][name]["website"], "hold": reason}
-        for name, reason in held_sources.items() if name not in manual
+         "website": review_requests[name]["website"], "hold": reason}
+        for name, reason in held_sources.items() if name not in manual and name not in data["statistics"]["reviewRequests"]
     ]
     jobs = [job for job in jobs if job[0] not in manual and job[0] not in held_sources]
     additional_metadata = {entry[0]: (entry[1], *entry[4:]) for entry in additional}

@@ -1,45 +1,7 @@
 'use strict';
 
-// Curated from issuing agencies. Keep statistics in rotation order and add new entries at the end.
+// Curated regulatory dates and updates from issuing agencies.
 window.FIELD_WATCH = {
-  statistics: [
-    {
-      value: '450', period: '2024', geography: 'New York · NYSDOT and Thruway roads',
-      measure: 'Work-zone intrusions on state roads maintained by NYSDOT or the Thruway Authority.',
-      takeaway: 'At the shift briefing, walk the traffic-control boundary and identify where crews can move if a vehicle enters the closed area.',
-      url: 'https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program'
-    },
-    {
-      value: '50', period: '2024', geography: 'New York State, including NYC',
-      measure: 'Fatal workplace injuries in the private construction sector.',
-      takeaway: 'Ask each crew lead to name the highest-consequence task for the shift and confirm the controls before starting it.',
-      url: 'https://www.bls.gov/regions/northeast/news-release/fatalworkinjuries_newyork.htm'
-    },
-    {
-      value: '12 of 24', period: '2023', geography: 'New York City',
-      measure: 'Private construction-sector fatalities caused by falls, slips, or trips.',
-      takeaway: 'Inspect access routes, leading edges, and temporary openings before crews move to a new work level.',
-      url: 'https://www.bls.gov/regions/northeast/news-release/fatalworkinjuries_newyorkcity.htm'
-    },
-    {
-      value: '104', period: '2011–2016', geography: 'United States',
-      measure: 'Fatalities in private construction trenching and excavation, out of 130 across all industries.',
-      takeaway: 'Confirm the competent person has evaluated the excavation and that required protection is in place before anyone enters.',
-      url: 'https://www.osha.gov/enforcement/directives/cpl-02-00-161'
-    },
-    {
-      value: '12.5', period: '2024', geography: 'United States',
-      measure: 'Fatal work injuries per 100,000 full-time equivalent workers in transportation and material-moving occupations.',
-      takeaway: 'Agree on pedestrian routes and backing procedures before trucks and equipment begin moving.',
-      url: 'https://www.bls.gov/news.release/archives/cfoi_02192026.htm'
-    },
-    {
-      value: '370', period: '2024', geography: 'United States',
-      measure: 'Fatal falls, slips, and trips among workers in construction and extraction occupations.',
-      takeaway: 'Check walking surfaces, ladder access, and fall protection before crews begin elevated work.',
-      url: 'https://www.bls.gov/news.release/archives/cfoi_02192026.htm'
-    }
-  ],
   dates: [
     {
       monthDay: '03-02', type: 'Filing deadline', jurisdiction: 'Federal OSHA · Covered establishments, including private-sector USVI',

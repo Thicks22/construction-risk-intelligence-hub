@@ -275,7 +275,8 @@ function renderDailyStatistic() {
   if (displayedStatisticDay !== day) {
     if (stats.length) {
       const dayIndex = (day - Date.UTC(2026,11,15)) / calendarDayMs;
-      const stat = stats[((dayIndex % stats.length) + stats.length) % stats.length];
+      const replacement = day === Date.UTC(2026,11,15) && statisticRecords.get(JSON.stringify(['ny-construction-fatal','2024',1]));
+      const stat = replacement || stats[((dayIndex % stats.length) + stats.length) % stats.length];
       find('weekly-statistic').replaceChildren(
         node('p',stat.value.toLocaleString('en-US'),'weekly-stat-value'), node('p',stat.measure + (stat.unit.includes(' per ') ? ' · ' + stat.unit : '')),
         node('p',stat.period + ' · ' + stat.geography,'meta'), node('p',stat.takeaway),

@@ -10,6 +10,7 @@ from relevance import operational_relevance
 from field_applicability import field_applicability
 import long_island
 from source_reviews import load_history, review_state
+from dob_notices import collect as collect_dob_notices
 from safety_statistics import collect as collect_statistics
 from datetime import date, datetime, timedelta, timezone
 from html import escape, unescape
@@ -902,8 +903,13 @@ def refresh():
     data["statistics"] = collect_statistics(data.get("statistics", {}), history, download, utc_stamp())
     map_snapshot = DATA.with_name("work-zone-cameras.geojson")
     map_reviews = json.loads(map_snapshot.read_text()).get("reviewRequests", {}) if map_snapshot.exists() else {}
-    review_requests = {**registry.get("verificationRequests", {}), **data["statistics"]["reviewRequests"], **map_reviews}
-    data["sourceReviews"], held_sources = review_state(review_requests, history, old_checks)
+    data["dobNotices"] = collect_dob_notices(download, data.get("dobNotices", {}), utc_stamp())
+    dob_reviews = data["dobNotices"]["reviewRequests"]
+    review_requests = {**dob_reviews, **registry.get("verificationRequests", {}), **data["statistics"]["reviewRequests"], **map_reviews}
+    dob_success_by_url = {entry["url"]: entry for entry in data["dobNotices"]["checks"].values()}
+    data["sourceReviews"], held_sources = review_state(review_requests, history, {
+        **old_checks, **{name: dob_success_by_url.get(request["website"], {}) for name, request in dob_reviews.items()},
+    })
     manual = registry.get("manualChecks", {})
     data["manualChecks"] = [
         {**old_checks.get(name, {}), **entry, "name": name, "outcome": "manual"}
@@ -967,7 +973,7 @@ def refresh():
     data["pausedSources"] = [
         {**old_checks.get(name, {}), "name": name,
          "website": review_requests[name]["website"], "hold": reason}
-        for name, reason in held_sources.items() if name not in manual and name not in data["statistics"]["reviewRequests"] and name not in map_reviews
+        for name, reason in held_sources.items() if name not in manual and name not in data["statistics"]["reviewRequests"] and name not in map_reviews and name not in dob_reviews
     ]
     jobs = [job for job in jobs if job[0] not in manual and job[0] not in held_sources]
     additional_metadata = {entry[0]: (entry[1], *entry[4:]) for entry in additional}

@@ -60,6 +60,7 @@ if __name__ == "__main__":
                           .removeprefix("window.HUB_DATA = ").removesuffix(";\n"))
     statistical_requests = snapshot.get("statistics", {}).get("reviewRequests", {})
     requests.update(statistical_requests)
+    requests.update(snapshot.get("dobNotices", {}).get("reviewRequests", {}))
     map_snapshot = ROOT / "site" / "work-zone-cameras.geojson"
     if map_snapshot.exists():
         requests.update(json.loads(map_snapshot.read_text()).get("reviewRequests", {}))

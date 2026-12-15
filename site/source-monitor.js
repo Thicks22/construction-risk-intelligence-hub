@@ -41,6 +41,20 @@ for (const source of hub.sources) {
     ].map(([label,count]) => label + ' · ' + (count ?? 'Unavailable')).join('  |  ') : 'Collection totals unavailable for this attempt.',
   ]);
 }
+const dobChecks = Object.values(hub.dobNotices?.checks || {});
+if (dobChecks.length) {
+  const heading = document.createElement('h2');
+  heading.id = 'dob-source-checks';
+  heading.textContent = 'NYC DOB notice checks';
+  monitor.append(heading);
+  for (const source of dobChecks) {
+    row(source.name,source.url,[
+      [source.outcome,source.detail].filter(Boolean).join(' · '),
+      'Last attempt · ' + stamp(source.lastChecked),
+      'Last successful check · ' + stamp(source.lastSuccess),
+    ]);
+  }
+}
 if (hub.manualChecks?.length) {
   const heading = document.createElement('h2');
   heading.id = 'manual-checks';

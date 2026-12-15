@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Construction safety, infrastructure and regulatory news.">
 <title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=calendar-preview">
-<script defer src="laborpress.js"></script><script defer src="field-watch.js?v=calendar"></script><script defer src="source-snapshot.js?v=1" data-view="app.js?v=safety-statistics"></script><script defer src="quote.js?v=2"></script><script defer src="quarter-end.js?v=1"></script></head>
+<script defer src="laborpress.js"></script><script defer src="field-watch.js?v=calendar"></script><script defer src="source-snapshot.js?v=1" data-view="app.js?v=dob-notices"></script><script defer src="quote.js?v=2"></script><script defer src="quarter-end.js?v=1"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="edition"><div class="wrap"><time id="edition-date"></time><div class="edition-source-status"><span id="last-updated"></span><span id="attempt"></span><span id="source-check-summary"></span><a href="sources.html#monitor">Source Monitoring</a></div></div></div>
 <div class="wrap masthead"><h1><a class="masthead-brand" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span class="masthead-name">HG Construction Risk <span class="masthead-line">Intelligence Hub</span></span></a></h1><p>Safety, insurance, regulation &amp; infrastructure</p></div>
-<nav aria-label="Sections"><div class="wrap nav"><a href="#latest">Latest</a><a href="toolbox-talks.html">Toolbox Talks</a><a href="safety-videos.html">Safety Videos</a><a href="safety-statistics.html">Safety Statistics</a><a href="#safety">Health &amp; Safety</a><a href="traffic.html">Traffic &amp; Road Risk</a><a href="#regional">Regional</a><a href="#insurance">Insurance &amp; Claims</a><a href="#union-labor">Union &amp; Labor Intelligence</a><a href="#legal">Legal</a><a href="#case-studies">Case Studies</a><a href="#watch">Regulatory Watch</a><a href="#deadlines">Deadlines</a><a href="#technology">Risks &amp; Technology</a><a href="#digest">Weekly Digest</a></div></nav>
+<nav aria-label="Sections"><div class="wrap nav"><a href="#latest">Latest</a><a href="toolbox-talks.html">Toolbox Talks</a><a href="safety-videos.html">Safety Videos</a><a href="safety-statistics.html">Safety Statistics</a><a href="#safety">Health &amp; Safety</a><a href="traffic.html">Traffic &amp; Road Risk</a><a href="#regional">Regional</a><a href="#insurance">Insurance &amp; Claims</a><a href="#union-labor">Union &amp; Labor Intelligence</a><a href="#legal">Legal</a><a href="#case-studies">Case Studies</a><a href="#watch">Regulatory Watch</a><a href="#deadlines">Deadlines</a><a href="#dob-notices">NYC DOB Notices</a><a href="#technology">Risks &amp; Technology</a><a href="#digest">Weekly Digest</a></div></nav>
 <section id="quote-of-the-day" class="wrap daily-quote" aria-labelledby="quote-heading">
 <h2 id="quote-heading">Quote of the Day</h2>
 <figure>
@@ -56,6 +56,11 @@
 <div class="tracker-filters"><label>Search regulations, agencies or standards<input id="regulation-search" type="search"></label>
 <label>Status<select id="tracker-status"><option value="">All statuses</option></select></label></div>
 <p id="tracker-count" class="meta" role="status"></p><div id="watch-stories"></div><p class="meta"><a class="view-all" data-topic="watch" href="?topic=watch#latest" aria-label="View all Regulatory Change Tracker">View all</a></p></section>
+<section id="dob-notices" aria-labelledby="dob-heading"><h2 id="dob-heading" class="section-title">NYC DOB Notices</h2>
+<div id="dob-urgent"></div><div id="dob-current"></div>
+<p class="meta"><a href="#deadlines">Compliance Calendar</a> · <a href="https://www.nyc.gov/site/buildings/dob/sign-up-for-weather-advisories.page">Official DOB weather signup</a> · <a href="sources.html#monitor">Source Monitoring</a></p>
+<p class="meta">Project-specific DOB NOW emails, permit actions, inspection results, and stop-work notices belong in the company’s internal process.</p>
+</section>
 <section id="digest"><h2 class="section-title">Weekly Risk &amp; Safety Intelligence Brief</h2><p id="digest-dates"></p>
 <div class="brief-actions"><button id="print-weekly" type="button">Print / Save as PDF</button></div><div id="digest-stories"></div><p class="meta"><a class="view-all" data-topic="digest" href="?topic=digest#latest" aria-label="View all Weekly Risk &amp; Safety Intelligence Brief">View all</a></p></section>
 <section id="latest"><h2 class="section-title" tabindex="-1" id="latest-heading">Latest news &amp; archive</h2><div class="controls"><label>Search the archive<input id="query" type="search" placeholder="Search headlines, topics or standards"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Source<select id="source-filter"><option value="">All sources</option></select></label><label>Publication year<select id="year"><option value="">All years</option></select></label><button id="search-button" type="button">View results</button></div>
@@ -79,6 +84,7 @@
 <li><a href="#case-studies">Industry Incident Watch</a></li>
 <li><a href="resources.html#benchmarks">Industry Risk Statistics &amp; Benchmarking</a></li>
 <li><a href="#deadlines">Compliance Calendar</a></li>
+<li><a href="#dob-notices">NYC DOB Notices</a></li>
 <li><a href="#digest">Weekly Intelligence Brief</a></li>
 <li><a href="resources.html#library">Resource Library</a></li>
 <li><a href="sources.html#monitor">Source Monitoring &amp; Verification</a></li>

@@ -56,6 +56,8 @@ const laborArticles = laborLinks.filter(article => {
 });
 const weatherActive = article => !article.weatherAlert ||
   (Date.parse(article.expires) > Date.now() && data.activeWeather?.includes(article.url));
+const dobNotices = (data.dobNotices?.records || []).filter(item => !item.superseded);
+const lessonUrls = new Set(dobNotices.filter(item => item.lesson).map(item => normalizeUrl(item.url)));
 const articles = [...data.articles,...laborArticles].filter(weatherActive).sort((a,b) => b.date.localeCompare(a.date));
 const inCategory = (article, category) => article.category === category ||
   article.extraCategories?.includes(category) || (article.linkOnly && category === laborCategory);
@@ -244,7 +246,14 @@ function showRegion() {
 const week = periodStart(7);
 const weeklyStory = article => !article.weatherAlert && article.datePrecision !== 'month' && article.date >= week && article.date <= today;
 find('digest-dates').textContent = dateText(week) + ' to ' + dateText(today);
-const weeklyArticles = rankedBriefs(articles.filter(weeklyStory)).slice(0,12);
+const dobLessons = dobNotices.filter(item => item.lesson).map(item => ({
+  ...item, source:'NYC Department of Buildings', category:data.categories[1], jurisdiction:item.scope,
+  regions:['NYC'], summary:item.action, impact:item.action, dobLesson:true,
+}));
+const weeklyArticles = [
+  ...dobLessons.filter(weeklyStory),
+  ...rankedBriefs(articles.filter(item => weeklyStory(item) && !lessonUrls.has(normalizeUrl(item.url)))),
+].slice(0,12);
 const fieldWatch = window.FIELD_WATCH || {statistics: [], dates: [], updates: []};
 const weekLength = 7 * 86_400_000;
 // Use the Eastern calendar date and a Monday anchor so devices agree at the weekly boundary.
@@ -270,7 +279,47 @@ const [currentYear, currentMonth, currentDay] = today.split('-').map(Number);
 const lastDayNextYear = new Date(Date.UTC(currentYear + 1,currentMonth,0)).getUTCDate();
 const calendarEnd = new Date(Date.UTC(currentYear + 1,currentMonth - 1,
   Math.min(currentDay,lastDayNextYear))).toISOString().slice(0,10);
-const deadlines = [...fieldWatch.dates,...fieldWatch.updates.filter(entry => entry.date)]
+function dobNoticeRow(notice) {
+  const row = node('article','','headline');
+  row.append(node('p',[notice.kind,notice.scope,dateText(notice.date)].join(' · '),'meta'),
+    link(notice.title,notice.url),node('p',notice.work.join(' · '),'meta'),node('p',notice.action));
+  if (notice.complianceDate) {
+    row.append(node('p',notice.dateKind + ' · ' + dateText(notice.complianceDate),'meta'));
+  }
+  if (notice.activeThrough) {
+    row.append(node('p','Advisory window ends ' + dateText(notice.activeThrough) + ' ET','meta'));
+  }
+  return row;
+}
+let dobRenderedDay;
+function renderDobNotices() {
+  dobRenderedDay = todayFormatter.format(new Date());
+  const easternDay = Object.fromEntries(todayFormatter.formatToParts(new Date()).map(({type,value}) => [type,value]));
+  const day = [easternDay.year,easternDay.month,easternDay.day].join('-');
+  const urgent = dobNotices.filter(item => item.activeFrom && item.activeFrom <= day && item.activeThrough >= day);
+  const current = dobNotices.filter(item => !urgent.includes(item));
+  find('dob-urgent').replaceChildren(...(urgent.length
+    ? [node('h3','Active time-limited advisories'),...urgent.map(dobNoticeRow)] : []));
+  find('dob-current').replaceChildren(...current.slice(0,6).map(dobNoticeRow));
+  if (current.length > 6) {
+    const older = node('details','');
+    older.append(node('summary','More NYC DOB notices'),...current.slice(6).map(dobNoticeRow));
+    find('dob-current').append(older);
+  }
+  if (!dobNotices.length) find('dob-current').append(node('p','No verified public DOB notices available.','meta'));
+}
+renderDobNotices();
+window.setInterval(() => {
+  if (todayFormatter.format(new Date()) !== dobRenderedDay) renderDobNotices();
+},60_000);
+document.addEventListener('visibilitychange',() => {
+  if (!document.hidden) renderDobNotices();
+});
+
+const dobDates = dobNotices.filter(item => item.complianceDate).map(item => ({
+  title:item.title,url:item.url,action:item.action,date:item.complianceDate,type:item.dateKind,jurisdiction:item.scope,
+}));
+const deadlines = [...fieldWatch.dates,...fieldWatch.updates.filter(entry => entry.date),...dobDates]
   .map(entry => {
     const year = currentYear + (today.slice(5) > entry.monthDay ? 1 : 0);
     return {...entry, date:entry.date || year + '-' + entry.monthDay,
@@ -299,7 +348,10 @@ if (deadlines.length <= 1) find('calendar').append(
   node('p','No additional verified dates through ' + dateText(calendarEnd) + '.','meta'));
 if (!deadlines.length) find('calendar-preview').append(node('p','No major upcoming compliance dates verified.','muted'));
 
-for (const update of fieldWatch.updates) {
+const dobWatch = dobNotices.filter(item => item.watch && !item.complianceDate).map(item => ({
+  id:'dob-' + item.id,title:item.title,url:item.url,action:item.action,jurisdiction:item.scope,status:item.watchStatus || item.kind,
+}));
+for (const update of [...fieldWatch.updates,...dobWatch]) {
   const item = node('article','','headline');
   item.id = 'regulatory-' + update.id;
   item.append(node('p',update.status + ' · ' + update.jurisdiction,'meta'),
@@ -649,6 +701,7 @@ for (const article of weeklyArticles.slice(0,3)) executive.append(node('li',arti
 if (executive.children.length) weekly.append(executive);
 else weekly.append(node('p','No qualifying developments in this period.'));
 const groups = [
+  ['NYC DOB enforcement lessons',a => a.dobLesson],
   ['Regional developments',a => a.regions?.some(code => code !== 'US')],
   ['Fleet and transportation',a => a.traffic || inCategory(a,data.categories[4])],
   ['OSHA and regulatory developments',a => regulatoryStatus(a) || inCategory(a,data.categories[0])],

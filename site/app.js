@@ -256,9 +256,11 @@ const weeklyArticles = [
 ].slice(0,12);
 const fieldWatch = window.FIELD_WATCH || {statistics: [], dates: [], updates: []};
 const calendarDayMs = 86_400_000;
-const statisticRecords = (data.statistics?.records || []).map(record => ({
-  record, verifiedDay: statisticDay(new Date(record.verifiedAt)),
-}));
+// Pin the metric, period and version of each curated fact; the full statistics page tracks new releases.
+const statisticRecords = new Map((data.statistics?.records || []).map(record => [
+  JSON.stringify([record.metric,record.period,record.version]),record,
+]));
+const stats = (data.statistics?.rotation || []).map(fact => statisticRecords.get(JSON.stringify(fact))).filter(Boolean);
 let statisticTimer;
 let displayedStatisticDay;
 
@@ -271,17 +273,6 @@ function renderDailyStatistic() {
   const now = Date.now();
   const day = statisticDay(now);
   if (displayedStatisticDay !== day) {
-    const verifiedStats = new Map();
-    for (const {record,verifiedDay} of statisticRecords) {
-      // Use the versions that were already verified when this Eastern day started.
-      if (verifiedDay >= day) continue;
-      const previous = verifiedStats.get(record.metric);
-      const order = previous ? record.period.localeCompare(previous.period,'en',{numeric:true}) : 1;
-      if (order > 0 || (order === 0 && record.version > previous.version)) {
-        verifiedStats.set(record.metric,record);
-      }
-    }
-    const stats = (data.statistics?.rotation || []).map(metric => verifiedStats.get(metric)).filter(Boolean);
     if (stats.length) {
       const dayIndex = (day - Date.UTC(2026,11,15)) / calendarDayMs;
       const stat = stats[((dayIndex % stats.length) + stats.length) % stats.length];

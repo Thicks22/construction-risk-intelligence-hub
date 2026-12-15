@@ -2681,14 +2681,14 @@ window.HUB_DATA = {
       "jurisdiction": "See original reporting",
       "regions": [],
       "relevance": {
-        "score": 76,
+        "score": 71,
         "rating": "Relevant",
         "components": {
           "operation": 35,
           "geography": 12,
           "impact": 12,
           "authority": 7,
-          "timeliness": 10
+          "timeliness": 5
         },
         "areas": [
           "Materials & Industrial Operations",
@@ -2726,14 +2726,14 @@ window.HUB_DATA = {
       "jurisdiction": "See original reporting",
       "regions": [],
       "relevance": {
-        "score": 76,
+        "score": 71,
         "rating": "Relevant",
         "components": {
           "operation": 35,
           "geography": 12,
           "impact": 12,
           "authority": 7,
-          "timeliness": 10
+          "timeliness": 5
         },
         "areas": [
           "Health & Safety"
@@ -2767,14 +2767,14 @@ window.HUB_DATA = {
       "status": "The lawsuit can proceed. The ruling did not resolve the underlying wrongful-death claim.",
       "regions": [],
       "relevance": {
-        "score": 17,
+        "score": 12,
         "rating": "Below feed threshold",
         "components": {
           "operation": 0,
           "geography": 0,
           "impact": 0,
           "authority": 7,
-          "timeliness": 10
+          "timeliness": 5
         },
         "areas": [],
         "departments": [],
@@ -6327,14 +6327,14 @@ window.HUB_DATA = {
       "regions": [],
       "retrievedAt": "2026-12-02T14:57:03+00:00",
       "relevance": {
-        "score": 12,
+        "score": 7,
         "rating": "Below feed threshold",
         "components": {
           "operation": 0,
           "geography": 0,
           "impact": 0,
           "authority": 7,
-          "timeliness": 5
+          "timeliness": 0
         },
         "areas": [],
         "departments": [],
@@ -6359,14 +6359,14 @@ window.HUB_DATA = {
       "regions": [],
       "retrievedAt": "2026-12-02T14:57:03+00:00",
       "relevance": {
-        "score": 12,
+        "score": 7,
         "rating": "Below feed threshold",
         "components": {
           "operation": 0,
           "geography": 0,
           "impact": 0,
           "authority": 7,
-          "timeliness": 5
+          "timeliness": 0
         },
         "areas": [],
         "departments": [],
@@ -6391,14 +6391,14 @@ window.HUB_DATA = {
       "regions": [],
       "retrievedAt": "2026-12-02T14:57:03+00:00",
       "relevance": {
-        "score": 12,
+        "score": 7,
         "rating": "Below feed threshold",
         "components": {
           "operation": 0,
           "geography": 0,
           "impact": 0,
           "authority": 7,
-          "timeliness": 5
+          "timeliness": 0
         },
         "areas": [],
         "departments": [],
@@ -6423,14 +6423,14 @@ window.HUB_DATA = {
       "regions": [],
       "retrievedAt": "2026-12-02T14:57:03+00:00",
       "relevance": {
-        "score": 12,
+        "score": 7,
         "rating": "Below feed threshold",
         "components": {
           "operation": 0,
           "geography": 0,
           "impact": 0,
           "authority": 7,
-          "timeliness": 5
+          "timeliness": 0
         },
         "areas": [],
         "departments": [],
@@ -7942,10 +7942,10 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T22:02:09+00:00",
+      "checkedAt": "2026-12-15T02:12:02+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:10+00:00",
-      "coverageSince": "2026-12-14T22:02:09+00:00",
+      "lastSuccess": "2026-12-15T02:12:03+00:00",
+      "coverageSince": "2026-12-15T02:12:02+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -7962,9 +7962,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T22:02:10+00:00",
+      "checkedAt": "2026-12-15T02:12:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:10+00:00",
+      "lastSuccess": "2026-12-15T02:12:03+00:00",
       "coverageSince": "2026-12-10T16:30:13+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
@@ -7983,10 +7983,10 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T22:02:10+00:00",
+      "checkedAt": "2026-12-15T02:12:03+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:11+00:00",
-      "coverageSince": "2026-12-14T22:02:10+00:00",
+      "lastSuccess": "2026-12-15T02:12:04+00:00",
+      "coverageSince": "2026-12-15T02:12:03+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -8003,10 +8003,10 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T22:02:11+00:00",
+      "checkedAt": "2026-12-15T02:12:04+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:11+00:00",
-      "coverageSince": "2026-12-14T22:02:11+00:00",
+      "lastSuccess": "2026-12-15T02:12:04+00:00",
+      "coverageSince": "2026-12-15T02:12:04+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -8023,10 +8023,10 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 EPA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T22:02:11+00:00",
+      "checkedAt": "2026-12-15T02:12:04+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:11+00:00",
-      "coverageSince": "2026-12-14T22:02:11+00:00",
+      "lastSuccess": "2026-12-15T02:12:04+00:00",
+      "coverageSince": "2026-12-15T02:12:04+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -8043,10 +8043,10 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 U.S. Coast Guard",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T22:02:11+00:00",
+      "checkedAt": "2026-12-15T02:12:04+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:12+00:00",
-      "coverageSince": "2026-12-14T22:02:11+00:00",
+      "lastSuccess": "2026-12-15T02:12:05+00:00",
+      "coverageSince": "2026-12-15T02:12:04+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -8063,10 +8063,10 @@ window.HUB_DATA = {
     {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
-      "checkedAt": "2026-12-14T22:02:12+00:00",
+      "checkedAt": "2026-12-15T02:12:05+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:12+00:00",
-      "coverageSince": "2026-12-14T22:02:12+00:00",
+      "lastSuccess": "2026-12-15T02:12:05+00:00",
+      "coverageSince": "2026-12-15T02:12:05+00:00",
       "website": "https://www.constructiondive.com/",
       "coverage": "Construction risk",
       "classification": "Industry Journalism",
@@ -8083,10 +8083,10 @@ window.HUB_DATA = {
     {
       "name": "Utility Dive",
       "url": "https://www.utilitydive.com/feeds/news/",
-      "checkedAt": "2026-12-14T22:02:12+00:00",
+      "checkedAt": "2026-12-15T02:12:05+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:12+00:00",
-      "coverageSince": "2026-12-14T22:02:12+00:00",
+      "lastSuccess": "2026-12-15T02:12:05+00:00",
+      "coverageSince": "2026-12-15T02:12:05+00:00",
       "website": "https://www.utilitydive.com/",
       "coverage": "Utility infrastructure & excavation",
       "classification": "Industry Journalism",
@@ -8103,10 +8103,10 @@ window.HUB_DATA = {
     {
       "name": "Insurance Journal",
       "url": "https://www.insurancejournal.com/rss/news/",
-      "checkedAt": "2026-12-14T22:02:12+00:00",
+      "checkedAt": "2026-12-15T02:12:05+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:12+00:00",
-      "coverageSince": "2026-12-14T22:02:12+00:00",
+      "lastSuccess": "2026-12-15T02:12:05+00:00",
+      "coverageSince": "2026-12-15T02:12:05+00:00",
       "website": "https://www.insurancejournal.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
@@ -8123,10 +8123,10 @@ window.HUB_DATA = {
     {
       "name": "Business Insurance \u00b7 Construction",
       "url": "https://www.businessinsurance.com/topic/construction/feed/",
-      "checkedAt": "2026-12-14T22:02:12+00:00",
+      "checkedAt": "2026-12-15T02:12:05+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:13+00:00",
-      "coverageSince": "2026-12-14T22:02:12+00:00",
+      "lastSuccess": "2026-12-15T02:12:06+00:00",
+      "coverageSince": "2026-12-15T02:12:05+00:00",
       "website": "https://www.businessinsurance.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
@@ -8143,30 +8143,30 @@ window.HUB_DATA = {
     {
       "name": "Commercial Risk \u00b7 Construction",
       "url": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
-      "checkedAt": "2026-12-14T22:02:13+00:00",
+      "checkedAt": "2026-12-15T02:12:06+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:14+00:00",
-      "coverageSince": "2026-12-14T22:02:13+00:00",
+      "lastSuccess": "2026-12-15T02:12:07+00:00",
+      "coverageSince": "2026-12-15T02:12:06+00:00",
       "website": "https://www.commercialriskonline.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
       "method": "RSS",
       "discovered": 100,
-      "collected": 30,
+      "collected": 27,
       "added": 0,
       "updated": 0,
       "excluded": 1,
-      "duplicates": 29,
-      "outOfScope": 70,
+      "duplicates": 26,
+      "outOfScope": 73,
       "outcome": "no-updates"
     },
     {
       "name": "Safety+Health",
       "url": "https://www.safetyandhealthmagazine.com/rss",
-      "checkedAt": "2026-12-14T22:02:14+00:00",
+      "checkedAt": "2026-12-15T02:12:07+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:14+00:00",
-      "coverageSince": "2026-12-14T22:02:14+00:00",
+      "lastSuccess": "2026-12-15T02:12:07+00:00",
+      "coverageSince": "2026-12-15T02:12:07+00:00",
       "website": "https://www.safetyandhealthmagazine.com/",
       "coverage": "Health & Safety",
       "classification": "Trade coverage",
@@ -8183,10 +8183,10 @@ window.HUB_DATA = {
     {
       "name": "Virgin Islands Department of Labor",
       "url": "https://www.vidol.gov/feed/",
-      "checkedAt": "2026-12-14T22:02:14+00:00",
+      "checkedAt": "2026-12-15T02:12:07+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:15+00:00",
-      "coverageSince": "2026-12-14T22:02:14+00:00",
+      "lastSuccess": "2026-12-15T02:12:08+00:00",
+      "coverageSince": "2026-12-15T02:12:07+00:00",
       "website": "https://www.vidol.gov/",
       "coverage": "Regional",
       "classification": "Official Authority",
@@ -8203,10 +8203,10 @@ window.HUB_DATA = {
     {
       "name": "New York State Department of Transportation",
       "url": "https://dot.ny.gov/news",
-      "checkedAt": "2026-12-14T22:02:15+00:00",
+      "checkedAt": "2026-12-15T02:12:08+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:16+00:00",
-      "coverageSince": "2026-12-14T22:02:15+00:00",
+      "lastSuccess": "2026-12-15T02:12:08+00:00",
+      "coverageSince": "2026-12-15T02:12:08+00:00",
       "website": "https://www.dot.ny.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
@@ -8223,10 +8223,10 @@ window.HUB_DATA = {
     {
       "name": "NYC Department of Buildings",
       "url": "https://www.nyc.gov/site/buildings/dob/weather-advisories.page",
-      "checkedAt": "2026-12-14T22:02:16+00:00",
+      "checkedAt": "2026-12-15T02:12:08+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:16+00:00",
-      "coverageSince": "2026-12-14T22:02:16+00:00",
+      "lastSuccess": "2026-12-15T02:12:08+00:00",
+      "coverageSince": "2026-12-15T02:12:08+00:00",
       "website": "https://www.nyc.gov/site/buildings/",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
@@ -8243,10 +8243,10 @@ window.HUB_DATA = {
     {
       "name": "New York State Workers\u2019 Compensation Board",
       "url": "https://www.wcb.ny.gov/content/main/SubjectNos/subjectNos.jsp",
-      "checkedAt": "2026-12-14T22:02:16+00:00",
+      "checkedAt": "2026-12-15T02:12:08+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:17+00:00",
-      "coverageSince": "2026-12-14T22:02:16+00:00",
+      "lastSuccess": "2026-12-15T02:12:09+00:00",
+      "coverageSince": "2026-12-15T02:12:08+00:00",
       "website": "https://www.wcb.ny.gov/",
       "coverage": "Insurance & Claims",
       "classification": "Official Authority",
@@ -8262,11 +8262,11 @@ window.HUB_DATA = {
     },
     {
       "name": "CPSC Recalls",
-      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-09-15",
-      "checkedAt": "2026-12-14T22:02:17+00:00",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-09-16",
+      "checkedAt": "2026-12-15T02:12:09+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:17+00:00",
-      "coverageSince": "2026-12-14T22:02:17+00:00",
+      "lastSuccess": "2026-12-15T02:12:09+00:00",
+      "coverageSince": "2026-12-15T02:12:09+00:00",
       "website": "https://www.cpsc.gov/Recalls",
       "coverage": "Equipment recalls",
       "classification": "Official Authority",
@@ -8283,10 +8283,10 @@ window.HUB_DATA = {
     {
       "name": "Engineering News-Record",
       "url": "https://www.enr.com/rss/articles",
-      "checkedAt": "2026-12-14T22:02:17+00:00",
+      "checkedAt": "2026-12-15T02:12:09+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:17+00:00",
-      "coverageSince": "2026-12-14T22:02:17+00:00",
+      "lastSuccess": "2026-12-15T02:12:10+00:00",
+      "coverageSince": "2026-12-15T02:12:09+00:00",
       "website": "https://www.enr.com/rss",
       "coverage": "Infrastructure & contractor risk",
       "classification": "Industry Journalism",
@@ -8303,10 +8303,10 @@ window.HUB_DATA = {
     {
       "name": "AGC Construction Risk Insights",
       "url": "https://news.agc.org/feed/",
-      "checkedAt": "2026-12-14T22:02:17+00:00",
+      "checkedAt": "2026-12-15T02:12:10+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:18+00:00",
-      "coverageSince": "2026-12-14T22:02:17+00:00",
+      "lastSuccess": "2026-12-15T02:12:10+00:00",
+      "coverageSince": "2026-12-15T02:12:10+00:00",
       "website": "https://www.agc.org/industry-priorities/risk-management",
       "coverage": "Construction risk & safety",
       "classification": "Labor & Industry Stakeholder",
@@ -8323,10 +8323,10 @@ window.HUB_DATA = {
     {
       "name": "RegScan",
       "url": "https://www.regscan.com/feed/",
-      "checkedAt": "2026-12-14T22:02:18+00:00",
+      "checkedAt": "2026-12-15T02:12:10+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:19+00:00",
-      "coverageSince": "2026-12-14T22:02:18+00:00",
+      "lastSuccess": "2026-12-15T02:12:11+00:00",
+      "coverageSince": "2026-12-15T02:12:10+00:00",
       "website": "https://www.regscan.com/",
       "coverage": "Regulatory compliance",
       "classification": "Commercial research",
@@ -8343,10 +8343,10 @@ window.HUB_DATA = {
     {
       "name": "NYC Buildings enforcement bulletins",
       "url": "https://www.nyc.gov/site/buildings/dob/press-releases.page",
-      "checkedAt": "2026-12-14T22:02:19+00:00",
+      "checkedAt": "2026-12-15T02:12:11+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:19+00:00",
-      "coverageSince": "2026-12-14T22:02:19+00:00",
+      "lastSuccess": "2026-12-15T02:12:11+00:00",
+      "coverageSince": "2026-12-15T02:12:11+00:00",
       "website": "https://www.nyc.gov/site/buildings/dob/press-releases.page",
       "coverage": "Health & Safety / Regulatory Watch",
       "classification": "Official Authority",
@@ -8363,10 +8363,10 @@ window.HUB_DATA = {
     {
       "name": "NYC DOT",
       "url": "https://www.nyc.gov/html/dot/html/about/pr_main.shtml",
-      "checkedAt": "2026-12-14T22:02:19+00:00",
+      "checkedAt": "2026-12-15T02:12:11+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:19+00:00",
-      "coverageSince": "2026-12-14T22:02:19+00:00",
+      "lastSuccess": "2026-12-15T02:12:11+00:00",
+      "coverageSince": "2026-12-15T02:12:11+00:00",
       "website": "https://www.nyc.gov/html/dot/html/about/pr_main.shtml",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
@@ -8383,10 +8383,10 @@ window.HUB_DATA = {
     {
       "name": "New York State Department of Labor",
       "url": "https://dol.ny.gov/apprenticeship/apprenticeship-announcements",
-      "checkedAt": "2026-12-14T22:02:19+00:00",
+      "checkedAt": "2026-12-15T02:12:11+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:20+00:00",
-      "coverageSince": "2026-12-14T22:02:19+00:00",
+      "lastSuccess": "2026-12-15T02:12:11+00:00",
+      "coverageSince": "2026-12-15T02:12:11+00:00",
       "website": "https://dol.ny.gov/apprenticeship/apprenticeship-announcements",
       "coverage": "Union & Labor Intelligence",
       "classification": "Official Authority",
@@ -8403,10 +8403,10 @@ window.HUB_DATA = {
     {
       "name": "Travelers",
       "url": "https://www.travelers.com/resources/business-industries/construction",
-      "checkedAt": "2026-12-14T22:02:20+00:00",
+      "checkedAt": "2026-12-15T02:12:11+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:26+00:00",
-      "coverageSince": "2026-12-14T22:02:20+00:00",
+      "lastSuccess": "2026-12-15T02:12:18+00:00",
+      "coverageSince": "2026-12-15T02:12:11+00:00",
       "website": "https://www.travelers.com/resources/business-industries/construction",
       "coverage": "Insurance & Claims",
       "classification": "Insurer guidance",
@@ -8423,10 +8423,10 @@ window.HUB_DATA = {
     {
       "name": "AXA XL",
       "url": "https://axaxl.com/fast-fast-forward",
-      "checkedAt": "2026-12-14T22:02:26+00:00",
+      "checkedAt": "2026-12-15T02:12:18+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:27+00:00",
-      "coverageSince": "2026-12-14T22:02:26+00:00",
+      "lastSuccess": "2026-12-15T02:12:19+00:00",
+      "coverageSince": "2026-12-15T02:12:18+00:00",
       "website": "https://axaxl.com/fast-fast-forward",
       "coverage": "Insurance & Claims",
       "classification": "Insurer guidance",
@@ -8443,10 +8443,10 @@ window.HUB_DATA = {
     {
       "name": "New York Building Congress",
       "url": "https://buildingcongress.com/wp-json/wp/v2/report?per_page=12&_fields=date,link,title",
-      "checkedAt": "2026-12-14T22:02:27+00:00",
+      "checkedAt": "2026-12-15T02:12:19+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:29+00:00",
-      "coverageSince": "2026-12-14T22:02:27+00:00",
+      "lastSuccess": "2026-12-15T02:12:21+00:00",
+      "coverageSince": "2026-12-15T02:12:19+00:00",
       "website": "https://buildingcongress.com/wp-json/wp/v2/report?per_page=12&_fields=date,link,title",
       "coverage": "Union & Labor Intelligence",
       "classification": "Industry research",
@@ -8463,10 +8463,10 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 PHMSA excavation advisories",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-14T22:02:29+00:00",
+      "checkedAt": "2026-12-15T02:12:21+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:29+00:00",
-      "coverageSince": "2026-12-14T22:02:29+00:00",
+      "lastSuccess": "2026-12-15T02:12:21+00:00",
+      "coverageSince": "2026-12-15T02:12:21+00:00",
       "website": "https://www.federalregister.gov/api/v1/documents.json",
       "coverage": "Utility infrastructure & excavation",
       "classification": "Official Authority",
@@ -8483,10 +8483,10 @@ window.HUB_DATA = {
     {
       "name": "Virgin Islands Water and Power Authority",
       "url": "https://www.viwapa.vi/news-information/press-releases",
-      "checkedAt": "2026-12-14T22:02:29+00:00",
+      "checkedAt": "2026-12-15T02:12:21+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:30+00:00",
-      "coverageSince": "2026-12-14T22:02:29+00:00",
+      "lastSuccess": "2026-12-15T02:12:22+00:00",
+      "coverageSince": "2026-12-15T02:12:21+00:00",
       "website": "https://www.viwapa.vi/news-information/press-releases",
       "coverage": "USVI utility and infrastructure notices",
       "classification": "Official Authority",
@@ -8503,10 +8503,10 @@ window.HUB_DATA = {
     {
       "name": "USVI DPNR \u00b7 Public notices",
       "url": "https://dpnr.vi.gov/wp-json/wp/v2/public_notices?per_page=40&_fields=date,link,title,excerpt,content",
-      "checkedAt": "2026-12-14T22:02:30+00:00",
+      "checkedAt": "2026-12-15T02:12:22+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:31+00:00",
-      "coverageSince": "2026-12-14T22:02:30+00:00",
+      "lastSuccess": "2026-12-15T02:12:23+00:00",
+      "coverageSince": "2026-12-15T02:12:22+00:00",
       "website": "https://dpnr.vi.gov/public-notices/",
       "coverage": "USVI environmental and permitting notices",
       "classification": "Official Authority",
@@ -8523,10 +8523,10 @@ window.HUB_DATA = {
     {
       "name": "USVI DPNR \u00b7 Press releases",
       "url": "https://dpnr.vi.gov/wp-json/wp/v2/press_releases?per_page=40&_fields=date,link,title,excerpt,content",
-      "checkedAt": "2026-12-14T22:02:31+00:00",
+      "checkedAt": "2026-12-15T02:12:23+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:32+00:00",
-      "coverageSince": "2026-12-14T22:02:31+00:00",
+      "lastSuccess": "2026-12-15T02:12:24+00:00",
+      "coverageSince": "2026-12-15T02:12:23+00:00",
       "website": "https://dpnr.vi.gov/press-releases/",
       "coverage": "USVI environmental and permitting notices",
       "classification": "Official Authority",
@@ -8543,10 +8543,10 @@ window.HUB_DATA = {
     {
       "name": "EHS Today \u00b7 Construction",
       "url": "https://www.ehstoday.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22construction%22%7D",
-      "checkedAt": "2026-12-14T22:02:32+00:00",
+      "checkedAt": "2026-12-15T02:12:24+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:32+00:00",
-      "coverageSince": "2026-12-14T22:02:32+00:00",
+      "lastSuccess": "2026-12-15T02:12:24+00:00",
+      "coverageSince": "2026-12-15T02:12:24+00:00",
       "website": "https://www.ehstoday.com/construction",
       "coverage": "Construction safety",
       "classification": "Trade coverage",
@@ -8563,10 +8563,10 @@ window.HUB_DATA = {
     {
       "name": "CPWR Update",
       "url": "https://www.cpwr.com/news-and-events/cpwr-updates/",
-      "checkedAt": "2026-12-14T22:02:32+00:00",
+      "checkedAt": "2026-12-15T02:12:24+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:32+00:00",
-      "coverageSince": "2026-12-14T22:02:32+00:00",
+      "lastSuccess": "2026-12-15T02:12:24+00:00",
+      "coverageSince": "2026-12-15T02:12:24+00:00",
       "website": "https://www.cpwr.com/news-and-events/cpwr-updates/",
       "coverage": "Construction safety",
       "classification": "Research organization",
@@ -8583,10 +8583,10 @@ window.HUB_DATA = {
     {
       "name": "PSEG Long Island",
       "url": "https://www.psegliny.com/newsroom",
-      "checkedAt": "2026-12-14T22:02:32+00:00",
+      "checkedAt": "2026-12-15T02:12:24+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:33+00:00",
-      "coverageSince": "2026-12-14T22:02:32+00:00",
+      "lastSuccess": "2026-12-15T02:12:25+00:00",
+      "coverageSince": "2026-12-15T02:12:24+00:00",
       "website": "https://www.psegliny.com/newsroom",
       "coverage": "Long Island electrical distribution",
       "classification": "Official publisher",
@@ -8604,10 +8604,10 @@ window.HUB_DATA = {
     {
       "name": "NWS New York/Upton",
       "url": "https://api.weather.gov/alerts/active?zone=NYZ176,NYZ177,NYZ078,NYZ079,NYZ080,NYZ081",
-      "checkedAt": "2026-12-14T22:02:33+00:00",
+      "checkedAt": "2026-12-15T02:12:25+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-14T22:02:34+00:00",
-      "coverageSince": "2026-12-14T22:02:33+00:00",
+      "lastSuccess": "2026-12-15T02:12:25+00:00",
+      "coverageSince": "2026-12-15T02:12:25+00:00",
       "website": "https://api.weather.gov/alerts/active?zone=NYZ176,NYZ177,NYZ078,NYZ079,NYZ080,NYZ081",
       "coverage": "Nassau and Suffolk weather alerts",
       "classification": "Official publisher",
@@ -8624,8 +8624,8 @@ window.HUB_DATA = {
       "outcome": "no-updates"
     }
   ],
-  "lastAttempt": "2026-12-14T22:02:34+00:00",
-  "lastSuccess": "2026-12-14T22:02:34+00:00",
+  "lastAttempt": "2026-12-15T02:12:25+00:00",
+  "lastSuccess": "2026-12-15T02:12:25+00:00",
   "regions": {
     "STT": "St. Thomas",
     "STX": "St. Croix",
@@ -9230,7 +9230,7 @@ window.HUB_DATA = {
       "Manual reference \u00b7 geographically scoped construction and well projects"
     ]
   ],
-  "previousSuccess": "2026-12-14T21:34:04+00:00",
+  "previousSuccess": "2026-12-14T22:02:34+00:00",
   "operations": [
     "Electrical & Energy Infrastructure",
     "Civil & Heavy Highway",
@@ -9243,8 +9243,8 @@ window.HUB_DATA = {
     "Health & Safety",
     "Union & Labor"
   ],
-  "lastCompleted": "2026-12-14T22:02:34+00:00",
-  "refreshRun": "49403739356",
+  "lastCompleted": "2026-12-15T02:12:25+00:00",
+  "refreshRun": "49444634024",
   "activeWeather": [
     "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bce88b45ae5bc615465d41262af1517c798188ff.002.1",
     "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a73e5e842e4834f6b92a45b0b3acbf2eb947e553.001.1"
@@ -9400,6 +9400,54 @@ window.HUB_DATA = {
   ],
   "sourceReviews": {
     "pending": [
+      {
+        "category": "NYC DOB Notices",
+        "website": "https://www.nyc.gov/site/buildings/dob/news-media.page",
+        "inspectUrl": "https://www.nyc.gov/assets/buildings/pdf/0926_enforcement_action_bulletin.pdf",
+        "reason": "Review the public enforcement bulletin for an applicable field lesson before adding it to the weekly brief.",
+        "scope": "existing",
+        "flaggedAt": "2026-12-15T02:11:53+00:00",
+        "name": "NYC DOB \u00b7 DOB Issues September Enforcement Bulletin",
+        "id": "71e6d5961d4c459dc55baae1",
+        "lastSuccess": "2026-12-15T02:11:53+00:00",
+        "lastReview": null
+      },
+      {
+        "category": "NYC DOB Notices",
+        "website": "https://www.nyc.gov/site/buildings/dob/news-media.page",
+        "inspectUrl": "https://www.nyc.gov/assets/buildings/pdf/0826_enforcement_action_bulletin.pdf",
+        "reason": "Review the public enforcement bulletin for an applicable field lesson before adding it to the weekly brief.",
+        "scope": "existing",
+        "flaggedAt": "2026-12-15T02:11:53+00:00",
+        "name": "NYC DOB \u00b7 DOB Issues August Enforcement Bulletin",
+        "id": "02f62ce1ff20989ab6a05324",
+        "lastSuccess": "2026-12-15T02:11:53+00:00",
+        "lastReview": null
+      },
+      {
+        "category": "NYC DOB Notices",
+        "website": "https://www.nyc.gov/site/buildings/dob/news-media.page",
+        "inspectUrl": "https://www.nyc.gov/assets/buildings/pdf/0626_enforcement_action_bulletin.pdf",
+        "reason": "Review the public enforcement bulletin for an applicable field lesson before adding it to the weekly brief.",
+        "scope": "existing",
+        "flaggedAt": "2026-12-15T02:11:53+00:00",
+        "name": "NYC DOB \u00b7 DOB Issues June Enforcement Bulletin",
+        "id": "be8516a9b88c34afbd2391fb",
+        "lastSuccess": "2026-12-15T02:11:53+00:00",
+        "lastReview": null
+      },
+      {
+        "category": "NYC DOB Notices",
+        "website": "https://www.nyc.gov/site/buildings/dob/enforcement-action-bulletins.page",
+        "inspectUrl": "https://www.nyc.gov/assets/buildings/pdf/1026_enforcement_action_bulletin.pdf",
+        "reason": "DOB\u2019s archive month does not match the linked PDF month; verify the correct bulletin.",
+        "scope": "existing",
+        "flaggedAt": "2026-12-15T02:11:53+00:00",
+        "name": "NYC DOB \u00b7 Enforcement Action Bulletin: December 2026",
+        "id": "2f4d3c21ea56bc36ee478751",
+        "lastSuccess": null,
+        "lastReview": null
+      },
       {
         "category": "Local reporting \u00b7 USVI infrastructure",
         "website": "https://stthomassource.com/",
@@ -9990,80 +10038,80 @@ window.HUB_DATA = {
         "version": 1
       }
     ],
-    "lastChecked": "2026-12-14T22:01:59+00:00",
+    "lastChecked": "2026-12-15T02:11:50+00:00",
     "lastUpdated": "2026-12-14T19:55:43+00:00",
     "checks": {
       "bls-us": {
-        "lastChecked": "2026-12-14T22:01:59+00:00",
+        "lastChecked": "2026-12-15T02:11:50+00:00",
         "lastSuccess": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "bls-events": {
-        "lastChecked": "2026-12-14T22:01:59+00:00",
+        "lastChecked": "2026-12-15T02:11:50+00:00",
         "lastSuccess": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "bls-injuries": {
-        "lastChecked": "2026-12-14T22:01:59+00:00",
+        "lastChecked": "2026-12-15T02:11:50+00:00",
         "lastSuccess": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "bls-ny": {
-        "lastChecked": "2026-12-14T22:01:59+00:00",
+        "lastChecked": "2026-12-15T02:11:50+00:00",
         "lastSuccess": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "bls-nyc": {
-        "lastChecked": "2026-12-14T22:01:59+00:00",
+        "lastChecked": "2026-12-15T02:11:50+00:00",
         "lastSuccess": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "dob": {
-        "lastChecked": "2026-12-14T22:01:59+00:00",
-        "lastSuccess": "2026-12-14T22:01:59+00:00",
+        "lastChecked": "2026-12-15T02:11:50+00:00",
+        "lastSuccess": "2026-12-15T02:11:50+00:00",
         "outcome": "No change"
       },
       "osha-inspections": {
-        "lastChecked": "2026-12-14T22:01:59+00:00",
+        "lastChecked": "2026-12-15T02:11:50+00:00",
         "lastSuccess": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "fmcsa": {
-        "lastChecked": "2026-12-14T22:01:59+00:00",
+        "lastChecked": "2026-12-15T02:11:50+00:00",
         "lastSuccess": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "osha-citations": {
-        "lastChecked": "2026-12-14T22:01:59+00:00",
+        "lastChecked": "2026-12-15T02:11:50+00:00",
         "lastSuccess": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "niosh": {
-        "lastChecked": "2026-12-14T22:01:59+00:00",
+        "lastChecked": "2026-12-15T02:11:50+00:00",
         "lastSuccess": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "ny-work-zone": {
-        "lastChecked": "2026-12-14T22:01:59+00:00",
-        "lastSuccess": "2026-12-14T22:01:59+00:00",
+        "lastChecked": "2026-12-15T02:11:50+00:00",
+        "lastSuccess": "2026-12-15T02:11:50+00:00",
         "outcome": "No change"
       },
       "bls-usvi": {
-        "lastChecked": "2026-12-14T22:01:59+00:00",
-        "lastSuccess": "2026-12-14T22:01:59+00:00",
+        "lastChecked": "2026-12-15T02:11:50+00:00",
+        "lastSuccess": "2026-12-15T02:11:50+00:00",
         "outcome": "No change"
       },
       "fmcsa-pocket": {
-        "lastChecked": "2026-12-14T22:01:59+00:00",
+        "lastChecked": "2026-12-15T02:11:50+00:00",
         "lastSuccess": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
@@ -10257,5 +10305,647 @@ window.HUB_DATA = {
       "dob-incidents",
       "heat-fatal"
     ]
+  },
+  "dobNotices": {
+    "records": [
+      {
+        "id": "12054fd81923716f",
+        "title": "Open License Applications in DOB NOW: BIS Options Will Be Closed for License Types in DOB NOW: Licensing",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/bisopen_ap-sn.pdf",
+        "date": "2026-12-08",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Permits, filings and inspections"
+        ],
+        "action": "Check open BIS Options filings for covered license types and submit affected applications in DOB NOW: Licensing.",
+        "contentHash": "a5b74fe54ddd35de07a178b0ed1799a9bb9c8825e31abdcea15fe8becb22fc64",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-12-21",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "26b46b744a952d9c",
+        "title": "DOB Issues October Enforcement Bulletin",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/1026_enforcement_action_bulletin.pdf",
+        "date": "2026-12-08",
+        "kind": "Enforcement bulletin",
+        "scope": "New York City",
+        "work": [
+          "Electrical work",
+          "Site safety"
+        ],
+        "action": "Inspect temporary wiring for proper protection and secure it before energizing or releasing the area.",
+        "lesson": true,
+        "contentHash": "cf87ab405c0b0ce277f42dad07457e9b0c4be399e4c89735d92d26cdcd6225d5",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "9ef66e1c5adc42af",
+        "title": "DEPARTMENT OF BUILDINGS ADVISES PROPERTY OWNERS, CONTRACTORS, & CRANE OPERATORS TO TAKE PRECAUTIONARY MEASURES DURING SEVERE WEATHER",
+        "url": "https://www.nyc.gov/site/buildings/dob/pr-weather-advisory-120626.page",
+        "date": "2026-12-06",
+        "kind": "Weather advisory",
+        "scope": "New York City",
+        "work": [
+          "Site safety",
+          "Cranes and hoists"
+        ],
+        "action": "Secure loose materials and have the crane or hoist supervisor check the published weather precautions.",
+        "activeFrom": "2026-12-07",
+        "activeThrough": "2026-12-07",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "5df401068b1cd35c",
+        "title": "DEPARTMENT OF BUILDINGS ADVISES PROPERTY OWNERS, CONTRACTORS, & CRANE OPERATORS TO TAKE PRECAUTIONARY MEASURES DURING POTENTIALLY SEVERE WEATHER THIS THANKSGIVING HOLIDAY",
+        "url": "https://www.nyc.gov/site/buildings/dob/pr-weather-advisory-112426.page",
+        "date": "2026-11-24",
+        "kind": "Weather advisory",
+        "scope": "New York City",
+        "work": [
+          "Site safety",
+          "Cranes and hoists"
+        ],
+        "action": "Secure loose materials and have the crane or hoist supervisor check the published weather precautions.",
+        "activeFrom": null,
+        "activeThrough": null,
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "40c6150bc11681ad",
+        "title": "DEPARTMENT OF BUILDINGS ADVISES PROPERTY OWNERS, CONTRACTORS, & CRANE OPERATORS TO TAKE PRECAUTIONARY MEASURES SEVERE WEATHER",
+        "url": "https://www.nyc.gov/site/buildings/dob/pr-weather-advisory-112026.page",
+        "date": "2026-11-20",
+        "kind": "Weather advisory",
+        "scope": "New York City",
+        "work": [
+          "Site safety",
+          "Cranes and hoists"
+        ],
+        "action": "Secure loose materials and have the crane or hoist supervisor check the published weather precautions.",
+        "activeFrom": null,
+        "activeThrough": null,
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "9436ae8e5780a940",
+        "title": "NEW: Sidewalk Shed & Construction Progress Monitoring Unit",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/sscpm_unit-sn.pdf",
+        "date": "2026-11-19",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Site safety"
+        ],
+        "action": "Review the affected site-safety controls with the superintendent before work.",
+        "contentHash": "3cf3c85e8300542b9579e38905b5d9894dce65b39a08567f64dc0ec4d5660351",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "bf0d22660de22319",
+        "title": "Follow-up 2: Electrical Permits Will No Longer be Automatically Extended in DOB NOW: Build",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/elecrel-fol-sn.pdf",
+        "date": "2026-11-12",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Electrical work",
+          "Permits, filings and inspections"
+        ],
+        "action": "Track electrical permit expiration and renew in DOB NOW: Build before the permit lapses.",
+        "contentHash": "db954b7807457e44979f66a6818b3692dbd33e47f35d4994d9d3d7f368e75b34",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-11-19",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "14b78a26844de07b",
+        "title": "Electrical Inspection Cancellation Requests Must Be Submitted in DOB NOW: Inspections Plus",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/elec-can-sn.pdf",
+        "date": "2026-11-12",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Electrical work",
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the electrical lead check the work or filing against the published DOB requirements.",
+        "contentHash": "688357c879d1c70f97921f37350ab499152aa069a0405895199653a7a1697f9a",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-11-19",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "29430061d8eb60c3",
+        "title": "Local Law 51 of 2025 \u2013 Follow up #2: Sidewalk Shed Milestones Extension Requests in DOB NOW",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/sidewalk_ext-sn.pdf",
+        "date": "2026-10-27",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Site safety",
+          "Permits, filings and inspections"
+        ],
+        "action": "Review the affected site-safety controls with the superintendent before work.",
+        "contentHash": "2b0f9c2384493b36435af95ab7b5d776159d362c30dee3c34be7d0526cb19ac0",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-11-02",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "024017e1e1c438e2",
+        "title": "DEPARTMENT OF BUILDINGS ADVISES PROPERTY OWNERS, CONTRACTORS, & CRANE OPERATORS TO TAKE PRECAUTIONARY MEASURES SEVERE WEATHER",
+        "url": "https://www.nyc.gov/site/buildings/dob/pr-weather-advisory-101626.page",
+        "date": "2026-10-16",
+        "kind": "Weather advisory",
+        "scope": "New York City",
+        "work": [
+          "Site safety",
+          "Cranes and hoists"
+        ],
+        "action": "Secure loose materials and have the crane or hoist supervisor check the published weather precautions.",
+        "activeFrom": null,
+        "activeThrough": null,
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "234382b3efe3a884",
+        "title": "Manhattan Development Inspection and Quality Assurance Unit Relocate to 280 Broadway",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/mn_dev_relocate-sn.pdf",
+        "date": "2026-10-07",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the filing or inspection lead check which applications or work the notice covers.",
+        "contentHash": "4926d9f467d01be9db7efe2a6f7c2cb57f5a1c77288bb2c8c776fc2499ed8033",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "35a412786e16db73",
+        "title": "Operational/Buildings Bulletin 2026-014",
+        "url": "https://www.nyc.gov/assets/buildings/bldgs_bulletins/bb_2026-014.pdf",
+        "date": "2026-09-22",
+        "kind": "Buildings bulletin",
+        "scope": "New York City",
+        "work": [
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the filing or inspection lead check which applications or work the notice covers.",
+        "replaces": [],
+        "contentHash": "0b0b6ac7224fe0a98a704c305649decc1b9069ee7ac8fcd18152a5190cc9213b",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "bd1e4ea9f0de7b57",
+        "title": "Cold Form Steel",
+        "url": "https://www.nyc.gov/assets/buildings/construction_advisories/update-coldformsteel.pdf",
+        "date": "2026-09-17",
+        "kind": "Construction advisory",
+        "scope": "New York City",
+        "work": [
+          "Site safety"
+        ],
+        "action": "Review the affected site-safety controls with the superintendent before work.",
+        "replaces": [],
+        "contentHash": "7422d03557dbc99e3879433690ee71c3469b0318dbe75bce9864fb1da9288af0",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "424860357606ea2c",
+        "title": "Fraudulent Construction Safety Training Provider Shut Down Following Multi-Agency Investigation",
+        "url": "https://www.nyc.gov/site/buildings/dob/pr-fruadsst.page",
+        "date": "2026-09-08",
+        "kind": "Agency announcement",
+        "scope": "New York City",
+        "work": [
+          "Site safety"
+        ],
+        "action": "Review the affected site-safety controls with the superintendent before work.",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "01d500932b2d9021",
+        "title": "Supersede Request Required for Transferring Electrical Jobs to Another Licensee",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/elect_supersede-sn.pdf",
+        "date": "2026-09-01",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Electrical work",
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the electrical lead check the work or filing against the published DOB requirements.",
+        "contentHash": "b8780209752924e2332a9dbc4bd8083a55ae2e5318959e9d4c560135bf62ef3c",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "afe60e9dcdc9fd02",
+        "title": "Electrical Plan Review Intake",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/epr-sn.pdf",
+        "date": "2026-08-26",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Electrical work"
+        ],
+        "action": "Have the electrical lead check the work or filing against the published DOB requirements.",
+        "contentHash": "5437dbc1da42991a021e3f89c392fe001f91a1fc4ee61a714a65735e586dfa4f",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-09-01",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "60711a0094e8de69",
+        "title": "Required Documents to be Submitted in DOB NOW: Build for Job Filings in Designated Wetland Areas",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/dn-wetfiling-sn.pdf",
+        "date": "2026-08-10",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Civil and excavation",
+          "Permits, filings and inspections"
+        ],
+        "action": "Review the affected site and filing requirements before advancing civil work.",
+        "contentHash": "2808dab551c9d0c51a311c87dc1da08de11e3e0a445f44929bf5198692870c20",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-08-17",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "a6789135d88c9ee6",
+        "title": "Follow up #1: Local Law 48 and Local Law 51 of 2025 \u2013 Sidewalk Shed Progress Report and Progress Report Fee",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/sidewalk_sheds_fwup-sn.pdf",
+        "date": "2026-08-07",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Site safety",
+          "Permits, filings and inspections"
+        ],
+        "action": "Review the affected site-safety controls with the superintendent before work.",
+        "contentHash": "624c5123928eb76bfc279693ed51a3878a53c905226496075d57976dfed914f3",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-08-17",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "35b0633fa1b5c7c4",
+        "title": "Builders Pavement Plan Filings to Launch in DOB NOW: Build",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/bpp_build-sn.pdf",
+        "date": "2026-08-06",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Civil and excavation",
+          "Permits, filings and inspections"
+        ],
+        "action": "Review the affected site and filing requirements before advancing civil work.",
+        "contentHash": "06c223de1b461d95b55c1caa95f581198ce2e79a43286483a16f2c83731af3ab",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-08-17",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "be49eb6942b40423",
+        "title": "Follow-up 1 \u2013 Local Law 10 of 2026: 2-Hour Mental Health Awareness Course Added to Site Safety Training Renewal Options",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/ll10of26-mma_sst-sn.pdf",
+        "date": "2026-07-13",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Site safety"
+        ],
+        "action": "Review the affected site-safety controls with the superintendent before work.",
+        "contentHash": "0f53b4032833c3186573abef88e5860a40e34051c8d7864783bfaf21febc5a09",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-08-01",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "28eb479a8ea22c31",
+        "title": "Follow-up 1 for Local Law 149 of 2021: \u2013 Construction Superintendents are Limited to One Job",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/foll_up_limit_cs-sn.pdf",
+        "date": "2026-07-08",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Site safety",
+          "Permits, filings and inspections"
+        ],
+        "action": "Review the affected site-safety controls with the superintendent before work.",
+        "contentHash": "1acc110787d02972d33da79947fbe7a86254307595478ef7a11fbf33486ad8bb",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-07-13",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "96e03b3ebc467107",
+        "title": "Follow-up #8 for Local Law 152 of 2016: Gas Piping Systems Certifications to be Submitted in DOB NOW",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/foll_up8_gp-sn.pdf",
+        "date": "2026-07-08",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the filing or inspection lead check which applications or work the notice covers.",
+        "contentHash": "5932d429e58da92a71af0f1dcb2a43b507da8a7843b1a55dd9095605c5f6f2b4",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-07-27",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "04534421ad07c917",
+        "title": "Work Without a Permit \u2013 Requests for Overrides, Reductions, or Waivers of Civil Penalties",
+        "url": "https://www.nyc.gov/assets/buildings/construction_advisories/ca-elecover.pdf",
+        "date": "2026-06-29",
+        "kind": "Construction advisory",
+        "scope": "New York City",
+        "work": [
+          "Electrical work",
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the electrical lead check the work or filing against the published DOB requirements.",
+        "replaces": [],
+        "contentHash": "3fef53c7913daf52b27eb2906d95dc7f77310ee5d93f783a8e5398a094f7fcc7",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "fa1c72669e3282c5",
+        "title": "Permit Renewals and Insurance",
+        "url": "https://www.nyc.gov/assets/buildings/construction_advisories/ca-elecpermrenew.pdf",
+        "date": "2026-06-29",
+        "kind": "Construction advisory",
+        "scope": "New York City",
+        "work": [
+          "Electrical work",
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the electrical lead check the work or filing against the published DOB requirements.",
+        "replaces": [],
+        "contentHash": "4fe663639154feb1bf98a2bdbd591a11f0062c8f1c43efe39aff060fd329f359",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "77c044a2f52afaf6",
+        "title": "Owner's Attestations",
+        "url": "https://www.nyc.gov/assets/buildings/construction_advisories/ca-elecowneratt.pdf",
+        "date": "2026-06-29",
+        "kind": "Construction advisory",
+        "scope": "New York City",
+        "work": [
+          "Electrical work",
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the electrical lead check the work or filing against the published DOB requirements.",
+        "replaces": [],
+        "contentHash": "653b996c8fc99ce62e57fccad7a46d730ec328ce51a8d8c189d665c036e7899c",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "8fbbe75dfffe2ed5",
+        "title": "Operational/Buildings Bulletin 2026-011",
+        "url": "https://www.nyc.gov/assets/buildings/bldgs_bulletins/bb_2026-011.pdf",
+        "date": "2026-06-29",
+        "kind": "Buildings bulletin",
+        "scope": "New York City",
+        "work": [
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the filing or inspection lead check which applications or work the notice covers.",
+        "replaces": [],
+        "contentHash": "c0ec02689a642280ed972b59655a6d4ad8237d7729acf12e184f7e9d03f944ad",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "fae3504053c03581",
+        "title": "Electrical Permits and Payments",
+        "url": "https://www.nyc.gov/assets/buildings/construction_advisories/ca-elecpermpay.pdf",
+        "date": "2026-06-29",
+        "kind": "Construction advisory",
+        "scope": "New York City",
+        "work": [
+          "Electrical work",
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the electrical lead check the work or filing against the published DOB requirements.",
+        "replaces": [],
+        "contentHash": "6cbeaed6d75c036278b75ee3b96d0d606c178a4571239b4ffee8c50f26f920b7",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "e4bd177267f86964",
+        "title": "Electrical PAAs and EPR PAA Fees",
+        "url": "https://www.nyc.gov/assets/buildings/construction_advisories/ca-elecpaafees.pdf",
+        "date": "2026-06-29",
+        "kind": "Construction advisory",
+        "scope": "New York City",
+        "work": [
+          "Electrical work",
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the electrical lead check the work or filing against the published DOB requirements.",
+        "replaces": [],
+        "contentHash": "88a7fa747ca3a8442e14f10fa0399f24fcfe21156717cd63d9a93e40a1e14126",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "931be841ffdde43a",
+        "title": "After Hours Variances (AHV)",
+        "url": "https://www.nyc.gov/assets/buildings/construction_advisories/ca-elecahv.pdf",
+        "date": "2026-06-29",
+        "kind": "Construction advisory",
+        "scope": "New York City",
+        "work": [
+          "Electrical work",
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the electrical lead check the work or filing against the published DOB requirements.",
+        "replaces": [],
+        "contentHash": "0aa27e1a7a311d807f68f67a1509467ae35935faefb62b10d74491c1de167c05",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "95d025e80376b31a",
+        "title": "Submit a Permit Renewal with Changes in DOB NOW to Update the Business Listed on the Permit",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/permitrenewals_bizname-sn.pdf",
+        "date": "2026-06-24",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the filing or inspection lead check which applications or work the notice covers.",
+        "contentHash": "e35c23894e48d38c27cb8a3fafd79ce330a5ad246d4a5d65a4437c5efd46149f",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-06-29",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "0a586caf3ebb303b",
+        "title": "Follow-up 1: Launch of NEW DOB NOW: Inspections Plus Module",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/inspect_plus-sn.pdf",
+        "date": "2026-06-08",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Electrical work",
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the electrical lead check the work or filing against the published DOB requirements.",
+        "contentHash": "60364999abc3ddcf1fe860f8b3ebc38cc58d8699a671e0b36ec3f6e834a8fda0",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-06-29",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "b75698edee8bf6fd",
+        "title": "Follow-up 1: 2025 NYCEC to Launch in DOB NOW: Build",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/elect_rel-sn.pdf",
+        "date": "2026-06-08",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Electrical work",
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the electrical lead check the work or filing against the published DOB requirements.",
+        "contentHash": "52dd1890fb3f27ef792ebf9dde000ebadbf07c7c3a6835dfbf919af537f5f214",
+        "dateKind": "Effective date",
+        "complianceDate": "2026-06-29",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "a282b59bf576c70a",
+        "title": "COMING SOON: Launch of 2025 New York City Electrical Code and New Inspections Plus Module in DOB NOW",
+        "url": "https://www.nyc.gov/assets/buildings/pdf/dobnow_electricalrel-sn.pdf",
+        "date": "2026-05-22",
+        "kind": "Service update",
+        "scope": "New York City",
+        "work": [
+          "Electrical work",
+          "Permits, filings and inspections"
+        ],
+        "action": "Have the electrical lead check the work or filing against the published DOB requirements.",
+        "contentHash": "6e8ced8f677d309bd265658113ddaef381ec246da0ee69c8e7e93fb6e3f880a2",
+        "watch": true,
+        "watchStatus": "Agency announcement",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "495cabb110eed8b1",
+        "title": "Operational/Buildings Bulletin 2026-006",
+        "url": "https://www.nyc.gov/assets/buildings/bldgs_bulletins/bb_2026-006.pdf",
+        "date": "2026-02-25",
+        "kind": "Buildings bulletin",
+        "scope": "New York City",
+        "work": [
+          "Site safety"
+        ],
+        "action": "Review the affected site-safety controls with the superintendent before work.",
+        "replaces": [],
+        "contentHash": "22b4d3792c01d63d9b112b9d5c48775688fc1f4dd8cd7edddab4f721ec3f3893",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "076c1ee3c119cf37",
+        "title": "OTCR/Buildings Bulletin 2026-002",
+        "url": "https://www.nyc.gov/assets/buildings/bldgs_bulletins/bb_2026-002.pdf",
+        "date": "2026-01-21",
+        "kind": "Buildings bulletin",
+        "scope": "New York City",
+        "work": [
+          "Cranes and hoists"
+        ],
+        "action": "Have the lifting supervisor review the notice before scheduling affected lifting or equipment work.",
+        "replaces": [],
+        "contentHash": "2ba7db0add4868f34256045a7bdc5cab3639a27286d999601ef123aead6776e4",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      },
+      {
+        "id": "7219a323aa998ff7",
+        "title": "OTCR/Buildings Bulletin 2026-001",
+        "url": "https://www.nyc.gov/assets/buildings/bldgs_bulletins/bb_2026-001.pdf",
+        "date": "2026-01-21",
+        "kind": "Buildings bulletin",
+        "scope": "New York City",
+        "work": [
+          "Cranes and hoists",
+          "Site safety"
+        ],
+        "action": "Have the lifting supervisor review the notice before scheduling affected lifting or equipment work.",
+        "replaces": [],
+        "contentHash": "9f5303ec2dad40902a5b48b960d35f6f6100184c1f6db36fe35bc45a250e70f7",
+        "updatedAt": "2026-12-15T02:11:53+00:00"
+      }
+    ],
+    "checks": {
+      "Buildings Bulletins and Construction Advisories": {
+        "name": "Buildings Bulletins and Construction Advisories",
+        "url": "https://www.nyc.gov/site/buildings/codes/building-bulletins.page",
+        "lastChecked": "2026-12-15T02:11:53+00:00",
+        "lastSuccess": "2026-12-15T02:11:53+00:00",
+        "outcome": "Checked \u00b7 new or updated verified notices"
+      },
+      "DOB Service Updates": {
+        "name": "DOB Service Updates",
+        "url": "https://www.nyc.gov/site/buildings/dob/service-updates.page",
+        "lastChecked": "2026-12-15T02:11:53+00:00",
+        "lastSuccess": "2026-12-15T02:11:53+00:00",
+        "outcome": "Checked \u00b7 new or updated verified notices"
+      },
+      "Buildings News and Enforcement Bulletins": {
+        "name": "Buildings News and Enforcement Bulletins",
+        "url": "https://www.nyc.gov/site/buildings/dob/news-media.page",
+        "lastChecked": "2026-12-15T02:11:53+00:00",
+        "lastSuccess": "2026-12-15T02:11:53+00:00",
+        "outcome": "Checked \u00b7 new or updated verified notices"
+      },
+      "DOB Weather Advisories": {
+        "name": "DOB Weather Advisories",
+        "url": "https://www.nyc.gov/site/buildings/dob/sign-up-for-weather-advisories.page",
+        "lastChecked": "2026-12-15T02:11:53+00:00",
+        "lastSuccess": "2026-12-15T02:11:53+00:00",
+        "outcome": "Checked \u00b7 new or updated verified notices"
+      }
+    },
+    "reviewRequests": {
+      "NYC DOB \u00b7 DOB Issues September Enforcement Bulletin": {
+        "category": "NYC DOB Notices",
+        "website": "https://www.nyc.gov/site/buildings/dob/news-media.page",
+        "inspectUrl": "https://www.nyc.gov/assets/buildings/pdf/0926_enforcement_action_bulletin.pdf",
+        "reason": "Review the public enforcement bulletin for an applicable field lesson before adding it to the weekly brief.",
+        "scope": "existing",
+        "flaggedAt": "2026-12-15T02:11:53+00:00"
+      },
+      "NYC DOB \u00b7 DOB Issues August Enforcement Bulletin": {
+        "category": "NYC DOB Notices",
+        "website": "https://www.nyc.gov/site/buildings/dob/news-media.page",
+        "inspectUrl": "https://www.nyc.gov/assets/buildings/pdf/0826_enforcement_action_bulletin.pdf",
+        "reason": "Review the public enforcement bulletin for an applicable field lesson before adding it to the weekly brief.",
+        "scope": "existing",
+        "flaggedAt": "2026-12-15T02:11:53+00:00"
+      },
+      "NYC DOB \u00b7 DOB Issues June Enforcement Bulletin": {
+        "category": "NYC DOB Notices",
+        "website": "https://www.nyc.gov/site/buildings/dob/news-media.page",
+        "inspectUrl": "https://www.nyc.gov/assets/buildings/pdf/0626_enforcement_action_bulletin.pdf",
+        "reason": "Review the public enforcement bulletin for an applicable field lesson before adding it to the weekly brief.",
+        "scope": "existing",
+        "flaggedAt": "2026-12-15T02:11:53+00:00"
+      },
+      "NYC DOB \u00b7 Enforcement Action Bulletin: December 2026": {
+        "category": "NYC DOB Notices",
+        "website": "https://www.nyc.gov/site/buildings/dob/enforcement-action-bulletins.page",
+        "inspectUrl": "https://www.nyc.gov/assets/buildings/pdf/1026_enforcement_action_bulletin.pdf",
+        "reason": "DOB\u2019s archive month does not match the linked PDF month; verify the correct bulletin.",
+        "scope": "existing",
+        "flaggedAt": "2026-12-15T02:11:53+00:00"
+      }
+    },
+    "lastChecked": "2026-12-15T02:11:53+00:00"
   }
 };

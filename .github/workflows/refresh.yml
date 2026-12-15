@@ -15,7 +15,7 @@ on:
         type: string
   push:
     branches: [main]
-    paths: ['site/**', 'refresh.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', 'source_reviews.py', 'safety_statistics.py', 'dob_notices.py', 'camera_schedule.py', 'ny_traffic_layers.py', 'traffic-school-zones.json', 'camera-locations.json', 'statistics-sources.json', 'statistics-seed.json', 'source-reviews.json', '.github/workflows/refresh.yml']
+    paths: ['site/**', 'refresh.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', 'source_reviews.py', 'safety_statistics.py', 'dob_notices.py', 'weather_snapshot.py', 'camera_schedule.py', 'ny_traffic_layers.py', 'traffic-school-zones.json', 'camera-locations.json', 'statistics-sources.json', 'statistics-seed.json', 'source-reviews.json', '.github/workflows/refresh.yml']
   schedule:
     - cron: '0 6 * * *'
       timezone: America/New_York
@@ -81,11 +81,13 @@ jobs:
           else
             exit "$status"
           fi
+      - name: Cache official NWS forecasts for four public presets
+        run: python3 weather_snapshot.py
       - name: Save the archive and source check results
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data.js site/traffic.html site/work-zone-cameras.geojson
+          git add site/data.js site/traffic.html site/work-zone-cameras.geojson site/weather-forecast.json
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh construction risk archive'
             git push

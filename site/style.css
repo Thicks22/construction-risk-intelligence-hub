@@ -207,3 +207,17 @@
   .weather-scroll { grid-column: 2; grid-row: 1 / span 2; }
   .weather-days { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 }
+
+.cert-page { max-width: 58rem; }
+.cert-jumps { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: 0; list-style: none; }
+.cert-credential { border-top: 1px solid var(--line); padding-block: .9rem; scroll-margin-top: .6rem; }
+.cert-credential h3 { margin: 0; color: var(--navy); font: 700 clamp(1.2rem, 3vw, 1.65rem)/1.2 var(--serif); }
+.cert-credential p { margin-block: .35rem .65rem; }
+.cert-credential details { padding-block: .35rem; }
+.cert-credential summary { color: var(--navy); cursor: pointer; font-weight: 700; }
+.cert-prep { padding-inline: .75rem; background: var(--wash); border-left: 3px solid var(--green); }
+.cert-prep h4 { margin: .65rem 0 .15rem; color: var(--navy); }
+.cert-prep ul { margin-block: .3rem .65rem; padding-inline-start: 1.25rem; }
+.cert-credential dt { font-weight: 700; }
+.cert-credential dd { margin: 0 0 .55rem; }
+.cert-apply a { font-weight: 700; }

@@ -17,8 +17,9 @@ def read_properties(url):
 
 
 def cached_point(key, point, previous):
+    coordinates = f"{point['lat']:.4f},{point['lon']:.4f}"
     try:
-        info = read_properties(f"{API}/points/{point['lat']:.4f},{point['lon']:.4f}")
+        info = read_properties(f"{API}/points/{coordinates}")
         grid = info["forecastGridData"]
         if not NWS_GRID.fullmatch(grid):
             raise ValueError("Unrecognized NWS grid endpoint")
@@ -32,11 +33,11 @@ def cached_point(key, point, previous):
             temperatures = {}
             print(f"{key}: optional NWS temperature grids unavailable ({error})", flush=True)
         print(f"{key}: {grid}, {len(forecast['periods'])} forecast periods", flush=True)
-        return key, {"forecast": forecast, "temperatures": temperatures}
+        return key, {"coordinates": coordinates, "forecast": forecast, "temperatures": temperatures}
     except (OSError, ValueError, KeyError) as error:
         print(f"::warning::{key}: NWS forecast unavailable ({error})", flush=True)
         last = previous.get(key)
-        if last:
+        if last and last.get("coordinates") == coordinates:
             latest = datetime.fromisoformat(last["forecast"]["periods"][-1]["endTime"])
             if latest > datetime.now(timezone.utc) - timedelta(days=1):
                 return key, last

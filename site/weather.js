@@ -160,9 +160,12 @@
     } catch {
       if (id !== selection) return;
       try {
-        const issued = sessionCache.get(key) || {
-          ...(await json('./weather-forecast.json'))[key], location: point,
-        };
+        let issued = sessionCache.get(key);
+        if (!issued) {
+          const snapshot = (await json('./weather-forecast.json'))[key];
+          if (snapshot?.coordinates !== coordinates(point).join(',')) throw new Error('No forecast for this point');
+          issued = {...snapshot, location: point};
+        }
         if (id === selection) draw(issued,true);
       } catch {
         if (id !== selection) return;
@@ -176,7 +179,7 @@
 
   let presets;
   try {
-    presets = await json('./weather-locations.json?v=1');
+    presets = await json('./weather-locations.json?v=2');
   } catch {
     status.textContent = 'Forecast unavailable';
     locate.disabled = picker.disabled = true;

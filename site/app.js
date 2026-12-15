@@ -255,25 +255,60 @@ const weeklyArticles = [
   ...rankedBriefs(articles.filter(item => weeklyStory(item) && !lessonUrls.has(normalizeUrl(item.url)))),
 ].slice(0,12);
 const fieldWatch = window.FIELD_WATCH || {statistics: [], dates: [], updates: []};
-const weekLength = 7 * 86_400_000;
-// Use the Eastern calendar date and a Monday anchor so devices agree at the weekly boundary.
-const weekIndex = Math.floor((Date.parse(today) - Date.UTC(2026,11,14)) / weekLength);
-const verifiedStats = new Map();
-for (const record of data.statistics?.records || []) {
-  const previous = verifiedStats.get(record.metric);
-  if (!previous || record.period.localeCompare(previous.period, 'en', {numeric:true}) >= 0) {
-    verifiedStats.set(record.metric,record);
+const calendarDayMs = 86_400_000;
+const statisticRecords = (data.statistics?.records || []).map(record => ({
+  record, verifiedDay: statisticDay(new Date(record.verifiedAt)),
+}));
+let statisticTimer;
+let displayedStatisticDay;
+
+function statisticDay(timestamp) {
+  const {year,month,day} = Object.fromEntries(todayFormatter.formatToParts(timestamp).map(({type,value}) => [type,Number(value)]));
+  return Date.UTC(year,month-1,day);
+}
+
+function renderDailyStatistic() {
+  const now = Date.now();
+  const day = statisticDay(now);
+  if (displayedStatisticDay !== day) {
+    const verifiedStats = new Map();
+    for (const {record,verifiedDay} of statisticRecords) {
+      // Use the versions that were already verified when this Eastern day started.
+      if (verifiedDay >= day) continue;
+      const previous = verifiedStats.get(record.metric);
+      const order = previous ? record.period.localeCompare(previous.period,'en',{numeric:true}) : 1;
+      if (order > 0 || (order === 0 && record.version > previous.version)) {
+        verifiedStats.set(record.metric,record);
+      }
+    }
+    const stats = (data.statistics?.rotation || []).map(metric => verifiedStats.get(metric)).filter(Boolean);
+    if (stats.length) {
+      const dayIndex = (day - Date.UTC(2026,11,15)) / calendarDayMs;
+      const stat = stats[((dayIndex % stats.length) + stats.length) % stats.length];
+      find('weekly-statistic').replaceChildren(
+        node('p',stat.value.toLocaleString('en-US'),'weekly-stat-value'), node('p',stat.measure + (stat.unit.includes(' per ') ? ' · ' + stat.unit : '')),
+        node('p',stat.period + ' · ' + stat.geography,'meta'), node('p',stat.takeaway),
+        link('Original data or report',stat.url)
+      );
+    }
+    displayedStatisticDay = day;
   }
+
+  // Find the next Eastern midnight without assuming every day is 24 hours long.
+  let before = now;
+  let after = now + 26 * 60 * 60 * 1000;
+  while (after - before > 1) {
+    const middle = Math.floor((before + after) / 2);
+    if (statisticDay(middle) === day) before = middle;
+    else after = middle;
+  }
+  clearTimeout(statisticTimer);
+  statisticTimer = setTimeout(renderDailyStatistic,Math.max(0,after - Date.now()));
 }
-const stats = (data.statistics?.rotation || []).map(metric => verifiedStats.get(metric)).filter(Boolean);
-if (stats.length) {
-  const stat = stats[((weekIndex % stats.length) + stats.length) % stats.length];
-  find('weekly-statistic').append(
-    node('p',stat.value.toLocaleString('en-US'),'weekly-stat-value'), node('p',stat.measure + (stat.unit.includes(' per ') ? ' · ' + stat.unit : '')),
-    node('p',stat.period + ' · ' + stat.geography,'meta'), node('p',stat.takeaway),
-    link('Original data or report',stat.url)
-  );
-}
+renderDailyStatistic();
+document.addEventListener('visibilitychange',() => {
+  if (!document.hidden) renderDailyStatistic();
+});
 
 const [currentYear, currentMonth, currentDay] = today.split('-').map(Number);
 const lastDayNextYear = new Date(Date.UTC(currentYear + 1,currentMonth,0)).getUTCDate();

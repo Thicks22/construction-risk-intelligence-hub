@@ -3,7 +3,8 @@
 (() => {
   const view = document.currentScript.dataset.view;
   const snapshot = document.createElement('script');
-  snapshot.src = 'data.js?minute=' + Math.floor(Date.now() / 60_000);
+  const reviewReload = new URLSearchParams(location.search).has('reviewSaved');
+  snapshot.src = reviewReload ? 'data.js?review=' + Date.now() : 'data.js?minute=' + Math.floor(Date.now() / 60_000);
   snapshot.addEventListener('load', () => {
     const script = document.createElement('script');
     script.src = view;

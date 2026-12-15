@@ -105,53 +105,118 @@ for (const source of reviewState.pending) {
   panel.append(' · ');
   reviewLink(panel, 'Inspect the source', source.inspectUrl);
 
-  const action = document.createElement('div');
-  action.hidden = true;
-  const noteLabel = document.createElement('label');
-  const note = document.createElement('textarea');
-  note.maxLength = 500;
-  noteLabel.append('Public note ', note);
+  const approve = document.createElement('button');
+  approve.type = 'button';
+  approve.textContent = 'Approve verification';
+  const decline = document.createElement('button');
+  decline.type = 'button';
+  decline.textContent = 'Decline verification';
+
+  const form = document.createElement('form');
+  form.hidden = true;
+  const reasonLabel = document.createElement('label');
+  const reason = document.createElement('textarea');
+  reason.required = true;
+  reason.maxLength = 500;
+  reasonLabel.append('Public decline reason ', reason);
+  const submitDecline = document.createElement('button');
+  submitDecline.type = 'submit';
+  submitDecline.textContent = 'Continue to GitHub';
+  form.append(reasonLabel, document.createElement('br'), submitDecline);
+  reason.addEventListener('input', () => reason.setCustomValidity(''));
+
+  const handoff = document.createElement('div');
+  handoff.hidden = true;
+  const instructions = document.createElement('p');
   const command = document.createElement('input');
   command.readOnly = true;
   command.setAttribute('aria-label','GitHub CLI command');
+  command.addEventListener('focus',() => command.select());
   const status = document.createElement('p');
   status.setAttribute('role','status');
-  const formHelp = document.createElement('p');
-  reviewText(action,'GitHub write access is required. The reviewer and note will be public.');
-  action.append(formHelp, noteLabel, document.createElement('br'));
-  reviewLink(action,'Open authenticated GitHub workflow',workflow);
-  reviewText(action,'You can also copy this prefilled command for the GitHub CLI.');
-  action.append(command, status);
-  let decision;
-  function prepareCommand() {
-    const value = note.value.trim();
-    const missing = decision === 'decline' && !value;
-    command.hidden = missing;
-    status.textContent = missing ? 'Enter a short reason to prepare the decline command.' : '';
-    const shellNote = "'" + value.replaceAll("'", "'\"'\"'") + "'";
+  handoff.append(instructions);
+  reviewLink(handoff,'Open authenticated GitHub workflow',workflow);
+  reviewText(handoff,'Alternatively, run this prefilled command in an authenticated GitHub CLI.');
+  handoff.append(command,status);
+  let attempt;
+
+  function beginReview(decision, note = '') {
+    if (!/^[a-f0-9]{24}$/.test(source.id)) {
+      handoff.hidden = false;
+      status.textContent = 'This review ID is invalid. Reload Source Monitoring and try again.';
+      return;
+    }
+    window.open(workflow,'_blank','noopener');
+    handoff.hidden = false;
+    form.hidden = true;
     command.value = 'gh workflow run refresh.yml -R Thicks22/construction-risk-intelligence-hub --ref main' +
-      ' -f review_id=' + source.id + ' -f decision=' + decision + ' -f note=' + shellNote;
+      ' -f review_id=' + source.id + ' -f decision=' + decision +
+      (note ? " -f note='" + note.replaceAll("'", "'\"'\"'") + "'" : '');
+    instructions.textContent = 'In GitHub, select Run workflow. Enter review ID ' + source.id +
+      ' and choose ' + decision + (note ? '. Paste the reason you entered here: ' + note : '. Leave the note blank.');
+    status.textContent = 'Pending until GitHub saves and publishes the decision.';
+    const started = Date.now();
+    const token = {};
+    attempt = token;
+    async function checkDecision() {
+      if (attempt !== token) return;
+      try {
+        const response = await fetch('data.js?review=' + Math.floor(Date.now() / 15_000),{cache:'no-store'});
+        if (!response.ok) throw new Error('Could not read published decisions');
+        const body = await response.text();
+        const data = JSON.parse(body.replace(/^window\.HUB_DATA = /,'').trimEnd().replace(/;$/,''));
+        if (data.sourceReviews?.history.some(entry => entry.id === source.id)) {
+          const confirmed = new URL(location.href);
+          confirmed.searchParams.set('reviewSaved',source.id);
+          confirmed.hash = 'source-review-history';
+          location.replace(confirmed);
+          return;
+        }
+      } catch { /* Retry while GitHub Pages publishes the result. */ }
+      if (attempt !== token) return;
+      try {
+        const response = await fetch('https://api.github.com/repos/Thicks22/construction-risk-intelligence-hub/actions/workflows/refresh.yml/runs?event=workflow_dispatch&per_page=20');
+        if (response.ok) {
+          const runs = (await response.json()).workflow_runs || [];
+          const run = runs.find(run => run.display_title === 'Source review ' + decision + ' ' + source.id &&
+            Date.parse(run.created_at) >= started - 5000);
+          if (run?.status === 'completed' && run.conclusion !== 'success') {
+            status.textContent = 'GitHub did not publish this decision. The source is still pending. ';
+            reviewLink(status,'View the workflow error',run.html_url);
+            return;
+          }
+        }
+      } catch { /* The authenticated workflow remains available to check errors. */ }
+      if (attempt !== token) return;
+      if (Date.now() - started >= 5 * 60_000) {
+        status.textContent = 'Could not confirm the save. The source is still pending. Check the workflow result in GitHub before retrying.';
+        return;
+      }
+      setTimeout(checkDecision,15_000);
+    }
+    setTimeout(checkDecision,5000);
   }
-  for (const [value,label] of [['approve','Approve verification'],['decline','Decline verification']]) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = label;
-    button.addEventListener('click', () => {
-      decision = value;
-      action.hidden = false;
-      formHelp.textContent = 'In GitHub, select Run workflow and enter review ID ' + source.id +
-        '. Set decision to ' + value + (value === 'decline' ? ' and enter a short reason.' : '.');
-      prepareCommand();
-      note.focus();
-    });
-    panel.append(' ',button);
-  }
-  note.addEventListener('input',prepareCommand);
-  command.addEventListener('focus',() => command.select());
-  panel.append(action);
+
+  approve.addEventListener('click', () => beginReview('approve'));
+  decline.addEventListener('click', () => {
+    form.hidden = false;
+    reason.focus();
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const note = reason.value.trim();
+    if (!note) {
+      reason.setCustomValidity('Enter a short reason before declining.');
+      reason.reportValidity();
+      return;
+    }
+    beginReview('decline',note);
+  });
+  panel.append(' ',approve,' ',decline,form,handoff);
   reviewQueue.append(panel);
 }
 const history = document.getElementById('source-review-decisions');
+if (location.hash === '#source-review-history') history.parentElement.open = true;
 if (!reviewState.history.length) reviewText(history,'No saved review decisions.');
 for (const entry of reviewState.history) {
   const item = document.createElement('article');

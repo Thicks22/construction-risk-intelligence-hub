@@ -1,4 +1,5 @@
 name: Refresh source archive
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.review_id != '' && format('Source review {0} {1}', inputs.decision, inputs.review_id) || 'Refresh source archive' }}
 on:
   workflow_dispatch:
     inputs:

@@ -37,5 +37,18 @@
     "note": "Verified NYC DOB June 2026 bulletin. The roof-work case highlights checking guardrails before crews begin work near an exposed edge.",
     "reviewer": "Thicks22",
     "reviewedAt": "2026-12-15T16:47:30+00:00"
+  },
+  {
+    "id": "8d88b0b033b06e9d1f3aef76",
+    "name": "Virgin Islands Source",
+    "category": "Local reporting · USVI infrastructure",
+    "website": "https://stthomassource.com/",
+    "inspectUrl": "https://stthomassource.com/feed/",
+    "reason": "Confirm whether the publisher should be verified for manual use. The feed returned relevant reporting during local testing, while GitHub Actions received HTTP 403.",
+    "scope": "existing",
+    "decision": "approve",
+    "note": "Verified for manual local reporting. The publisher and a relevant airport infrastructure article were available. The RSS check from the scheduled runner was previously blocked.",
+    "reviewer": "Thicks22",
+    "reviewedAt": "2026-12-15T16:48:58+00:00"
   }
 ]

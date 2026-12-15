@@ -15,15 +15,15 @@
   let displayedDay;
   const sessionCache = new Map();
 
-  async function json(url) {
-    const response = await fetch(url, {signal: AbortSignal.timeout(8000)});
+  async function json(url, options) {
+    const response = await fetch(url, {...options,signal: AbortSignal.timeout(8000)});
     if (!response.ok) throw new Error('Forecast request failed');
     return response.json();
   }
 
   const coordinates = point => [point.lat.toFixed(4), point.lon.toFixed(4)];
   const forecastLink = point => {
-    const [lat, lon] = coordinates(point);
+    const [lat, lon] = point.point ? coordinates(point) : [point.lat.toFixed(2),point.lon.toFixed(2)];
     return 'https://forecast.weather.gov/MapClick.php?' + new URLSearchParams({lat, lon});
   };
   const localDay = (value, zone) => {
@@ -34,7 +34,7 @@
   };
 
   async function officialForecast(point) {
-    const info = (await json(api + '/points/' + coordinates(point).join(','))).properties;
+    const info = (await json(api + '/points/' + coordinates(point).join(','), point.label ? {} : {cache:'no-store',referrerPolicy:'no-referrer'})).properties;
     const grid = info.forecastGridData;
     if (!gridPattern.test(grid)) throw new Error('Unexpected NWS forecast endpoint');
     const [daily, raw] = await Promise.all([
@@ -118,7 +118,8 @@
       icon.title = day.condition || 'Conditions unavailable';
       const temp = document.createElement('span');
       const temperature = value => value == null ? '—' : value + '°';
-      temp.textContent = temperature(day.high) + ' / ' + temperature(day.low) + 'F';
+      temp.textContent = temperature(day.high) + (day.low == null && day.high != null ? 'F' : '') +
+        ' / ' + temperature(day.low) + (day.low == null ? '' : 'F');
       temp.setAttribute('aria-label', 'High ' + (day.high == null ? 'unavailable' : day.high + ' degrees Fahrenheit') +
         ', low ' + (day.low == null ? 'unavailable' : day.low + ' degrees Fahrenheit'));
       readings.append(icon,temp);
@@ -139,7 +140,7 @@
       timeZone: result.location.zone, month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short',
     }).format(updated);
     const stale = cached || Date.now() - updated > 24 * 60 * 60 * 1000;
-    status.textContent = (stale ? 'Cached forecast may be stale · ' : '') + 'NWS updated ' + updateText;
+    status.textContent = (stale ? 'Stale · cached forecast · ' : '') + 'NWS updated ' + updateText;
     displayed = {result, cached};
     displayedDay = days[0].key;
   }

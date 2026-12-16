@@ -116,7 +116,8 @@
 @media(min-width:761px){.video-directory .controls{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto}}
 
 .osha-desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,24rem);gap:1.25rem;margin:1.6rem 0 2rem;align-items:start}
-#one-number{padding:1rem;border:1px solid var(--line);background:var(--wash)}
+.osha-sidebar{display:grid;gap:1.25rem;min-width:0}
+#osha-alerts,#one-number{padding:1rem;border:1px solid var(--line);background:var(--wash)}
 #weekly-statistic p{margin:.3rem 0 .6rem}
 #weekly-statistic .weekly-stat-value{font:700 clamp(2rem,4vw,2.8rem) var(--serif);color:var(--navy)}
 #calendar-more > summary{display:inline-block;list-style:none;cursor:pointer;color:var(--navy);font-weight:650;text-decoration:underline;text-underline-offset:.2em}

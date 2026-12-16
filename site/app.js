@@ -549,8 +549,18 @@ renderDaily(find('daily-stories'),morningStories,true);
 const leadCandidates = articles.filter(article => article.featured && article.date >= periodStart(30));
 const [featured] = primaryStories([...leadCandidates,...articles.filter(article => !article.weatherAlert)],1);
 renderFeatured(featured);
-headlines('top',primaryStories(rankedBriefs(articles.filter(article =>
-  !article.weatherAlert && article.date >= periodStart(30) && article.date <= today)),5),'li');
+const topCandidates = articles.filter(article => !article.weatherAlert && article.date >= periodStart(30) && article.date <= today);
+const recentIncidents = topCandidates.filter(article => article.incidentSevere &&
+  article.incidentDate >= periodStart(7) && article.incidentDate <= today)
+  .sort((a,b) => b.incidentDate.localeCompare(a.incidentDate) ||
+    Number(/fatal|died/i.test(b.incidentOutcome)) - Number(/fatal|died/i.test(a.incidentOutcome)));
+const pinnedIncidents = primaryStories(recentIncidents,5,
+  new Set(featured ? [normalizeUrl(featured.url),briefingEvent(featured)] : []));
+for (const article of pinnedIncidents) {
+  placed.add(normalizeUrl(article.url));
+  placed.add(briefingEvent(article));
+}
+headlines('top',[...pinnedIncidents,...primaryStories(rankedBriefs(topCandidates),5-pinnedIncidents.length)],'li');
 
 const topicStories = {
   safety: safetyStory,
@@ -586,6 +596,10 @@ function renderTopics() {
       (topic !== 'insurance' || !insurancePattern || insurancePattern.test(searchableText(article)));
     const entries = topic === 'digest' ? weeklyArticles : articles.filter(article => matches(article) && matchesControls(article));
     if (topic === 'regional') entries.sort((a,b) => Number(Boolean(b.weatherAlert)) - Number(Boolean(a.weatherAlert)));
+    if (topic === 'case-studies') {
+      headlines(target + '-stories',primaryStories(entries,3,new Set()));
+      continue;
+    }
     headlines(target + '-stories',select(entries));
   }
 }
@@ -603,6 +617,9 @@ function searchableText(article) {
 function articleDetails(article) {
   const details = node('details','');
   details.append(node('summary',article.linkOnly ? 'Why This Matters' : 'Why it matters'), node('p',article.impact));
+  if (article.incidentDate) details.append(node('p','Incident date · ' + dateText(article.incidentDate)));
+  if (article.incidentHazard) details.append(node('p','Hazard · ' + article.incidentHazard));
+  if (article.incidentOutcome) details.append(node('p','Outcome · ' + article.incidentOutcome));
   if (article.localPlaces?.length) details.append(node('p','Location · ' + article.localPlaces.join(', ')));
   if (article.expires) details.append(node('p','Expires · ' + stamp(article.expires)));
   if (article.status) details.append(node('p','Status · ' + article.status));

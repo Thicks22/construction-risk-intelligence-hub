@@ -10,6 +10,7 @@ from relevance import operational_relevance
 from field_applicability import field_applicability
 import long_island
 from source_reviews import load_history, review_state
+from incident_watch import collect as collect_incidents
 from dob_notices import collect as collect_dob_notices
 from safety_statistics import collect as collect_statistics
 from datetime import date, datetime, timedelta, timezone
@@ -905,7 +906,13 @@ def refresh():
     map_reviews = json.loads(map_snapshot.read_text()).get("reviewRequests", {}) if map_snapshot.exists() else {}
     data["dobNotices"] = collect_dob_notices(download, data.get("dobNotices", {}), utc_stamp())
     dob_reviews = data["dobNotices"]["reviewRequests"]
-    review_requests = {**dob_reviews, **registry.get("verificationRequests", {}), **data["statistics"]["reviewRequests"], **map_reviews}
+    incident_reviews = {}
+    incident_records, incident_checks = collect_incidents(
+        download, record, regions_for, old_checks,
+        datetime.now(ZoneInfo("America/New_York")).date(), utc_stamp(), incident_reviews,
+    )
+    data["incidentReviews"] = incident_reviews
+    review_requests = {**incident_reviews, **dob_reviews, **registry.get("verificationRequests", {}), **data["statistics"]["reviewRequests"], **map_reviews}
     dob_success_by_url = {entry["url"]: entry for entry in data["dobNotices"]["checks"].values()}
     data["sourceReviews"], held_sources = review_state(review_requests, history, {
         **old_checks, **{name: dob_success_by_url.get(request["website"], {}) for name, request in dob_reviews.items()},
@@ -973,7 +980,7 @@ def refresh():
     data["pausedSources"] = [
         {**old_checks.get(name, {}), "name": name,
          "website": review_requests[name]["website"], "hold": reason}
-        for name, reason in held_sources.items() if name not in manual and name not in data["statistics"]["reviewRequests"] and name not in map_reviews and name not in dob_reviews
+        for name, reason in held_sources.items() if name not in manual and name not in data["statistics"]["reviewRequests"] and name not in map_reviews and name not in dob_reviews and name not in incident_reviews
     ]
     jobs = [job for job in jobs if job[0] not in manual and job[0] not in held_sources]
     additional_metadata = {entry[0]: (entry[1], *entry[4:]) for entry in additional}
@@ -1176,6 +1183,35 @@ def refresh():
         finally:
             SOURCE_WATERMARK.reset(token)
         checks.append(check)
+    for article in incident_records:
+        key = canonical(article["url"])
+        prior = latest.get(key)
+        aliases = set(map(canonical, article.get("alternateUrls", [])))
+        matches = [item for item in latest.values() if item.get("incidentDate") == article["incidentDate"]
+                   and item.get("incidentPlace") == article["incidentPlace"]
+                   and item.get("incidentHazard") == article["incidentHazard"]
+                   and canonical(item["url"]) != key]
+        if len(matches) == 1:
+            peer = matches[0]
+            if peer.get("incidentPrimary") and not article.get("incidentPrimary"):
+                reference = [article["source"],article["url"]]
+                if reference not in peer.setdefault("relatedSources",[]):
+                    peer["relatedSources"].append(reference)
+                latest.pop(key,None)
+                continue
+            if not peer.get("incidentPrimary"):
+                aliases.add(canonical(peer["url"]))
+        related = [*article.get("relatedSources",[]), *(prior or {}).get("relatedSources",[])]
+        for alias in aliases:
+            replaced = latest.pop(alias,None)
+            if replaced:
+                related.append([replaced["source"],replaced["url"]])
+        article["relatedSources"] = list({canonical(url):[name,url] for name,url in related if canonical(url) != key}.values())
+        article["alternateUrls"] = list(dict.fromkeys([*article.get("alternateUrls",[]), *(url for _,url in article["relatedSources"])]))
+        article["fieldApplicability"] = field_applicability(article)
+        article["relevance"] = operational_relevance(article, profile, 10 if article.get("incidentPrimary") else 8)
+        latest[key] = article
+    checks.extend(incident_checks)
     completed = utc_stamp()
     data.update(articles=sorted(latest.values(), key=lambda article: article["date"], reverse=True),
                 sources=checks, lastAttempt=completed, lastCompleted=completed,

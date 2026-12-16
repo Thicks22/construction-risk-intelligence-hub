@@ -4,6 +4,7 @@ from email.utils import parsedate_to_datetime
 import re
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree as ET
+from zoneinfo import ZoneInfo
 
 from long_island import locations, text
 
@@ -93,7 +94,9 @@ def feed_rows(download, name, website, endpoint):
             raise ValueError("No RSS items returned")
         for item in channel.findall("item"):
             try:
-                published = parsedate_to_datetime(item.findtext("pubDate","")).date().isoformat()
+                zone = ZoneInfo("America/St_Thomas" if name == "U.S. Virgin Islands Police" else "America/New_York")
+                issued = parsedate_to_datetime(item.findtext("pubDate",""))
+                published = issued.astimezone(zone).date().isoformat() if issued.tzinfo else issued.date().isoformat()
             except (ValueError,TypeError,OverflowError):
                 continue
             yield text(item.findtext("title","")),text(item.findtext("description","")),item.findtext("link","").split("?",1)[0],published
@@ -140,8 +143,8 @@ def collect(download, record, regions_for, previous, today, now, reviews):
         try:
             for headline,description,original,published in feed_rows(download,name,website,url):
                 check["discovered"] += 1
-                expected_host = "www.osha.gov" if name.startswith("U.S. Department of Labor") else urlsplit(website).hostname
-                if (urlsplit(original).scheme != "https" or urlsplit(original).hostname != expected_host or
+                hosts = {"www.osha.gov","www.dol.gov"} if name.startswith("U.S. Department of Labor") else {urlsplit(website).hostname}
+                if (urlsplit(original).scheme != "https" or urlsplit(original).hostname not in hosts or
                         not (today - timedelta(days=30) <= date.fromisoformat(published) <= today)):
                     continue
                 if original in {POLICE,LOCAL,LOCAL_DATED,GREATER}:
@@ -178,13 +181,14 @@ def collect(download, record, regions_for, previous, today, now, reviews):
                     else:
                         kind = "Reported allegations"
                     status = kind + " · attributed to " + name
+                check["added"] += 1
                 records.append(record(headline,original,published,name,kind,category,
                     f"{name} reported a {hazard.lower()} incident in {place}. {severity}.",
                     caseStudy=True,priority="High",status=status,incidentDate=day,incidentHazard=hazard,
                     incidentOutcome=severity,incidentPlace=place,
                     incidentSevere=severity in {"Fatality reported","Serious injury reported"},incidentPrimary=classification=="Official Authority",
                     regions=regions,localPlaces=[place]))
-            check.update(ok=True,lastSuccess=now,outcome="checked",collected=check["discovered"])
+            check.update(ok=True,lastSuccess=now,outcome="updated" if check["added"] else "no-updates",collected=check["added"])
         except (OSError, ValueError, ET.ParseError) as error:
             check.update(ok=False,outcome="fetch-failed" if isinstance(error,OSError) else "parse-failed",error=str(error))
             reviews[name+" · incident coverage"] = {"category":"Industry Incident Watch","website":website,"inspectUrl":url,

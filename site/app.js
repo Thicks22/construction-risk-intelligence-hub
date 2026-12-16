@@ -620,6 +620,11 @@ function articleDetails(article) {
   if (article.incidentDate) details.append(node('p','Incident date · ' + dateText(article.incidentDate)));
   if (article.incidentHazard) details.append(node('p','Hazard · ' + article.incidentHazard));
   if (article.incidentOutcome) details.append(node('p','Outcome · ' + article.incidentOutcome));
+  for (const update of article.incidentUpdates || []) {
+    const item = node('p',dateText(update.date) + ' · ' + update.kind + ' · ' + update.source + ' · ');
+    item.append(link(update.title,update.url));
+    details.append(item);
+  }
   if (article.localPlaces?.length) details.append(node('p','Location · ' + article.localPlaces.join(', ')));
   if (article.expires) details.append(node('p','Expires · ' + stamp(article.expires)));
   if (article.status) details.append(node('p','Status · ' + article.status));

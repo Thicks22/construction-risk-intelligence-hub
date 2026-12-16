@@ -1193,14 +1193,20 @@ def refresh():
                    and canonical(item["url"]) != key]
         if len(matches) == 1:
             peer = matches[0]
-            if peer.get("incidentPrimary") and not article.get("incidentPrimary"):
-                reference = [article["source"],article["url"]]
-                if reference not in peer.setdefault("relatedSources",[]):
+            if peer.get("incidentPrimary") or not article.get("incidentPrimary"):
+                reference = [article["kind"] + " · " + article["source"],article["url"]]
+                if not any(canonical(url) == key for _,url in peer.setdefault("relatedSources",[])):
                     peer["relatedSources"].append(reference)
+                    peer.setdefault("alternateUrls",[]).append(article["url"])
+                if article["kind"] != "Incident report":
+                    update = {"title":article["title"],"date":article["date"],"kind":article["kind"],
+                              "source":article["source"],"url":article["url"]}
+                    entries = peer.setdefault("incidentUpdates",[])
+                    if update not in entries:
+                        entries.append(update)
                 latest.pop(key,None)
                 continue
-            if not peer.get("incidentPrimary"):
-                aliases.add(canonical(peer["url"]))
+            aliases.add(canonical(peer["url"]))
         related = [*article.get("relatedSources",[]), *(prior or {}).get("relatedSources",[])]
         for alias in aliases:
             replaced = latest.pop(alias,None)
@@ -1208,6 +1214,8 @@ def refresh():
                 related.append([replaced["source"],replaced["url"]])
         article["relatedSources"] = list({canonical(url):[name,url] for name,url in related if canonical(url) != key}.values())
         article["alternateUrls"] = list(dict.fromkeys([*article.get("alternateUrls",[]), *(url for _,url in article["relatedSources"])]))
+        if prior and prior.get("incidentUpdates"):
+            article["incidentUpdates"] = prior["incidentUpdates"]
         article["fieldApplicability"] = field_applicability(article)
         article["relevance"] = operational_relevance(article, profile, 10 if article.get("incidentPrimary") else 8)
         latest[key] = article

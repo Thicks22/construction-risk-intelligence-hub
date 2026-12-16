@@ -840,6 +840,12 @@ def render_traffic_page(articles):
             f'<p>{escape(article["summary"])}</p>{status}{sources}</article>'
         )
     rebuilt = before + start + "\n" + "\n".join(cards) + "\n" + end + after
+    lead_start, lead_end = "<!-- traffic:lead:begin -->", "<!-- traffic:lead:end -->"
+    if lead_start in rebuilt:
+        before_lead, remainder = rebuilt.split(lead_start,1)
+        _, after_lead = remainder.split(lead_end,1)
+        lead = cards[0] if cards else "<p>No road-risk briefs available.</p>"
+        rebuilt = before_lead + lead_start + "\n" + lead + "\n" + lead_end + after_lead
     temporary = path.with_suffix(".tmp")
     temporary.write_text(rebuilt)
     temporary.replace(path)

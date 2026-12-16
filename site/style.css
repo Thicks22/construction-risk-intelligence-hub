@@ -221,3 +221,14 @@
 .cert-credential dt { font-weight: 700; }
 .cert-credential dd { margin: 0 0 .55rem; }
 .cert-apply a { font-weight: 700; }
+
+.driver-reminders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:.65rem 0 1rem}
+.driver-reminders article{border-top:2px solid var(--green);background:var(--wash);padding:.6rem}
+.driver-reminders h3,#rules-by-jurisdiction h3,#rules-by-jurisdiction h4,.driver-rule h5{color:var(--navy);margin:0;font-family:var(--serif)}
+.driver-reminders h3,.driver-rule h5{font-size:1rem}
+.driver-reminders p,.driver-rule p{margin:.25rem 0;font-size:.9rem}
+#rules-by-jurisdiction{margin-bottom:1.2rem}
+#driver-jurisdiction-control{margin:.4rem 0 .65rem}
+#driver-jurisdiction{font:inherit;color:var(--navy);margin-inline-start:.3rem;padding:.25rem;max-width:100%}
+.driver-rule{border-top:1px solid var(--line);padding:.45rem 0}
+@media(max-width:650px){.driver-reminders{grid-template-columns:repeat(2,minmax(0,1fr))}}

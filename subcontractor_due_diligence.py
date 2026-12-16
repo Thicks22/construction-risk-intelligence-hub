@@ -72,8 +72,9 @@ def validate_post(staged, post, source, operating, check_link):
     if (staged["jurisdiction"] not in operating or staged["status"] not in STATUSES or
             staged["issue"] not in {label for label,_ in ISSUES} or not issue_for(title+" "+body)):
         raise ValueError("Confirm the operating jurisdiction, qualifying issue and case status.")
-    if (not re.search(r"(?<!\w)" + re.escape(staged["company"]) + r"(?![\w.-])",body,re.I) or
-            staged["evidence"].casefold() not in body.casefold()):
+    identity = staged["identityEvidence"]
+    if (not re.match(re.escape(staged["company"]) + r"\s*[,;(:]",identity,re.I) or
+            identity.casefold() not in body.casefold() or staged["evidence"].casefold() not in body.casefold()):
         raise ValueError("The exact company name or supporting project language did not match the official document.")
     if (urlsplit(staged["url"]).scheme != "https" or
             urlsplit(staged["url"]).hostname != urlsplit(source["website"]).hostname or
@@ -179,5 +180,5 @@ def collect(download, check_link, history, profile, now, today, config=None):
             keyed.pop(case,None)
     articles = sorted(keyed.values(),key=lambda item:(item["jurisdiction"] not in {"LI","NYC","VI","STT","STX"},
                                                       -date.fromisoformat(item["publicationDate"]).toordinal()))
-    private = {"sha256","evidence","source","activeOrderThrough"}
+    private = {"sha256","evidence","identityEvidence","source","activeOrderThrough"}
     return [{key:value for key,value in item.items() if key not in private} for item in articles],requests,checks

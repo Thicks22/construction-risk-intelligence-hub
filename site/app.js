@@ -562,6 +562,34 @@ for (const article of pinnedIncidents) {
 }
 headlines('top',[...pinnedIncidents,...primaryStories(rankedBriefs(topCandidates),5-pinnedIncidents.length)],'li');
 
+const subcontractors = data.subcontractors || [];
+const subcontractorFilters = [
+  [find('subcontractor-jurisdiction'),'jurisdiction'],
+  [find('subcontractor-issue'),'issue'],
+  [find('subcontractor-status'),'status'],
+];
+for (const [select,field] of subcontractorFilters) {
+  const values = [...new Set(subcontractors.map(entry => entry[field]))];
+  for (const value of values) select.add(new Option(field === 'jurisdiction' ? data.regions[value] || value : value,value));
+  select.addEventListener('change',renderSubcontractors);
+}
+function renderSubcontractors() {
+  const selected = subcontractors.filter(entry => subcontractorFilters.every(([control,field]) =>
+    !control.value || control.value === entry[field]));
+  find('subcontractor-count').textContent = selected.length ? selected.length + ' verified ' + (selected.length === 1 ? 'matter' : 'matters')
+    : subcontractors.length ? 'No verified matters match these filters.' : 'No approved subcontractor matters published yet.';
+  find('subcontractor-results').replaceChildren(...selected.map(entry => {
+    const item = node('article','','headline');
+    item.append(node('h4',entry.company),
+      node('p',[entry.trade,entry.location,entry.issue,entry.status,dateText(entry.publicationDate)].filter(Boolean).join(' · '),'meta'),
+      node('p',entry.summary), node('p','Review recommended · ' + entry.step),
+      node('p','Verified ' + dateText(entry.verifiedDate) + ' · ' + entry.publisher + ' · Publication record ' + entry.recordId,'meta'),
+      link(entry.title,entry.url));
+    return item;
+  }));
+}
+renderSubcontractors();
+
 const topicStories = {
   safety: safetyStory,
   traffic: desks.traffic,

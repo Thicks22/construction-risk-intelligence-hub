@@ -232,3 +232,7 @@
 #driver-jurisdiction{font:inherit;color:var(--navy);margin-inline-start:.3rem;padding:.25rem;max-width:100%}
 .driver-rule{border-top:1px solid var(--line);padding:.45rem 0}
 @media(max-width:650px){.driver-reminders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#subcontractor-due-diligence{margin-top:1.25rem}
+.controls.subcontractor-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.controls.subcontractor-filters{grid-template-columns:1fr}}

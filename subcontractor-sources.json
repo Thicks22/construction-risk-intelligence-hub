@@ -1,0 +1,30 @@
+{
+  "sources": {
+    "manhattan-da": {
+      "publisher": "Manhattan District Attorney’s Office",
+      "website": "https://manhattanda.org/",
+      "endpoint": "https://manhattanda.org/wp-json/wp/v2/posts",
+      "coverage": "Manhattan prosecutions and NYC public-project matters with a documented local connection"
+    }
+  },
+  "records": [
+    {
+      "source": "manhattan-da",
+      "postId": 22332,
+      "matterId": "nyc-sca-high-volt-2026",
+      "company": "HIGH VOLT ELECTRIC CORP. OF AMERICA",
+      "jurisdiction": "NYC",
+      "location": "NYC School Construction Authority public school projects",
+      "publicationDate": "2026-03-12",
+      "verifiedDate": "2026-12-16",
+      "status": "Guilty plea",
+      "issue": "Procurement or payroll fraud",
+      "url": "https://manhattanda.org/d-a-bragg-announces-guilty-plea-in-325k-wage-theft-by-school-construction-authority-subcontractor/",
+      "title": "D.A. Bragg Announces Guilty Plea In $325k Wage Theft By School Construction Authority Subcontractor",
+      "sha256": "c7dbe32efa56d049083792205dabfc79747e8bb12bf5d21f20a13e56d86afb47",
+      "evidence": "worked as a subcontractor on School Construction Authority",
+      "summary": "The Manhattan DA reported that the company pleaded guilty in a matter involving falsified certified payrolls and underpayment on NYC School Construction Authority projects. The release reports $325,000 in upfront payment and a five-year debarment from NYC contracts.",
+      "step": "Confirm current NYC procurement eligibility and any restrictions directly with the contracting agency before relying on this notice."
+    }
+  ]
+}

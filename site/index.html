@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Construction safety, infrastructure and regulatory news.">
-<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=weather-strip">
-<script defer src="laborpress.js"></script><script defer src="field-watch.js?v=calendar"></script><script defer src="source-snapshot.js?v=1" data-view="app.js?v=incident-watch-2"></script><script defer src="weather.js?v=3"></script><script defer src="quote.js?v=2"></script><script defer src="quarter-end.js?v=1"></script></head>
+<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=subcontractor-review">
+<script defer src="laborpress.js"></script><script defer src="field-watch.js?v=calendar"></script><script defer src="source-snapshot.js?v=1" data-view="app.js?v=subcontractor-review"></script><script defer src="weather.js?v=3"></script><script defer src="quote.js?v=2"></script><script defer src="quarter-end.js?v=1"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="edition"><div class="wrap"><time id="edition-date"></time><div class="edition-source-status"><span id="last-updated"></span><span id="attempt"></span><span id="source-check-summary"></span><a href="sources.html#monitor">Source Monitoring</a></div></div></div>
 <div class="wrap masthead"><h1><a class="masthead-brand" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span class="masthead-name">HG Construction Risk <span class="masthead-line">Intelligence Hub</span></span></a></h1><p>Safety, insurance, regulation &amp; infrastructure</p></div>
@@ -61,7 +61,18 @@
 <section id="legal"><h2 class="section-title">Construction Legal Watch &amp; Contractor Liability</h2><p class="meta">Negligence allegations, court rulings, and contractor liability developments.</p><div id="legal-stories">
 <div class="headline"><a href="https://www.businessinsurance.com/contractor-fails-to-halt-wrongful-death-lawsuit-on-comp-exclusivity/">Texas appeals court allows wrongful-death suit to proceed</a><p class="meta">Appeal ruling · Business Insurance · Nov 30, 2026</p></div>
 <div class="headline"><a href="https://www.businessinsurance.com/worker-prevails-in-scaffold-law-ruling-over-ladder-fall/">New York appeals court rules for worker in scaffold-law dispute</a><p class="meta">Appeal ruling · Business Insurance · Oct 14, 2026</p></div>
-</div><p class="meta"><a class="view-all" data-topic="legal" href="?topic=legal#latest" aria-label="View all Construction Legal Watch &amp; Contractor Liability">View all</a></p></section>
+</div><p class="meta"><a class="view-all" data-topic="legal" href="?topic=legal#latest" aria-label="View all Construction Legal Watch &amp; Contractor Liability">View all</a></p><section id="subcontractor-due-diligence" aria-labelledby="subcontractor-heading">
+<h3 class="section-title" id="subcontractor-heading">Subcontractor Due Diligence</h3>
+<p class="meta">For Safety, Risk, and Procurement. Officially documented matters from the past 12 months and verified active orders. Use company systems for vendor ratings and award decisions.</p>
+<div class="controls subcontractor-filters">
+<label>Jurisdiction<select id="subcontractor-jurisdiction"><option value="">All jurisdictions</option></select></label>
+<label>Issue<select id="subcontractor-issue"><option value="">All issues</option></select></label>
+<label>Case status<select id="subcontractor-status"><option value="">All statuses</option></select></label>
+</div>
+<p class="meta" id="subcontractor-count" role="status"></p>
+<div id="subcontractor-results"></div>
+<p class="meta"><a href="sources.html#source-review">Source Monitoring and manual verification</a></p>
+</section></section>
 <section id="utility"><h2 class="section-title">Utility Damage Prevention &amp; Excavation</h2><p class="meta"><a href="https://newyork-811.com/">New York 811</a> · <a href="https://udigny.org/">UDig NY</a> · <a href="https://commongroundalliance.com/">Common Ground Alliance</a></p><div id="utility-stories"></div><p class="meta"><a class="view-all" data-topic="utility" href="?topic=utility#latest" aria-label="View all Utility Damage Prevention &amp; Excavation">View all</a></p></section>
 <section id="electrical"><h2 class="section-title">Electrical &amp; Energy Infrastructure Safety</h2><p class="meta"><a href="https://www.osha.gov/electrical">OSHA Electrical</a></p><div id="electrical-stories"></div><p class="meta"><a class="view-all" data-topic="electrical" href="?topic=electrical#latest" aria-label="View all Electrical &amp; Energy Infrastructure Safety">View all</a></p></section>
 <section id="environment"><h2 class="section-title">Environmental &amp; Climate Risk</h2><p class="meta"><a href="https://www.epa.gov/npdes/stormwater-discharges-construction-activities">EPA construction stormwater permits</a> · <a href="https://www.osha.gov/heat-exposure">OSHA heat prevention</a></p><div id="environment-stories"></div><p class="meta"><a class="view-all" data-topic="environment" href="?topic=environment#latest" aria-label="View all Environmental &amp; Climate Risk">View all</a></p></section>

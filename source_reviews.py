@@ -46,6 +46,8 @@ def record_decision(requests, history, review_id, decision, note, reviewer):
     request = next((entry for entry in state["pending"] if entry["id"] == review_id), None)
     if request is None:
         raise ValueError("Review is already resolved, unknown, or has changed. Reload Source Monitoring.")
+    if decision == "approve" and request.get("approvalReady") is False:
+        raise ValueError("Verify the source and stage the matching official record before approving this item.")
     entry = {key: request[key] for key in ("id", "name", "category", "website", "inspectUrl", "reason", "scope")}
     entry.update(decision=decision, note=note, reviewer=reviewer,
                  reviewedAt=datetime.now(timezone.utc).isoformat(timespec="seconds"))
@@ -62,6 +64,7 @@ if __name__ == "__main__":
     requests.update(statistical_requests)
     requests.update(snapshot.get("dobNotices", {}).get("reviewRequests", {}))
     requests.update(snapshot.get("incidentReviews", {}))
+    requests.update(snapshot.get("subcontractorReviews", {}))
     map_snapshot = ROOT / "site" / "work-zone-cameras.geojson"
     if map_snapshot.exists():
         requests.update(json.loads(map_snapshot.read_text()).get("reviewRequests", {}))

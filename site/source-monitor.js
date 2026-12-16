@@ -98,6 +98,11 @@ for (const source of reviewState.pending) {
   panel.append(summary);
   reviewText(panel, source.category);
   reviewText(panel, source.reason);
+  if (source.verifiedDate) reviewText(panel,'Official publication reviewed · ' + source.verifiedDate);
+  if (source.supportingLink) {
+    reviewLink(panel,'Supporting official publication',source.supportingLink);
+  }
+  if (source.approvalReady === false) reviewText(panel,'Approval is available after the source and record verification are complete.');
   reviewText(panel, 'Flagged · ' + (/^\d{4}-\d{2}-\d{2}$/.test(source.flaggedAt) ? source.flaggedAt : stamp(source.flaggedAt)));
   reviewText(panel, 'Last successful automated check · ' + stamp(source.lastSuccess));
   reviewText(panel, 'Last manual review · ' + stamp(source.lastReview));
@@ -108,6 +113,7 @@ for (const source of reviewState.pending) {
   const approve = document.createElement('button');
   approve.type = 'button';
   approve.textContent = 'Approve verification';
+  approve.hidden = source.approvalReady === false;
   const decline = document.createElement('button');
   decline.type = 'button';
   decline.textContent = 'Decline verification';

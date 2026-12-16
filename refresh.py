@@ -10,6 +10,7 @@ from relevance import operational_relevance
 from field_applicability import field_applicability
 import long_island
 from source_reviews import load_history, review_state
+from subcontractor_due_diligence import block_unstaged_subcontractor, collect as collect_subcontractors
 from incident_watch import collect as collect_incidents
 from dob_notices import collect as collect_dob_notices
 from safety_statistics import collect as collect_statistics
@@ -918,7 +919,11 @@ def refresh():
         datetime.now(ZoneInfo("America/New_York")).date(), utc_stamp(), incident_reviews,
     )
     data["incidentReviews"] = incident_reviews
-    review_requests = {**incident_reviews, **dob_reviews, **registry.get("verificationRequests", {}), **data["statistics"]["reviewRequests"], **map_reviews}
+    data["subcontractors"], subcontractor_reviews, subcontractor_checks = collect_subcontractors(
+        download,original_article,history,profile,utc_stamp(),datetime.now(ZoneInfo("America/New_York")).date(),
+    )
+    data["subcontractorReviews"] = subcontractor_reviews
+    review_requests = {**subcontractor_reviews, **incident_reviews, **dob_reviews, **registry.get("verificationRequests", {}), **data["statistics"]["reviewRequests"], **map_reviews}
     dob_success_by_url = {entry["url"]: entry for entry in data["dobNotices"]["checks"].values()}
     data["sourceReviews"], held_sources = review_state(review_requests, history, {
         **old_checks, **{name: dob_success_by_url.get(request["website"], {}) for name, request in dob_reviews.items()},
@@ -986,7 +991,7 @@ def refresh():
     data["pausedSources"] = [
         {**old_checks.get(name, {}), "name": name,
          "website": review_requests[name]["website"], "hold": reason}
-        for name, reason in held_sources.items() if name not in manual and name not in data["statistics"]["reviewRequests"] and name not in map_reviews and name not in dob_reviews and name not in incident_reviews
+        for name, reason in held_sources.items() if name not in manual and name not in data["statistics"]["reviewRequests"] and name not in map_reviews and name not in dob_reviews and name not in incident_reviews and name not in subcontractor_reviews
     ]
     jobs = [job for job in jobs if job[0] not in manual and job[0] not in held_sources]
     additional_metadata = {entry[0]: (entry[1], *entry[4:]) for entry in additional}
@@ -1141,6 +1146,13 @@ def refresh():
                             previous["fieldApplicability"] = entries
                 elif not document or document not in identifiers:
                     context = article.pop("_context", "")
+                    if article["category"] == CATEGORIES[6]:
+                        pending = block_unstaged_subcontractor(article,context,utc_stamp())
+                        if pending:
+                            name_pending, request_pending = pending
+                            subcontractor_reviews[name_pending] = request_pending
+                            check["excluded"] += 1
+                            continue
                     authority = 10 if classification == "Official Authority" else 8 if classification in {"Industry Journalism", "Trade coverage", "Local reporting"} else 7
                     relevance = operational_relevance(article, profile, authority, context)
                     if (name not in LI_PUBLISHERS and name not in TOPIC_FILTERED and relevance["score"] < profile["thresholds"]["Secondary intelligence"]
@@ -1225,7 +1237,12 @@ def refresh():
         article["fieldApplicability"] = field_applicability(article)
         article["relevance"] = operational_relevance(article, profile, 10 if article.get("incidentPrimary") else 8)
         latest[key] = article
-    checks.extend(incident_checks)
+    checks.extend([*incident_checks,*subcontractor_checks])
+    if subcontractor_reviews:
+        review_requests.update(subcontractor_reviews)
+        data["sourceReviews"], _ = review_state(review_requests,history,{
+            **old_checks, **{name: dob_success_by_url.get(request["website"], {}) for name, request in dob_reviews.items()},
+        })
     completed = utc_stamp()
     data.update(articles=sorted(latest.values(), key=lambda article: article["date"], reverse=True),
                 sources=checks, lastAttempt=completed, lastCompleted=completed,

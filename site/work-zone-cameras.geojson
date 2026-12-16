@@ -697,7 +697,7 @@
     "pdf": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
     "firstDate": "2026-12-14",
     "lastDate": "2026-12-19",
-    "lastChecked": "2026-12-15T16:49:25+00:00",
+    "lastChecked": "2026-12-16T11:41:30+00:00",
     "lastChanged": "2026-12-14T21:31:30+00:00",
     "signature": "2fe5685b7b9ac42006ba8740244c6a87c6db63b4611d80b2d7a97ba275dbc28f",
     "pdfHash": "73ec1ac7164467e32d0e0bf7a5726a4ab6c7caf36f66562887472ff5778895ca",
@@ -746,140 +746,12 @@
     "roadwork": {
       "metadata": {
         "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-        "lastChecked": "2026-12-15T16:49:25+00:00",
+        "lastChecked": "2026-12-16T11:41:30+00:00",
         "status": "verified",
-        "signature": "482d4ad8b99da142b6880de33b0e8dcb5b81a90622eee40837d8088fe85df3db",
-        "lastChanged": "2026-12-14T22:01:01+00:00"
+        "signature": "f6392ded9159ad9f8aee135a7c696399795ccfe1090feea12d56a441f47017d7",
+        "lastChanged": "2026-12-16T11:41:30+00:00"
       },
       "features": [
-        {
-          "type": "Feature",
-          "id": "road-2f3e3d286093a7a7e6507e8c4179a7a5224e91fe7aa3cf2e6a52a76235d3e133",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.75636446084769,
-                  40.66963903751617
-                ],
-                [
-                  -73.75487361586589,
-                  40.669079737076814
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Queens",
-            "municipality": "Queens",
-            "route": "Edgewood Avenue",
-            "location": "221 Street to Springfield Boulevard · Major Installation - Gas",
-            "start": "2026-09-16",
-            "end": "2026-12-15",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-4f4e0c0243e798709d12b364e349399565a3ea47ee59e172b2338afa35dcd77a",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.75487361586589,
-                  40.669079737076814
-                ],
-                [
-                  -73.75524262771938,
-                  40.6684428471824
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Queens",
-            "municipality": "Queens",
-            "route": "221 Street",
-            "location": "142 Road to Edgewood Avenue · Major Installation - Gas",
-            "start": "2026-09-16",
-            "end": "2026-12-15",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-59969316bb1a9c9fafd43e771944d728807c79d14d39ffccbda352767af006ea",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.75643734317735,
-                  40.669666378507095
-                ],
-                [
-                  -73.75636446084769,
-                  40.66963903751617
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Queens",
-            "municipality": "Queens",
-            "route": "Edgewood Avenue",
-            "location": "221 Street to Springfield Boulevard · Major Installation - Gas",
-            "start": "2026-09-16",
-            "end": "2026-12-15",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-b389ef4b1c0c98804b11798f21da82b607d9fb20e3deae6deda4a8b296442aaa",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.75524262771938,
-                  40.6684428471824
-                ],
-                [
-                  -73.75414037544215,
-                  40.668176816695606
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Queens",
-            "municipality": "Queens",
-            "route": "142 Road",
-            "location": "221 Street to 222 Street · Major Installation - Gas",
-            "start": "2026-09-16",
-            "end": "2026-12-15",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
         {
           "type": "Feature",
           "id": "road-128f8b4035891a774e83addfc9cb1dd41cefa926c2d46e233df79d49ba293b52",
@@ -7527,30 +7399,5 @@
       ]
     }
   },
-  "reviewRequests": {
-    "NYSDOT mapping · Oneida · NY 5S · Rte 5S Eastbound under railroad bridge": {
-      "category": "New York traffic mapping",
-      "website": "https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program",
-      "inspectUrl": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
-      "reason": "The published location has no verified road geometry. Confirm the segment before mapping it.",
-      "scope": "existing",
-      "flaggedAt": "2026-12-14T21:59:12+00:00"
-    },
-    "NYSDOT mapping · Oneida · NY 49 · Rte 49 EB left lane": {
-      "category": "New York traffic mapping",
-      "website": "https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program",
-      "inspectUrl": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
-      "reason": "The published location has no verified road geometry. Confirm the segment before mapping it.",
-      "scope": "existing",
-      "flaggedAt": "2026-12-14T21:59:12+00:00"
-    },
-    "NYSDOT mapping · Oneida · NY 49 · Rte 49 WB left lane": {
-      "category": "New York traffic mapping",
-      "website": "https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program",
-      "inspectUrl": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
-      "reason": "The published location has no verified road geometry. Confirm the segment before mapping it.",
-      "scope": "existing",
-      "flaggedAt": "2026-12-14T21:59:12+00:00"
-    }
-  }
+  "reviewRequests": {}
 }

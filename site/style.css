@@ -236,3 +236,21 @@
 #subcontractor-due-diligence{margin-top:1.25rem}
 .controls.subcontractor-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:600px){.controls.subcontractor-filters{grid-template-columns:1fr}}
+
+.source-ticker{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;min-height:2.25rem;background:var(--navy);color:white;border-block:1px solid #547460;font-size:.78rem}
+.source-ticker h2{margin:0;padding:.35rem .65rem;color:#c4e9ad;font:750 .72rem/1.1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.source-ticker h2 a,.source-ticker h2 a:hover{color:inherit}
+.source-ticker-window{overflow:hidden;min-width:0}
+.source-ticker-track{display:flex;width:max-content;animation:source-ticker-scroll var(--ticker-duration,0s) linear infinite}
+.source-ticker-list{display:flex;flex:none;list-style:none;width:max-content;margin:0;padding:0;align-items:center}
+.source-ticker-list li{white-space:nowrap;padding:.34rem 1rem;border-inline-end:1px solid #547460}
+.source-ticker-list strong{color:#c4e9ad}
+.source-ticker:hover .source-ticker-track,.source-ticker:focus-within .source-ticker-track{animation-play-state:paused}
+.source-ticker-stopped .source-ticker-track{animation:none}
+.source-ticker-stopped .source-ticker-window{overflow-x:auto}
+.source-ticker-stopped .source-ticker-list[aria-hidden="true"]{display:none}
+.source-ticker button{margin-inline:.35rem;padding:.12rem .38rem;border:1px solid #8aac79;color:white;font-size:.72rem}
+.source-ticker :focus-visible{outline:2px solid #c4e9ad;outline-offset:-2px}
+@keyframes source-ticker-scroll{to{transform:translateX(calc(-1 * var(--ticker-distance,0px)))}}
+@media(max-width:520px){.source-ticker h2{max-width:6.4rem;padding-inline:.35rem;font-size:.62rem}.source-ticker-list li{padding-inline:.5rem}}
+@media print{.source-ticker{display:none}}

@@ -123,7 +123,7 @@ def kings_park(record):
     item = record("Worker dies in Kings Park trench collapse",POLICE,"2026-12-15","Suffolk County Police",
         "Incident report",2,
         "Suffolk County Police said a worker died after a trench collapsed during sewer-line work on Main Street in Kings Park. The department is investigating and said OSHA was notified.",
-        caseStudy=True,priority="High",status="Police investigation ongoing · OSHA notified",
+        caseStudy=True,curated=True,priority="High",status="Police investigation ongoing · OSHA notified",
         incidentDate="2026-12-15",incidentHazard="Trenching & Excavation",incidentOutcome="One worker died",
         incidentPlace="Kings Park, Suffolk County, Long Island",incidentSevere=True,incidentPrimary=True,
         regions=["LI","SUFFOLK","NY"],localPlaces=["Kings Park","Suffolk County","Long Island"],

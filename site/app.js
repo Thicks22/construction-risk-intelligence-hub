@@ -1,5 +1,6 @@
 'use strict';
 const data = window.HUB_DATA;
+window.renderSourceTicker?.(data);
 const find = id => document.getElementById(id);
 const node = (tag, content, className) => {
   const element = document.createElement(tag);

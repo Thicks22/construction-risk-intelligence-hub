@@ -84,11 +84,12 @@ def snapshot_layer(previous, checked, fetch, source, *, weekly=False):
     if weekly and prior.get("lastChecked") and (
             datetime.fromisoformat(checked) - datetime.fromisoformat(prior["lastChecked"]) < timedelta(days=7)):
         return previous, None
-    metadata = {**prior, "source":source, "lastChecked":checked}
+    success = prior.get("lastSuccess") or (prior.get("lastChecked") if prior.get("status") == "verified" else None)
+    metadata = {**prior, "source":source, "lastChecked":checked, "lastSuccess":success}
     try:
         features = fetch()
         digest = hashlib.sha256(json.dumps(features,sort_keys=True).encode()).hexdigest()
-        metadata.update(status="verified",signature=digest,lastChanged=prior.get("lastChanged") if digest == prior.get("signature") else checked)
+        metadata.update(status="verified",lastSuccess=checked,signature=digest,lastChanged=prior.get("lastChanged") if digest == prior.get("signature") else checked)
         print(f"NY traffic layer: {len(features)} records · {'unchanged' if digest == prior.get('signature') else 'changed'} · {source}")
         return dict(metadata=metadata,features=features), None
     except (OSError, ValueError, TypeError, KeyError) as error:

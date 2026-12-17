@@ -266,13 +266,16 @@ def collect(previous, history, download, now, registry=None, seed=None):
         if "adapter" not in source:
             continue
         name = "Safety Statistics · " + source["agency"] + " · " + source["method"]
-        status = {"lastChecked": now, "lastSuccess": previous.get("checks", {}).get(key, {}).get("lastSuccess")}
+        prior = previous.get("checks", {}).get(key, {})
+        status = {"lastChecked": now, "lastSuccess": prior.get("lastSuccess"), "lastContentAt": prior.get("lastContentAt")}
         try:
             page = download(source["endpoint"]).decode("utf-8", errors="replace")
             candidates = list(ADAPTERS[source["adapter"]](source, page, download))
             records, updated = merge_versions(records, candidates, now)
             changed |= updated
             status.update(outcome="Updated" if updated else "No change", lastSuccess=now)
+            if updated:
+                status["lastContentAt"] = now
             requests.pop(name, None)
         except (ReviewRequired, KeyError, ValueError, IndexError, TypeError) as error:
             reason = error.args[0] if isinstance(error, ReviewRequired) else "The official response could not be parsed safely."

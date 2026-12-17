@@ -16,8 +16,12 @@ def read_properties(url):
     return json.loads(download(url, accept="application/geo+json", timeout=12, retry_delays=()))["properties"]
 
 
-def cached_point(key, point, previous):
+def cached_point(key, point, previous, checked):
     coordinates = f"{point['lat']:.4f},{point['lon']:.4f}"
+    prior = previous.get("_checks", {}).get(key, {})
+    if prior.get("coordinates") != coordinates:
+        prior = {}
+    status = {**prior, "coordinates": coordinates, "name": "NWS forecast · " + point["label"], "checkedAt": checked}
     try:
         info = read_properties(f"{API}/points/{coordinates}")
         grid = info["forecastGridData"]
@@ -33,24 +37,32 @@ def cached_point(key, point, previous):
             temperatures = {}
             print(f"{key}: optional NWS temperature grids unavailable ({error})", flush=True)
         print(f"{key}: {grid}, {len(forecast['periods'])} forecast periods", flush=True)
-        return key, {"coordinates": coordinates, "forecast": forecast, "temperatures": temperatures}
+        issued = forecast.get("updateTime", forecast.get("updated"))
+        last_content = prior.get("lastContentAt")
+        if issued != prior.get("issued"):
+            last_content = checked
+        status.update(ok=True,lastSuccess=checked,lastContentAt=last_content,issued=issued)
+        return key, {"coordinates": coordinates, "forecast": forecast, "temperatures": temperatures}, status
     except (OSError, ValueError, KeyError) as error:
         print(f"::warning::{key}: NWS forecast unavailable ({error})", flush=True)
         last = previous.get(key)
         if last and last.get("coordinates") == coordinates:
             latest = datetime.fromisoformat(last["forecast"]["periods"][-1]["endTime"])
             if latest > datetime.now(timezone.utc) - timedelta(days=1):
-                return key, last
-        return key, None
+                return key, last, {**status, "ok":False}
+        return key, None, {**status, "ok":False}
 
 
 def main():
     presets = json.loads((SITE / "weather-locations.json").read_text())
     path = SITE / "weather-forecast.json"
     previous = json.loads(path.read_text()) if path.exists() else {}
+    checked = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with ThreadPoolExecutor(max_workers=4) as pool:
-        records = dict(pool.map(lambda entry: cached_point(*entry, previous), presets.items()))
-    path.write_text(json.dumps({key: value for key, value in records.items() if value}, separators=(",", ":")) + "\n")
+        results = list(pool.map(lambda entry: cached_point(*entry, previous, checked), presets.items()))
+    records = {key: value for key, value, _ in results if value}
+    records["_checks"] = {key: status for key, _, status in results}
+    path.write_text(json.dumps(records, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":

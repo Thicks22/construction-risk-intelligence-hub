@@ -910,7 +910,12 @@ def refresh():
     history = load_history()
     data["statistics"] = collect_statistics(data.get("statistics", {}), history, download, utc_stamp())
     map_snapshot = DATA.with_name("work-zone-cameras.geojson")
-    map_reviews = json.loads(map_snapshot.read_text()).get("reviewRequests", {}) if map_snapshot.exists() else {}
+    map_data = json.loads(map_snapshot.read_text()) if map_snapshot.exists() else {}
+    map_reviews = map_data.get("reviewRequests", {})
+    data["trafficSourceChecks"] = {
+        **({"work-zone schedule": map_data["schedule"]} if map_data.get("schedule") else {}),
+        **{name: layer["metadata"] for name, layer in map_data.get("layers", {}).items()},
+    }
     data["dobNotices"] = collect_dob_notices(download, data.get("dobNotices", {}), utc_stamp())
     dob_reviews = data["dobNotices"]["reviewRequests"]
     incident_reviews = {}
@@ -1034,7 +1039,8 @@ def refresh():
     now = utc_stamp()
     for name, url, fetch, args in jobs:
         prior = old_checks.get(name, {})
-        check = dict(name=name, url=url, checkedAt=utc_stamp(), ok=False, lastSuccess=prior.get("lastSuccess"))
+        check = dict(name=name, url=url, checkedAt=utc_stamp(), ok=False, lastSuccess=prior.get("lastSuccess"),
+                     lastContentAt=prior.get("lastContentAt"))
         watermark = prior.get("coverageSince", prior.get("lastSuccess"))
         check["coverageSince"] = watermark
         website, coverage = source_metadata.get(name, ("https://www.federalregister.gov/", "Regulatory Watch"))
@@ -1184,6 +1190,8 @@ def refresh():
             outcome = ("updated" if check["added"] or check["updated"] else
                        "links-unverified" if check.get("unverifiedLinks") else "no-updates")
             check.update(ok=True, lastSuccess=utc_stamp(), outcome=outcome)
+            if check["added"] or check["updated"]:
+                check["lastContentAt"] = now
             if not check.get("unverifiedLinks"):
                 check["coverageSince"] = check["checkedAt"]
         except Exception as error:
@@ -1201,6 +1209,7 @@ def refresh():
         finally:
             SOURCE_WATERMARK.reset(token)
         checks.append(check)
+    new_incident_sources = set()
     for article in incident_records:
         key = canonical(article["url"])
         prior = latest.get(key)
@@ -1236,7 +1245,17 @@ def refresh():
             article["incidentUpdates"] = prior["incidentUpdates"]
         article["fieldApplicability"] = field_applicability(article)
         article["relevance"] = operational_relevance(article, profile, 10 if article.get("incidentPrimary") else 8)
+        if prior:
+            article["retrievedAt"] = prior.get("retrievedAt")
+        elif not article.get("curated") and any(
+                check["name"] == article["source"] and check["ok"] for check in incident_checks):
+            article["retrievedAt"] = now
+            new_incident_sources.add(article["source"])
         latest[key] = article
+    for check in [*incident_checks,*subcontractor_checks]:
+        previous = old_checks.get(check["name"],{})
+        check["lastSuccess"] = check.get("lastSuccess") or previous.get("lastSuccess")
+        check["lastContentAt"] = now if check["name"] in new_incident_sources else previous.get("lastContentAt")
     checks.extend([*incident_checks,*subcontractor_checks])
     if subcontractor_reviews:
         review_requests.update(subcontractor_reviews)

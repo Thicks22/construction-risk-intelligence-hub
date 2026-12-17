@@ -214,6 +214,7 @@ def collect(download, previous, checked, today=None):
         incomplete = 0
         status = {"name":name,"url":url,"lastChecked":checked}
         before = previous.get("checks",{}).get(name,{})
+        status["lastContentAt"] = before.get("lastContentAt")
         status["lastSuccess"] = before.get("lastSuccess")
         try:
             page = get_text(download,url)
@@ -319,6 +320,8 @@ def collect(download, previous, checked, today=None):
             else:
                 status.update(outcome="Checked · " + ("new or updated verified notices" if count else "no qualifying changes"),
                               lastSuccess=checked)
+                if count:
+                    status["lastContentAt"] = checked
         except (ValueError,OSError) as error:
             status["outcome"] = "Unavailable"
             status["detail"] = str(error)

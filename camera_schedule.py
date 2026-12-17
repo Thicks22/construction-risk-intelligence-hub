@@ -102,7 +102,7 @@ def make_snapshot(previous, entries, pdf_url, locations, checked, pdf_hash=None)
     return {
         "type": "FeatureCollection", "features": features,
         "schedule": {"source": SOURCE, "pdf": pdf_url, "firstDate": min(row["start"] for row in entries),
-                     "lastDate": max(row["end"] for row in entries), "lastChecked": checked,
+                     "lastDate": max(row["end"] for row in entries), "lastChecked": checked, "lastSuccess": checked,
                      "lastChanged": previous["schedule"]["lastChanged"] if signature == previous.get("schedule", {}).get("signature") else checked,
                      "signature": signature, "pdfHash":pdf_hash, "status": "verified"},
     }
@@ -128,8 +128,10 @@ def refresh(download, previous, locations, checked, fixture=None):
         return snapshot
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"NYSDOT camera schedule check failed: {type(error).__name__}: {error}")
+        prior = previous.get("schedule", {})
+        success = prior.get("lastSuccess") or (prior.get("lastChecked") if prior.get("status") == "verified" else None)
         return {"type": "FeatureCollection", **previous, "features": previous.get("features", []),
-                "schedule": {"source": SOURCE, **previous.get("schedule", {}), "lastChecked": checked, "status": "unavailable",
+                "schedule": {"source": SOURCE, **previous.get("schedule", {}), "lastChecked": checked, "lastSuccess": success, "status": "unavailable",
                              "reviewNeeded": not isinstance(error,OSError)}}
 
 

@@ -4,6 +4,7 @@ import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).parent
 LEDGER = ROOT / "source-reviews.json"
@@ -11,6 +12,20 @@ LEDGER = ROOT / "source-reviews.json"
 
 def load_history():
     return json.loads(LEDGER.read_text())
+
+
+def trusted_publisher(registry, name, website):
+    """Publisher identity is independent of access policy and the outcome of a fetch."""
+    url = urlsplit(website or "")
+    host = registry.get("trustedPublishers", {}).get(name)
+    return bool(host and url.scheme == "https" and url.netloc == host)
+
+
+def trusted_endpoint(registry, name, website, endpoint, history):
+    previous = next((item for item in reversed(history) if item["name"] == name), None)
+    return (trusted_publisher(registry, name, website)
+            and registry.get("trustedPublisherEndpoints", {}).get(name) == endpoint
+            and not (previous and previous["decision"] == "decline"))
 
 
 def review_state(requests, history, checks):

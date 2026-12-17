@@ -28,7 +28,7 @@ window.renderSourceTicker = async data => {
     const name = article.document ? 'Federal Register · ' + article.source : article.source;
     if (Date.parse(article.retrievedAt) > (Date.parse(archive.get(name)) || 0)) archive.set(name,article.retrievedAt);
   }
-  for (const [name] of data.referenceSources || []) add(name,{manual:true});
+  for (const [name,website] of data.referenceSources || []) add(name,{manual:true,website});
   for (const source of data.manualChecks || []) {
     add(source.name,{...source,manual:true,failed:Boolean(source.checkedAt && source.ok === false)});
   }
@@ -71,7 +71,15 @@ window.renderSourceTicker = async data => {
     const reviewed = source.lastVerified || approved.get(source.verificationName || source.name);
     if (source.manual && reviewed) details.push('Verified ' + stamp(reviewed));
     if (validTime(source.lastSuccess)) details.push('Successful check ' + stamp(source.lastSuccess));
-    if ((!source.manual || !reviewed) && !validTime(source.lastSuccess)) details.push('Awaiting Verification');
+    if ((!source.manual || !reviewed) && !validTime(source.lastSuccess)) {
+      let trusted = false;
+      try {
+        const site = new URL(source.website || source.url);
+        trusted = site.protocol === 'https:' && site.host === data.trustedPublishers?.[source.name];
+      } catch { /* A source without a configured publisher URL has no trust classification. */ }
+      details.push(trusted ? (source.manual ? 'Reference only · no verification date recorded' : 'No successful check recorded')
+        : 'Awaiting Verification');
+    }
     if (validTime(source.lastContentAt)) details.push('Content retrieved ' + stamp(source.lastContentAt));
     if (source.failed) details.push('Latest check failed');
     else if (source.partial) details.push('Latest check needs review');

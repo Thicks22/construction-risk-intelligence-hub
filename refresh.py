@@ -926,6 +926,7 @@ def refresh():
     data["incidentReviews"] = incident_reviews
     data["subcontractors"], subcontractor_reviews, subcontractor_checks = collect_subcontractors(
         download,original_article,history,profile,utc_stamp(),datetime.now(ZoneInfo("America/New_York")).date(),
+        publisher_registry=registry, prior_articles=data.get("subcontractors", []),
     )
     data["subcontractorReviews"] = subcontractor_reviews
     review_requests = {**subcontractor_reviews, **incident_reviews, **dob_reviews, **registry.get("verificationRequests", {}), **data["statistics"]["reviewRequests"], **map_reviews}
@@ -1011,6 +1012,7 @@ def refresh():
     })
     data["operations"] = [area["name"] for area in profile["areas"]]
     data["referenceSources"] = registry["reference"]
+    data["trustedPublishers"] = registry.get("trustedPublishers", {})
     data["regions"] = REGIONS
     source_metadata = {
         "CPSC Recalls": ("https://www.cpsc.gov/Recalls", "Equipment recalls"),
@@ -1057,17 +1059,12 @@ def refresh():
         if name in additional_metadata:
             website, classification, coverage, method = additional_metadata[name]
         check.update(website=website, coverage=coverage, classification=classification, method=method)
-        if name in LI_PUBLISHERS:
-            check["pendingVerification"] = not prior.get("lastSuccess")
         token = SOURCE_WATERMARK.set(watermark)
         try:
             if fetch is cpsc_recalls:
                 check["url"] = cpsc_endpoint()
             check.update(discovered=0, collected=0, added=0, updated=0, excluded=0, duplicates=0)
             records = list(fetch(*args,stats=check) if fetch is rss else fetch(*args))
-            if check.get("pendingVerification"):
-                verify_long_island_sample(name, records)
-                check["pendingVerification"] = False
             if fetch is not rss:
                 check["discovered"] = len(records)
             check.update(collected=len(records), outOfScope=check["discovered"] - len(records))

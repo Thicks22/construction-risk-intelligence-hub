@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 
 from long_island import text
-from source_reviews import review_state
+from source_reviews import review_state, trusted_endpoint
 
 REGISTRY = Path(__file__).with_name("subcontractor-sources.json")
 CATEGORY = "Subcontractor Due Diligence"
@@ -96,7 +96,7 @@ def block_unstaged_subcontractor(article, context, now):
     return key,candidate_request({"website":f"https://{parts.netloc}/"},url,now)
 
 
-def collect(download, check_link, history, profile, now, today, config=None):
+def collect(download, check_link, history, profile, now, today, config=None, *, publisher_registry=None, prior_articles=()):
     config = config if config is not None else load_registry()
     operating = set(profile["primaryRegions"]) - {"US"}
     # Roll back one calendar year, including February 29 in a leap year.
@@ -109,8 +109,13 @@ def collect(download, check_link, history, profile, now, today, config=None):
         name = CATEGORY + " · " + publisher
         source_review = request(source,source["endpoint"],
             "Verify the publisher, official endpoint, jurisdiction and original record links before enabling this source.",now,"new")
-        requests[name] = source_review
-        source_approval = approved(name,source_review,history)
+        registry = publisher_registry or {}
+        if name in registry.get("manualChecks", {}):
+            continue
+        trusted = trusted_endpoint(registry, name, source["website"], source["endpoint"], history)
+        if not trusted:
+            requests[name] = source_review
+        source_approval = trusted or approved(name,source_review,history)
         staged = [item for item in config["records"] if item["source"] == source_id]
         newest = {}
         for item in sorted(staged,key=lambda entry: (entry["publicationDate"],entry["verifiedDate"])):
@@ -129,6 +134,8 @@ def collect(download, check_link, history, profile, now, today, config=None):
             except (OSError,ValueError,KeyError) as error:
                 check.update(ok=False,outcome="fetch-failed",error=str(error))
             checks.append(check)
+        if not source_approval:
+            continue
         blocked = set()
         staged_ids = {str(item["postId"]) for item in staged}
         for item in newest.values():
@@ -143,7 +150,19 @@ def collect(download, check_link, history, profile, now, today, config=None):
                                                timeout=12,retry_delays=()))
                     records[post_id] = post
                 verified = validate_post(item,post,source,operating,check_link)
-            except (ValueError,KeyError,OSError) as error:
+            except (OSError, json.JSONDecodeError) as error:
+                # An unavailable or malformed response establishes neither a revision nor a new record.
+                check.pop("lastSuccess", None)
+                check.update(ok=False, outcome="parse-failed" if isinstance(error, ValueError) else "fetch-failed",
+                             error=str(error))
+                cached = next((entry for entry in prior_articles if entry["publisher"] == publisher
+                               and entry["url"] == url and entry["company"] == item["company"]
+                               and entry["matterId"] == item["matterId"]
+                               and (entry["publicationDate"] >= cutoff or item.get("activeOrderThrough", "") >= today.isoformat())), None)
+                if cached:
+                    keyed[case] = cached
+                continue
+            except (ValueError,KeyError,TypeError) as error:
                 blocked.add(case)
                 requests[key] = candidate_request(source,url,now,str(error))
                 continue

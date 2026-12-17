@@ -191,7 +191,5 @@ def collect(download, record, regions_for, previous, today, now, reviews):
             check.update(ok=True,lastSuccess=now,outcome="updated" if check["added"] else "no-updates",collected=check["added"])
         except (OSError, ValueError, ET.ParseError) as error:
             check.update(ok=False,outcome="fetch-failed" if isinstance(error,OSError) else "parse-failed",error=str(error))
-            reviews[name+" · incident coverage"] = {"category":"Industry Incident Watch","website":website,"inspectUrl":url,
-                 "reason":"Verify the public incident endpoint and access from the scheduled runner.","scope":"existing","flaggedAt":now}
         checks.append(check)
     return records,checks

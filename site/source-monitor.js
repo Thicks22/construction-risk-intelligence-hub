@@ -1,6 +1,12 @@
 'use strict';
 const monitor = document.getElementById('monitor');
 const hub = window.HUB_DATA;
+const sourceTrust = (name,url) => {
+  try {
+    const site = new URL(url);
+    return site.protocol === 'https:' && site.host === hub.trustedPublishers?.[name] ? 'Trusted publisher' : '';
+  } catch { return ''; }
+};
 const stamp = value => value ? new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short',
 }).format(new Date(value)) + ' ET' : 'No result recorded';
@@ -29,9 +35,9 @@ for (const source of hub.sources) {
       : source.unverifiedLinks ? 'Checked · candidate links awaiting verification' : 'Checked · no qualifying updates'
     : source.outcome === 'parse-failed' ? 'Could not parse source response'
       : source.outcome === 'processing-failed' ? 'Source processing failed'
-      : source.pendingVerification ? 'Automation candidate · verification incomplete' : 'Could not be checked';
+      : 'Could not be checked';
   row(source.name,source.website || source.url,[
-    [status,source.classification,source.coverage,source.method,source.error].filter(Boolean).join(' · '),
+    [status,sourceTrust(source.name,source.website || source.url),source.classification,source.coverage,source.method,source.error].filter(Boolean).join(' · '),
     'Last attempt · ' + stamp(source.checkedAt || hub.lastAttempt),
     'Last successful check · ' + stamp(source.lastSuccess),
     source.ok ? [
@@ -62,7 +68,7 @@ if (hub.manualChecks?.length) {
   monitor.append(heading);
   for (const source of hub.manualChecks) {
     row(source.name,source.website,[
-      'Manual verification · ' + source.coverage,
+      ['Reference only',sourceTrust(source.name,source.website),source.coverage].filter(Boolean).join(' · '),
       source.reason,
       'Last automated attempt · ' + stamp(source.checkedAt) + (source.error ? ' · ' + source.error : ''),
       'Last successful check · ' + stamp(source.lastSuccess),
@@ -71,7 +77,7 @@ if (hub.manualChecks?.length) {
   }
 }
 for (const [name,url,classification,coverage,status] of hub.referenceSources || []) {
-  row(name,url,[status,classification + ' · ' + coverage]);
+  row(name,url,[status,[sourceTrust(name,url),classification,coverage].filter(Boolean).join(' · ')]);
 }
 
 const reviewState = hub.sourceReviews || {pending: [], history: []};
@@ -89,7 +95,7 @@ const reviewLink = (parent, label, url) => {
   anchor.href = url;
   parent.append(anchor);
 };
-if (!reviewState.pending.length) reviewText(reviewQueue,'No sources awaiting manual verification.');
+if (!reviewState.pending.length) reviewText(reviewQueue,'No sources requiring attention.');
 for (const source of reviewState.pending) {
   const panel = document.createElement('details');
   panel.className = 'headline';

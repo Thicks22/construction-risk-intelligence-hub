@@ -277,14 +277,16 @@ def collect(previous, history, download, now, registry=None, seed=None):
             if updated:
                 status["lastContentAt"] = now
             requests.pop(name, None)
-        except (ReviewRequired, KeyError, ValueError, IndexError, TypeError) as error:
-            reason = error.args[0] if isinstance(error, ReviewRequired) else "The official response could not be parsed safely."
-            inspect = error.args[1] if isinstance(error, ReviewRequired) and len(error.args) > 1 else source["endpoint"]
+        except ReviewRequired as error:
+            reason = error.args[0]
+            inspect = error.args[1] if len(error.args) > 1 else source["endpoint"]
             flagged = requests.get(name, {})
             requests[name] = dict(category="Safety Statistics", website=source["endpoint"], inspectUrl=inspect,
                                   reason=reason, scope="existing",
                                   flaggedAt=flagged["flaggedAt"] if flagged.get("inspectUrl") == inspect and flagged.get("reason") == reason else now)
             status.update(outcome="Manual review required", detail=reason)
+        except (KeyError, ValueError, IndexError, TypeError):
+            status.update(outcome="Unavailable", detail="The official response could not be parsed safely.")
         except OSError as error:
             status.update(outcome="Unavailable", detail=str(error))
         checks[key] = status

@@ -23,7 +23,9 @@
     },
     CT:{
       centers:[['Call Before You Dig','https://cbyd.com/']],
-      agency:['Connecticut PURA rules and guidance','https://portal.ct.gov/pura/gas-pipeline-safety/call-before-you-dig'],
+      agency:['Connecticut PURA current provisions','https://portal.ct.gov/pura/gas-pipeline-safety/call-before-you-dig/cbyd-current-provisions'],
+      notice:'For nonemergency excavation, at least two full days, excluding Saturdays, Sundays and holidays, and no more than 30 days before work.',
+
     },
     MA:{
       centers:[digSafe],agency:['Massachusetts DPU Dig Safe','https://www.mass.gov/dig-safe'],
@@ -47,6 +49,7 @@
     },
     VI:{agency:['USVI Department of Public Works','https://dpw.vi.gov/']},
   };
+  let publicReferences = {};
   const search = document.getElementById('utility-state-search');
   const select = document.getElementById('utility-jurisdiction');
   const panel = document.getElementById('utility-guidance');
@@ -65,10 +68,12 @@
     const code = select.value;
     const territory = code === 'VI';
     const reference = references[code] || {};
+    const publicReference = publicReferences[code] || {};
     const list = document.createElement('dl');
     const review = 'Needs review against the current rule and the locate center before digging.';
     const centers = reference.centers || (territory ? [] : [['Find the state one-call center',directory]]);
-    row(list,'One-call system',centers.length ?
+    if (publicReference.system && !territory) row(list,'One-call system name',publicReference.system);
+    row(list,'Locate coordination',centers.length ?
       centers.flatMap((item,index) => index ? [' · ',anchor(item)] : [anchor(item)]) :
       'Territorial locate procedure requires confirmation. Contact the permitting authority and the affected facility operators directly.');
     row(list,'Statutory notice window',reference.notice || review);
@@ -77,14 +82,19 @@
     row(list,'Field planning guidance',territory ?
       'Confirm local procedures, facility owners, and clearances for the island and project.' :
       'Confirm the work limits, ticket responsibility, utility responses, and private facilities before excavation.');
-    row(list,'Statute or regulator',reference.law || reference.agency ?
-      [reference.law && anchor(reference.law),reference.law && reference.agency && ' · ',reference.agency && anchor(reference.agency)].filter(Boolean) :
+    const authority = reference.law || publicReference.authority;
+    const authorityLinks = [authority,reference.agency].filter(Boolean);
+    row(list,'Statute or regulator',authorityLinks.length ?
+      authorityLinks.flatMap((item,index) => index ? [' · ',anchor(item)] : [anchor(item)]) :
       [anchor(['Find the local authority through the state directory',directory])]);
-    row(list,'Training',[anchor(['OSHA excavation guidance','https://www.osha.gov/trenching-excavation']),' · ',
-      anchor(['Utility locating toolbox talk','toolbox-talks.html#utility-locating'])]);
+    const training = [publicReference.training,['OSHA excavation guidance','https://www.osha.gov/trenching-excavation'],
+      ['Utility locating toolbox talk','toolbox-talks.html#utility-locating']].filter(Boolean);
+    row(list,territory ? 'Permitting and training resources' : 'Training and directions',
+      training.flatMap((item,index) => index ? [' · ',anchor(item)] : [anchor(item)]));
+    if (publicReference.operator) row(list,'Utility operator',[anchor(publicReference.operator)]);
     row(list,'Reference dates',reference.notice ?
-      'Notice provision checked December 18, 2026. Internal guide preparation date unavailable.' :
-      'Jurisdiction-specific requirements and internal guide preparation date pending verification.');
+      'Guide prepared August 27, 2026. Notice provision checked December 18, 2026.' :
+      'Guide prepared August 27, 2026. Jurisdiction-specific requirements pending verification.');
     panel.append(make('h3',select.selectedOptions[0].textContent),list);
   }
 
@@ -105,4 +115,11 @@
   search.addEventListener('input',filter);
   select.addEventListener('change',show);
   filter();
+  fetch('underground-public-references.json?v=1').then(response => {
+    if (!response.ok) throw new Error('Public lookup links unavailable');
+    return response.json();
+  }).then(records => {
+    publicReferences = records;
+    show();
+  }).catch(() => { /* Retain the built-in authority and directory links. */ });
 })();

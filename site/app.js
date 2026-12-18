@@ -669,6 +669,7 @@ function articleDetails(article) {
   if (article.localPlaces?.length) details.append(node('p','Location · ' + article.localPlaces.join(', ')));
   if (article.expires) details.append(node('p','Expires · ' + stamp(article.expires)));
   if (article.status) details.append(node('p','Status · ' + article.status));
+  if (article.officialText) details.append(link("Official text on GovInfo",article.officialText));
   if (article.standard) details.append(node('p','Regulation or standard · ' + article.standard));
   if (article.effective) details.append(node('p','Effective · ' + dateText(article.effective)));
   if (regulatoryStatus(article)) details.append(node('p','Regulatory status · ' + regulatoryStatus(article)));

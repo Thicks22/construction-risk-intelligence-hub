@@ -60,7 +60,16 @@ def verify(row, source, download, record, evidence):
         if any(row[k] != full[k] for k in ("document_number","title","html_url","publication_date")):
             raise ValueError("Official metadata mismatch")
         row = full
-    body = plain(download(url).decode(errors="replace"))
+        number = row["document_number"]
+        day = date.fromisoformat(row["publication_date"])
+        if not re.fullmatch(r"[0-9A-Za-z-]+",number):
+            raise ValueError("Invalid Federal Register identifier")
+        official = f"https://www.govinfo.gov/content/pkg/FR-{day}/html/{number}.htm"
+        body = plain(download(official).decode(errors="replace"))
+        if f"FR Doc No: {number}]" not in body or day.strftime("%B %d, %Y").replace(" 0"," ") not in body:
+            raise ValueError("GovInfo edition or document number mismatch")
+    else:
+        body = plain(download(url).decode(errors="replace"))
     normalized = lambda text: re.sub(r"[^a-z0-9]", "", text.casefold())
     if not title or normalized(title) not in normalized(body):
         raise ValueError("Original headline could not be confirmed")
@@ -93,6 +102,7 @@ def verify(row, source, download, record, evidence):
         item.update(priority="High",significance="Action Required")
     if row.get("document_number"):
         item["document"] = row["document_number"]
+        item["officialText"] = official
         code = "; ".join(f'{r["title"]} CFR {r["part"]}' for r in row.get("cfr_references") or [])
         if code:
             item["standard"] = code

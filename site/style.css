@@ -254,3 +254,12 @@
 @keyframes source-ticker-scroll{to{transform:translateX(calc(-1 * var(--ticker-distance,0px)))}}
 @media(max-width:520px){.source-ticker h2{max-width:6.4rem;padding-inline:.35rem;font-size:.62rem}.source-ticker-list li{padding-inline:.5rem}}
 @media print{.source-ticker{display:none}}
+
+.utility-documents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.controls.utility-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.utility-checklist { list-style: none; margin: 0 0 .8rem; padding: 0; }
+.utility-checklist li { margin: .35rem 0; }
+.utility-checklist input { accent-color: var(--green); }
+@media (max-width: 600px) {
+  .utility-documents, .controls.utility-controls { grid-template-columns: 1fr; }
+}

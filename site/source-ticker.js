@@ -25,6 +25,7 @@ window.renderSourceTicker = async data => {
     if (Date.parse(article.retrievedAt) > (Date.parse(archive.get(name)) || 0)) archive.set(name,article.retrievedAt);
   }
   for (const [name] of data.referenceSources || []) add(name);
+  for (const source of Object.values(data.priorityChecks || {})) add(source.name,source.lastContentAt);
   for (const source of data.manualChecks || []) add(source.name,source.lastContentAt);
   for (const source of data.sources || []) add(source.name,source.lastContentAt);
   for (const source of Object.values(data.dobNotices?.checks || {})) add(source.name,source.lastContentAt);

@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from relevance import operational_relevance
 from field_applicability import field_applicability
 import long_island
+import regulatory
 from source_reviews import load_history, review_state
 from subcontractor_due_diligence import block_unstaged_subcontractor, collect as collect_subcontractors
 from incident_watch import collect as collect_incidents
@@ -1266,18 +1267,31 @@ def refresh():
     if any(check["ok"] for check in checks):
         data["previousSuccess"] = data.get("lastSuccess")
         data["lastSuccess"] = completed
-    temporary = DATA.with_suffix(".tmp")
-    temporary.write_text(PREFIX + json.dumps(data, ensure_ascii=True, indent=2) + ";\n")
-    temporary.replace(DATA)
-    render_traffic_page(data["articles"])
+    refresh_priority(data, registry, profile)
     print(f"{len(latest)} archived articles, {sum(check['ok'] for check in checks)}/{len(checks)} sources succeeded")
     succeeded = sum(check["ok"] for check in checks)
     if not succeeded:
         return 1
     return 0 if succeeded == len(checks) else 2
 
+
+def refresh_priority(data, registry, profile):
+    def enrich(article):
+        article["relevance"] = operational_relevance(article,profile,10)
+        article["fieldApplicability"] = field_applicability(article)
+
+    regulatory.run(data,registry,download,record,utc_stamp(),enrich)
+    data["priorityRun"] = os.environ.get("GITHUB_RUN_ID")
+    temporary = DATA.with_suffix(".tmp")
+    temporary.write_text(PREFIX + json.dumps(data, ensure_ascii=True, indent=2) + ";\n")
+    temporary.replace(DATA)
+    render_traffic_page(data["articles"])
+
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--verify-long-island"]:
+    if sys.argv[1:] == ["--priority"]:
+        snapshot = json.loads(DATA.read_text().removeprefix(PREFIX).removesuffix(";\n"))
+        refresh_priority(snapshot,json.loads(SOURCE_DIRECTORY.read_text()),json.loads(PROFILE.read_text()))
+    elif sys.argv[1:] == ["--verify-long-island"]:
         verify_long_island()
     else:
         sys.exit(refresh())

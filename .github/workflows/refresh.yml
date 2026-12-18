@@ -16,8 +16,9 @@ on:
         type: string
   push:
     branches: [main]
-    paths: ['site/**', 'refresh.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', 'source_reviews.py', 'safety_statistics.py', 'dob_notices.py', 'incident_watch.py', 'subcontractor_due_diligence.py', 'subcontractor-sources.json', 'weather_snapshot.py', 'camera_schedule.py', 'ny_traffic_layers.py', 'traffic-school-zones.json', 'camera-locations.json', 'statistics-sources.json', 'statistics-seed.json', 'source-reviews.json', '.github/workflows/refresh.yml']
+    paths: ['site/**', 'refresh.py', 'regulatory.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', 'source_reviews.py', 'safety_statistics.py', 'dob_notices.py', 'incident_watch.py', 'subcontractor_due_diligence.py', 'subcontractor-sources.json', 'weather_snapshot.py', 'camera_schedule.py', 'ny_traffic_layers.py', 'traffic-school-zones.json', 'camera-locations.json', 'statistics-sources.json', 'statistics-seed.json', 'source-reviews.json', '.github/workflows/refresh.yml']
   schedule:
+    - cron: '17 * * * *'
     - cron: '0 6 * * *'
       timezone: America/New_York
 permissions: {}
@@ -64,7 +65,11 @@ jobs:
           probe NIOSH-FACE 'https://www.cdc.gov/niosh/face/topics/' &
           probe FHWA-workzones 'https://ops.fhwa.dot.gov/wz/' &
           wait
+      - name: Hourly regulatory check
+        if: github.event.schedule == '17 * * * *'
+        run: python3 refresh.py --priority
       - name: Refresh NYSDOT work-zone camera schedule
+        if: github.event.schedule != '17 * * * *'
         run: |
           if ! command -v pdftotext >/dev/null; then
             sudo apt-get update -qq
@@ -72,6 +77,7 @@ jobs:
           fi
           python3 camera_schedule.py
       - name: Check feeds and APIs
+        if: github.event.schedule != '17 * * * *'
         id: refresh
         continue-on-error: true
         run: |
@@ -83,6 +89,7 @@ jobs:
             exit "$status"
           fi
       - name: Cache official NWS forecasts for four public presets
+        if: github.event.schedule != '17 * * * *'
         run: python3 weather_snapshot.py
       - name: Save the archive and source check results
         run: |

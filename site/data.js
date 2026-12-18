@@ -99,6 +99,53 @@ window.HUB_DATA = {
       "retrievedAt": "2026-12-17T23:15:08+00:00"
     },
     {
+      "title": "US Department of Labor applauds federal court decision striking down Biden-era OSHA 'Walkaround Rule'",
+      "url": "https://www.osha.gov/news/newsreleases/osha-national-news-release/20261217",
+      "date": "2026-12-17",
+      "source": "OSHA",
+      "kind": "Court ruling",
+      "category": "OSHA regulations and enforcement",
+      "summary": "OSHA reported that the Western District of Texas set aside the 2024 inspection walkaround rule. The December 16 order stayed its own effect for 21 days to allow time for appellate relief.",
+      "impact": "Safety and compliance teams can use the source to check which tasks and employers are in scope.",
+      "regions": [
+        "US"
+      ],
+      "jurisdiction": "U.S. federal",
+      "regulatoryWatch": true,
+      "regulatoryStatus": "Court ruling",
+      "priorityRegulation": true,
+      "standard": "29 CFR 1903.8(c)",
+      "status": "Order filed December 16, 2026 \u00b7 21-day stay at issuance. Check subsequent orders before changing inspection procedures.",
+      "relatedSources": [
+        [
+          "Court order",
+          "https://www.uschamber.com/assets/documents/Opinion-Chamber-v.-OSHA-W.D.-Tex.pdf?v=1797473116"
+        ]
+      ],
+      "priority": "High",
+      "significance": "Action Required",
+      "relevance": {
+        "score": 40,
+        "rating": "Secondary intelligence",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "fieldApplicability": [],
+      "retrievedAt": "2026-12-18T14:52:16+00:00"
+    },
+    {
       "title": "Skanska to Excavate More Than 5 Miles of Tunnels for Norway Hydropower Plant",
       "url": "https://www.enr.com/articles/64548-skanska-to-excavate-more-than-5-miles-of-tunnels-for-norway-hydropower-plant",
       "date": "2026-12-16",
@@ -533,6 +580,58 @@ window.HUB_DATA = {
         "exception": ""
       },
       "retrievedAt": null
+    },
+    {
+      "title": "Rescinding the Requirement for Electronic Logging Device Operator's Manual Located in Commercial Motor Vehicles; Technical Amendment",
+      "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25469/rescinding-the-requirement-for-electronic-logging-device-operators-manual-located-in-commercial",
+      "date": "2026-12-15",
+      "source": "FMCSA",
+      "kind": "Final rule",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "FMCSA published a final rule concerning Rescinding the Requirement for Electronic Logging Device Operator's Manual Located in Commercial Motor Vehicles; Technical Amendment.",
+      "impact": "Fleet managers can check applicability to their vehicles, drivers and operating records.",
+      "regions": [
+        "US"
+      ],
+      "jurisdiction": "U.S. federal",
+      "regulatoryWatch": true,
+      "regulatoryStatus": "Final rule",
+      "priorityRegulation": true,
+      "status": "Final rule; technical amendment.",
+      "priority": "High",
+      "significance": "Action Required",
+      "document": "2026-25469",
+      "standard": "49 CFR 395",
+      "effective": "2026-12-15",
+      "relevance": {
+        "score": 100,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 25,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Fleet & Transportation and a primary jurisdiction.",
+        "exception": "Verified final rule or product recall"
+      },
+      "fieldApplicability": [],
+      "retrievedAt": "2026-12-18T14:52:16+00:00"
     },
     {
       "title": "Data centre exposure to project delays largely not covered, finds survey",
@@ -1099,6 +1198,56 @@ window.HUB_DATA = {
       "relevanceSignals": [],
       "relevanceImpactSignal": false,
       "retrievedAt": "2026-12-14T21:33:46+00:00"
+    },
+    {
+      "title": "Pipeline Safety: Amendments to Liquefied Natural Gas Facilities; Extension of Comment Period",
+      "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25324/pipeline-safety-amendments-to-liquefied-natural-gas-facilities-extension-of-comment-period",
+      "date": "2026-12-14",
+      "source": "PHMSA",
+      "kind": "Proposed rule",
+      "category": "Utility infrastructure and excavation",
+      "summary": "PHMSA published a proposed rule concerning Pipeline Safety: Amendments to Liquefied Natural Gas Facilities; Extension of Comment Period.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "US"
+      ],
+      "jurisdiction": "U.S. federal",
+      "regulatoryWatch": true,
+      "regulatoryStatus": "Proposed rule",
+      "priorityRegulation": true,
+      "status": "Notice of proposed rulemaking (NPRM); extension of comment period.",
+      "document": "2026-25324",
+      "standard": "49 CFR 191; 49 CFR 193",
+      "comment": "2027-01-19",
+      "relevance": {
+        "score": 93,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Underground Utilities"
+        ],
+        "departments": [
+          "Utility Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Underground strikes, service interruption or excavation injuries."
+        ],
+        "review": [
+          "Review utility markings, locate requests and excavation plans."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Underground Utilities and a primary jurisdiction.",
+        "exception": ""
+      },
+      "fieldApplicability": [],
+      "retrievedAt": "2026-12-18T14:52:16+00:00"
     },
     {
       "title": "OSHA Renews Charter for Construction Safety Advisory Committee",
@@ -12058,5 +12207,132 @@ window.HUB_DATA = {
     "Virgin Islands Water and Power Authority": "www.viwapa.vi",
     "WTW": "www.wtwco.com",
     "Zurich North America": "www.zurichna.com"
-  }
+  },
+  "priorityChecks": {
+    "OSHA \u00b7 National releases": {
+      "name": "OSHA \u00b7 National releases",
+      "method": "press",
+      "publisher": "OSHA",
+      "host": "www.osha.gov",
+      "url": "https://www.osha.gov/news/newsreleases/search",
+      "checkedAt": "2026-12-18T14:52:16+00:00",
+      "count": 1,
+      "error": null,
+      "ok": true,
+      "latest": "2026-12-17",
+      "lastContentAt": "2026-12-18T14:52:16+00:00",
+      "lastSuccess": "2026-12-18T14:52:16+00:00"
+    },
+    "OSHA \u00b7 Interpretations": {
+      "name": "OSHA \u00b7 Interpretations",
+      "method": "interpretation",
+      "publisher": "OSHA",
+      "host": "www.osha.gov",
+      "url": "https://www.osha.gov/laws-regs/interpretations",
+      "checkedAt": "2026-12-18T14:52:16+00:00",
+      "count": 0,
+      "error": null,
+      "ok": true,
+      "lastSuccess": "2026-12-18T14:52:16+00:00"
+    },
+    "OSHA \u00b7 Enforcement directives": {
+      "name": "OSHA \u00b7 Enforcement directives",
+      "method": "directive",
+      "publisher": "OSHA",
+      "host": "www.osha.gov",
+      "url": "https://www.osha.gov/enforcement/directives/search",
+      "checkedAt": "2026-12-18T14:52:16+00:00",
+      "count": 0,
+      "error": null,
+      "ok": true,
+      "lastSuccess": "2026-12-18T14:52:16+00:00"
+    },
+    "Federal Register \u00b7 OSHA": {
+      "name": "Federal Register \u00b7 OSHA",
+      "method": "Federal Register API",
+      "publisher": "OSHA",
+      "host": "www.federalregister.gov",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "agency": "occupational-safety-and-health-administration",
+      "checkedAt": "2026-12-18T14:52:16+00:00",
+      "count": 0,
+      "error": null,
+      "ok": true,
+      "latest": "2026-12-17",
+      "lastSuccess": "2026-12-18T14:52:16+00:00"
+    },
+    "Federal Register \u00b7 FMCSA": {
+      "name": "Federal Register \u00b7 FMCSA",
+      "method": "Federal Register API",
+      "publisher": "FMCSA",
+      "host": "www.federalregister.gov",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "agency": "federal-motor-carrier-safety-administration",
+      "checkedAt": "2026-12-18T14:52:16+00:00",
+      "count": 1,
+      "error": null,
+      "ok": true,
+      "latest": "2026-12-18",
+      "lastContentAt": "2026-12-18T14:52:16+00:00",
+      "lastSuccess": "2026-12-18T14:52:16+00:00"
+    },
+    "Federal Register \u00b7 PHMSA": {
+      "name": "Federal Register \u00b7 PHMSA",
+      "method": "Federal Register API",
+      "publisher": "PHMSA",
+      "host": "www.federalregister.gov",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "agency": "pipeline-and-hazardous-materials-safety-administration",
+      "checkedAt": "2026-12-18T14:52:16+00:00",
+      "count": 1,
+      "error": null,
+      "ok": true,
+      "latest": "2026-12-17",
+      "lastContentAt": "2026-12-18T14:52:16+00:00",
+      "lastSuccess": "2026-12-18T14:52:16+00:00"
+    },
+    "Federal Register \u00b7 U.S. Department of Transportation": {
+      "name": "Federal Register \u00b7 U.S. Department of Transportation",
+      "method": "Federal Register API",
+      "publisher": "U.S. Department of Transportation",
+      "host": "www.federalregister.gov",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "agency": "transportation-department",
+      "checkedAt": "2026-12-18T14:52:16+00:00",
+      "count": 2,
+      "error": null,
+      "ok": true,
+      "latest": "2026-12-18",
+      "lastSuccess": "2026-12-18T14:52:16+00:00"
+    },
+    "Federal Register \u00b7 EPA": {
+      "name": "Federal Register \u00b7 EPA",
+      "method": "Federal Register API",
+      "publisher": "EPA",
+      "host": "www.federalregister.gov",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "agency": "environmental-protection-agency",
+      "checkedAt": "2026-12-18T14:52:16+00:00",
+      "count": 0,
+      "error": null,
+      "ok": true,
+      "latest": "2026-12-18",
+      "lastSuccess": "2026-12-18T14:52:16+00:00"
+    },
+    "Federal Register \u00b7 U.S. Coast Guard": {
+      "name": "Federal Register \u00b7 U.S. Coast Guard",
+      "method": "Federal Register API",
+      "publisher": "U.S. Coast Guard",
+      "host": "www.federalregister.gov",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "agency": "coast-guard",
+      "checkedAt": "2026-12-18T14:52:16+00:00",
+      "count": 0,
+      "error": null,
+      "ok": true,
+      "latest": "2026-12-18",
+      "lastSuccess": "2026-12-18T14:52:16+00:00"
+    }
+  },
+  "priorityRun": null
 };

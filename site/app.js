@@ -347,13 +347,19 @@ document.addEventListener('visibilitychange',() => {
 const dobDates = dobNotices.filter(item => item.complianceDate).map(item => ({
   title:item.title,url:item.url,action:item.action,date:item.complianceDate,type:item.dateKind,jurisdiction:item.scope,
 }));
-const deadlines = [...fieldWatch.dates,...fieldWatch.updates.filter(entry => entry.date),...dobDates]
+const priorityDates = articles.filter(item => item.priorityRegulation).flatMap(item =>
+  [['effective','Effective date'],['comment','Comment deadline']].filter(([field]) => item[field]).map(([field,type]) => ({
+    title:item.title, url:item.url, date:item[field], type, jurisdiction:item.jurisdiction,
+    action:item.impact, article:item,
+  })));
+const deadlines = [...fieldWatch.dates,...fieldWatch.updates.filter(entry => entry.date),...dobDates,...priorityDates]
   .map(entry => {
     const year = currentYear + (today.slice(5) > entry.monthDay ? 1 : 0);
     return {...entry, date:entry.date || year + '-' + entry.monthDay,
-      article:{title:entry.title,url:entry.url,linkOnly:true}};
+      article:entry.article || {title:entry.title,url:entry.url,linkOnly:true}};
   })
   .filter(entry => entry.date >= today && entry.date <= calendarEnd)
+  .filter((entry,index,all) => all.findIndex(other => other.date === entry.date && other.url === entry.url && other.type === entry.type) === index)
   .sort((a,b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
 
 for (const [index,entry] of deadlines.entries()) {
@@ -470,7 +476,9 @@ const freshBriefing = data.previousSuccess && data.lastSuccess ? articles.filter
     && (article.updatedAt || article.retrievedAt) <= data.lastSuccess
     && article.date <= today && (article.updatedAt || article.date >= periodStart(7))
     && briefingEligible(article)) : [];
-const recentEvents = new Set(freshBriefing.map(briefingEvent));
+const priorityBriefs = articles.filter(item => item.priorityRegulation && weeklyStory(item) &&
+  Date.parse(item.updatedAt || item.retrievedAt) >= Date.now() - 86400000);
+const recentEvents = new Set([...freshBriefing,...priorityBriefs].map(briefingEvent));
 const dailyArticles = rankedBriefs(groupBriefing(articles.filter(article =>
   recentEvents.has(briefingEvent(article)) && briefingEligible(article))));
 const dailyEmpty = data.previousSuccess
@@ -506,7 +514,7 @@ if (!criticalSection.hidden) {
     find('critical-stories').append(item);
   }
 }
-const morningStories = primaryStories(dailyArticles,Infinity);
+const morningStories = [...priorityBriefs,...primaryStories(dailyArticles.filter(article => !article.priorityRegulation),Infinity)];
 function renderDaily(target, entries = dailyArticles, compact = false) {
   if (briefingIsStale()) target.append(node('p',
     'Stale briefing · the 6:00 a.m. Eastern source check is overdue. ' +
@@ -517,7 +525,8 @@ function renderDaily(target, entries = dailyArticles, compact = false) {
   if (!entries.length) target.append(node('p',dailyArticles.length ? 'See Critical Developments above.' :
     data.sources.some(source => source.ok) ? dailyEmpty : 'No automated source could be checked on the last attempt.',
     compact ? 'briefing-quiet' : ''));
-  const unavailable = data.sources.filter(source => !source.ok);
+  const unavailable = [...data.sources,...Object.values(data.priorityChecks || {}).map(source =>
+    ({...source,coverage:'Priority regulatory check'}))].filter(source => !source.ok);
   if (unavailable.length) {
     const affected = node('ul','','meta');
     for (const source of unavailable) affected.append(node('li',
@@ -611,7 +620,10 @@ const topicStories = {
 };
 function renderTopics() {
   const seen = new Set(placed);
-  const select = entries => primaryStories(entries,3,seen);
+  const select = entries => {
+    const priority = entries.filter(item => item.priorityRegulation && weeklyStory(item)).slice(0,3);
+    return [...priority,...primaryStories(entries.filter(item => !priority.includes(item)),3 - priority.length,seen)];
+  };
   showRegion();
   const insurancePattern = insurancePatterns[find('insurance-topic').value];
   const region = find('region').value;

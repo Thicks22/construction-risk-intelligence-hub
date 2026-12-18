@@ -580,6 +580,139 @@
       "Municipal water district",
       "Port Washington, Nassau County",
       "Manual reference · geographically scoped construction and well projects"
+    ],
+    [
+      "GovInfo · Federal court opinions",
+      "https://www.govinfo.gov/app/collection/uscourts",
+      "Official Authority",
+      "Regulatory and court publications",
+      "Reference only · dated ingestion unavailable"
+    ],
+    [
+      "GovInfo · Federal Register",
+      "https://www.govinfo.gov/app/collection/fr",
+      "Official Authority",
+      "Regulatory and court publications",
+      "Reference only · dated ingestion unavailable"
+    ],
+    [
+      "USVI Public Services Commission",
+      "https://psc.vi.gov/",
+      "Official Authority",
+      "Regulatory and court publications",
+      "Reference only · dated ingestion unavailable"
+    ],
+    [
+      "Connecticut PURA",
+      "https://portal.ct.gov/pura",
+      "Official Authority",
+      "Regulatory and court publications",
+      "Reference only · dated ingestion unavailable"
+    ],
+    [
+      "Massachusetts DPU",
+      "https://www.mass.gov/orgs/department-of-public-utilities",
+      "Official Authority",
+      "Regulatory and court publications",
+      "Reference only · dated ingestion unavailable"
+    ],
+    [
+      "Maine PUC",
+      "https://www.maine.gov/mpuc/",
+      "Official Authority",
+      "Regulatory and court publications",
+      "Reference only · dated ingestion unavailable"
+    ],
+    [
+      "Pennsylvania PUC",
+      "https://www.puc.pa.gov/",
+      "Official Authority",
+      "Regulatory and court publications",
+      "Reference only · dated ingestion unavailable"
+    ],
+    [
+      "Ohio PUCO",
+      "https://puco.ohio.gov/",
+      "Official Authority",
+      "Regulatory and court publications",
+      "Reference only · dated ingestion unavailable"
+    ],
+    [
+      "Georgia PSC",
+      "https://psc.ga.gov/",
+      "Official Authority",
+      "Regulatory and court publications",
+      "Reference only · dated ingestion unavailable"
+    ],
+    [
+      "Florida PSC",
+      "https://www.psc.state.fl.us/",
+      "Official Authority",
+      "Regulatory and court publications",
+      "Reference only · dated ingestion unavailable"
+    ],
+    [
+      "New Jersey BPU",
+      "https://www.nj.gov/bpu/",
+      "Official Authority",
+      "Regulatory and court publications",
+      "Reference only · dated ingestion unavailable"
+    ],
+    [
+      "State court directory",
+      "https://www.usa.gov/state-courts",
+      "Official Authority",
+      "Regulatory and court publications",
+      "Reference only · dated ingestion unavailable"
+    ],
+    [
+      "Connecticut CBYD",
+      "https://cbyd.com/",
+      "Official one-call center",
+      "Excavation and damage prevention",
+      "Reference only · public guidance"
+    ],
+    [
+      "Dig Safe · Massachusetts and Maine",
+      "https://www.digsafe.com/",
+      "Official one-call center",
+      "Excavation and damage prevention",
+      "Reference only · public guidance"
+    ],
+    [
+      "Pennsylvania One Call",
+      "https://www.pa1call.org/",
+      "Official one-call center",
+      "Excavation and damage prevention",
+      "Reference only · public guidance"
+    ],
+    [
+      "Georgia 811",
+      "https://georgia811.com/",
+      "Official one-call center",
+      "Excavation and damage prevention",
+      "Reference only · public guidance"
+    ],
+    [
+      "Sunshine 811",
+      "https://sunshine811.com/",
+      "Official one-call center",
+      "Excavation and damage prevention",
+      "Reference only · public guidance"
+    ],
+    [
+      "Ohio 811",
+      "https://oups.org/",
+      "Official one-call center",
+      "Excavation and damage prevention",
+      "Reference only · public guidance"
+    ],
+    [
+      "New Jersey One Call",
+      "https://www.nj1-call.org/",
+      "Official one-call center",
+      "Excavation and damage prevention",
+      "Reference only · public guidance"
     ]
   ],
   "verificationRequests": {},
@@ -769,9 +902,110 @@
     "Virgin Islands Source": "stthomassource.com",
     "Virgin Islands Water and Power Authority": "www.viwapa.vi",
     "WTW": "www.wtwco.com",
-    "Zurich North America": "www.zurichna.com"
+    "Zurich North America": "www.zurichna.com",
+    "GovInfo · Federal court opinions": "www.govinfo.gov",
+    "GovInfo · Federal Register": "www.govinfo.gov",
+    "USVI Public Services Commission": "psc.vi.gov",
+    "Connecticut PURA": "portal.ct.gov",
+    "Massachusetts DPU": "www.mass.gov",
+    "Maine PUC": "www.maine.gov",
+    "Pennsylvania PUC": "www.puc.pa.gov",
+    "Ohio PUCO": "puco.ohio.gov",
+    "Georgia PSC": "psc.ga.gov",
+    "Florida PSC": "www.psc.state.fl.us",
+    "New Jersey BPU": "www.nj.gov",
+    "State court directory": "www.usa.gov",
+    "Connecticut CBYD": "cbyd.com",
+    "Dig Safe · Massachusetts and Maine": "www.digsafe.com",
+    "Pennsylvania One Call": "www.pa1call.org",
+    "Georgia 811": "georgia811.com",
+    "Sunshine 811": "sunshine811.com",
+    "Ohio 811": "oups.org",
+    "New Jersey One Call": "www.nj1-call.org"
   },
   "trustedPublisherEndpoints": {
     "Subcontractor Due Diligence · Manhattan District Attorney’s Office": "https://manhattanda.org/wp-json/wp/v2/posts"
+  },
+  "priorityRegulatory": [
+    {
+      "name": "OSHA · National releases",
+      "method": "press",
+      "publisher": "OSHA",
+      "host": "www.osha.gov",
+      "url": "https://www.osha.gov/news/newsreleases/search"
+    },
+    {
+      "name": "OSHA · Interpretations",
+      "method": "interpretation",
+      "publisher": "OSHA",
+      "host": "www.osha.gov",
+      "url": "https://www.osha.gov/laws-regs/interpretations"
+    },
+    {
+      "name": "OSHA · Enforcement directives",
+      "method": "directive",
+      "publisher": "OSHA",
+      "host": "www.osha.gov",
+      "url": "https://www.osha.gov/enforcement/directives/search"
+    },
+    {
+      "name": "Federal Register · OSHA",
+      "method": "Federal Register API",
+      "publisher": "OSHA",
+      "host": "www.federalregister.gov",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "agency": "occupational-safety-and-health-administration"
+    },
+    {
+      "name": "Federal Register · FMCSA",
+      "method": "Federal Register API",
+      "publisher": "FMCSA",
+      "host": "www.federalregister.gov",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "agency": "federal-motor-carrier-safety-administration"
+    },
+    {
+      "name": "Federal Register · PHMSA",
+      "method": "Federal Register API",
+      "publisher": "PHMSA",
+      "host": "www.federalregister.gov",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "agency": "pipeline-and-hazardous-materials-safety-administration"
+    },
+    {
+      "name": "Federal Register · U.S. Department of Transportation",
+      "method": "Federal Register API",
+      "publisher": "U.S. Department of Transportation",
+      "host": "www.federalregister.gov",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "agency": "transportation-department"
+    },
+    {
+      "name": "Federal Register · EPA",
+      "method": "Federal Register API",
+      "publisher": "EPA",
+      "host": "www.federalregister.gov",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "agency": "environmental-protection-agency"
+    },
+    {
+      "name": "Federal Register · U.S. Coast Guard",
+      "method": "Federal Register API",
+      "publisher": "U.S. Coast Guard",
+      "host": "www.federalregister.gov",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "agency": "coast-guard"
+    }
+  ],
+  "regulatoryEvidence": {
+    "https://www.osha.gov/news/newsreleases/osha-national-news-release/20261217": {
+      "title": "US Department of Labor applauds federal court decision striking down Biden-era OSHA 'Walkaround Rule'",
+      "date": "2026-12-17",
+      "proof": "Western District of Texas",
+      "standard": "29 CFR 1903.8(c)",
+      "order": "https://www.uschamber.com/assets/documents/Opinion-Chamber-v.-OSHA-W.D.-Tex.pdf?v=1797473116",
+      "summary": "OSHA reported that the Western District of Texas set aside the 2024 inspection walkaround rule. The December 16 order stayed its own effect for 21 days to allow time for appellate relief.",
+      "status": "Order filed December 16, 2026 · 21-day stay at issuance. Check subsequent orders before changing inspection procedures."
+    }
   }
 }

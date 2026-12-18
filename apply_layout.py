@@ -36,7 +36,7 @@ def page_path(href):
     return "index.html" if path in ("", "./") else path
 
 
-def nav_for(page):
+def nav_for(page, text):
     """Return the nav markup with aria-current set for `page`."""
     # A link without a hash wins; otherwise the first link to the page.
     # The homepage only matches its bare "./" link, never its #anchors.
@@ -54,12 +54,15 @@ def nav_for(page):
         out = re.sub(
             r'<details class="nav-group">((?:(?!</details>).)*aria-current="page".*?)</details>',
             r'<details class="nav-group is-current">\1</details>', out, count=1, flags=re.S)
+    if page != "index.html":
+        title = re.search(r"<title>(.*?)</title>", text, re.S).group(1).split(" | ")[0]
+        out += f'\n<p class="wrap meta breadcrumb"><a href="./">Home</a> &gt; {title}</p>'
     return out
 
 
 def render(page, text):
     problems = []
-    for name, content in (("NAV", nav_for(page)), ("FOOTER", FOOTER)):
+    for name, content in (("NAV", nav_for(page, text)), ("FOOTER", FOOTER)):
         pattern = block(name)
         if not pattern.search(text):
             problems.append(f"{name} markers missing")

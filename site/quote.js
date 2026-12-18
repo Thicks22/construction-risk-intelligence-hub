@@ -54,6 +54,7 @@
       const quote = quotes[index];
       text.textContent = formatQuote(quote.text);
       author.textContent = quote.author;
+      author.parentElement.hidden = false;
       shownDay = day;
     }
     // Find the next Eastern calendar-day boundary, including 23- and 25-hour days.

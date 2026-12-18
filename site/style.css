@@ -297,3 +297,6 @@
 .topic-group>.topic-group-note{margin:.1rem 0 0;color:var(--muted)}
 .topic-group>section{margin:1.6rem 0 2rem;scroll-margin-top:1rem}
 @media print{.topic-group,.group-title{display:none}}
+
+#monitor { overflow-wrap: anywhere; }
+#monitor .headline a { max-width: 100%; }

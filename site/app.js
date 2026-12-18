@@ -1,7 +1,19 @@
 'use strict';
 const data = window.HUB_DATA;
 window.renderSourceTicker?.(data);
-const find = id => document.getElementById(id);
+const detached = new Map();
+const selectIds = new Set(['region','insurance-topic','tracker-status','trade-filter','activity-filter',
+  'role-filter','year','category','source-filter','subcontractor-jurisdiction','subcontractor-issue','subcontractor-status']);
+function stub(id) {
+  if (!detached.has(id)) {
+    const tag = selectIds.has(id) ? 'select' : ['query','regulation-search'].includes(id) ? 'input' : 'div';
+    const control = document.createElement(tag);
+    if (tag === 'select' && id !== 'region') control.add(new Option('',''));
+    detached.set(id,control);
+  }
+  return detached.get(id);
+}
+const find = id => document.getElementById(id) ?? stub(id);
 const node = (tag, content, className) => {
   const element = document.createElement(tag);
   element.textContent = content;
@@ -242,7 +254,7 @@ function showRegion() {
     resources.append(notes);
   }
   const viewAll = document.querySelector('#regional .view-all');
-  viewAll.href = '?topic=regional&region=' + encodeURIComponent(code) + '#latest';
+  if (viewAll) viewAll.href = './?topic=regional&region=' + encodeURIComponent(code) + '#latest';
 }
 const week = periodStart(7);
 const weeklyStory = article => !article.weatherAlert && article.datePrecision !== 'month' && article.date >= week && article.date <= today;
@@ -401,6 +413,7 @@ for (const update of [...fieldWatch.updates,...dobWatch]) {
 }
 const calendarDisclosure = find('calendar-more');
 calendarDisclosure.addEventListener('toggle', () => {
+  if (!calendarDisclosure.querySelector('summary')) return;
   calendarDisclosure.querySelector('summary').textContent = calendarDisclosure.open
     ? 'Hide full calendar' : 'View full calendar';
 });

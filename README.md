@@ -2,6 +2,18 @@
 
 Open `site/index.html` for the current snapshot. The dashboard works offline once the project is downloaded, and source links open the publisher's site. To refresh the snapshot, run `python3 refresh.py` from this directory. It requires network access and the Python standard library.
 
+## Site structure and shared layout
+
+Every page in `site/` shares one navigation and one footer so a topic has the same address everywhere.
+
+- `layout/nav.html` and `layout/footer.html` are the single source for the menu and footer links.
+- Each page holds `<!-- NAV:START -->…<!-- NAV:END -->` and `<!-- FOOTER:START -->…<!-- FOOTER:END -->` markers. Edit the partials, then run `python3 apply_layout.py` to rewrite those blocks in every page. `python3 apply_layout.py --check` changes nothing and exits 1 if any page is stale or missing a marker. The script uses only the standard library.
+- Do not hand-edit the content between the markers. `refresh.py` rewrites only the `<!-- traffic:begin -->` and `<!-- traffic:lead:begin -->` blocks in `traffic.html`, so the shared nav and footer are not affected.
+- `site/nav.js` is progressive enhancement for the dropdowns (one open at a time, Escape to close, and opening a collapsed homepage group when the URL targets something inside it). The menu works as plain links and `<details>` without it.
+- Homepage topic sections keep their element IDs (`#legal`, `#watch`, `#digest` and so on) because `app.js` renders into them. Add, rename or remove an ID only together with the matching `app.js` change. `app.js` calls `find(id)` without null checks, so a missing ID stops the page script.
+- Canonical homes: Source Monitoring and Editorial methodology live on `sources.html`; the Resource Library lives on `resources.html`. Other pages link to them instead of repeating the content.
+- `site/sitemap.xml` lists the canonical pages. Add a line when a page is added.
+
 ## Data and editorial coverage
 
 The prototype checks the Federal Register for OSHA, FMCSA, PHMSA and DOT documents, plus the official OSHA and Construction Dive feeds. The current snapshot combines original editorial briefs with short metadata-based briefs. Federal Register records display structured effective dates, comment deadlines and CFR references when available. RSS coverage is limited to feed items whose headlines match the topic filters. Agency sources determine the status of proposed penalties, rule changes and deadlines.

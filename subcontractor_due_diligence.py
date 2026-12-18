@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
@@ -48,11 +49,11 @@ def request(source, url, reason, now, scope="existing", **details):
                 flaggedAt=now,scope=scope,**details)
 
 
-def approved(name, item, history):
+def recorded_decision(name, item, history):
     queue, _ = review_state({name:item},[],{})
     review_id = queue["pending"][0]["id"]
     return next((entry for entry in reversed(history)
-                 if entry["id"] == review_id and entry["decision"] == "approve"),None)
+                 if entry["id"] == review_id),None)
 
 
 def candidate_request(source, url, now, reason=None):
@@ -115,27 +116,34 @@ def collect(download, check_link, history, profile, now, today, config=None, *, 
         trusted = trusted_endpoint(registry, name, source["website"], source["endpoint"], history)
         if not trusted:
             requests[name] = source_review
-        source_approval = trusted or approved(name,source_review,history)
+        source_decision = recorded_decision(name,source_review,history)
+        if not trusted and (not source_decision or source_decision["decision"] != "approve"):
+            continue
         staged = [item for item in config["records"] if item["source"] == source_id]
         newest = {}
         for item in sorted(staged,key=lambda entry: (entry["publicationDate"],entry["verifiedDate"])):
             newest[(item["matterId"],item["company"].casefold())] = item
         records = {}
-        if source_approval:
-            check = dict(name=name,url=source["endpoint"],website=source["website"],coverage=CATEGORY,
-                         classification="Official Authority",method="Publisher WordPress API",checkedAt=now)
-            try:
-                query = urlencode({"search":"subcontractor","per_page":50,"_fields":FIELDS})
-                listing = json.loads(download(source["endpoint"]+"?"+query,timeout=12,retry_delays=()))
-                if not isinstance(listing,list):
-                    raise ValueError("Unexpected publisher response")
-                records.update({str(post["id"]):post for post in listing})
-                check.update(ok=True,lastSuccess=now,outcome="no-updates",discovered=len(records))
-            except (OSError,ValueError,KeyError) as error:
-                check.update(ok=False,outcome="fetch-failed",error=str(error))
-            checks.append(check)
-        if not source_approval:
-            continue
+        check = dict(name=name,url=source["endpoint"],website=source["website"],coverage=CATEGORY,
+                     classification="Official Authority",method="Publisher WordPress API",checkedAt=now)
+
+        def log_failure(error, outcome):
+            check.pop("lastSuccess", None)
+            check.update(ok=False,outcome=outcome,error=str(error))
+            print(f"{name}: {outcome}: {error}", file=sys.stderr)
+
+        try:
+            query = urlencode({"search":"subcontractor","per_page":50,"_fields":FIELDS})
+            listing = json.loads(download(source["endpoint"]+"?"+query,timeout=12,retry_delays=()))
+            if not isinstance(listing,list):
+                raise ValueError("Unexpected publisher response")
+            records = {str(post["id"]):post for post in listing}
+            check.update(ok=True,lastSuccess=now,outcome="no-updates",discovered=len(records))
+        except OSError as error:
+            log_failure(error, "fetch-failed")
+        except (ValueError,KeyError,TypeError) as error:
+            log_failure(error, "parse-failed")
+        checks.append(check)
         blocked = set()
         staged_ids = {str(item["postId"]) for item in staged}
         for item in newest.values():
@@ -152,9 +160,7 @@ def collect(download, check_link, history, profile, now, today, config=None, *, 
                 verified = validate_post(item,post,source,operating,check_link)
             except (OSError, json.JSONDecodeError) as error:
                 # An unavailable or malformed response establishes neither a revision nor a new record.
-                check.pop("lastSuccess", None)
-                check.update(ok=False, outcome="parse-failed" if isinstance(error, ValueError) else "fetch-failed",
-                             error=str(error))
+                log_failure(error,"parse-failed" if isinstance(error, ValueError) else "fetch-failed")
                 cached = next((entry for entry in prior_articles if entry["publisher"] == publisher
                                and entry["url"] == url and entry["company"] == item["company"]
                                and entry["matterId"] == item["matterId"]
@@ -169,28 +175,36 @@ def collect(download, check_link, history, profile, now, today, config=None, *, 
             revision = hashlib.sha256(json.dumps(item,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:16]
             review = request(source,url,
                 "Confirm the staged legal name, project, case status and later corrections against the official document. Edition "+revision+".",
-                now,approvalReady=bool(source_approval),verifiedDate=item["verifiedDate"],supportingLink=url)
-            requests[key] = review
-            decision = approved(key,review,history)
-            if (not source_approval or not decision or
-                    verified["publicationDate"] > today.isoformat()):
+                now,approvalReady=True,verifiedDate=item["verifiedDate"],supportingLink=url)
+            decision = recorded_decision(key,review,history)
+            if not trusted:
+                requests[key] = review
+            # Trusted publishers still need a staged record that passes every article-level check.
+            if ((decision and decision["decision"] == "decline") or (not trusted and not decision)
+                    or verified["publicationDate"] > today.isoformat()):
                 blocked.add(case)
                 continue
             if (verified["publicationDate"] < cutoff and
                     verified.get("activeOrderThrough","") < today.isoformat()):
                 continue
-            verified["verifiedDate"] = decision["reviewedAt"][:10]
+            if decision:
+                verified["verifiedDate"] = decision["reviewedAt"][:10]
             previous = keyed.get(case)
             if previous is None or (verified["publicationDate"],verified["modified"]) > (previous["publicationDate"],previous["modified"]):
                 keyed[case] = verified
         for post_id,post in records.items():
-            if post_id in staged_ids or not source_approval:
+            if post_id in staged_ids:
                 continue
-            url = post.get("link","")
-            if (urlsplit(url).scheme != "https" or urlsplit(url).hostname != urlsplit(source["website"]).hostname or
-                    not cutoff <= post["date"][:10] <= today.isoformat()):
+            try:
+                url = post["link"]
+                published = date.fromisoformat(post["date"][:10]).isoformat()
+                if (urlsplit(url).scheme != "https" or urlsplit(url).hostname != urlsplit(source["website"]).hostname or
+                        not cutoff <= published <= today.isoformat()):
+                    continue
+                subject = text(post["title"]["rendered"]+" "+post["content"]["rendered"])
+            except (KeyError,TypeError,ValueError) as error:
+                log_failure(error,"parse-failed")
                 continue
-            subject = text(post["title"]["rendered"]+" "+post["content"]["rendered"])
             if not issue_for(subject):
                 continue
             key = CATEGORY + " · record " + source_id + "/" + post_id

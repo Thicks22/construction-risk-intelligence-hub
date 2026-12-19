@@ -12508,7 +12508,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/news/newsreleases/search",
-      "checkedAt": "2026-12-19T22:39:59+00:00",
+      "checkedAt": "2026-12-19T23:37:49+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -12523,7 +12523,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/laws-regs/interpretations",
-      "checkedAt": "2026-12-19T22:39:59+00:00",
+      "checkedAt": "2026-12-19T23:37:49+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -12536,7 +12536,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/enforcement/directives/search",
-      "checkedAt": "2026-12-19T22:39:59+00:00",
+      "checkedAt": "2026-12-19T23:37:49+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -12550,12 +12550,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "occupational-safety-and-health-administration",
-      "checkedAt": "2026-12-19T22:39:59+00:00",
+      "checkedAt": "2026-12-19T23:37:49+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-17",
-      "lastSuccess": "2026-12-19T22:39:59+00:00"
+      "lastSuccess": "2026-12-19T23:37:49+00:00"
     },
     "Federal Register \u00b7 FMCSA": {
       "name": "Federal Register \u00b7 FMCSA",
@@ -12564,13 +12564,13 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "federal-motor-carrier-safety-administration",
-      "checkedAt": "2026-12-19T22:39:59+00:00",
+      "checkedAt": "2026-12-19T23:37:49+00:00",
       "count": 1,
       "error": null,
       "ok": true,
       "latest": "2026-12-18",
       "lastContentAt": "2026-12-18T15:00:49+00:00",
-      "lastSuccess": "2026-12-19T22:39:59+00:00"
+      "lastSuccess": "2026-12-19T23:37:49+00:00"
     },
     "Federal Register \u00b7 PHMSA": {
       "name": "Federal Register \u00b7 PHMSA",
@@ -12579,13 +12579,13 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "pipeline-and-hazardous-materials-safety-administration",
-      "checkedAt": "2026-12-19T22:39:59+00:00",
+      "checkedAt": "2026-12-19T23:37:49+00:00",
       "count": 1,
       "error": null,
       "ok": true,
       "latest": "2026-12-17",
       "lastContentAt": "2026-12-18T15:00:49+00:00",
-      "lastSuccess": "2026-12-19T22:39:59+00:00"
+      "lastSuccess": "2026-12-19T23:37:49+00:00"
     },
     "Federal Register \u00b7 U.S. Department of Transportation": {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
@@ -12594,12 +12594,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "transportation-department",
-      "checkedAt": "2026-12-19T22:39:59+00:00",
+      "checkedAt": "2026-12-19T23:37:49+00:00",
       "count": 2,
       "error": null,
       "ok": true,
       "latest": "2026-12-18",
-      "lastSuccess": "2026-12-19T22:39:59+00:00"
+      "lastSuccess": "2026-12-19T23:37:49+00:00"
     },
     "Federal Register \u00b7 EPA": {
       "name": "Federal Register \u00b7 EPA",
@@ -12608,12 +12608,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "environmental-protection-agency",
-      "checkedAt": "2026-12-19T22:39:59+00:00",
+      "checkedAt": "2026-12-19T23:37:49+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-18",
-      "lastSuccess": "2026-12-19T22:39:59+00:00"
+      "lastSuccess": "2026-12-19T23:37:49+00:00"
     },
     "Federal Register \u00b7 U.S. Coast Guard": {
       "name": "Federal Register \u00b7 U.S. Coast Guard",
@@ -12622,13 +12622,13 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "coast-guard",
-      "checkedAt": "2026-12-19T22:39:59+00:00",
+      "checkedAt": "2026-12-19T23:37:49+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-18",
-      "lastSuccess": "2026-12-19T22:39:59+00:00"
+      "lastSuccess": "2026-12-19T23:37:49+00:00"
     }
   },
-  "priorityRun": "50549077111"
+  "priorityRun": "50554711364"
 };

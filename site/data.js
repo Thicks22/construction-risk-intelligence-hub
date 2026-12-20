@@ -2669,6 +2669,56 @@ window.HUB_DATA = {
       "retrievedAt": "2026-12-14T17:55:02+00:00"
     },
     {
+      "title": "Hours of Service: Konexial, Inc.; Application for Exemption",
+      "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24656/hours-of-service-konexial-inc-application-for-exemption",
+      "date": "2026-12-04",
+      "source": "FMCSA",
+      "kind": "Regulatory notice",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "FMCSA published a regulatory notice concerning Hours of Service: Konexial, Inc.; Application for Exemption.",
+      "impact": "Fleet managers can check applicability to their vehicles, drivers and operating records.",
+      "regions": [
+        "US"
+      ],
+      "jurisdiction": "U.S. federal",
+      "regulatoryWatch": true,
+      "regulatoryStatus": "Regulatory notice",
+      "priorityRegulation": true,
+      "status": "Notice of application for exemption; request for comments.",
+      "document": "2026-24656",
+      "officialText": "https://www.govinfo.gov/content/pkg/FR-2026-12-04/html/2026-24656.htm",
+      "comment": "2027-01-04",
+      "relevance": {
+        "score": 93,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Fleet & Transportation and a primary jurisdiction.",
+        "exception": ""
+      },
+      "fieldApplicability": [],
+      "retrievedAt": "2026-12-20T05:43:56+00:00"
+    },
+    {
       "title": "Report IDs Gaps in Wildfire-Resistant Construction Requirements Across Western States",
       "url": "https://www.insurancejournal.com/news/west/2026/12/03/894399.htm",
       "date": "2026-12-03",
@@ -3713,6 +3763,154 @@ window.HUB_DATA = {
       ],
       "relevanceImpactSignal": false,
       "retrievedAt": "2026-12-14T17:55:02+00:00"
+    },
+    {
+      "title": "Hours of Service (HOS) of Drivers: Precision Fireworks LLC; Application for Exemption",
+      "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24088/hours-of-service-hos-of-drivers-precision-fireworks-llc-application-for-exemption",
+      "date": "2026-11-27",
+      "source": "FMCSA",
+      "kind": "Regulatory notice",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "FMCSA published a regulatory notice concerning Hours of Service (HOS) of Drivers: Precision Fireworks LLC; Application for Exemption.",
+      "impact": "Fleet managers can check applicability to their vehicles, drivers and operating records.",
+      "regions": [
+        "US"
+      ],
+      "jurisdiction": "U.S. federal",
+      "regulatoryWatch": true,
+      "regulatoryStatus": "Regulatory notice",
+      "priorityRegulation": true,
+      "status": "Notice of final disposition; grant of application for exemption.",
+      "document": "2026-24088",
+      "officialText": "https://www.govinfo.gov/content/pkg/FR-2026-11-27/html/2026-24088.htm",
+      "effective": "2026-06-28",
+      "relevance": {
+        "score": 88,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Fleet & Transportation and a primary jurisdiction.",
+        "exception": ""
+      },
+      "fieldApplicability": [],
+      "retrievedAt": "2026-12-20T05:43:56+00:00"
+    },
+    {
+      "title": "Commercial Motor Vehicle Marking; Hours of Service of Drivers: Application for Exemption; Colorado Huntsman Transport, Inc.",
+      "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24087/commercial-motor-vehicle-marking-hours-of-service-of-drivers-application-for-exemption-colorado",
+      "date": "2026-11-27",
+      "source": "FMCSA",
+      "kind": "Regulatory notice",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "FMCSA published a regulatory notice concerning Commercial Motor Vehicle Marking; Hours of Service of Drivers: Application for Exemption; Colorado Huntsman Transport, Inc.",
+      "impact": "Fleet managers can check applicability to their vehicles, drivers and operating records.",
+      "regions": [
+        "US"
+      ],
+      "jurisdiction": "U.S. federal",
+      "regulatoryWatch": true,
+      "regulatoryStatus": "Regulatory notice",
+      "priorityRegulation": true,
+      "status": "Notice of final disposition; denial of application for exemption.",
+      "document": "2026-24087",
+      "officialText": "https://www.govinfo.gov/content/pkg/FR-2026-11-27/html/2026-24087.htm",
+      "relevance": {
+        "score": 88,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Fleet & Transportation and a primary jurisdiction.",
+        "exception": ""
+      },
+      "fieldApplicability": [],
+      "retrievedAt": "2026-12-20T05:43:56+00:00"
+    },
+    {
+      "title": "Hours of Service; Lone Star Haz Mat Response, LLC; Application for Exemption",
+      "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24086/hours-of-service-lone-star-haz-mat-response-llc-application-for-exemption",
+      "date": "2026-11-27",
+      "source": "FMCSA",
+      "kind": "Regulatory notice",
+      "category": "Fleet safety and DOT regulations",
+      "summary": "FMCSA published a regulatory notice concerning Hours of Service; Lone Star Haz Mat Response, LLC; Application for Exemption.",
+      "impact": "Fleet managers can check applicability to their vehicles, drivers and operating records.",
+      "regions": [
+        "US"
+      ],
+      "jurisdiction": "U.S. federal",
+      "regulatoryWatch": true,
+      "regulatoryStatus": "Regulatory notice",
+      "priorityRegulation": true,
+      "status": "Notice of final disposition; denial of application for exemption.",
+      "document": "2026-24086",
+      "officialText": "https://www.govinfo.gov/content/pkg/FR-2026-11-27/html/2026-24086.htm",
+      "relevance": {
+        "score": 88,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 5
+        },
+        "areas": [
+          "Fleet & Transportation"
+        ],
+        "departments": [
+          "Fleet",
+          "Risk Management"
+        ],
+        "exposure": [
+          "Vehicle crashes, citations or commercial auto claims."
+        ],
+        "review": [
+          "Check affected drivers, vehicles, routes and records."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Fleet & Transportation and a primary jurisdiction.",
+        "exception": ""
+      },
+      "fieldApplicability": [],
+      "retrievedAt": "2026-12-20T05:43:56+00:00"
     },
     {
       "title": "Brooklyn Collapse Probe Turns to What Was Actually Built at Excavation Site",
@@ -12508,14 +12706,14 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/news/newsreleases/search",
-      "checkedAt": "2026-12-20T04:49:31+00:00",
+      "checkedAt": "2026-12-20T05:43:56+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
       "latest": "2026-12-17",
       "lastContentAt": "2026-12-18T14:52:16+00:00",
       "lastSuccess": "2026-12-18T14:52:16+00:00",
-      "retryFrom": "2026-12-12"
+      "retryFrom": "2026-11-21"
     },
     "OSHA \u00b7 Interpretations": {
       "name": "OSHA \u00b7 Interpretations",
@@ -12523,12 +12721,12 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/laws-regs/interpretations",
-      "checkedAt": "2026-12-20T04:49:31+00:00",
+      "checkedAt": "2026-12-20T05:43:56+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
       "lastSuccess": "2026-12-18T14:52:16+00:00",
-      "retryFrom": "2026-12-12"
+      "retryFrom": "2026-11-21"
     },
     "OSHA \u00b7 Enforcement directives": {
       "name": "OSHA \u00b7 Enforcement directives",
@@ -12536,12 +12734,12 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/enforcement/directives/search",
-      "checkedAt": "2026-12-20T04:49:31+00:00",
+      "checkedAt": "2026-12-20T05:43:56+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
       "lastSuccess": "2026-12-18T14:52:16+00:00",
-      "retryFrom": "2026-12-12"
+      "retryFrom": "2026-11-21"
     },
     "Federal Register \u00b7 OSHA": {
       "name": "Federal Register \u00b7 OSHA",
@@ -12550,12 +12748,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "occupational-safety-and-health-administration",
-      "checkedAt": "2026-12-20T04:49:31+00:00",
+      "checkedAt": "2026-12-20T05:43:56+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-17",
-      "lastSuccess": "2026-12-20T04:49:31+00:00"
+      "lastSuccess": "2026-12-20T05:43:56+00:00"
     },
     "Federal Register \u00b7 FMCSA": {
       "name": "Federal Register \u00b7 FMCSA",
@@ -12564,13 +12762,13 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "federal-motor-carrier-safety-administration",
-      "checkedAt": "2026-12-20T04:49:31+00:00",
-      "count": 1,
+      "checkedAt": "2026-12-20T05:43:56+00:00",
+      "count": 5,
       "error": null,
       "ok": true,
       "latest": "2026-12-18",
-      "lastContentAt": "2026-12-18T15:00:49+00:00",
-      "lastSuccess": "2026-12-20T04:49:31+00:00"
+      "lastContentAt": "2026-12-20T05:43:56+00:00",
+      "lastSuccess": "2026-12-20T05:43:56+00:00"
     },
     "Federal Register \u00b7 PHMSA": {
       "name": "Federal Register \u00b7 PHMSA",
@@ -12579,13 +12777,13 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "pipeline-and-hazardous-materials-safety-administration",
-      "checkedAt": "2026-12-20T04:49:31+00:00",
+      "checkedAt": "2026-12-20T05:43:56+00:00",
       "count": 1,
       "error": null,
       "ok": true,
       "latest": "2026-12-17",
       "lastContentAt": "2026-12-18T15:00:49+00:00",
-      "lastSuccess": "2026-12-20T04:49:31+00:00"
+      "lastSuccess": "2026-12-20T05:43:56+00:00"
     },
     "Federal Register \u00b7 U.S. Department of Transportation": {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
@@ -12594,12 +12792,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "transportation-department",
-      "checkedAt": "2026-12-20T04:49:31+00:00",
-      "count": 2,
+      "checkedAt": "2026-12-20T05:43:56+00:00",
+      "count": 6,
       "error": null,
       "ok": true,
       "latest": "2026-12-18",
-      "lastSuccess": "2026-12-20T04:49:31+00:00"
+      "lastSuccess": "2026-12-20T05:43:56+00:00"
     },
     "Federal Register \u00b7 EPA": {
       "name": "Federal Register \u00b7 EPA",
@@ -12608,12 +12806,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "environmental-protection-agency",
-      "checkedAt": "2026-12-20T04:49:31+00:00",
+      "checkedAt": "2026-12-20T05:43:56+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-18",
-      "lastSuccess": "2026-12-20T04:49:31+00:00"
+      "lastSuccess": "2026-12-20T05:43:56+00:00"
     },
     "Federal Register \u00b7 U.S. Coast Guard": {
       "name": "Federal Register \u00b7 U.S. Coast Guard",
@@ -12622,13 +12820,14 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "coast-guard",
-      "checkedAt": "2026-12-20T04:49:31+00:00",
+      "checkedAt": "2026-12-20T05:43:56+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-18",
-      "lastSuccess": "2026-12-20T04:49:31+00:00"
+      "lastSuccess": "2026-12-20T05:43:56+00:00"
     }
   },
-  "priorityRun": "50582695174"
+  "priorityRun": "50587398178",
+  "regulatoryAudit": "2026-12-20"
 };

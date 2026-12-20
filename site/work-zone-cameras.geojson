@@ -697,8 +697,8 @@
     "pdf": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
     "firstDate": "2026-12-14",
     "lastDate": "2026-12-19",
-    "lastChecked": "2026-12-19T11:28:11+00:00",
-    "lastSuccess": "2026-12-19T11:28:11+00:00",
+    "lastChecked": "2026-12-20T11:27:48+00:00",
+    "lastSuccess": "2026-12-20T11:27:48+00:00",
     "lastChanged": "2026-12-14T21:31:30+00:00",
     "signature": "2fe5685b7b9ac42006ba8740244c6a87c6db63b4611d80b2d7a97ba275dbc28f",
     "pdfHash": "73ec1ac7164467e32d0e0bf7a5726a4ab6c7caf36f66562887472ff5778895ca",
@@ -747,141 +747,13 @@
     "roadwork": {
       "metadata": {
         "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-        "lastChecked": "2026-12-19T11:28:11+00:00",
+        "lastChecked": "2026-12-20T11:27:48+00:00",
         "status": "verified",
-        "signature": "9eddcb8be5fd38b039c66590e801d0dd9b879abfe38be4132b5d24f69503d640",
-        "lastChanged": "2026-12-19T11:28:11+00:00",
-        "lastSuccess": "2026-12-19T11:28:11+00:00"
+        "signature": "7b03024a49b85d2d118e263c4e20f3d3e62e8f5faebb0cdfccb9ebabb5b8c4ac",
+        "lastChanged": "2026-12-20T11:27:48+00:00",
+        "lastSuccess": "2026-12-20T11:27:48+00:00"
       },
       "features": [
-        {
-          "type": "Feature",
-          "id": "road-52239a7648ebb561c5c92a702c1646526ef64b630be745b7d0702291dc416a6f",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -74.10672592063742,
-                  40.60064979681983
-                ],
-                [
-                  -74.10665065421357,
-                  40.600726393126266
-                ],
-                [
-                  -74.10656086701003,
-                  40.60079529437184
-                ],
-                [
-                  -74.10645880015227,
-                  40.60085422012383
-                ],
-                [
-                  -74.10634747543652,
-                  40.60090143854951
-                ],
-                [
-                  -74.10623035296162,
-                  40.60093592883316
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Richmond",
-            "municipality": "Staten Island",
-            "route": "Annfield Court",
-            "location": "Bend to Bend · Major Installation - Gas",
-            "start": "2026-09-20",
-            "end": "2026-12-19",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-5557d9754ca66412dee2d8525ebc692797c7d6570db0805d7bdfd6b863ac0d34",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -74.10623035296162,
-                  40.60093592883316
-                ],
-                [
-                  -74.10613799352393,
-                  40.600933069458186
-                ],
-                [
-                  -74.10604537370189,
-                  40.60091503643922
-                ],
-                [
-                  -74.10595890922644,
-                  40.60088203998613
-                ],
-                [
-                  -74.1058844873662,
-                  40.60083631699055
-                ],
-                [
-                  -74.10582614294692,
-                  40.60078167297213
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Richmond",
-            "municipality": "Staten Island",
-            "route": "Annfield Court",
-            "location": "Bend to Bend · Major Installation - Gas",
-            "start": "2026-09-20",
-            "end": "2026-12-19",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-730680ef36a491fa5341074afdb44bc5c6d88e209ae779b4165e3761bfbb0c78",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -74.10582614294692,
-                  40.60078167297213
-                ],
-                [
-                  -74.10556138013085,
-                  40.60046175357204
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Richmond",
-            "municipality": "Staten Island",
-            "route": "Annfield Court",
-            "location": "Bend to Bend · Major Installation - Gas",
-            "start": "2026-09-20",
-            "end": "2026-12-19",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
         {
           "type": "Feature",
           "id": "road-38da1181b0b5aa51ba68dbf3963e614b833e9d96a6ef8072c7fffde19d267286",
@@ -4628,38 +4500,6 @@
         },
         {
           "type": "Feature",
-          "id": "road-d3f0ae02a0cbc6c2c69d73f1b1e88cb4b1908882d4b62d2127c0e7759756ec9c",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.9865330296601,
-                  40.68037263886024
-                ],
-                [
-                  -73.98696009726,
-                  40.679743507683774
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Nevins Street",
-            "location": "De Graw Street to Sackett Street · Dep Contractor Major Installation Sewer",
-            "start": "2026-12-07",
-            "end": "2026-12-19",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
           "id": "road-f2aebf6ccb69070ab0e123e3b60b734d0346b920ad42b760ac553717b5b4f190",
           "geometry": {
             "type": "MultiLineString",
@@ -5035,38 +4875,6 @@
             "location": "Queens Boulevard to Roosevelt Avenue · Rapid Transit Construct/ Alteration",
             "start": "2026-12-12",
             "end": "2026-12-21",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-ae8980c895deba7c9f99d116e5f3f6d326e681640be774e048d60f8df32634f8",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.76615535983764,
-                  40.71005012827328
-                ],
-                [
-                  -73.76522810205262,
-                  40.71027335142205
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Queens",
-            "municipality": "Queens",
-            "route": "99 Avenue",
-            "location": "193 Street to 194 Street · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-14",
-            "end": "2026-12-19",
             "status": "Closure permit window",
             "note": "Closures may apply for only part of the permit window. Check posted conditions.",
             "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",

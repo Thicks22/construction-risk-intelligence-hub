@@ -697,8 +697,8 @@
     "pdf": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
     "firstDate": "2026-12-14",
     "lastDate": "2026-12-19",
-    "lastChecked": "2026-12-20T11:27:48+00:00",
-    "lastSuccess": "2026-12-20T11:27:48+00:00",
+    "lastChecked": "2026-12-21T11:42:37+00:00",
+    "lastSuccess": "2026-12-21T11:42:37+00:00",
     "lastChanged": "2026-12-14T21:31:30+00:00",
     "signature": "2fe5685b7b9ac42006ba8740244c6a87c6db63b4611d80b2d7a97ba275dbc28f",
     "pdfHash": "73ec1ac7164467e32d0e0bf7a5726a4ab6c7caf36f66562887472ff5778895ca",
@@ -747,77 +747,13 @@
     "roadwork": {
       "metadata": {
         "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-        "lastChecked": "2026-12-20T11:27:48+00:00",
+        "lastChecked": "2026-12-21T11:42:37+00:00",
         "status": "verified",
-        "signature": "7b03024a49b85d2d118e263c4e20f3d3e62e8f5faebb0cdfccb9ebabb5b8c4ac",
-        "lastChanged": "2026-12-20T11:27:48+00:00",
-        "lastSuccess": "2026-12-20T11:27:48+00:00"
+        "signature": "72f7dae3853b32eb8a8c60eafbdde49acc6fa68cf9b9d5dbaf3d7e96a5c84660",
+        "lastChanged": "2026-12-21T11:42:37+00:00",
+        "lastSuccess": "2026-12-21T11:42:37+00:00"
       },
       "features": [
-        {
-          "type": "Feature",
-          "id": "road-38da1181b0b5aa51ba68dbf3963e614b833e9d96a6ef8072c7fffde19d267286",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -74.10868353732539,
-                  40.599750663112054
-                ],
-                [
-                  -74.10848047131223,
-                  40.59939440995959
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Richmond",
-            "municipality": "Staten Island",
-            "route": "Woodhaven Avenue",
-            "location": "Callan Avenue to Hunt Lane · Major Installation - Gas",
-            "start": "2026-09-21",
-            "end": "2026-12-20",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-fe69c25e4d953664200d459b7935cfe6a95eba125725974185eabc5f5cf0378e",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -74.10896732860598,
-                  40.600248509653255
-                ],
-                [
-                  -74.10868353732539,
-                  40.599750663112054
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Richmond",
-            "municipality": "Staten Island",
-            "route": "Woodhaven Avenue",
-            "location": "Callan Avenue to Hunt Lane · Major Installation - Gas",
-            "start": "2026-09-21",
-            "end": "2026-12-20",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
         {
           "type": "Feature",
           "id": "road-1dce1a61843d9c207ae97c69958184e55cc18a43291ffe59428f0b6cf6e30159",

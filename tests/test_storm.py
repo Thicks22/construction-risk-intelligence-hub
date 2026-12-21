@@ -48,3 +48,12 @@ class StormWatch(unittest.TestCase):
         self.assertTrue(snapshot["checks"]["SPC Day 1"]["ok"])
         self.assertEqual(snapshot["checks"]["OKX · HWO"]["error"],"HTTP 403")
         self.assertIsNone(snapshot["locations"]["nyc"]["days"][0]["level"])
+
+    def test_independent_fields(self):
+        rows = [{"validTime":"2026-01-01T12:00:00Z/PT2H","value":90}]
+        props = dict(updateTime=NOW.isoformat(), windGust=dict(uom="wmoUnit:km_h-1",values=rows),
+                     probabilityOfThunder=dict(values=rows),snowfallAmount=dict(values=rows))
+        with patch.object(storm,"fetch",return_value=dict(properties=props)):
+            storm.grid(self.loc,"",NOW)
+        self.assertEqual(self.loc["days"][0]["level"],"High")
+        self.assertIn("snowfallAmount",self.loc["missing"])

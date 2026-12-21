@@ -1,0 +1,23 @@
+{
+  "issues": false,
+  "agencies": {
+    "occupational-safety-and-health-administration": "OSHA",
+    "mine-safety-and-health-administration": "MSHA",
+    "labor-department": "DOL"
+  },
+  "types": {"Rule":"Final rule","Proposed Rule":"Proposed rule","Notice":"Notice"},
+  "employer": "employer|construction|occupational safety|workplace|contractor|employment standards|prevailing wage|wage and hour|worksite|worker protection|workers' compensation",
+  "notice": "standard|variance|emphasis program|penalt(y|ies)|permissible exposure|safety and health requirements",
+  "comments": "(open|reopen|extend|close|extension|closing).{0,45}comment period|comment period.{0,30}(extension|closing)",
+  "compliance": "compliance (?:is required (?:by|on)|date (?:is|of)|deadline (?:is|of)) ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})",
+  "tags": {"MSHA":"Mines & Quarries"},
+  "news": {"OSHA":"https://www.osha.gov/news/newsreleases.xml","DOL":"https://www.dol.gov/rss/releases.xml"},
+  "newsType": "Official news release",
+  "enforcement": {
+    "inspection": 10334,
+    "violation": 10338,
+    "proposedPenaltyUSD": 100000,
+    "ownerConfirmationRequired": true,
+    "type": "Significant enforcement"
+  }
+}

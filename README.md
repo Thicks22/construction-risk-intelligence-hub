@@ -122,3 +122,38 @@ The New York traffic map also includes NYC DOT’s construction closure permits 
 In `sources.json`, `trustedPublishers` records established publisher identities by source name and exact official hostname. The separate `trustedPublisherEndpoints` list identifies exact, already-vetted endpoints that may skip a redundant publisher review. Keep restricted and manual sources in their existing reference and manual lists. Publisher trust does not authorize a different endpoint or waive article and specialist record validation.
 
 Fetch and parser outages are recorded in Source Monitoring and retried by the existing scheduled refresh. Retain human review for unresolved publisher identities or records requiring interpretation. Review decisions remain in `source-reviews.json`.
+
+### Official OSHA & DOL Alerts
+
+Open `regulatory.html#official-alerts` or subscribe in a feed reader to
+https://thicks22.github.io/construction-risk-intelligence-hub/alerts.xml .
+The existing :17 hourly job runs `python3 alerts.py` independently. It keeps
+a rolling year of official Federal Register documents and releases available
+from the OSHA and DOL RSS feeds. RSS history is limited to items actually seen.
+The rule patterns, agency slugs and release feeds are in `site-alerts.json`.
+MSHA takes precedence over its parent department. Document numbers and
+normalized release titles plus publication dates identify overlapping items.
+Short excerpts come from publisher text. Dates in each alert's `deadlines`
+object are available for future calendar integration. No calendar parser was moved.
+
+`site/alerts.json` contains both alerts and the alert source checks consumed
+by Source Monitoring. A failed source keeps previous records and last success.
+The local seed is not evidence that a GitHub runner can reach a given source.
+Run `python3 -B -m unittest discover -s tests` for offline checks.
+
+**Enforcement limitation.** The official DOL OpenAPI definitions for
+[inspection](https://apiprod.dol.gov/v4/dataset_documentation/10334) and
+[violation](https://apiprod.dol.gov/v4/dataset_documentation/10338) specify
+query authentication only. This feature prohibits sending credentials in URLs.
+It makes no authenticated requests. Without the Actions secret DOL_API_KEY the
+status is “not configured”. With it, the status explains the header restriction.
+The $100,000 proposed penalty threshold is reserved for owner confirmation and
+does not enable collection. Recheck both contracts before adding a header client.
+
+**Optional GitHub notifications.** Disabled by default. Create the repository
+label `alert`, enable Issues, add `issues: write` to the refresh job's existing
+permissions and map `GITHUB_TOKEN: ${{ github.token }}` only in the alerts step.
+Then set `issues` to true in `site-alerts.json`. Watch the repository for Issues
+and enable email under GitHub notification settings. The first run silently
+seeds `site/alerts-state.json`. IDs seen while disabled are also suppressed.
+Never reset that file to replay history. No email service or address list is used.

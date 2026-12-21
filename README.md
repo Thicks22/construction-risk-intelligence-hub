@@ -189,7 +189,14 @@ Never reset that file to replay history. No email service or address list is use
   stories cannot guarantee recovery; this is not a claim of exhaustive coverage.
 - Named incidents are difficult to identify reliably from headlines, so new
   incident, enforcement/case-study and litigation reporting is conservatively
-  routed to the existing human review queue. Statistics and subcontractor
+  routed to the existing human review queue, including when a trade feed uses
+  a generic label for allegations, serious incidents or court reporting.
+  The three exact URLs in `acceptance.recheckPublishedUrls` are rechecked
+  on either refresh path. Their previously public archive metadata is retained
+  separately in the generated snapshot: they are absent from the public article
+  list while pending or declined, and can be restored after approval even if
+  the feed no longer carries them. Other historical records are unaffected.
+  Statistics and subcontractor
   records retain their existing verification/staging rules. New publisher
   onboarding remains manual because the existing refresh workflow does not
   commit automated edits to the review ledger.

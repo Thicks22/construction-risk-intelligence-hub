@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -96,6 +97,18 @@ if __name__ == "__main__":
     LEDGER.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n")
 
 
+# Publisher feeds often label court and incident reporting as generic trade news.
+SENSITIVE_HEADLINE = re.compile(
+    r"\b(?:guilty pleas?|plead(?:s|ed)? guilty|indict(?:ed|ment)|"
+    r"(?:death|fatality|serious injury) of (?:a |an |the )?(?:worker|employee|contractor|laborer)|"
+    r"alleged\b.{0,90}\b(?:abuses?|fraud|misconduct|violations?|wage theft)|"
+    r"(?:courts?|judges?)\b.{0,65}\b(?:strikes? down|struck down|rules?|ruled|"
+    r"blocks?|blocked|vacates?|vacated|upholds?|upheld|overturns?|overturned)|"
+    r"court (?:rulings?|decisions?|orders?))\b", re.I,
+)
+OFFICIAL_GUIDANCE_KINDS = {"Final rule", "Proposed rule", "Regulatory notice", "Guidance"}
+
+
 def incident_review(article, context, history, requests, now, *, force=False):
     """Conservatively require review of new incident/follow-up reporting.
 
@@ -103,14 +116,14 @@ def incident_review(article, context, history, requests, now, *, force=False):
     serious incident reports and case studies as potentially identifying.
     Return True while the exact record has no affirmative review.
     """
-    import re
     kind = article.get("kind", "")
-    subject = " ".join([article.get("title", ""), context])
+    title = article.get("title", "")
+    subject = " ".join([title, context])
     sensitive = force or article.get("incidentDate") or article.get("caseStudy") or kind in {
         "Incident report", "Reported allegations", "Agency citation", "Final findings",
         "Enforcement action", "Litigation reporting"
-    } or (kind not in {"Final rule", "Proposed rule", "Regulatory notice", "Guidance"} and
-          re.search(r"\b(?:worker|employee|contractor|crew|laborer)\b.{0,80}\b(?:killed|died|fatal|injured|hospitalized|rescued)\b", subject, re.I))
+    } or (kind not in OFFICIAL_GUIDANCE_KINDS and (SENSITIVE_HEADLINE.search(title) or
+          re.search(r"\b(?:worker|employee|contractor|crew|laborer)\b.{0,80}\b(?:killed|died|fatal|injured|hospitalized|rescued)\b", subject, re.I)))
     if not sensitive:
         return False
     url = article["url"]
@@ -125,3 +138,36 @@ def incident_review(article, context, history, requests, now, *, force=False):
         return True
     return not any(entry["name"] == key and entry["decision"] == "approve"
                    for entry in reversed(history))
+
+
+def recheck_published_articles(data, urls, history, now, canonical):
+    """Hold explicitly listed past publications without losing an aged-out entry.
+
+    The held copies are already-public archive metadata, not a private store.
+    New pending articles continue to be represented by review requests only.
+    """
+    targets = {canonical(url) for url in urls}
+    if not targets:
+        return
+    held = data.setdefault("editorialBackfill", {})
+    requests = data.setdefault("incidentReviews", {})
+    active = {}
+    unrelated = []
+    for article in data["articles"]:
+        key = canonical(article["url"])
+        if key in targets:
+            active[key] = article
+        else:
+            unrelated.append(article)
+    for key in sorted(targets):
+        # Prefer a stable review URL after collection or URL normalization.
+        article = held.get(key) or active.get(key)
+        if not article:
+            continue
+        if incident_review({**article, "url": key}, "", history, requests, now, force=True):
+            held[key] = article
+            active.pop(key, None)
+        else:
+            active[key] = {**article, "acceptance": {**article.get("acceptance", {}), "decision": "human-reviewed"}}
+            held.pop(key, None)
+    data["articles"] = sorted([*unrelated, *active.values()], key=lambda article: article["date"], reverse=True)

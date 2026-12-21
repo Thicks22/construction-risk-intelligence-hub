@@ -245,6 +245,8 @@
 .source-ticker-list{display:flex;flex:none;list-style:none;width:max-content;margin:0;padding:0;align-items:center}
 .source-ticker-list li{white-space:nowrap;padding:.34rem 1rem;border-inline-end:1px solid #547460}
 .source-ticker-list strong{color:#c4e9ad}
+.source-ticker-list a{color:inherit;text-decoration:none}
+.source-ticker-list a:hover,.source-ticker-list a:focus-visible{color:white;text-decoration:underline}
 .source-ticker:hover .source-ticker-track,.source-ticker:focus-within .source-ticker-track{animation-play-state:paused}
 .source-ticker-stopped .source-ticker-track{animation:none}
 .source-ticker-stopped .source-ticker-window{overflow-x:auto}

@@ -303,3 +303,16 @@
 #monitor { overflow-wrap: anywhere; }
 #monitor .headline a { max-width: 100%; }
 @media print{#alert-options{display:none}}
+
+/* Source monitoring: compact, source-specific outcomes using the existing palette. */
+.monitor-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.65rem;margin:.8rem 0}
+.monitor-metric{display:flex;flex-direction:column;background:var(--wash);border:1px solid var(--line);padding:.8rem;min-width:0}
+.monitor-metric strong{font:700 1.65rem/1.2 var(--serif);color:var(--navy)}
+.monitor-metric span{font-size:.88rem;color:var(--muted)}
+.monitor-breakdown{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.25rem .8rem;border:1px solid var(--line);padding:.7rem}
+.monitor-breakdown p{margin:0;font-size:.88rem}
+.monitor-group{border:1px solid var(--line);padding:.8rem;margin:.75rem 0}
+.monitor-group>summary{font-weight:700;color:var(--navy);cursor:pointer}
+.monitor-group select{max-width:100%;margin:.6rem 0;font:inherit;color:var(--navy)}
+.monitor-group .headline h3{margin:.15rem 0}
+.monitor-group .headline p{font-size:.9rem;margin:.2rem 0}

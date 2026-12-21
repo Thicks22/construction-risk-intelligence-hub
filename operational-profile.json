@@ -8,7 +8,17 @@
     "VI",
     "STT",
     "STX",
-    "US"
+    "US",
+    "MA",
+    "ME",
+    "PA",
+    "GA",
+    "FL",
+    "OH",
+    "NASSAU",
+    "SUFFOLK",
+    "STJ",
+    "VIT"
   ],
   "thresholds": {
     "High relevance": 80,
@@ -20,7 +30,7 @@
   "areas": [
     {
       "name": "Electrical & Energy Infrastructure",
-      "topics": "arc flash|nfpa 70e|energized|electrical (?:contact|utility|shock|hazard|safety|ppe)|electrocut|power ?lines?|transmission lines?|substations?|lockout.tagout|grid modernization",
+      "topics": "arc flash|nfpa 70e|energized|electrical (?:contact|utility|shock|hazard|safety|ppe)|electrocut|power ?lines?|transmission lines?|substations?|lockout.tagout|grid modernization|battery energy storage|\\bBESS\\b|transmission and distribution|electrical clearance|energization|electric utility",
       "categories": [
         "Electrical safety"
       ],
@@ -33,7 +43,7 @@
     },
     {
       "name": "Civil & Heavy Highway",
-      "topics": "work[- ]zone|\\bAWZSE\\b|highway (?:work|construction|safety)|excavat|trench|heavy equipment|crane|lifting operation|structural collapse|construction sites?|public contract|project permitting",
+      "topics": "work[- ]zone|\\bAWZSE\\b|highway (?:work|construction|safety)|excavat|trench|heavy equipment|crane|lifting operation|structural collapse|construction sites?|public contract|project permitting|heavy civil|roadway safety|road construction|bridge construction|runway construction|sewer (?:work|construction|line)|traffic control|temporary traffic control",
       "categories": [
         "Construction safety",
         "Utility infrastructure and excavation",
@@ -49,7 +59,7 @@
     },
     {
       "name": "Underground Utilities",
-      "topics": "\\b811\\b|excavat|trench|utility (?:strike|damage|locat)|damage prevention|ground.penetrating radar|underground (?:utility|infrastructure)|pipeline safety",
+      "topics": "\\b811\\b|excavat|trench|utility (?:strike|damage|locat)|damage prevention|ground.penetrating radar|underground (?:utility|infrastructure)|pipeline safety|utility mapping|utility locat|safe digging|buried (?:utility|utilities|cable|pipe)|subsurface utility engineering|vacuum excavation|hydrovac|gas main|water main",
       "categories": [
         "Utility infrastructure and excavation"
       ],
@@ -96,7 +106,7 @@
     },
     {
       "name": "Fleet & Transportation",
-      "topics": "work[- ]zone|\\bAWZSE\\b|\\bFMCSA\\b|\\bDVIR\\b|commercial (?:motor vehicle|vehicle|auto)|truck driver|motor carrier|fleet|telematics|distracted driving|hours.of.service|speed camer",
+      "topics": "work[- ]zone|\\bAWZSE\\b|\\bFMCSA\\b|\\bDVIR\\b|commercial (?:motor vehicle|vehicle|auto)|truck driver|motor carrier|fleet|telematics|distracted driving|hours.of.service|speed camer|school bus enforcement|school[- ]zone speed|commercial driver|driver qualification|vehicle inspection|electronic logging device|\\bCDL\\b",
       "categories": [
         "Fleet safety and DOT regulations",
         "Insurance and workers' compensation"
@@ -126,7 +136,7 @@
     },
     {
       "name": "Corporate Risk & Insurance",
-      "topics": "workers.? compensation|insurance|general liability|builder.?s risk|additional insured|indemnity|indemnification|surety|bonding|coverage dispute|contractor liability|scaffold law|labor law|negligence|lawsuit|contractor prequalification|cybersecurity|ransomware",
+      "topics": "workers.? compensation|insurance|general liability|builder.?s risk|additional insured|indemnity|indemnification|surety|bonding|coverage dispute|contractor liability|scaffold law|labor law|negligence|lawsuit|contractor prequalification|cybersecurity|ransomware|contractor fraud|subcontractor fraud|risk transfer|commercial auto|construction claims|construction insurance|insurance renewal",
       "categories": [
         "Insurance and workers' compensation",
         "Construction litigation and contractor liability"
@@ -140,7 +150,7 @@
     },
     {
       "name": "Health & Safety",
-      "topics": "fall protection|fall hazard|occupational (?:health|safety)|violations?.{0,35}construction|trench|cave.in|jobsite safety|type ii helmets?|hard hats?|silica|asbestos|heat illness|\\bPPE\\b|electrocut|construction fatal|workplace injur|construction safety|worker safety",
+      "topics": "fall protection|fall hazard|occupational (?:health|safety)|violations?.{0,35}construction|trench|cave.in|jobsite safety|type ii helmets?|hard hats?|silica|asbestos|heat illness|\\bPPE\\b|electrocut|construction fatal|workplace injur|construction safety|worker safety|walkaround|worker representative|workplace inspection|osha (?:inspection|enforcement|standard)|confined space|respiratory protection|hazard communication|fire watch|hot work|lockout|rigging|fall arrest|safety training",
       "categories": [
         "OSHA regulations and enforcement",
         "Construction safety",
@@ -156,7 +166,7 @@
     },
     {
       "name": "Union & Labor",
-      "topics": "prevailing wage|project labor agreement|apprentice|labor agreement|labor shortage|construction (?:employment|job openings)|construction workforce|union (?:workers|construction|contract|strike)|collective bargaining",
+      "topics": "prevailing wage|project labor agreement|apprentice|labor agreement|labor shortage|construction (?:employment|job openings)|construction workforce|union (?:workers|construction|contract|strike)|collective bargaining|labor broker|construction trades|trade apprenticeship|osha training cards|construction labor|building trades",
       "categories": [
         "New York and USVI regulatory developments",
         "Industry research and best practices"
@@ -168,5 +178,23 @@
       "exposure": "Potential workforce, wage or labor agreement implications.",
       "review": "Check jurisdiction, workforce needs and relevant agreements."
     }
-  ]
+  ],
+  "acceptance": {
+    "version": "1",
+    "minimumScore": 40,
+    "publicationWindowDays": 90,
+    "sourceWindowsDays": {
+      "Federal Register · PHMSA excavation advisories": 365,
+      "EHS Today · Construction": 365,
+      "CPWR Update": 180,
+      "Travelers": 365,
+      "AXA XL": 365,
+      "New York Building Congress": 365
+    },
+    "industryIntervalHours": 6,
+    "priorityAuditDays": 30,
+    "repeatableTitles": [
+      "NWS New York/Upton"
+    ]
+  }
 }

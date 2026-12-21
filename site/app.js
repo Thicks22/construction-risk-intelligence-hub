@@ -671,6 +671,11 @@ function searchableText(article) {
 function articleDetails(article) {
   const details = node('details','');
   details.append(node('summary',article.linkOnly ? 'Why This Matters' : 'Why it matters'), node('p',article.impact));
+  if (article.acceptance) {
+    const audit = article.acceptance;
+    details.append(node('p', 'Acceptance · ' + audit.decision + ' · Rules v' + audit.version + ' · Score ' + audit.score, 'meta'),
+      node('p',audit.explanation,'meta'));
+  }
   if (article.incidentDate) details.append(node('p','Incident date · ' + dateText(article.incidentDate)));
   if (article.incidentHazard) details.append(node('p','Hazard · ' + article.incidentHazard));
   if (article.incidentOutcome) details.append(node('p','Outcome · ' + article.incidentOutcome));

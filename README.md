@@ -157,3 +157,45 @@ Then set `issues` to true in `site-alerts.json`. Watch the repository for Issues
 and enable email under GitHub notification settings. The first run silently
 seeds `site/alerts-state.json`. IDs seen while disabled are also suppressed.
 Never reset that file to replay history. No email service or address list is used.
+
+### Source monitoring and archive acceptance
+
+- The existing hourly refresh checks priority official regulatory indexes. Every
+  six hours (measured from the previous industry attempt), that same runner also
+  refreshes industry and regional news; specialist research, safety-statistics,
+  incident and subcontractor collection remain on the full daily run. A scheduled
+  hourly run can be delayed by GitHub Actions; these are target cadences, not SLAs.
+- Relevance rules and publication windows live in `operational-profile.json`.
+  New stories must meet all five checks: exact trusted HTTPS publication host
+  (explicit aliases in `sources.json`), date within the source-specific window
+  (90 days by default, longer for some research/official advisories), score at
+  least 40, distinct canonical URL and normalized title (recurring NWS alert
+  titles use distinct alert URLs), and original-link verification including the
+  final hostname. Regular and priority-regulatory collection use the same rules
+  in `relevance.py`. Existing archive records are preserved; newly accepted
+  records contain the acceptance version, decision, score and explanation.
+- Source Monitoring shows the latest attempt, last successful check, last
+  content change, adapter scope, publication counts and reason-specific filter
+  counts per source. Raw feed item counts and post-filter adapter candidate
+  counts are not interchangeable. The aggregate is the latest measured attempt
+  per source, excluding incomplete checks; it is not a historical trend. Each source also retains seven calendar days of check attempts, failures, new articles and updates, starting at rollout.
+- LaborPress is already a configured trusted publisher. The collector now looks
+  for its publicly advertised same-host RSS feed from the construction/trades
+  category page; if none is advertised or the fetch fails, it records the gap.
+  It does not guess a feed, circumvent blocks, or scrape protected content.
+- A rolling 30-day official regulatory audit runs at least weekly; unsuccessful
+  indexes keep their retry start dates and ordinary collections retain their
+  last covered publication watermark. A feed that no longer carries older
+  stories cannot guarantee recovery; this is not a claim of exhaustive coverage.
+- Named incidents are difficult to identify reliably from headlines, so new
+  incident, enforcement/case-study and litigation reporting is conservatively
+  routed to the existing human review queue. Statistics and subcontractor
+  records retain their existing verification/staging rules. New publisher
+  onboarding remains manual because the existing refresh workflow does not
+  commit automated edits to the review ledger.
+- The ten declared manual sources remain explicitly manual until a working
+  authorized endpoint can be verified from GitHub Actions. The Federal Register
+  API is a verified alternative for covered *regulatory documents*, not an
+  equivalent to OSHA press releases, NIOSH bulletins, local incident releases
+  or highway advisories. Official OSHA/DOL alerts remain independently monitored.
+  No proxy, alternate user-agent impersonation, or 403 bypass is used.

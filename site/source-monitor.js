@@ -12,10 +12,10 @@ const stamp = value => value ? new Intl.DateTimeFormat('en-US', {
 }).format(new Date(value)) + ' ET' : 'No result recorded';
 document.getElementById('source-completed').textContent =
   'Last completed source check · ' + stamp(hub.lastCompleted || hub.lastAttempt);
-const row = (name,url,lines) => {
+const row = (name,url,lines,target=monitor) => {
   const article = document.createElement('article');
   article.className = 'headline';
-  const title = document.createElement('h2');
+  const title = document.createElement('h3');
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.textContent = name;
@@ -26,40 +26,99 @@ const row = (name,url,lines) => {
     paragraph.textContent = value;
     article.append(paragraph);
   }
-  monitor.append(article);
+  target.append(article);
+  return article;
 };
-if (hub.priorityChecks) {
-  const heading = document.createElement('h2');
-  heading.textContent = 'Priority regulatory checks';
-  monitor.append(heading);
-  for (const source of Object.values(hub.priorityChecks)) {
-    row(source.name,source.url,[
-      [source.publisher,source.method,source.ok ? 'Checked' : 'Incomplete',source.error].filter(Boolean).join(' · '),
-      'Last attempt · ' + stamp(source.checkedAt) + ' · Last successful check · ' + stamp(source.lastSuccess),
-      'Most recent publication discovered · ' + (source.latest || 'None recorded') +
-        ' · Relevant items verified this check · ' + source.count,
-    ]);
+const policy = hub.monitoring;
+document.getElementById('source-cadence').textContent = policy
+  ? 'Hourly official regulatory checks · Industry/regional every ' + (policy.intervalHours ?? 6) + ' hours · Daily specialist checks. Latest industry attempt: ' +
+      stamp(policy.lastIndustryAttempt) + ' · Latest full attempt: ' + stamp(policy.lastFullAttempt) +
+      ' · Minimum score ' + (policy.minimumScore ?? 40) + ' · Default publication window ' + (policy.windowDays ?? 90) + ' days.'
+  : 'The new acceptance counters will appear after the first refreshed snapshot is published.';
+const reasons = {
+  belowRelevance:'Below relevance threshold', untrustedPublisher:'Untrusted publisher or redirect',
+  outsideWindow:'Outside publication window', duplicate:'Duplicates',
+  unverifiedLink:'Original link not verified', manualReview:'Sensitive matter requiring human review',
+};
+const priority = Object.values(hub.priorityChecks || {});
+const regular = hub.sources || [];
+const overview = document.getElementById('source-health-overview');
+const measured = [...priority,...regular].filter(source => source.ok && source.rejections);
+function metric(label,value) {
+  const card = document.createElement('div'); card.className = 'monitor-metric';
+  const number = document.createElement('strong'); number.textContent = String(value);
+  const title = document.createElement('span'); title.textContent = label;
+  card.append(number,title); overview.append(card);
+}
+if (measured.length) {
+  const total = field => measured.reduce((sum, source) => sum + (source[field] || 0),0);
+  metric('Items seen',total('discovered'));
+  metric('New articles',total('added'));
+  metric('Updates',total('updated'));
+  metric('Rule-filtered',measured.reduce((sum,source)=>sum+Object.values(source.rejections).reduce((a,b)=>a+b,0),0));
+  const breakdown = document.createElement('div'); breakdown.className = 'monitor-breakdown';
+  for (const [key,label] of Object.entries(reasons)) {
+    const value = measured.reduce((sum,source)=>sum+(source.rejections[key]||0),0);
+    const line = document.createElement('p'); line.textContent = label + ' · ' + value; breakdown.append(line);
   }
+  const scope = document.createElement('p');
+  scope.textContent = 'Filtered by adapter scope or date · ' + total('outOfScope'); breakdown.append(scope);
+  overview.append(breakdown);
+} else {
+  metric('Acceptance counts','Pending refresh');
 }
-for (const source of hub.sources) {
-  const changes = (source.added || 0) + (source.updated || 0);
-  const status = source.ok
-    ? changes ? 'Checked · new or updated qualifying items'
-      : source.unverifiedLinks ? 'Checked · candidate links awaiting verification' : 'Checked · no qualifying updates'
-    : source.outcome === 'parse-failed' ? 'Could not parse source response'
-      : source.outcome === 'processing-failed' ? 'Source processing failed'
-      : 'Could not be checked';
-  row(source.name,source.website || source.url,[
-    [status,sourceTrust(source.name,source.website || source.url),source.classification,source.coverage,source.method,source.error].filter(Boolean).join(' · '),
-    'Last attempt · ' + stamp(source.checkedAt || hub.lastAttempt),
-    'Last successful check · ' + stamp(source.lastSuccess),
-    source.ok ? [
-      ['Discovered',source.discovered],['New',source.added],['Updated',source.updated ?? 0],['Below relevance threshold',source.excluded],
-      ['Outside source scope or date window',source.outOfScope],['Duplicates',source.duplicates],
-      ['Links unavailable or unverified',source.unverifiedLinks ?? 0],
-    ].map(([label,count]) => label + ' · ' + (count ?? 'Unavailable')).join('  |  ') : 'Collection totals unavailable for this attempt.',
-  ]);
+metric('Unavailable automated checks',[...priority,...regular].filter(source=>!source.ok).length);
+metric('Manual coverage gaps',(hub.manualChecks || []).length);
+const groups = document.getElementById('source-health-groups');
+function sourceGroup(label,sources,lane) {
+  const section = document.createElement('details'); section.className = 'monitor-group'; section.open = true;
+  const summary = document.createElement('summary'); summary.textContent = label + ' (' + sources.length + ')';
+  section.append(summary);
+  const control = document.createElement('select'); control.setAttribute('aria-label','Filter ' + label);
+  for (const [value,text] of [['all','All checks'],['new','New or updated articles'],['empty','Checked, no new articles'],['failed','Unavailable or incomplete']]) {
+    control.append(new Option(text,value));
+  }
+  section.append(control);
+  const entries = [];
+  for (const source of sources) {
+    const changes = (source.added || 0) + (source.updated || 0);
+    const state = !source.ok ? 'failed' : changes ? 'new' : 'empty';
+    const status = state === 'failed' ? 'Unavailable or incomplete' : state === 'new' ? 'Checked · new or updated articles' :
+      source.unverifiedLinks ? 'Checked · candidate links unverified' : 'Checked · no qualifying new articles';
+    const lines = [
+      [status,sourceTrust(source.name,source.website || source.url),source.classification,source.coverage,source.method,source.error].filter(Boolean).join(' · '),
+      'Last attempt · ' + stamp(source.checkedAt || hub.lastAttempt) + ' · Last successful check · ' + stamp(source.lastSuccess),
+      'Last new or updated material · ' + stamp(source.lastContentAt),
+    ];
+    if (source.retryFrom) lines.push('Recovery window begins · ' + source.retryFrom);
+    const days = Object.values(policy?.sourcePerformance?.[lane+':'+source.name]?.days || {});
+    if (days.length) {
+      const sum = field => days.reduce((total,day)=>total+(day[field]||0),0);
+      lines.push('Last 7 days (since monitoring rollout) · ' + sum('attempts') + ' attempts · ' +
+        sum('failed') + ' incomplete · ' + sum('added') + ' new · ' + sum('updated') + ' updated');
+    }
+    if (source.rejections) {
+      lines.push('Discovered (' + (source.discoveryScope || 'index records') + ') · ' + (source.discovered ?? 'Unavailable') + ' | New · ' + (source.added ?? 0) +
+        ' | Updated · ' + (source.updated ?? 0) + ' | Adapter scope/date exclusions · ' + (source.outOfScope ?? 0));
+      const reasonLine = Object.entries(source.rejections).map(([key,n])=>(reasons[key]||key)+' · '+n).join(' | ');
+      if (reasonLine) lines.push(reasonLine);
+      if (!source.ok) lines.push('Counts reflect partial results; the check did not complete.');
+    } else {
+      lines.push('Rule-level counters not yet available for this check.');
+      if (source.ok && source.discovered !== undefined) lines.push('Discovered · '+source.discovered+' | New · '+(source.added ?? 0)+' | Duplicates · '+(source.duplicates ?? 0));
+    }
+    entries.push([row(source.name,source.website||source.url,lines,section),state]);
+  }
+  const empty = document.createElement('p'); empty.textContent = 'No matching checks.'; empty.hidden = true; section.append(empty);
+  const filter = () => { let count=0; for (const [element,state] of entries) {
+    element.hidden = control.value !== 'all' && control.value !== state; if (!element.hidden) count++;
+  } empty.hidden = count !== 0; };
+  control.addEventListener('change',filter);
+  filter(); groups.append(section);
 }
+sourceGroup('Hourly priority regulatory checks',priority,'priority');
+sourceGroup('Industry, regional and daily specialist checks',regular,'regular');
+
 const dobChecks = Object.values(hub.dobNotices?.checks || {});
 if (dobChecks.length) {
   const heading = document.createElement('h2');
@@ -78,7 +137,9 @@ if (hub.manualChecks?.length) {
   const heading = document.createElement('h2');
   heading.id = 'manual-checks';
   heading.textContent = 'Manual verification and coverage gaps';
-  monitor.append(heading);
+  const manualGroup = document.createElement('details'); manualGroup.className = 'monitor-group';
+  const manualTitle = document.createElement('summary'); manualTitle.textContent = heading.textContent + ' (' + hub.manualChecks.length + ')';
+  manualGroup.id = heading.id; manualGroup.append(manualTitle); groups.append(manualGroup);
   for (const source of hub.manualChecks) {
     row(source.name,source.website,[
       ['Reference only',sourceTrust(source.name,source.website),source.coverage].filter(Boolean).join(' · '),
@@ -86,12 +147,16 @@ if (hub.manualChecks?.length) {
       'Last automated attempt · ' + stamp(source.checkedAt) + (source.error ? ' · ' + source.error : ''),
       'Last successful check · ' + stamp(source.lastSuccess),
       ...(source.url ? ['Previous automated endpoint · ' + source.url] : []),
-    ]);
+    ],manualGroup);
   }
 }
+const references = document.createElement('details'); references.className = 'monitor-group';
+const refSummary = document.createElement('summary'); refSummary.textContent = 'Reference directory (' + (hub.referenceSources || []).length + ')';
+references.append(refSummary);
 for (const [name,url,classification,coverage,status] of hub.referenceSources || []) {
-  row(name,url,[status,[sourceTrust(name,url),classification,coverage].filter(Boolean).join(' · ')]);
+  row(name,url,[status,[sourceTrust(name,url),classification,coverage].filter(Boolean).join(' · ')],references);
 }
+groups.append(references);
 
 const reviewState = hub.sourceReviews || {pending: [], history: []};
 const reviewQueue = document.getElementById('source-review-queue');

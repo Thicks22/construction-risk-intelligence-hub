@@ -1,16 +1,17 @@
 """Refresh the source-linked archive using only the Python standard library."""
 import json
+from html.parser import HTMLParser
 import os
 from contextvars import ContextVar
 import re
 import sys
 import time
 import xml.etree.ElementTree as ET
-from relevance import operational_relevance
+from relevance import operational_relevance, acceptance_decision, count_rejection, publisher_identity, record_monitoring
 from field_applicability import field_applicability
 import long_island
 import regulatory
-from source_reviews import load_history, review_state
+from source_reviews import load_history, review_state, incident_review
 from subcontractor_due_diligence import block_unstaged_subcontractor, collect as collect_subcontractors
 from incident_watch import collect as collect_incidents
 from dob_notices import collect as collect_dob_notices
@@ -413,6 +414,12 @@ def rss(url, source, stats=None):
         if is_osha and not work_zone and not re.search(r"construction|contractor|excavat|trench|roofing|scaffold", title, re.I):
             continue
         category = category_for(title, 0 if is_osha else -1)
+        if source == "LaborPress":
+            if not re.search(CONSTRUCTION_TOPIC + r"|\b(?:building trades|apprenticeship|labor broker|prevailing wage)\b", context, re.I):
+                continue
+            if not re.search(r"labor|union|wage|safety|fraud|training|apprentice|contract|worker", context, re.I):
+                continue
+            category = category_for(context, 9)
         if source == "Virgin Islands Department of Public Works":
             if not re.search(r"\b(?:lane closures?|road closures?|detours?|traffic advisories|traffic advisory)\b", title, re.I):
                 continue
@@ -427,7 +434,7 @@ def rss(url, source, stats=None):
                 continue
             category = 4
         if source in SAFETY_TRADE:
-            if not (work_zone or SAFETY_PRIORITY.search(title)):
+            if not (work_zone or SAFETY_PRIORITY.search(context) or re.search(r"walkaround|workplace inspection|osha (?:standard|guidance|rule)|hazard communication|respiratory protection|confined space|fire watch", context, re.I)):
                 continue
             category = category_for(title, 1)
         if source == "Virgin Islands Department of Labor":
@@ -443,8 +450,11 @@ def rss(url, source, stats=None):
             if re.search(r"^the BI top 10|\b(?:hires|promotes|appoints|taps|names)\b", title, re.I):
                 continue
             category = 6 if re.search(LEGAL_PROCEEDING, title, re.I) else 5
-        if source == "Construction Dive" and re.search(CONSTRUCTION_TOPIC, title + " " + description, re.I) and re.search(LEGAL_PROCEEDING, title, re.I):
-            category = 6
+        if source == "Construction Dive":
+            if re.search(CONSTRUCTION_TOPIC, context, re.I) and re.search(LEGAL_PROCEEDING, title, re.I):
+                category = 6
+            elif category == -1 and re.search(CONSTRUCTION_TOPIC, context, re.I):
+                category = category_for(context, -1)
         if source == "Utility Dive":
             if not work_zone and not re.search(
                     r"utility strike|underground damage|excavat|trench|811\b|electrical contact|"
@@ -468,7 +478,7 @@ def rss(url, source, stats=None):
                 kind = "Agency news"
         else:
             kind = "Industry news"
-        if source in SAFETY_TRADE:
+        if source in SAFETY_TRADE or source == "LaborPress":
             kind = "Trade coverage"
         if not is_osha and category == 6:
             kind = "Litigation reporting"
@@ -538,8 +548,31 @@ def rss(url, source, stats=None):
                 traffic.update(caseStudy=True, status="Investigation reporting")
         article = record(title, url, published, source, kind, category, summary, **traffic,
                          jurisdiction=jurisdiction, regions=regions)
+        if source == "LaborPress":
+            article["extraCategories"] = list(dict.fromkeys([*article.get("extraCategories", []), LABOR_CATEGORY]))
         article["_context"] = description
         yield article
+
+def publisher_feed(page_url, source, stats=None):
+    class FeedLinks(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.urls = []
+        def handle_starttag(self, tag, attrs):
+            values = dict(attrs)
+            if (tag == "link" and "alternate" in values.get("rel", "").split()
+                    and values.get("type") == "application/rss+xml" and values.get("href")):
+                self.urls.append(urljoin(page_url, values["href"]))
+    parser = FeedLinks()
+    parser.feed(download(page_url).decode(errors="replace"))
+    host = urlsplit(page_url).netloc
+    urls = [url for url in parser.urls if urlsplit(url).scheme == "https" and urlsplit(url).netloc == host]
+    if not urls:
+        raise ValueError("Publisher did not advertise a same-host RSS feed")
+    # Prefer the specific category's feed over the general feed if advertised.
+    endpoint = next((url for url in urls if urlsplit(url).path.startswith(urlsplit(page_url).path)), urls[0])
+    yield from rss(endpoint, source, stats=stats)
+
 
 def original_article(url):
     request = Request(url, headers={"User-Agent": "ConstructionRiskHub/1.0 link verification", "Accept": "text/html,application/pdf;q=0.9,*/*;q=0.1"})
@@ -884,7 +917,7 @@ def verify_long_island():
         verify_long_island_sample(publisher, list(long_island_notices(publisher)))
 
 
-def refresh():
+def refresh(*, industry_only=False):
     data = json.loads(DATA.read_text().removeprefix(PREFIX).removesuffix(";\n"))
     profile = json.loads(PROFILE.read_text())
     latest = {}
@@ -900,36 +933,40 @@ def refresh():
             article["fieldApplicability"] = field_applicability(article)
         latest.setdefault(canonical(original), article)
     alternate_urls = {canonical(url) for article in latest.values() for url in article.get("alternateUrls", [])}
-    osha_sources = {"OSHA", "U.S. Department of Labor · OSHA"}
-    osha_headlines = {(article["date"], re.sub(r"[^a-z0-9]", "", article["title"].lower())): article
-                      for article in latest.values() if article["source"] in osha_sources}
-    reports = {(article["date"], normalized_title(article["title"])): article
-               for article in latest.values()}
     identifiers = {article["document"] for article in latest.values() if article.get("document")}
     old_checks = {check["name"]: check for check in [*data.get("pausedSources", []), *data.get("manualChecks", []), *data["sources"]]}
     registry = json.loads(SOURCE_DIRECTORY.read_text())
     history = load_history()
-    data["statistics"] = collect_statistics(data.get("statistics", {}), history, download, utc_stamp())
-    map_snapshot = DATA.with_name("work-zone-cameras.geojson")
-    map_data = json.loads(map_snapshot.read_text()) if map_snapshot.exists() else {}
-    map_reviews = map_data.get("reviewRequests", {})
-    data["trafficSourceChecks"] = {
-        **({"work-zone schedule": map_data["schedule"]} if map_data.get("schedule") else {}),
-        **{name: layer["metadata"] for name, layer in map_data.get("layers", {}).items()},
-    }
-    data["dobNotices"] = collect_dob_notices(download, data.get("dobNotices", {}), utc_stamp())
-    dob_reviews = data["dobNotices"]["reviewRequests"]
-    incident_reviews = {}
-    incident_records, incident_checks = collect_incidents(
-        download, record, regions_for, old_checks,
-        datetime.now(ZoneInfo("America/New_York")).date(), utc_stamp(), incident_reviews,
-    )
-    data["incidentReviews"] = incident_reviews
-    data["subcontractors"], subcontractor_reviews, subcontractor_checks = collect_subcontractors(
-        download,original_article,history,profile,utc_stamp(),datetime.now(ZoneInfo("America/New_York")).date(),
-        publisher_registry=registry, prior_articles=data.get("subcontractors", []),
-    )
-    data["subcontractorReviews"] = subcontractor_reviews
+    if industry_only:
+        map_snapshot = DATA.with_name("work-zone-cameras.geojson")
+        map_reviews = json.loads(map_snapshot.read_text()).get("reviewRequests", {}) if map_snapshot.exists() else {}
+        dob_reviews = data.get("dobNotices", {}).get("reviewRequests", {})
+        incident_reviews = data.get("incidentReviews", {})
+        incident_records, incident_checks = [], []
+        subcontractor_reviews = data.get("subcontractorReviews", {})
+        subcontractor_checks = []
+    else:
+        data["statistics"] = collect_statistics(data.get("statistics", {}), history, download, utc_stamp())
+        map_snapshot = DATA.with_name("work-zone-cameras.geojson")
+        map_data = json.loads(map_snapshot.read_text()) if map_snapshot.exists() else {}
+        map_reviews = map_data.get("reviewRequests", {})
+        data["trafficSourceChecks"] = {
+            **({"work-zone schedule": map_data["schedule"]} if map_data.get("schedule") else {}),
+            **{name: layer["metadata"] for name, layer in map_data.get("layers", {}).items()},
+        }
+        data["dobNotices"] = collect_dob_notices(download, data.get("dobNotices", {}), utc_stamp())
+        dob_reviews = data["dobNotices"]["reviewRequests"]
+        incident_reviews = dict(data.get("incidentReviews", {}))
+        incident_records, incident_checks = collect_incidents(
+            download, record, regions_for, old_checks,
+            datetime.now(ZoneInfo("America/New_York")).date(), utc_stamp(), incident_reviews,
+        )
+        data["incidentReviews"] = incident_reviews
+        data["subcontractors"], subcontractor_reviews, subcontractor_checks = collect_subcontractors(
+            download,original_article,history,profile,utc_stamp(),datetime.now(ZoneInfo("America/New_York")).date(),
+            publisher_registry=registry, prior_articles=data.get("subcontractors", []),
+        )
+        data["subcontractorReviews"] = subcontractor_reviews
     review_requests = {**subcontractor_reviews, **incident_reviews, **dob_reviews, **registry.get("verificationRequests", {}), **data["statistics"]["reviewRequests"], **map_reviews}
     dob_success_by_url = {entry["url"]: entry for entry in data["dobNotices"]["checks"].values()}
     data["sourceReviews"], held_sources = review_state(review_requests, history, {
@@ -993,6 +1030,9 @@ def refresh():
     additional += [(publisher,url,long_island_notices,(publisher,), "Official publisher",coverage,
                     "Official alerts API" if publisher == "NWS New York/Upton" else "Dated publisher newsroom")
                    for publisher,(url,coverage) in LI_PUBLISHERS.items()]
+    additional.append(("LaborPress", "https://www.laborpress.org/category/blue-collar-buzz/", publisher_feed,
+                       ("https://www.laborpress.org/category/blue-collar-buzz/", "LaborPress"),
+                       "Trade coverage", "Construction trades and labor", "Publisher-advertised RSS discovery"))
     jobs.extend(entry[:4] for entry in additional)
     data["reviewHolds"] = held_sources
     data["pausedSources"] = [
@@ -1000,7 +1040,13 @@ def refresh():
          "website": review_requests[name]["website"], "hold": reason}
         for name, reason in held_sources.items() if name not in manual and name not in data["statistics"]["reviewRequests"] and name not in map_reviews and name not in dob_reviews and name not in incident_reviews and name not in subcontractor_reviews
     ]
-    jobs = [job for job in jobs if job[0] not in manual and job[0] not in held_sources]
+    # Priority regulatory indexes already run every hour. During the intermediate
+    # collection pass check industry and regional feeds; research/stats stay daily.
+    daily_only = {"CPWR Update", "New York Building Congress", "NIOSH Science Bulletins"}
+    declined = {entry["name"]:entry["decision"] for entry in history}
+    jobs = [job for job in jobs if job[0] not in manual and job[0] not in held_sources
+            and declined.get(job[0]) != "decline"
+            and (not industry_only or (job[2] is not register and job[0] not in daily_only))]
     additional_metadata = {entry[0]: (entry[1], *entry[4:]) for entry in additional}
     additional_metadata.update({
         name: (website, *additional_metadata[name][1:])
@@ -1040,6 +1086,7 @@ def refresh():
     })
     checks = []
     now = utc_stamp()
+    today = datetime.now(ZoneInfo("America/New_York")).date()
     for name, url, fetch, args in jobs:
         prior = old_checks.get(name, {})
         check = dict(name=name, url=url, checkedAt=utc_stamp(), ok=False, lastSuccess=prior.get("lastSuccess"),
@@ -1059,128 +1106,83 @@ def refresh():
         method = "RSS" if fetch is rss else "Federal Register API" if fetch is register else "CPSC recall API" if fetch is cpsc_recalls else "Official publication index"
         if name in additional_metadata:
             website, classification, coverage, method = additional_metadata[name]
-        check.update(website=website, coverage=coverage, classification=classification, method=method)
+        check.update(website=website, coverage=coverage, classification=classification, method=method,
+                     tier="daily research" if name in daily_only else "priority regulatory" if fetch is register else "six-hour industry and regional",
+                     rejections={})
         token = SOURCE_WATERMARK.set(watermark)
         try:
             if fetch is cpsc_recalls:
                 check["url"] = cpsc_endpoint()
             check.update(discovered=0, collected=0, added=0, updated=0, excluded=0, duplicates=0)
-            records = list(fetch(*args,stats=check) if fetch is rss else fetch(*args))
-            if fetch is not rss:
+            records = list(fetch(*args,stats=check) if fetch in {rss,publisher_feed} else fetch(*args))
+            check["discoveryScope"] = "feed items" if fetch in {rss,publisher_feed} else "adapter candidates"
+            if fetch not in {rss,publisher_feed}:
                 check["discovered"] = len(records)
             check.update(collected=len(records), outOfScope=check["discovered"] - len(records))
             for article in records:
-                key = canonical(article["url"])
-                if key in alternate_urls:
-                    check["duplicates"] += 1
+                context = article.pop("_context", "")
+                if not publisher_identity(registry, name, article["url"]):
+                    count_rejection(check, "untrustedPublisher")
                     continue
-                document = article.get("document")
+                key = canonical(article["url"])
                 previous = latest.get(key)
-                report_key = (article["date"], normalized_title(article["title"]))
-                if len(report_key[1].split()) >= 6 and article["kind"] != "Agency apprenticeship notice":
-                    previous = previous or reports.get(report_key)
-                headline_key = (article["date"], re.sub(r"[^a-z0-9]", "", article["title"].lower()))
-                if article["source"] in osha_sources:
-                    previous = previous or osha_headlines.get(headline_key)
-                    osha_headlines.setdefault(headline_key, previous or article)
+                authority = 10 if classification in {"Official Authority", "Official publisher"} else 8 if classification in {"Industry Journalism", "Trade coverage", "Local reporting"} else 7
+                relevance = operational_relevance(article, profile, authority, context)
                 if previous:
-                    check["duplicates"] += 1
-                    if (name == USVI_LOCAL and previous["source"] in USVI_OFFICIAL
-                            and normalized_title(previous["title"]) == report_key[1]):
-                        continue
-                    previous_authority = previous.get("relevance", {}).get("components", {}).get("authority")
-                    if (classification == "Official Authority" and previous_authority == 8
-                            and not previous.get("featured") and key != canonical(previous["url"])):
-                        try:
-                            article["url"] = original_article(article["url"])
-                        except (ValueError, OSError):
-                            continue
-                        context = article.pop("_context", "")
-                        article["fieldApplicability"] = field_applicability(article, context)
-                        article["relevance"] = operational_relevance(article, profile, 10, context)
-                        article["relevanceSignals"] = article["relevance"]["areas"]
-                        article["relevanceImpactSignal"] = article["relevance"]["components"]["impact"] == 25
-                        article["retrievedAt"] = now
-                        article["relatedSources"] = [[previous["source"], previous["url"]], *previous.get("relatedSources", [])]
-                        article["alternateUrls"] = [previous["url"], *previous.get("alternateUrls", [])]
-                        alternate_urls.add(canonical(previous["url"]))
-                        del latest[canonical(previous["url"])]
-                        latest[canonical(article["url"])] = article
-                        reports[report_key] = article
-                        if document:
-                            identifiers.add(document)
-                        check["added"] += 1
-                        continue
-                    if key != canonical(previous["url"]) and article["source"] != previous["source"]:
-                        try:
-                            reference = [article["source"], original_article(article["url"])]
-                        except (ValueError, OSError):
-                            reference = None
-                        if reference and reference not in previous.setdefault("relatedSources", []):
-                            previous["relatedSources"].append(reference)
-                        if reference:
-                            alternate_urls.add(key)
-                            previous.setdefault("alternateUrls", []).append(reference[1])
-                    if article.get("regions"):
-                        previous["regions"] = sorted(set(previous.get("regions", []) + article["regions"]))
-                    for field in ("caseStudy", "safetyTrend", "regulatoryWatch"):
-                        if article.get(field):
-                            previous[field] = True
-                    if article.get("extraCategories"):
-                        previous["extraCategories"] = sorted(set(previous.get("extraCategories", []) + article["extraCategories"]))
-                    if article.get("traffic"):
-                        previous.setdefault("traffic", article["traffic"])
-                    # A different publisher's duplicate should never revise the original record.
-                    if key in latest and previous["source"] == article["source"]:
-                        material = ("effective", "comment", "regulatoryStatus", "standard", "status",
-                                    "trafficUntil", "trafficFrom")
-                        if (previous.get("retrievedAt") and not previous.get("featured") and not previous.get("curated")):
-                            material += ("title", "kind")
-                            if document or article["kind"] == "Equipment recall":
-                                material += ("summary",)
-                        changes = {field: article[field] for field in material
-                                   if field in article and (article[field] or previous.get(field))
-                                   and previous.get(field) != article[field]}
-                        if changes:
+                    # An archived article is not a new publication. Only verify
+                    # changed official metadata before updating the original.
+                    material = ("effective", "comment", "regulatoryStatus", "standard", "status",
+                                "trafficUntil", "trafficFrom")
+                    if previous.get("retrievedAt") and not previous.get("featured") and not previous.get("curated"):
+                        material += ("title", "kind")
+                        if article.get("document") or article["kind"] == "Equipment recall":
+                            material += ("summary",)
+                    changes = {field:article[field] for field in material if field in article and
+                               (article[field] or previous.get(field)) and previous.get(field) != article[field]}
+                    if changes and previous["source"] == article["source"]:
+                        audit, verified, reason = acceptance_decision(article, profile, registry, name,
+                            today=today, score=relevance, check_link=original_article,
+                            canonical=canonical, check_duplicate=False)
+                        if reason:
+                            count_rejection(check, reason)
+                        else:
                             previous.update(changes, updatedAt=now)
                             check["updated"] += 1
-                    if key in latest:
-                        entries = field_applicability(previous, article.get("_context", ""))
-                        if entries:
-                            previous["fieldApplicability"] = entries
-                elif not document or document not in identifiers:
-                    context = article.pop("_context", "")
-                    if article["category"] == CATEGORIES[6]:
-                        pending = block_unstaged_subcontractor(article,context,utc_stamp())
-                        if pending:
-                            name_pending, request_pending = pending
-                            subcontractor_reviews[name_pending] = request_pending
-                            check["excluded"] += 1
-                            continue
-                    authority = 10 if classification == "Official Authority" else 8 if classification in {"Industry Journalism", "Trade coverage", "Local reporting"} else 7
-                    relevance = operational_relevance(article, profile, authority, context)
-                    if (name not in LI_PUBLISHERS and name not in TOPIC_FILTERED and relevance["score"] < profile["thresholds"]["Secondary intelligence"]
-                            and not relevance["exception"]):
-                        check["excluded"] += 1
+                    else:
+                        count_rejection(check, "duplicate")
+                    continue
+                if key in alternate_urls or (article.get("document") and article["document"] in identifiers):
+                    count_rejection(check, "duplicate")
+                    continue
+                audit, verified, reason = acceptance_decision(article, profile, registry, name,
+                    today=today, score=relevance, check_link=original_article, canonical=canonical,
+                    existing=latest.values())
+                if reason:
+                    count_rejection(check, reason)
+                    continue
+                article["url"] = verified
+                if article["category"] == CATEGORIES[6]:
+                    pending = block_unstaged_subcontractor(article, context, now)
+                    if pending:
+                        name_pending, request_pending = pending
+                        subcontractor_reviews[name_pending] = request_pending
+                        count_rejection(check, "manualReview")
                         continue
-                    article["fieldApplicability"] = field_applicability(article, context)
-                    article["relevance"] = relevance
-                    article["relevanceSignals"] = relevance["areas"]
-                    article["relevanceImpactSignal"] = relevance["components"]["impact"] == 25
-                    try:
-                        article["url"] = original_article(article["url"])
-                    except (ValueError, OSError) as error:
-                        print(f"{name}: skipped unverified article {article['url']}: {error}", file=sys.stderr)
-                        check["unverifiedLinks"] = check.get("unverifiedLinks", 0) + 1
-                        continue
-                    article["retrievedAt"] = now
-                    latest[canonical(article["url"])] = article
-                    reports.setdefault(report_key, article)
-                    check["added"] += 1
-                    if document:
-                        identifiers.add(document)
-                else:
-                    check["duplicates"] += 1
+                if incident_review(article, context, history, incident_reviews, now):
+                    count_rejection(check, "manualReview")
+                    continue
+                article["fieldApplicability"] = field_applicability(article, context)
+                article["relevance"] = relevance
+                article["relevanceSignals"] = relevance["areas"]
+                article["relevanceImpactSignal"] = relevance["components"]["impact"] == 25
+                if any(request["inspectUrl"] == verified for request in incident_reviews.values()):
+                    audit["decision"] = "human-reviewed"
+                article["acceptance"] = audit
+                article["retrievedAt"] = now
+                latest[canonical(verified)] = article
+                check["added"] += 1
+                if article.get("document"):
+                    identifiers.add(article["document"])
             if name == "NWS New York/Upton":
                 data["activeWeather"] = [latest[canonical(a["url"])]["url"]
                                          for a in records if canonical(a["url"]) in latest]
@@ -1211,6 +1213,26 @@ def refresh():
     for article in incident_records:
         key = canonical(article["url"])
         prior = latest.get(key)
+        if not article.get("curated") and not prior:
+            incident_check = next((c for c in incident_checks if c["name"] == article["source"]), None)
+            score = operational_relevance(article, profile, 10 if article.get("incidentPrimary") else 8)
+            audit, verified, reason = acceptance_decision(article, profile, registry, article["source"],
+                today=today, score=score, check_link=original_article, canonical=canonical,
+                existing=latest.values())
+            if not reason and incident_review(article, "", history, incident_reviews, now, force=True):
+                reason = "manualReview"
+            if reason:
+                if incident_check is not None:
+                    incident_check["added"] = max(0, incident_check.get("added",0) - 1)
+                    count_rejection(incident_check, reason)
+                continue
+            article["url"] = verified
+            article["acceptance"] = {**audit, "decision":"human-reviewed"}
+        elif prior and not article.get("curated"):
+            if incident_check := next((c for c in incident_checks if c["name"] == article["source"]), None):
+                incident_check["added"] = max(0, incident_check.get("added",0) - 1)
+                count_rejection(incident_check, "duplicate")
+            continue
         aliases = set(map(canonical, article.get("alternateUrls", [])))
         matches = [item for item in latest.values() if item.get("incidentDate") == article["incidentDate"]
                    and item.get("incidentPlace") == article["incidentPlace"]
@@ -1255,16 +1277,29 @@ def refresh():
         check["lastSuccess"] = check.get("lastSuccess") or previous.get("lastSuccess")
         check["lastContentAt"] = now if check["name"] in new_incident_sources else previous.get("lastContentAt")
     checks.extend([*incident_checks,*subcontractor_checks])
-    if subcontractor_reviews:
+    if subcontractor_reviews or incident_reviews:
         review_requests.update(subcontractor_reviews)
+        review_requests.update(incident_reviews)
         data["sourceReviews"], _ = review_state(review_requests,history,{
             **old_checks, **{name: dob_success_by_url.get(request["website"], {}) for name, request in dob_reviews.items()},
         })
     completed = utc_stamp()
+    current_checks = list(checks)
+    if industry_only:
+        checked_names = {c["name"] for c in checks}
+        checks = [*checks, *(c for c in data["sources"] if c["name"] not in checked_names)]
+    record_monitoring(data, current_checks, completed, "regular")
+    monitoring = data.setdefault("monitoring", {})
+    monitoring.update(lastIndustryAttempt=completed, intervalHours=profile["acceptance"]["industryIntervalHours"],
+                      acceptanceVersion=profile["acceptance"]["version"],
+                      minimumScore=profile["acceptance"]["minimumScore"],
+                      windowDays=profile["acceptance"]["publicationWindowDays"])
+    if not industry_only:
+        monitoring["lastFullAttempt"] = completed
     data.update(articles=sorted(latest.values(), key=lambda article: article["date"], reverse=True),
                 sources=checks, lastAttempt=completed, lastCompleted=completed,
                 refreshRun=os.environ.get("GITHUB_RUN_ID"))
-    if any(check["ok"] for check in checks):
+    if any(check["ok"] for check in current_checks):
         data["previousSuccess"] = data.get("lastSuccess")
         data["lastSuccess"] = completed
     refresh_priority(data, registry, profile)
@@ -1280,8 +1315,11 @@ def refresh_priority(data, registry, profile):
         article["relevance"] = operational_relevance(article,profile,10)
         article["fieldApplicability"] = field_applicability(article)
 
-    regulatory.run(data,registry,download,record,utc_stamp(),enrich)
+    regulatory.run(data,registry,download,record,utc_stamp(),enrich,
+                   profile=profile, check_link=original_article, canonical=canonical,
+                   history=load_history())
     data["priorityRun"] = os.environ.get("GITHUB_RUN_ID")
+    data.setdefault("monitoring", {})["lastPriorityAttempt"] = utc_stamp()
     temporary = DATA.with_suffix(".tmp")
     temporary.write_text(PREFIX + json.dumps(data, ensure_ascii=True, indent=2) + ";\n")
     temporary.replace(DATA)
@@ -1290,7 +1328,12 @@ def refresh_priority(data, registry, profile):
 if __name__ == "__main__":
     if sys.argv[1:] == ["--priority"]:
         snapshot = json.loads(DATA.read_text().removeprefix(PREFIX).removesuffix(";\n"))
-        refresh_priority(snapshot,json.loads(SOURCE_DIRECTORY.read_text()),json.loads(PROFILE.read_text()))
+        profile = json.loads(PROFILE.read_text())
+        last = snapshot.get("monitoring", {}).get("lastIndustryAttempt") or snapshot.get("lastCompleted")
+        if not last or datetime.now(timezone.utc) - datetime.fromisoformat(last) >= timedelta(hours=profile["acceptance"]["industryIntervalHours"]):
+            refresh(industry_only=True)
+        else:
+            refresh_priority(snapshot,json.loads(SOURCE_DIRECTORY.read_text()),profile)
     elif sys.argv[1:] == ["--verify-long-island"]:
         verify_long_island()
     else:

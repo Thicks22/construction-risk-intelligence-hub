@@ -12,7 +12,7 @@
   });
   snapshot.addEventListener('error', () => {
     const status = document.getElementById('source-completed') || document.getElementById('status');
-    status.textContent = 'The published source snapshot could not be loaded.';
+    if (status) status.textContent = 'The published source snapshot could not be loaded.';
   });
   document.head.append(snapshot);
 })();

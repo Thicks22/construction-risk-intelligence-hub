@@ -11,7 +11,7 @@ from relevance import operational_relevance, acceptance_decision, count_rejectio
 from field_applicability import field_applicability
 import long_island
 import regulatory
-from source_reviews import load_history, review_state, incident_review
+from source_reviews import load_history, review_state, incident_review, recheck_published_articles
 from subcontractor_due_diligence import block_unstaged_subcontractor, collect as collect_subcontractors
 from incident_watch import collect as collect_incidents
 from dob_notices import collect as collect_dob_notices
@@ -921,6 +921,7 @@ def refresh(*, industry_only=False):
     data = json.loads(DATA.read_text().removeprefix(PREFIX).removesuffix(";\n"))
     profile = json.loads(PROFILE.read_text())
     latest = {}
+    editorial_targets = {canonical(url) for url in profile["acceptance"].get("recheckPublishedUrls", ())}
     for article in data["articles"]:
         original = article["url"]
         article["url"] = publisher_url(original)
@@ -1168,14 +1169,17 @@ def refresh(*, industry_only=False):
                         subcontractor_reviews[name_pending] = request_pending
                         count_rejection(check, "manualReview")
                         continue
-                if incident_review(article, context, history, incident_reviews, now):
+                review_key = canonical(verified)
+                review_article = {**article, "url": review_key} if review_key in editorial_targets else article
+                if incident_review(review_article, context, history, incident_reviews, now,
+                                   force=review_key in editorial_targets):
                     count_rejection(check, "manualReview")
                     continue
                 article["fieldApplicability"] = field_applicability(article, context)
                 article["relevance"] = relevance
                 article["relevanceSignals"] = relevance["areas"]
                 article["relevanceImpactSignal"] = relevance["components"]["impact"] == 25
-                if any(request["inspectUrl"] == verified for request in incident_reviews.values()):
+                if any(request["inspectUrl"] == review_article["url"] for request in incident_reviews.values()):
                     audit["decision"] = "human-reviewed"
                 article["acceptance"] = audit
                 article["retrievedAt"] = now
@@ -1315,9 +1319,13 @@ def refresh_priority(data, registry, profile):
         article["relevance"] = operational_relevance(article,profile,10)
         article["fieldApplicability"] = field_applicability(article)
 
-    regulatory.run(data,registry,download,record,utc_stamp(),enrich,
+    now = utc_stamp()
+    history = load_history()
+    recheck_published_articles(data, profile["acceptance"].get("recheckPublishedUrls", ()),
+                               history, now, canonical)
+    regulatory.run(data,registry,download,record,now,enrich,
                    profile=profile, check_link=original_article, canonical=canonical,
-                   history=load_history())
+                   history=history)
     data["priorityRun"] = os.environ.get("GITHUB_RUN_ID")
     data.setdefault("monitoring", {})["lastPriorityAttempt"] = utc_stamp()
     temporary = DATA.with_suffix(".tmp")

@@ -34,10 +34,11 @@ if (hub.priorityChecks) {
   monitor.append(heading);
   for (const source of Object.values(hub.priorityChecks)) {
     row(source.name,source.url,[
-      [source.publisher,source.method,source.ok ? 'Checked' : 'Incomplete',source.error].filter(Boolean).join(' · '),
+      [source.publisher,source.method,source.outcome === 'not configured' ? 'Not configured' : source.ok ? 'Checked' : 'Incomplete',source.error].filter(Boolean).join(' · '),
       'Last attempt · ' + stamp(source.checkedAt) + ' · Last successful check · ' + stamp(source.lastSuccess),
       'Most recent publication discovered · ' + (source.latest || 'None recorded') +
         ' · Relevant items verified this check · ' + source.count,
+      ...(source.reviewIds?.length ? ['Manual review needed · OSHA inspection IDs ' + source.reviewIds.join(', ')] : []),
     ]);
   }
 }

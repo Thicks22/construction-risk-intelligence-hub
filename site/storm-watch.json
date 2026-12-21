@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T17:17:35.209167+00:00",
+ "generatedAt": "2026-12-21T17:22:20.160423+00:00",
  "locations": {
   "long-island": {
    "label": "Long Island",
@@ -12,8 +12,158 @@
      "date": "2026-12-21",
      "number": 1,
      "confidence": "Near term \u00b7 check active warnings before dispatch.",
-     "reasons": [],
-     "values": {},
+     "reasons": [
+      {
+       "level": "Watch",
+       "ruleLevel": "Watch",
+       "reason": "NWS windGust 33.37 mph \u2265 30 mph",
+       "url": "https://api.weather.gov/gridpoints/OKX/53,49"
+      }
+     ],
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-21T17:00:00+00:00/PT1H",
+        "value": 53.708,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T18:00:00+00:00/PT4H",
+        "value": 51.856,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T22:00:00+00:00/PT1H",
+        "value": 42.596,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T23:00:00+00:00/PT1H",
+        "value": 35.188,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT1H",
+        "value": 27.78,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T01:00:00+00:00/PT3H",
+        "value": 29.632,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T04:00:00+00:00/PT2H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-21T13:00:00+00:00/PT5H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T18:00:00+00:00/PT2H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T20:00:00+00:00/PT1H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T21:00:00+00:00/PT1H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T22:00:00+00:00/PT1H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T23:00:00+00:00/PT1H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT1H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T01:00:00+00:00/PT3H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T04:00:00+00:00/PT3H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "iceAccumulation": [
+       {
+        "validTime": "2026-12-21T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-21T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "snowfallAmount": [
+       {
+        "validTime": "2026-12-21T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-21T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "quantitativePrecipitation": [
+       {
+        "validTime": "2026-12-21T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-21T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-21T10:00:00+00:00/P3DT5H",
+        "value": 0,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [],
      "hourly": [
@@ -126,14 +276,232 @@
        "temperatureUnit": "F"
       }
      ],
-     "level": null
+     "level": "Watch"
     },
     {
      "date": "2026-12-22",
      "number": 2,
      "confidence": "Near term \u00b7 timing may change.",
      "reasons": [],
-     "values": {},
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-22T04:00:00+00:00/PT2H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T06:00:00+00:00/PT2H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T08:00:00+00:00/PT1H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T09:00:00+00:00/PT1H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T10:00:00+00:00/PT1H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T11:00:00+00:00/PT1H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T12:00:00+00:00/PT1H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T13:00:00+00:00/PT2H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T15:00:00+00:00/PT1H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T16:00:00+00:00/PT1H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T17:00:00+00:00/PT2H",
+        "value": 5.556,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T19:00:00+00:00/PT1H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T20:00:00+00:00/PT3H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T23:00:00+00:00/PT3H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T02:00:00+00:00/PT2H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T04:00:00+00:00/PT2H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-22T04:00:00+00:00/PT3H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T07:00:00+00:00/PT3H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T10:00:00+00:00/PT1H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T11:00:00+00:00/PT2H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T13:00:00+00:00/PT4H",
+        "value": 5.556,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T17:00:00+00:00/PT2H",
+        "value": 3.704,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T19:00:00+00:00/PT4H",
+        "value": 5.556,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T23:00:00+00:00/PT2H",
+        "value": 3.704,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T01:00:00+00:00/PT6H",
+        "value": 5.556,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "iceAccumulation": [
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "snowfallAmount": [
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "quantitativePrecipitation": [
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-21T10:00:00+00:00/P3DT5H",
+        "value": 0,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [],
      "hourly": [
@@ -354,7 +722,7 @@
        "temperatureUnit": "F"
       }
      ],
-     "level": null
+     "level": "Normal"
     },
     {
      "date": "2026-12-23",
@@ -364,11 +732,285 @@
       {
        "level": "Watch",
        "ruleLevel": "Watch",
+       "reason": "NWS windGust 33.37 mph \u2265 30 mph",
+       "url": "https://api.weather.gov/gridpoints/OKX/53,49"
+      },
+      {
+       "level": "Watch",
+       "ruleLevel": "Watch",
        "reason": "WPC rainfall Day 3 \u00b7 Marginal (At Least 5%) (category 1 \u2265 1)",
        "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer/2"
       }
      ],
-     "values": {},
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-23T04:00:00+00:00/PT2H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T06:00:00+00:00/PT1H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T07:00:00+00:00/PT1H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T08:00:00+00:00/PT1H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T09:00:00+00:00/PT1H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T10:00:00+00:00/PT1H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T11:00:00+00:00/PT1H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T12:00:00+00:00/PT1H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T13:00:00+00:00/PT1H",
+        "value": 25.928,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T14:00:00+00:00/PT1H",
+        "value": 27.78,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T15:00:00+00:00/PT1H",
+        "value": 29.632,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T16:00:00+00:00/PT1H",
+        "value": 31.484,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T17:00:00+00:00/PT1H",
+        "value": 33.336,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T18:00:00+00:00/PT1H",
+        "value": 35.188,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T19:00:00+00:00/PT1H",
+        "value": 37.04,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T20:00:00+00:00/PT1H",
+        "value": 40.744,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T21:00:00+00:00/PT2H",
+        "value": 42.596,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T23:00:00+00:00/PT2H",
+        "value": 44.448,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T01:00:00+00:00/PT1H",
+        "value": 46.3,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T02:00:00+00:00/PT1H",
+        "value": 48.152,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T03:00:00+00:00/PT1H",
+        "value": 50.004,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T04:00:00+00:00/PT1H",
+        "value": 53.708,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-23T01:00:00+00:00/PT6H",
+        "value": 5.556,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T07:00:00+00:00/PT2H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T09:00:00+00:00/PT2H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T11:00:00+00:00/PT2H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T13:00:00+00:00/PT1H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T14:00:00+00:00/PT1H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T15:00:00+00:00/PT1H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T16:00:00+00:00/PT2H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T18:00:00+00:00/PT2H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T20:00:00+00:00/PT3H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T23:00:00+00:00/PT4H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T03:00:00+00:00/PT1H",
+        "value": 25.928,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T04:00:00+00:00/PT1H",
+        "value": 27.78,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "iceAccumulation": [
+       {
+        "validTime": "2026-12-23T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-24T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "snowfallAmount": [
+       {
+        "validTime": "2026-12-23T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-24T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "quantitativePrecipitation": [
+       {
+        "validTime": "2026-12-23T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T18:00:00+00:00/PT6H",
+        "value": 0.254,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-24T00:00:00+00:00/PT6H",
+        "value": 3.81,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-21T10:00:00+00:00/P3DT5H",
+        "value": 0,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [
       {
@@ -608,6 +1250,18 @@
       {
        "level": "Watch",
        "ruleLevel": "Watch",
+       "reason": "NWS windGust 51.79 mph \u2265 30 mph",
+       "url": "https://api.weather.gov/gridpoints/OKX/53,49"
+      },
+      {
+       "level": "Watch",
+       "ruleLevel": "Elevated",
+       "reason": "NWS windGust 51.79 mph \u2265 40 mph",
+       "url": "https://api.weather.gov/gridpoints/OKX/53,49"
+      },
+      {
+       "level": "Watch",
+       "ruleLevel": "Watch",
        "reason": "WPC rainfall Day 3 \u00b7 Marginal (At Least 5%) (category 1 \u2265 1)",
        "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer/2"
       },
@@ -624,7 +1278,280 @@
        "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/4"
       }
      ],
-     "values": {},
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-24T05:00:00+00:00/PT1H",
+        "value": 57.412,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T06:00:00+00:00/PT1H",
+        "value": 61.116,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T07:00:00+00:00/PT2H",
+        "value": 62.968,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T09:00:00+00:00/PT1H",
+        "value": 64.82,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T10:00:00+00:00/PT1H",
+        "value": 66.672,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T11:00:00+00:00/PT1H",
+        "value": 70.376,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T12:00:00+00:00/PT1H",
+        "value": 72.228,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T13:00:00+00:00/PT1H",
+        "value": 75.932,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T14:00:00+00:00/PT1H",
+        "value": 79.636,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T15:00:00+00:00/PT1H",
+        "value": 83.34,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T16:00:00+00:00/PT1H",
+        "value": 79.636,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T17:00:00+00:00/PT1H",
+        "value": 74.08,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T18:00:00+00:00/PT1H",
+        "value": 70.376,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T19:00:00+00:00/PT1H",
+        "value": 66.672,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T20:00:00+00:00/PT1H",
+        "value": 62.968,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T21:00:00+00:00/PT1H",
+        "value": 59.264,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T22:00:00+00:00/PT1H",
+        "value": 53.708,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T23:00:00+00:00/PT1H",
+        "value": 48.152,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T00:00:00+00:00/PT1H",
+        "value": 42.596,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T01:00:00+00:00/PT1H",
+        "value": 38.892,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T02:00:00+00:00/PT1H",
+        "value": 33.336,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T03:00:00+00:00/PT1H",
+        "value": 31.484,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T04:00:00+00:00/PT1H",
+        "value": 29.632,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-24T05:00:00+00:00/PT1H",
+        "value": 31.484,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T06:00:00+00:00/PT1H",
+        "value": 33.336,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T07:00:00+00:00/PT2H",
+        "value": 35.188,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T09:00:00+00:00/PT1H",
+        "value": 37.04,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T10:00:00+00:00/PT1H",
+        "value": 38.892,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T11:00:00+00:00/PT1H",
+        "value": 40.744,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T12:00:00+00:00/PT1H",
+        "value": 42.596,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T13:00:00+00:00/PT3H",
+        "value": 44.448,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T16:00:00+00:00/PT1H",
+        "value": 42.596,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T17:00:00+00:00/PT1H",
+        "value": 40.744,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T18:00:00+00:00/PT1H",
+        "value": 38.892,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T19:00:00+00:00/PT1H",
+        "value": 37.04,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T20:00:00+00:00/PT1H",
+        "value": 33.336,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T21:00:00+00:00/PT1H",
+        "value": 31.484,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T22:00:00+00:00/PT1H",
+        "value": 27.78,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T23:00:00+00:00/PT1H",
+        "value": 25.928,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T00:00:00+00:00/PT1H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T01:00:00+00:00/PT1H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T02:00:00+00:00/PT1H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T03:00:00+00:00/PT4H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "iceAccumulation": [
+       {
+        "validTime": "2026-12-24T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-24T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "snowfallAmount": [
+       {
+        "validTime": "2026-12-24T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-24T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "quantitativePrecipitation": [
+       {
+        "validTime": "2026-12-24T00:00:00+00:00/PT6H",
+        "value": 3.81,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-24T06:00:00+00:00/PT6H",
+        "value": 19.304,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-21T10:00:00+00:00/P3DT5H",
+        "value": 0,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-24T15:00:00+00:00/PT9H",
+        "value": 20,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-25T00:00:00+00:00/PT6H",
+        "value": 7,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [
       {
@@ -890,7 +1817,159 @@
        "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/4"
       }
      ],
-     "values": {},
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-25T05:00:00+00:00/PT3H",
+        "value": 31.484,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T08:00:00+00:00/PT5H",
+        "value": 33.336,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T13:00:00+00:00/PT1H",
+        "value": 35.188,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T14:00:00+00:00/PT1H",
+        "value": 37.04,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T15:00:00+00:00/PT1H",
+        "value": 38.892,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T16:00:00+00:00/PT1H",
+        "value": 40.744,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T17:00:00+00:00/PT1H",
+        "value": 42.596,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T18:00:00+00:00/PT1H",
+        "value": 44.448,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T19:00:00+00:00/PT6H",
+        "value": 46.3,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T01:00:00+00:00/PT1H",
+        "value": 44.448,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T02:00:00+00:00/PT1H",
+        "value": 42.596,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T03:00:00+00:00/PT1H",
+        "value": 40.744,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T04:00:00+00:00/PT2H",
+        "value": 38.892,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-25T03:00:00+00:00/PT4H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T07:00:00+00:00/PT2H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T09:00:00+00:00/PT4H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T13:00:00+00:00/PT1H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T14:00:00+00:00/PT1H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T15:00:00+00:00/PT1H",
+        "value": 25.928,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T16:00:00+00:00/PT1H",
+        "value": 27.78,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T17:00:00+00:00/PT4H",
+        "value": 29.632,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T21:00:00+00:00/PT1H",
+        "value": 27.78,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T22:00:00+00:00/PT2H",
+        "value": 25.928,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T00:00:00+00:00/PT2H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T02:00:00+00:00/PT6H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-25T00:00:00+00:00/PT6H",
+        "value": 7,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-25T06:00:00+00:00/PT6H",
+        "value": 4,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-25T12:00:00+00:00/PT6H",
+        "value": 1,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-25T18:00:00+00:00/P2D",
+        "value": 0,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [
       {
@@ -1135,7 +2214,139 @@
      "number": 6,
      "confidence": "Lower confidence \u00b7 grid and CPC capped at Watch.",
      "reasons": [],
-     "values": {},
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-26T04:00:00+00:00/PT2H",
+        "value": 38.892,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T06:00:00+00:00/PT2H",
+        "value": 37.04,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T08:00:00+00:00/PT3H",
+        "value": 35.188,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T11:00:00+00:00/PT8H",
+        "value": 33.336,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T19:00:00+00:00/PT1H",
+        "value": 31.484,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T20:00:00+00:00/PT1H",
+        "value": 29.632,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T21:00:00+00:00/PT1H",
+        "value": 27.78,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T22:00:00+00:00/PT1H",
+        "value": 25.928,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T23:00:00+00:00/PT1H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T00:00:00+00:00/PT1H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T01:00:00+00:00/PT1H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T02:00:00+00:00/PT1H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T03:00:00+00:00/PT2H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-26T02:00:00+00:00/PT6H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T08:00:00+00:00/PT3H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T11:00:00+00:00/PT3H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T14:00:00+00:00/PT6H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T20:00:00+00:00/PT1H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T21:00:00+00:00/PT1H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T22:00:00+00:00/PT1H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T23:00:00+00:00/PT1H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T00:00:00+00:00/PT1H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T01:00:00+00:00/PT1H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T02:00:00+00:00/PT6H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-25T18:00:00+00:00/P2D",
+        "value": 0,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [
       {
@@ -1380,7 +2591,139 @@
      "number": 7,
      "confidence": "Lower confidence \u00b7 grid and CPC capped at Watch.",
      "reasons": [],
-     "values": {},
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-27T05:00:00+00:00/PT2H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T07:00:00+00:00/PT2H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T09:00:00+00:00/PT1H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T10:00:00+00:00/PT5H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T15:00:00+00:00/PT1H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T16:00:00+00:00/PT1H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T17:00:00+00:00/PT1H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T18:00:00+00:00/PT2H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T20:00:00+00:00/PT4H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-28T00:00:00+00:00/PT1H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-28T01:00:00+00:00/PT2H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-28T03:00:00+00:00/PT1H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-28T04:00:00+00:00/PT2H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-27T02:00:00+00:00/PT6H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T08:00:00+00:00/PT3H",
+        "value": 5.556,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T11:00:00+00:00/PT3H",
+        "value": 3.704,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T14:00:00+00:00/PT1H",
+        "value": 5.556,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T15:00:00+00:00/PT1H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T16:00:00+00:00/PT1H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T17:00:00+00:00/PT3H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T20:00:00+00:00/PT6H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-28T02:00:00+00:00/PT3H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-25T18:00:00+00:00/P2D",
+        "value": 0,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-27T18:00:00+00:00/PT6H",
+        "value": 1,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-28T00:00:00+00:00/PT12H",
+        "value": 3,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [
       {
@@ -1740,6 +3083,7 @@
     "NHC forecast cones"
    ],
    "missing": [],
+   "gridUpdated": "2026-12-21T16:14:04+00:00",
    "gridUrl": "https://api.weather.gov/gridpoints/OKX/53,49"
   },
   "nyc": {
@@ -1753,8 +3097,148 @@
      "date": "2026-12-21",
      "number": 1,
      "confidence": "Near term \u00b7 check active warnings before dispatch.",
-     "reasons": [],
-     "values": {},
+     "reasons": [
+      {
+       "level": "Watch",
+       "ruleLevel": "Watch",
+       "reason": "NWS windGust 31.07 mph \u2265 30 mph",
+       "url": "https://api.weather.gov/gridpoints/OKX/34,45"
+      }
+     ],
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-21T17:00:00+00:00/PT1H",
+        "value": 50.004,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T18:00:00+00:00/PT1H",
+        "value": 48.152,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T19:00:00+00:00/PT3H",
+        "value": 50.004,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T22:00:00+00:00/PT1H",
+        "value": 42.596,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T23:00:00+00:00/PT1H",
+        "value": 35.188,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT2H",
+        "value": 27.78,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T02:00:00+00:00/PT1H",
+        "value": 25.928,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T03:00:00+00:00/PT1H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T04:00:00+00:00/PT2H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-21T13:00:00+00:00/PT7H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T20:00:00+00:00/PT2H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T22:00:00+00:00/PT1H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-21T23:00:00+00:00/PT2H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T01:00:00+00:00/PT5H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "iceAccumulation": [
+       {
+        "validTime": "2026-12-21T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-21T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "snowfallAmount": [
+       {
+        "validTime": "2026-12-21T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-21T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "quantitativePrecipitation": [
+       {
+        "validTime": "2026-12-21T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-21T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-21T10:00:00+00:00/P3DT5H",
+        "value": 0,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [],
      "hourly": [
@@ -1867,14 +3351,222 @@
        "temperatureUnit": "F"
       }
      ],
-     "level": null
+     "level": "Watch"
     },
     {
      "date": "2026-12-22",
      "number": 2,
      "confidence": "Near term \u00b7 timing may change.",
      "reasons": [],
-     "values": {},
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-22T04:00:00+00:00/PT2H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T06:00:00+00:00/PT1H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T07:00:00+00:00/PT1H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T08:00:00+00:00/PT1H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T09:00:00+00:00/PT1H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T10:00:00+00:00/PT1H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T11:00:00+00:00/PT1H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T12:00:00+00:00/PT1H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T13:00:00+00:00/PT1H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T14:00:00+00:00/PT2H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T16:00:00+00:00/PT1H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T17:00:00+00:00/PT2H",
+        "value": 5.556,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T19:00:00+00:00/PT1H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T20:00:00+00:00/PT2H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T22:00:00+00:00/PT1H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T23:00:00+00:00/PT2H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T01:00:00+00:00/PT2H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T03:00:00+00:00/PT4H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-22T01:00:00+00:00/PT5H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T06:00:00+00:00/PT5H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T11:00:00+00:00/PT1H",
+        "value": 5.556,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T12:00:00+00:00/PT1H",
+        "value": 3.704,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-22T13:00:00+00:00/PT21H",
+        "value": 0,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "iceAccumulation": [
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "snowfallAmount": [
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "quantitativePrecipitation": [
+       {
+        "validTime": "2026-12-22T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-22T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-21T10:00:00+00:00/P3DT5H",
+        "value": 0,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [],
      "hourly": [
@@ -2095,7 +3787,7 @@
        "temperatureUnit": "F"
       }
      ],
-     "level": null
+     "level": "Normal"
     },
     {
      "date": "2026-12-23",
@@ -2105,11 +3797,280 @@
       {
        "level": "Watch",
        "ruleLevel": "Watch",
+       "reason": "NWS windGust 34.52 mph \u2265 30 mph",
+       "url": "https://api.weather.gov/gridpoints/OKX/34,45"
+      },
+      {
+       "level": "Watch",
+       "ruleLevel": "Watch",
        "reason": "WPC rainfall Day 3 \u00b7 Marginal (At Least 5%) (category 1 \u2265 1)",
        "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer/2"
       }
      ],
-     "values": {},
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-23T03:00:00+00:00/PT4H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T07:00:00+00:00/PT2H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T09:00:00+00:00/PT1H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T10:00:00+00:00/PT2H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T12:00:00+00:00/PT1H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T13:00:00+00:00/PT1H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T14:00:00+00:00/PT1H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T15:00:00+00:00/PT1H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T16:00:00+00:00/PT1H",
+        "value": 27.78,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T17:00:00+00:00/PT1H",
+        "value": 33.336,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T18:00:00+00:00/PT1H",
+        "value": 37.04,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T19:00:00+00:00/PT1H",
+        "value": 38.892,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T20:00:00+00:00/PT1H",
+        "value": 40.744,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T21:00:00+00:00/PT1H",
+        "value": 42.596,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T22:00:00+00:00/PT1H",
+        "value": 44.448,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T23:00:00+00:00/PT1H",
+        "value": 46.3,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T00:00:00+00:00/PT1H",
+        "value": 48.152,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T01:00:00+00:00/PT1H",
+        "value": 50.004,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T02:00:00+00:00/PT1H",
+        "value": 51.856,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T03:00:00+00:00/PT1H",
+        "value": 53.708,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T04:00:00+00:00/PT1H",
+        "value": 55.56,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-22T13:00:00+00:00/PT21H",
+        "value": 0,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T10:00:00+00:00/PT1H",
+        "value": 1.852,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T11:00:00+00:00/PT1H",
+        "value": 3.704,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T12:00:00+00:00/PT1H",
+        "value": 5.556,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T13:00:00+00:00/PT2H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T15:00:00+00:00/PT1H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T16:00:00+00:00/PT2H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T18:00:00+00:00/PT1H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T19:00:00+00:00/PT1H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T20:00:00+00:00/PT1H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-23T21:00:00+00:00/PT4H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T01:00:00+00:00/PT2H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T03:00:00+00:00/PT2H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "iceAccumulation": [
+       {
+        "validTime": "2026-12-23T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-24T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "snowfallAmount": [
+       {
+        "validTime": "2026-12-23T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-24T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "quantitativePrecipitation": [
+       {
+        "validTime": "2026-12-23T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T12:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-23T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-24T00:00:00+00:00/PT6H",
+        "value": 6.096,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-21T10:00:00+00:00/P3DT5H",
+        "value": 0,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [
       {
@@ -2349,6 +4310,18 @@
       {
        "level": "Watch",
        "ruleLevel": "Watch",
+       "reason": "NWS windGust 44.88 mph \u2265 30 mph",
+       "url": "https://api.weather.gov/gridpoints/OKX/34,45"
+      },
+      {
+       "level": "Watch",
+       "ruleLevel": "Elevated",
+       "reason": "NWS windGust 44.88 mph \u2265 40 mph",
+       "url": "https://api.weather.gov/gridpoints/OKX/34,45"
+      },
+      {
+       "level": "Watch",
+       "ruleLevel": "Watch",
        "reason": "WPC rainfall Day 3 \u00b7 Marginal (At Least 5%) (category 1 \u2265 1)",
        "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer/2"
       },
@@ -2365,7 +4338,255 @@
        "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/4"
       }
      ],
-     "values": {},
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-24T05:00:00+00:00/PT1H",
+        "value": 57.412,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T06:00:00+00:00/PT1H",
+        "value": 59.264,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T07:00:00+00:00/PT1H",
+        "value": 61.116,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T08:00:00+00:00/PT1H",
+        "value": 62.968,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T09:00:00+00:00/PT1H",
+        "value": 64.82,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T10:00:00+00:00/PT1H",
+        "value": 66.672,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T11:00:00+00:00/PT1H",
+        "value": 68.524,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T12:00:00+00:00/PT2H",
+        "value": 70.376,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T14:00:00+00:00/PT2H",
+        "value": 72.228,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T16:00:00+00:00/PT1H",
+        "value": 70.376,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T17:00:00+00:00/PT1H",
+        "value": 66.672,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T18:00:00+00:00/PT1H",
+        "value": 64.82,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T19:00:00+00:00/PT1H",
+        "value": 59.264,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T20:00:00+00:00/PT1H",
+        "value": 51.856,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T21:00:00+00:00/PT1H",
+        "value": 46.3,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T22:00:00+00:00/PT1H",
+        "value": 42.596,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T23:00:00+00:00/PT1H",
+        "value": 40.744,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T00:00:00+00:00/PT1H",
+        "value": 35.188,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T01:00:00+00:00/PT2H",
+        "value": 33.336,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T03:00:00+00:00/PT1H",
+        "value": 31.484,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T04:00:00+00:00/PT4H",
+        "value": 29.632,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-24T05:00:00+00:00/PT2H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T07:00:00+00:00/PT1H",
+        "value": 25.928,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T08:00:00+00:00/PT1H",
+        "value": 27.78,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T09:00:00+00:00/PT1H",
+        "value": 29.632,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T10:00:00+00:00/PT1H",
+        "value": 31.484,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T11:00:00+00:00/PT5H",
+        "value": 33.336,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T16:00:00+00:00/PT1H",
+        "value": 31.484,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T17:00:00+00:00/PT1H",
+        "value": 27.78,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T18:00:00+00:00/PT1H",
+        "value": 25.928,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T19:00:00+00:00/PT1H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T20:00:00+00:00/PT1H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T21:00:00+00:00/PT1H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T22:00:00+00:00/PT1H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-24T23:00:00+00:00/PT1H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T00:00:00+00:00/PT2H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T02:00:00+00:00/PT5H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "iceAccumulation": [
+       {
+        "validTime": "2026-12-24T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-24T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "snowfallAmount": [
+       {
+        "validTime": "2026-12-24T00:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-24T06:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "quantitativePrecipitation": [
+       {
+        "validTime": "2026-12-24T00:00:00+00:00/PT6H",
+        "value": 6.096,
+        "unit": "wmoUnit:mm"
+       },
+       {
+        "validTime": "2026-12-24T06:00:00+00:00/PT6H",
+        "value": 23.114,
+        "unit": "wmoUnit:mm"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-21T10:00:00+00:00/P3DT5H",
+        "value": 0,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-24T15:00:00+00:00/PT3H",
+        "value": 20,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-24T18:00:00+00:00/PT6H",
+        "value": 0,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-25T00:00:00+00:00/PT6H",
+        "value": 6,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [
       {
@@ -2631,7 +4852,169 @@
        "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/4"
       }
      ],
-     "values": {},
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-25T04:00:00+00:00/PT4H",
+        "value": 29.632,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T08:00:00+00:00/PT5H",
+        "value": 31.484,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T13:00:00+00:00/PT1H",
+        "value": 33.336,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T14:00:00+00:00/PT1H",
+        "value": 35.188,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T15:00:00+00:00/PT1H",
+        "value": 38.892,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T16:00:00+00:00/PT1H",
+        "value": 42.596,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T17:00:00+00:00/PT1H",
+        "value": 46.3,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T18:00:00+00:00/PT2H",
+        "value": 48.152,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T20:00:00+00:00/PT1H",
+        "value": 46.3,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T21:00:00+00:00/PT1H",
+        "value": 44.448,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T22:00:00+00:00/PT2H",
+        "value": 42.596,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T00:00:00+00:00/PT1H",
+        "value": 40.744,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T01:00:00+00:00/PT2H",
+        "value": 38.892,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T03:00:00+00:00/PT1H",
+        "value": 37.04,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T04:00:00+00:00/PT2H",
+        "value": 35.188,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-25T02:00:00+00:00/PT5H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T07:00:00+00:00/PT2H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T09:00:00+00:00/PT4H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T13:00:00+00:00/PT2H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T15:00:00+00:00/PT1H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T16:00:00+00:00/PT1H",
+        "value": 25.928,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T17:00:00+00:00/PT4H",
+        "value": 27.78,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T21:00:00+00:00/PT1H",
+        "value": 25.928,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-25T22:00:00+00:00/PT2H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T00:00:00+00:00/PT1H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T01:00:00+00:00/PT2H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T03:00:00+00:00/PT8H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-25T00:00:00+00:00/PT6H",
+        "value": 6,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-25T06:00:00+00:00/PT6H",
+        "value": 4,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-25T12:00:00+00:00/PT6H",
+        "value": 1,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-25T18:00:00+00:00/P2D",
+        "value": 0,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [
       {
@@ -2876,7 +5259,159 @@
      "number": 6,
      "confidence": "Lower confidence \u00b7 grid and CPC capped at Watch.",
      "reasons": [],
-     "values": {},
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-26T04:00:00+00:00/PT2H",
+        "value": 35.188,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T06:00:00+00:00/PT4H",
+        "value": 33.336,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T10:00:00+00:00/PT1H",
+        "value": 31.484,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T11:00:00+00:00/PT2H",
+        "value": 29.632,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T13:00:00+00:00/PT2H",
+        "value": 31.484,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T15:00:00+00:00/PT3H",
+        "value": 33.336,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T18:00:00+00:00/PT1H",
+        "value": 31.484,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T19:00:00+00:00/PT1H",
+        "value": 29.632,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T20:00:00+00:00/PT1H",
+        "value": 27.78,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T21:00:00+00:00/PT1H",
+        "value": 25.928,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T22:00:00+00:00/PT1H",
+        "value": 24.076,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T23:00:00+00:00/PT1H",
+        "value": 22.224,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T00:00:00+00:00/PT1H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T01:00:00+00:00/PT1H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T02:00:00+00:00/PT1H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T03:00:00+00:00/PT1H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T04:00:00+00:00/PT2H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-26T03:00:00+00:00/PT8H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T11:00:00+00:00/PT2H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T13:00:00+00:00/PT2H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T15:00:00+00:00/PT2H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T17:00:00+00:00/PT3H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T20:00:00+00:00/PT2H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T22:00:00+00:00/PT1H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-26T23:00:00+00:00/PT1H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T00:00:00+00:00/PT1H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T01:00:00+00:00/PT2H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T03:00:00+00:00/PT2H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-25T18:00:00+00:00/P2D",
+        "value": 0,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [
       {
@@ -3121,7 +5656,124 @@
      "number": 7,
      "confidence": "Lower confidence \u00b7 grid and CPC capped at Watch.",
      "reasons": [],
-     "values": {},
+     "values": {
+      "windGust": [
+       {
+        "validTime": "2026-12-27T04:00:00+00:00/PT2H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T06:00:00+00:00/PT2H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T08:00:00+00:00/PT3H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T11:00:00+00:00/PT4H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T15:00:00+00:00/PT1H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T16:00:00+00:00/PT2H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T18:00:00+00:00/PT2H",
+        "value": 12.964,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T20:00:00+00:00/PT2H",
+        "value": 14.816,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T22:00:00+00:00/PT2H",
+        "value": 16.668,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-28T00:00:00+00:00/PT2H",
+        "value": 18.52,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-28T02:00:00+00:00/PT3H",
+        "value": 20.372,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "windSpeed": [
+       {
+        "validTime": "2026-12-27T05:00:00+00:00/PT3H",
+        "value": 5.556,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T08:00:00+00:00/PT6H",
+        "value": 3.704,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T14:00:00+00:00/PT2H",
+        "value": 5.556,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T16:00:00+00:00/PT2H",
+        "value": 7.408,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T18:00:00+00:00/PT1H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T19:00:00+00:00/PT4H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-27T23:00:00+00:00/PT3H",
+        "value": 9.26,
+        "unit": "wmoUnit:km_h-1"
+       },
+       {
+        "validTime": "2026-12-28T02:00:00+00:00/PT3H",
+        "value": 11.112,
+        "unit": "wmoUnit:km_h-1"
+       }
+      ],
+      "probabilityOfThunder": [
+       {
+        "validTime": "2026-12-25T18:00:00+00:00/P2D",
+        "value": 0,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-27T18:00:00+00:00/PT6H",
+        "value": 1,
+        "unit": "unit unavailable"
+       },
+       {
+        "validTime": "2026-12-28T00:00:00+00:00/PT12H",
+        "value": 2,
+        "unit": "unit unavailable"
+       }
+      ]
+     },
      "alerts": [],
      "outlooks": [
       {
@@ -3472,6 +6124,7 @@
     "NHC forecast cones"
    ],
    "missing": [],
+   "gridUpdated": "2026-12-21T16:14:04+00:00",
    "gridUrl": "https://api.weather.gov/gridpoints/OKX/34,45"
   },
   "st-thomas": {
@@ -8182,285 +10835,285 @@
   "CPC 6\u201310 day precipitation": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_6_10_day_outlk/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:40.306415+00:00"
+   "checkedAt": "2026-12-21T17:22:24.956417+00:00"
   },
   "CPC 6\u201310 day temperature": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_6_10_day_outlk/MapServer/0",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:40.210742+00:00"
+   "checkedAt": "2026-12-21T17:22:24.906974+00:00"
   },
   "CPC 8\u201314 day precipitation": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_8_14_day_outlk/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:40.374961+00:00"
+   "checkedAt": "2026-12-21T17:22:25.153785+00:00"
   },
   "CPC 8\u201314 day temperature": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_8_14_day_outlk/MapServer/0",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:40.366016+00:00"
+   "checkedAt": "2026-12-21T17:22:24.991856+00:00"
   },
   "CPC hazards fire/drought 3\u20137": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/7",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:43.055610+00:00"
+   "checkedAt": "2026-12-21T17:22:28.353200+00:00"
   },
   "CPC hazards fire/drought 8\u201314": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/8",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:43.140852+00:00"
+   "checkedAt": "2026-12-21T17:22:28.637358+00:00"
   },
   "CPC hazards precipitation 3\u20137": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/4",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:42.692831+00:00"
+   "checkedAt": "2026-12-21T17:22:27.767319+00:00"
   },
   "CPC hazards precipitation 8\u201314": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/6",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:43.008055+00:00"
+   "checkedAt": "2026-12-21T17:22:28.283740+00:00"
   },
   "CPC hazards temperature 3\u20137": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:42.364490+00:00"
+   "checkedAt": "2026-12-21T17:22:27.420506+00:00"
   },
   "CPC hazards temperature 8\u201314": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/3",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:42.423953+00:00"
+   "checkedAt": "2026-12-21T17:22:27.420729+00:00"
   },
   "Long Island \u00b7 NWS alerts": {
    "url": "https://api.weather.gov/alerts/active?point=40.7934,-73.4151",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:35.209655+00:00"
+   "checkedAt": "2026-12-21T17:22:20.160992+00:00"
   },
   "Long Island \u00b7 NWS grid": {
    "url": "https://api.weather.gov/gridpoints/OKX/53,49",
-   "ok": false,
-   "checkedAt": "2026-12-21T17:17:35.962980+00:00",
-   "error": "Unavailable or invalid product"
+   "ok": true,
+   "checkedAt": "2026-12-21T17:22:21.118187+00:00"
   },
   "Long Island \u00b7 NWS hourly": {
    "url": "https://api.weather.gov/gridpoints/OKX/53,49/forecast/hourly",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:36.398689+00:00"
+   "checkedAt": "2026-12-21T17:22:21.347907+00:00"
   },
   "Long Island \u00b7 NWS point": {
    "url": "https://api.weather.gov/points/40.7934,-73.4151",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:35.661095+00:00"
+   "checkedAt": "2026-12-21T17:22:20.946638+00:00"
   },
   "NHC 7-day development": {
    "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather_summary/MapServer/3",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:43.186746+00:00"
+   "checkedAt": "2026-12-21T17:22:28.990028+00:00"
   },
   "NHC active systems": {
    "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather_summary/MapServer/5",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:43.303244+00:00"
+   "checkedAt": "2026-12-21T17:22:29.001404+00:00"
   },
   "NHC forecast cones": {
    "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather_summary/MapServer/7",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:43.411523+00:00"
+   "checkedAt": "2026-12-21T17:22:29.337657+00:00"
   },
   "NYC \u00b7 NWS alerts": {
    "url": "https://api.weather.gov/alerts/active?point=40.7812,-73.9665",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:35.210207+00:00"
+   "checkedAt": "2026-12-21T17:22:20.161582+00:00"
   },
   "NYC \u00b7 NWS grid": {
    "url": "https://api.weather.gov/gridpoints/OKX/34,45",
-   "ok": false,
-   "checkedAt": "2026-12-21T17:17:35.575517+00:00",
-   "error": "Unavailable or invalid product"
+   "ok": true,
+   "checkedAt": "2026-12-21T17:22:21.026168+00:00"
   },
   "NYC \u00b7 NWS hourly": {
    "url": "https://api.weather.gov/gridpoints/OKX/34,45/forecast/hourly",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:35.605831+00:00"
+   "checkedAt": "2026-12-21T17:22:21.103535+00:00"
   },
   "NYC \u00b7 NWS point": {
    "url": "https://api.weather.gov/points/40.7812,-73.9665",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:35.452372+00:00"
+   "checkedAt": "2026-12-21T17:22:20.974167+00:00"
   },
   "OKX \u00b7 AFD": {
    "url": "https://api.weather.gov/products/types/AFD/locations/OKX",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:37.570059+00:00"
+   "checkedAt": "2026-12-21T17:22:21.931167+00:00"
   },
   "OKX \u00b7 HWO": {
    "url": "https://api.weather.gov/products/types/HWO/locations/OKX",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:37.224384+00:00"
+   "checkedAt": "2026-12-21T17:22:21.655858+00:00"
   },
   "SJU \u00b7 AFD": {
    "url": "https://api.weather.gov/products/types/AFD/locations/SJU",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:38.008890+00:00"
+   "checkedAt": "2026-12-21T17:22:22.390797+00:00"
   },
   "SJU \u00b7 HWO": {
    "url": "https://api.weather.gov/products/types/HWO/locations/SJU",
    "ok": false,
-   "checkedAt": "2026-12-21T17:17:37.885694+00:00",
+   "checkedAt": "2026-12-21T17:22:22.264255+00:00",
    "error": "Unavailable or invalid product"
   },
   "SPC Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:38.565231+00:00"
+   "checkedAt": "2026-12-21T17:22:22.753051+00:00"
   },
   "SPC Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/9",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:38.565671+00:00"
+   "checkedAt": "2026-12-21T17:22:22.753256+00:00"
   },
   "SPC Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/17",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:38.565443+00:00"
+   "checkedAt": "2026-12-21T17:22:22.752839+00:00"
   },
   "SPC Day 4": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/21",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:38.565840+00:00"
+   "checkedAt": "2026-12-21T17:22:22.753428+00:00"
   },
   "SPC Day 5": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/22",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:38.909858+00:00"
+   "checkedAt": "2026-12-21T17:22:23.109784+00:00"
   },
   "SPC Day 6": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/23",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:38.910215+00:00"
+   "checkedAt": "2026-12-21T17:22:23.122966+00:00"
   },
   "SPC Day 7": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/24",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:38.910996+00:00"
+   "checkedAt": "2026-12-21T17:22:23.129214+00:00"
   },
   "SPC Day 8": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/25",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:38.921806+00:00"
+   "checkedAt": "2026-12-21T17:22:23.132005+00:00"
   },
   "St. Croix \u00b7 NWS alerts": {
    "url": "https://api.weather.gov/alerts/active?point=17.7019,-64.7986",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:35.212187+00:00"
+   "checkedAt": "2026-12-21T17:22:20.163445+00:00"
   },
   "St. Croix \u00b7 NWS grid": {
    "url": "https://api.weather.gov/gridpoints/SJU/271,64",
-   "ok": true,
-   "checkedAt": "2026-12-21T17:17:36.182033+00:00"
+   "ok": false,
+   "checkedAt": "2026-12-21T17:22:20.907430+00:00",
+   "error": "Partial grid \u00b7 missing or unsupported fields"
   },
   "St. Croix \u00b7 NWS hourly": {
    "url": "https://api.weather.gov/gridpoints/SJU/271,64/forecast/hourly",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:36.740798+00:00"
+   "checkedAt": "2026-12-21T17:22:21.163128+00:00"
   },
   "St. Croix \u00b7 NWS point": {
    "url": "https://api.weather.gov/points/17.7019,-64.7986",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:35.821535+00:00"
+   "checkedAt": "2026-12-21T17:22:20.788395+00:00"
   },
   "St. Thomas \u00b7 NWS alerts": {
    "url": "https://api.weather.gov/alerts/active?point=18.3373,-64.9734",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:35.210635+00:00"
+   "checkedAt": "2026-12-21T17:22:20.161927+00:00"
   },
   "St. Thomas \u00b7 NWS grid": {
    "url": "https://api.weather.gov/gridpoints/SJU/256,120",
-   "ok": true,
-   "checkedAt": "2026-12-21T17:17:35.814905+00:00"
+   "ok": false,
+   "checkedAt": "2026-12-21T17:22:20.534661+00:00",
+   "error": "Partial grid \u00b7 missing or unsupported fields"
   },
   "St. Thomas \u00b7 NWS hourly": {
    "url": "https://api.weather.gov/gridpoints/SJU/256,120/forecast/hourly",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:36.132374+00:00"
+   "checkedAt": "2026-12-21T17:22:20.728071+00:00"
   },
   "St. Thomas \u00b7 NWS point": {
    "url": "https://api.weather.gov/points/18.3373,-64.9734",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:35.623679+00:00"
+   "checkedAt": "2026-12-21T17:22:20.382266+00:00"
   },
   "WPC ice >0.25 in Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/4",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:39.442505+00:00"
+   "checkedAt": "2026-12-21T17:22:23.828552+00:00"
   },
   "WPC ice >0.25 in Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/9",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:39.775214+00:00"
+   "checkedAt": "2026-12-21T17:22:24.219668+00:00"
   },
   "WPC ice >0.25 in Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/14",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:40.101912+00:00"
+   "checkedAt": "2026-12-21T17:22:24.797379+00:00"
   },
   "WPC rainfall Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer/0",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:39.176514+00:00"
+   "checkedAt": "2026-12-21T17:22:23.469473+00:00"
   },
   "WPC rainfall Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:39.488547+00:00"
+   "checkedAt": "2026-12-21T17:22:23.868238+00:00"
   },
   "WPC rainfall Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer/2",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:39.846240+00:00"
+   "checkedAt": "2026-12-21T17:22:24.442424+00:00"
   },
   "WPC snow 12 in Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/3",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:39.194218+00:00"
+   "checkedAt": "2026-12-21T17:22:23.497722+00:00"
   },
   "WPC snow 12 in Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/8",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:39.709131+00:00"
+   "checkedAt": "2026-12-21T17:22:24.185297+00:00"
   },
   "WPC snow 12 in Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/13",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:40.036866+00:00"
+   "checkedAt": "2026-12-21T17:22:24.563751+00:00"
   },
   "WPC snow 4 in Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:39.181761+00:00"
+   "checkedAt": "2026-12-21T17:22:23.476397+00:00"
   },
   "WPC snow 4 in Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/6",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:39.543041+00:00"
+   "checkedAt": "2026-12-21T17:22:24.004015+00:00"
   },
   "WPC snow 4 in Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/11",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:39.893981+00:00"
+   "checkedAt": "2026-12-21T17:22:24.465397+00:00"
   },
   "WPC snow 8 in Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/2",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:39.189635+00:00"
+   "checkedAt": "2026-12-21T17:22:23.484814+00:00"
   },
   "WPC snow 8 in Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/7",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:39.578520+00:00"
+   "checkedAt": "2026-12-21T17:22:24.099061+00:00"
   },
   "WPC snow 8 in Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/12",
    "ok": true,
-   "checkedAt": "2026-12-21T17:17:39.987756+00:00"
+   "checkedAt": "2026-12-21T17:22:24.530488+00:00"
   }
  },
  "rules": {

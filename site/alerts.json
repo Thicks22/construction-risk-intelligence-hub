@@ -1,52 +1,52 @@
 {
   "checks": {
     "Federal Register \u00b7 OSHA": {
-      "checkedAt": "2026-12-21T18:57:28+00:00",
+      "checkedAt": "2026-12-21T19:52:20+00:00",
       "url": "https://www.federalregister.gov/agencies/occupational-safety-and-health-administration",
       "ok": true,
       "count": 5,
       "lastContentAt": "2026-12-21T16:53:48+00:00",
-      "lastSuccess": "2026-12-21T18:57:28+00:00",
+      "lastSuccess": "2026-12-21T19:52:20+00:00",
       "error": null
     },
     "Federal Register \u00b7 MSHA": {
-      "checkedAt": "2026-12-21T18:57:28+00:00",
+      "checkedAt": "2026-12-21T19:52:20+00:00",
       "url": "https://www.federalregister.gov/agencies/mine-safety-and-health-administration",
       "ok": true,
       "count": 0,
       "lastContentAt": "2026-12-21T16:53:48+00:00",
-      "lastSuccess": "2026-12-21T18:57:28+00:00",
+      "lastSuccess": "2026-12-21T19:52:20+00:00",
       "error": null,
       "lastFailure": "2026-12-21T16:55:45+00:00",
       "lastError": "Invalid response"
     },
     "Federal Register \u00b7 DOL": {
-      "checkedAt": "2026-12-21T18:57:28+00:00",
+      "checkedAt": "2026-12-21T19:52:20+00:00",
       "url": "https://www.federalregister.gov/agencies/labor-department",
       "ok": true,
       "count": 5,
       "lastContentAt": "2026-12-21T16:53:48+00:00",
-      "lastSuccess": "2026-12-21T18:57:28+00:00",
+      "lastSuccess": "2026-12-21T19:52:20+00:00",
       "error": null
     },
     "OSHA news": {
-      "checkedAt": "2026-12-21T18:57:28+00:00",
+      "checkedAt": "2026-12-21T19:52:20+00:00",
       "url": "https://www.osha.gov/news/newsreleases.xml",
       "ok": false,
       "count": 0,
       "lastContentAt": "2026-12-21T16:55:59+00:00",
       "lastSuccess": "2026-12-21T16:55:59+00:00",
       "error": "HTTP 403 request failed",
-      "lastFailure": "2026-12-21T18:57:28+00:00",
+      "lastFailure": "2026-12-21T19:52:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "DOL news": {
-      "checkedAt": "2026-12-21T18:57:28+00:00",
+      "checkedAt": "2026-12-21T19:52:20+00:00",
       "url": "https://www.dol.gov/rss/releases.xml",
       "ok": true,
       "count": 10,
-      "lastContentAt": "2026-12-21T16:55:59+00:00",
-      "lastSuccess": "2026-12-21T18:57:28+00:00",
+      "lastContentAt": "2026-12-21T19:52:20+00:00",
+      "lastSuccess": "2026-12-21T19:52:20+00:00",
       "error": null
     },
     "OSHA enforcement": {
@@ -55,8 +55,18 @@
       "url": "https://dataportal.dol.gov/datasets/10334"
     }
   },
-  "updated": "2026-12-21T18:57:28+00:00",
+  "updated": "2026-12-21T19:52:20+00:00",
   "alerts": [
+    {
+      "id": "news-ba14278703dfcb5db50b4791622022f0c85787d2ddd5404ddf54971bdaf18432",
+      "agency": "DOL",
+      "type": "Official news release",
+      "title": "US Department of Labor proposes rule to lower healthcare costs for small businesses through association health plans",
+      "date": "2026-12-21",
+      "url": "https://www.dol.gov/newsroom/releases/ebsa/ebsa20261221",
+      "deadlines": {},
+      "summary": "WASHINGTON \u2013 The U.S. Department of Labor today announced a proposed rule that would make it easier for small businesses and self-employed individuals to join together to offer affordable health coverage through association health plans. Issued by the department\u2019s Employee Benefits Security Administration, the\u2026"
+    },
     {
       "id": "news-d2221de29b08ae41fde231254640c787ca29699611e7e49d9da5c9421a805686",
       "agency": "DOL",

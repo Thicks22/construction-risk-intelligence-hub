@@ -280,3 +280,16 @@ fetch('storm-watch.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
     ...failures.map(([name,c])=>name+' · '+c.error+' · '+stamp(c.checkedAt))
   ]);
 }).catch(()=>stormHeading.append(' · Unavailable'));
+
+const trafficHeading = document.createElement('h2');
+trafficHeading.textContent = 'New York work zones and road notices';
+monitor.append(trafficHeading);
+for (const file of ['work-zone-cameras.geojson','work-zones-live.json']) {
+  fetch(file,{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+    const records=data.schedule ? {workzone:data.schedule,...Object.fromEntries(
+      Object.entries(data.layers || {}).map(([k,v])=>[k,v.metadata]))} : {live:data.metadata};
+    for (const [key,m] of Object.entries(records)) {
+      row(zoneHealth.names[key],m.source,[zoneHealth.status(key,m,stamp)]);
+    }
+  }).catch(()=>row(file,'work-zone-cameras.html',['Snapshot unavailable']));
+}

@@ -12,8 +12,8 @@
     li: ['nassau','suffolk'],
     nyc: ['bronx','kings','new york','queens','richmond']
   };
-  const labels = {workzone:'NYSDOT work-zone schedule',school:'NYC published school zones',roadwork:'NYC DOT closure permits'};
-  const colors = {workzone:'#234f73',school:'#446e3c',roadwork:'#714d18'};
+  const labels = zoneHealth.names;
+  const colors = {live:'#a33d17',workzone:'#234f73',school:'#446e3c',roadwork:'#714d18'};
   const dateFormatter = new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'});
   const clockFormatter = new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/New_York'});
   const easternDay = new Intl.DateTimeFormat('en-CA',{
@@ -40,7 +40,7 @@
 
   let mode = 'today';
   let region = 'all';
-  let snapshot;
+  let snapshot, live;
   let selected;
   let limit = 30;
   let matches = [];
@@ -99,15 +99,21 @@
     for (const feature of matches.slice(0,limit)) {
       const p = feature.properties;
       const item = create('article','','headline camera-entry');
-      item.append(create('h4',p.route + ' · ' + p.county),
+      item.append(create('h4',[p.route,p.county].filter(Boolean).join(' · ')),
         create('p',[p.status,p.municipality,p.direction].filter(Boolean).join(' · '),'meta'),
         create('p',p.location));
-      if (p.start) item.append(create('p',dateText(p.start) +
+      if (p.layer==='workzone') {
+        item.append(create('p',zoneHealth.crossCheck(p,live,today()),'meta'));
+        if (feature.geometry) item.append(create('p',/^(Approximate|Verified)/.test(p.precision) ?
+          p.precision : 'Verified · '+p.precision,'meta'));
+      }
+      if (p.layer==='live') item.append(liveDetails(p));
+      else if (p.start) item.append(create('p',dateText(p.start) +
         (p.end === p.start ? '' : ' – ' + dateText(p.end)),'meta'));
       if (p.note) item.append(create('p',p.note,'meta'));
       item.append(link('Official source',p.source));
       if (feature.geometry) {
-        if (p.precision) item.append(create('p',p.precision,'meta'));
+        if (p.layer!=='workzone' && p.precision) item.append(create('p',p.precision,'meta'));
         if (map) {
           const button = create('button','Highlight on map');
           button.type = 'button';
@@ -117,13 +123,33 @@
           cards.set(feature.id,button);
           item.append(button);
         }
-      } else item.append(create('p','Location not verified for mapping','meta'));
+      } else item.append(create('p','Not mapped · no verified geometry','meta'));
       results.append(item);
     }
     more.hidden = matches.length <= limit;
   }
 
+  function liveDetails(p) {
+    const block=create('div','','meta');
+    block.append(create('p','Start '+timestamp(p.begins)+' · Planned end '+timestamp(p.plannedEnd)),
+      create('p',[p.impact,...p.lanes].filter(Boolean).join(' · ')),
+      create('p','Last updated · '+timestamp(p.lastUpdated)));
+    if (zoneHealth.stale(live.metadata)) block.append('Data may be out of date');
+    return block;
+  }
+
   function showMapEntry(feature, point) {
+    const p=feature.properties;
+    if (p.layer==='live') {
+      const popup=create('div','');
+      popup.append(create('strong',[p.route,p.direction,p.county].filter(Boolean).join(' · ')),
+        create('p',p.location),liveDetails(p),link('Official source',p.source));
+      const open=create('button','Show directory entry');
+      open.onclick=()=>select(feature.id,true);
+      popup.append(open);
+      L.popup().setLatLng(point).setContent(popup).openOn(map);
+      return;
+    }
     const group = feature.properties.mapGroup;
     const peers = group ? matches.filter(item => item.properties.mapGroup === group) : [];
     if (peers.length < 2) {
@@ -150,8 +176,9 @@
     if (mode === 'today') dateInput.value = date;
     const enabled = new Set(layerInputs.filter(input => input.checked).map(input => input.value));
     const words = normalize(search.value).split(' ').filter(Boolean);
-    const all = [...snapshot.features,...Object.values(snapshot.layers || {}).flatMap(layer => layer.features)];
+    const all = [...snapshot.features,...(live?.features || []),...Object.values(snapshot.layers || {}).flatMap(layer => layer.features)];
     const dated = all.filter(({properties:p}) => enabled.has(p.layer) &&
+      (p.layer!=='live' || mode!=='today' || (Date.parse(p.begins)<=Date.now() && Date.now()<Date.parse(p.plannedEnd))) &&
       (!p.start || (mode === 'upcoming' ? p.end > day : p.start <= date && p.end >= date)));
     const area = dated.filter(({properties:p}) => region === 'all' || countyGroups[region].includes(p.county.toLowerCase()));
     matches = area.filter(({properties:p}) => {
@@ -187,6 +214,8 @@
       ? snapshot.schedule.lastDate > day
       : snapshot.schedule.firstDate <= date && date <= snapshot.schedule.lastDate;
     const message = [];
+    find('live-status').textContent=enabled.has('live') ? 'Live NYSDOT work zones · '+
+      (live ? zoneHealth.status('live',live.metadata,timestamp) : 'Unavailable') : '';
     if (enabled.has('workzone') && !inSchedule) message.push(snapshot.schedule.status === 'verified'
       ? (mode === 'upcoming' ? 'No published upcoming NYSDOT schedule is available.' : 'No published schedule available for this date.')
       : 'The last verified NYSDOT posting has no schedule for this selection.');
@@ -233,18 +262,15 @@
     if (meta.pdf) find('camera-pdf').append(' · ',link('Read posted schedule PDF',meta.pdf));
     find('camera-schedule-status').textContent = [
       meta.firstDate ? 'NYSDOT posted dates ' + dateText(meta.firstDate) + ' – ' + dateText(meta.lastDate) : 'No schedule verified yet',
-      'Last checked · ' + timestamp(meta.lastChecked),
-      'Data last changed · ' + timestamp(meta.lastChanged),
+      zoneHealth.status('workzone',meta,timestamp),
       meta.status === 'unavailable' ? 'Official posting unavailable; showing the last verified schedule.' : '',
-      meta.lastDate && meta.lastDate < today() ? 'The last posted schedule has expired.' : ''
+      zoneHealth.ended(meta,today(),dateText)
     ].filter(Boolean).join(' | ');
     const list = find('camera-layer-sources');
     list.replaceChildren();
-    for (const [key,metadata] of [['workzone',meta],...Object.entries(next.layers || {}).map(([key,value]) => [key,value.metadata])]) {
+    for (const [key,metadata] of [['workzone',meta],...(live ? [['live',live.metadata]] : []),...Object.entries(next.layers || {}).map(([key,value]) => [key,value.metadata])]) {
       const item = create('li','');
-      item.append(link(labels[key],metadata.source), ' · Last checked ' + timestamp(metadata.lastChecked) +
-        ' · Data last changed ' + timestamp(metadata.lastChanged));
-      if (metadata.status === 'unavailable') item.append(' · Stale: latest check failed');
+      item.append(link(labels[key],metadata.source),' · '+zoneHealth.status(key,metadata,timestamp));
       if (key === 'roadwork' && metadata.lastChecked && easternDay.format(new Date(metadata.lastChecked)) !== easternDay.format(new Date())) {
         item.append(' · Last checked before today');
       }
@@ -256,6 +282,15 @@
     if (loading) return;
     loading = true;
     try {
+      const r=await fetch('work-zones-live.json',{cache:'no-cache'});
+      if (!r.ok) throw Error();
+      const feed=await r.json();
+      if (!feed.metadata || !Array.isArray(feed.features)) throw Error();
+      live=feed;
+    } catch {
+      if (live) Object.assign(live.metadata,{status:'unavailable',stale:true,error:'Snapshot unavailable'});
+    }
+    try {
       const response = await fetch('work-zone-cameras.geojson',{cache:'no-cache'});
       if (!response.ok) throw new Error('Schedule snapshot unavailable');
       const next = await response.json();
@@ -265,9 +300,13 @@
         ['school','roadwork'].some(key => next.layers?.[key]?.metadata.signature !== snapshot.layers?.[key]?.metadata.signature);
       snapshot = next;
       sourceStatus(next);
-      if (changed) render();
+      const bounds=map?.getBounds();
+      render();
+      if (!changed && bounds?.isValid()) map.fitBounds(bounds,{animate:false});
     } catch {
-      find('camera-schedule-status').textContent = snapshot
+      if (!snapshot && live) snapshot={features:[],schedule:{status:'unavailable'}};
+      if (snapshot) render();
+      find('camera-schedule-status').textContent = snapshot?.schedule.lastDate
         ? 'Could not refresh the published snapshot. The previously loaded directory is still shown.'
         : 'The published schedule could not be loaded. Check the official NYSDOT page.';
     } finally {

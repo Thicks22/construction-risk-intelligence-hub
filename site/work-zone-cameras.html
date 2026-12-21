@@ -4,7 +4,8 @@
 <title>NYSDOT Work Zone Camera Schedule | HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=layout-1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
-<script defer src="work-zone-cameras.js?v=layers"></script></head>
+<script defer src="zone-health.js"></script>
+<script defer src="work-zone-cameras.js?v=nylive"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap masthead"><p><a class="masthead-brand masthead-brand-small" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span>HG Construction Risk Intelligence Hub</span></a></p>
 <h1>New York Work Zones, School Zones &amp; Roadwork</h1></div>
@@ -60,16 +61,18 @@
 <h2 class="section-title" id="schedule-heading">Latest published schedule</h2>
 <p id="camera-source"><a href="https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program">Official NYSDOT schedule page</a><span id="camera-pdf"></span></p>
 <p id="camera-schedule-status" class="meta" role="status">Loading the published schedule…</p>
-<p class="meta">Work-zone deployments are scheduled and can change. Follow posted signs.</p>
+<p class="meta">A work zone is a construction area. Weekly speed enforcement deployments may change. Exact camera positions are not published. Traffic monitoring cameras are separate and are not shown.</p>
+<p class="meta" id="live-status" role="status"></p>
 <details class="camera-sources"><summary>Source coverage and check times</summary>
 <ul id="camera-layer-sources"></ul>
 <p><a href="https://511ny.org/">511NY statewide travel alerts</a> · <a href="https://www.nyc.gov/html/dot/html/motorist/weektraf.shtml">NYC DOT weekly traffic advisory</a> · <a href="https://www.nyc.gov/html/dot/downloads/pdf/speed-camera-report.pdf">NYC DOT speed camera program report</a></p>
-<p>The school layer identifies a published NYC school slow zone. No approved or operating camera locations are verified on this layer. Long Island school zones and roadwork outside NYC have no verified feed here.</p>
+<p>The school layer identifies a published NYC school slow zone. No approved or operating camera locations are verified on this layer. Long Island school zones have no verified feed here.</p>
 </details>
 <div class="camera-layout">
 <section aria-labelledby="camera-directory">
 <h3 id="camera-directory">Schedule directory</h3>
 <fieldset class="camera-layers"><legend>Map and directory layers</legend>
+<label><input type="checkbox" value="live" checked> Live NYSDOT work zones</label>
 <label><input type="checkbox" value="workzone" checked> Work-zone speed enforcement</label>
 <label><input type="checkbox" value="school"> School-zone speed enforcement</label>
 <label><input type="checkbox" value="roadwork" checked> Roadwork and closures</label>
@@ -92,9 +95,11 @@
 </section>
 <section id="camera-map-section" aria-labelledby="camera-map-heading">
 <h3 id="camera-map-heading">Schedule map</h3>
+<p class="meta"><span style="color:#a33d17">● Live work zones</span> · <span style="color:#234f73">● Scheduled enforcement</span> · <span style="color:#714d18">● NYC permits</span> · <span style="color:#446e3c">● School zones</span></p>
 <p class="meta" id="camera-map-status" role="status"></p>
 <div id="camera-map" aria-label="Map of published schedule locations"></div>
 <p class="meta">Road references: New York State Roadway Inventory and NYS Exits</p>
+<p class="meta"><a href="https://511ny.org/">powered by 511NY <img src="https://511ny.org/images/nysdot/nysdot-logo.png" width="100" alt="511NY"></a> · NYSDOT travel information is provided as is, without warranty of accuracy, completeness or availability. Posted restrictions take precedence. <a href="https://511ny.org/help/24">Terms</a></p>
 <p class="camera-map-jump"><a href="#camera-directory">Back to directory</a></p>
 </section>
 </div>

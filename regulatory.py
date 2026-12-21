@@ -6,6 +6,8 @@ from datetime import date, datetime, timedelta
 from html import unescape
 from urllib.parse import urlencode, urljoin, urlsplit
 from zoneinfo import ZoneInfo
+from relevance import acceptance_decision, count_rejection, record_monitoring
+from source_reviews import incident_review, review_state
 
 FIELD = re.compile(r"walkaround|worker representative|workplace inspection|construction|excavat|trench|pipeline safety|damage prevention|commercial motor vehicle|hours of service|work zone|electrical safety|fire sprinkler|NFPA 25\b|ANSI Z359|fall protection|heat injury|contractor liability|workers.? compensation|crane safety|hazard communication|equipment recall|respiratory protection|lockout|confined space|electrical work|safe digging", re.I)
 CHANGE = re.compile(r"rule|standard|requirement|amend|guidance|inspection|policy|enforcement|court|vacat|advisory|recall|safety alert|compliance|effective date|directive|interpretation", re.I)
@@ -112,56 +114,94 @@ def verify(row, source, download, record, evidence):
     return item
 
 
-def run(data, registry, download, record, stamp, enrich):
+def run(data, registry, download, record, stamp, enrich, *, profile, check_link, canonical, history):
     now = datetime.fromisoformat(stamp).astimezone(ZoneInfo("America/New_York"))
     today = now.date()
     checks = data.setdefault("priorityChecks",{})
-    weekly = now.weekday() == 6 and data.get("regulatoryAudit") != today.isoformat()
-    entries = {item["url"]:item for item in data["articles"]}
+    last_audit = data.get("regulatoryAudit")
+    weekly = not last_audit or (today - date.fromisoformat(last_audit)).days >= 7
+    entries = {canonical(item["url"]):item for item in data["articles"]}
+    incident_reviews = data.setdefault("incidentReviews", {})
     documents = {item["document"]:item for item in entries.values() if item.get("document")}
     for source in registry["priorityRegulatory"]:
         name = source["name"]
         previous = checks.get(name,{})
-        check = dict(previous, **source, checkedAt=stamp, count=0, error=None, ok=False)
+        check = dict(previous, **source, checkedAt=stamp, count=0, error=None, ok=False, discovered=0,
+                     collected=0, added=0, updated=0, excluded=0, duplicates=0, unverifiedLinks=0,
+                     outOfScope=0, rejections={}, tier="hourly regulatory")
         checks[name] = check
-        start = today - timedelta(days=29 if weekly else 6)
+        start = today - timedelta(days=profile["acceptance"]["priorityAuditDays"] - 1 if weekly else 6)
         if previous.get("retryFrom"):
             start = min(start,date.fromisoformat(previous["retryFrom"]))
         if previous.get("lastSuccess"):
             start = min(start,date.fromisoformat(previous["lastSuccess"][:10])-timedelta(days=1))
         try:
+            last_review = next((item for item in reversed(history) if item["name"] == name), None)
+            if last_review and last_review["decision"] == "decline":
+                check["error"] = "Source verification declined"
+                continue
             if urlsplit(source["url"]).netloc != source["host"] or not source["url"].startswith("https://"):
                 raise ValueError("Unrecognized source endpoint")
             errors = []
             for row in collect(source,start,download):
+                check["discovered"] += 1
                 day = date.fromisoformat(row["publication_date"])
                 if not start <= day <= today:
+                    check["outOfScope"] += 1
                     continue
                 check["latest"] = max(check.get("latest",""),day.isoformat())
                 title = row["title"]
                 if not FIELD.search(title) or re.search("information collection|paperwork reduction|extension of approval",title,re.I):
+                    check["outOfScope"] += 1
                     continue
                 if source["method"]=="press" and not CHANGE.search(title):
+                    check["outOfScope"] += 1
                     continue
                 try:
                     article = verify(row,source,download,record,registry["regulatoryEvidence"])
                 except (OSError,ValueError,KeyError) as error:
                     errors.append(f'{title[:90]} · {error}')
+                    count_rejection(check,"unverifiedLink")
                     continue
                 if not article:
+                    check["outOfScope"] += 1
                     continue
                 check["count"] += 1
-                old = entries.get(article["url"]) or documents.get(article.get("document"))
+                check["collected"] += 1
+                old = entries.get(canonical(article["url"])) or documents.get(article.get("document"))
                 if old and source["publisher"] == "U.S. Department of Transportation" and old.get("priorityRegulation"):
+                    count_rejection(check,"duplicate")
                     continue
                 if old and (old.get("curated") or old.get("featured") or all(old.get(k)==v for k,v in article.items())):
+                    count_rejection(check,"duplicate")
                     continue
                 enrich(article)
+                audit, verified, reason = acceptance_decision(article, profile, registry, name,
+                    today=today, score=article["relevance"], check_link=check_link, canonical=canonical,
+                    existing=entries.values(), check_duplicate=not bool(old))
+                if reason:
+                    count_rejection(check,reason)
+                    if reason == "unverifiedLink":
+                        errors.append("Original article link could not be verified")
+                    continue
+                article["url"] = verified
+                if not old and incident_review(article,"",history,incident_reviews,stamp):
+                    count_rejection(check,"manualReview")
+                    continue
                 if old:
+                    old_key = canonical(old["url"])
                     old.update(article,updatedAt=stamp)
+                    if old_key != canonical(verified):
+                        entries.pop(old_key,None)
+                        entries[canonical(verified)] = old
+                    check["updated"] += 1
                 else:
+                    if any(request["inspectUrl"] == verified for request in incident_reviews.values()):
+                        audit["decision"] = "human-reviewed"
+                    article["acceptance"] = audit
                     article["retrievedAt"] = stamp
-                    entries[article["url"]] = article
+                    entries[canonical(verified)] = article
+                    check["added"] += 1
                     if article.get("document"):
                         documents[article["document"]] = article
                 check["lastContentAt"] = stamp
@@ -173,6 +213,12 @@ def run(data, registry, download, record, stamp, enrich):
             check["retryFrom"] = start.isoformat()
             check["error"] = str(error) or type(error).__name__
             print(name,check["error"],file=sys.stderr)
+    if incident_reviews:
+        state, _ = review_state(incident_reviews,history,{})
+        previous = data.get("sourceReviews", {})
+        pending = [entry for entry in previous.get("pending",[]) if entry["name"] not in incident_reviews]
+        data["sourceReviews"] = {"pending":[*pending,*state["pending"]], "history":state["history"]}
     if weekly:
         data["regulatoryAudit"] = today.isoformat()
+    record_monitoring(data,checks.values(),stamp,"priority")
     data["articles"] = sorted(entries.values(),key=lambda item:item["date"],reverse=True)

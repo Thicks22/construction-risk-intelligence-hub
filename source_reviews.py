@@ -94,3 +94,34 @@ if __name__ == "__main__":
                               os.environ["REVIEW_DECISION"], os.environ["REVIEW_NOTE"],
                               os.environ["REVIEWER"])
     LEDGER.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n")
+
+
+def incident_review(article, context, history, requests, now, *, force=False):
+    """Conservatively require review of new incident/follow-up reporting.
+
+    Do not try to infer whether a headline contains a person's name. Treat all
+    serious incident reports and case studies as potentially identifying.
+    Return True while the exact record has no affirmative review.
+    """
+    import re
+    kind = article.get("kind", "")
+    subject = " ".join([article.get("title", ""), context])
+    sensitive = force or article.get("incidentDate") or article.get("caseStudy") or kind in {
+        "Incident report", "Reported allegations", "Agency citation", "Final findings",
+        "Enforcement action", "Litigation reporting"
+    } or (kind not in {"Final rule", "Proposed rule", "Regulatory notice", "Guidance"} and
+          re.search(r"\b(?:worker|employee|contractor|crew|laborer)\b.{0,80}\b(?:killed|died|fatal|injured|hospitalized|rescued)\b", subject, re.I))
+    if not sensitive:
+        return False
+    url = article["url"]
+    key = "Incident Watch · " + hashlib.sha256(url.encode()).hexdigest()[:16]
+    request = {"category":"Industry Incident Watch",
+               "website":"https://" + urlsplit(url).netloc + "/",
+               "inspectUrl":url, "reason":"Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
+               "scope":"existing", "flaggedAt":now}
+    requests[key] = request
+    pending, held = review_state({key:request}, history, {})
+    if key in held or pending["pending"]:
+        return True
+    return not any(entry["name"] == key and entry["decision"] == "approve"
+                   for entry in reversed(history))

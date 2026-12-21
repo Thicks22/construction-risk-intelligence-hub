@@ -156,6 +156,14 @@ def article_for(record, number, case, rows):
                   citationDates=issued, inspectionDate=opened, **fields)
 
 
+def eligible_for_alert_4c(article):
+    """Hook for the future alert dispatcher. No notifications are sent here."""
+    return article.get("source") == NAME and (
+        article["relevance"]["rating"] == "High relevance" or
+        Decimal(article.get("initialPenalty") or 0) >= 100000
+    )
+
+
 def run(data, registry, profile, record, stamp, enrich):
     checks = data.setdefault("priorityChecks", {})
     previous = checks.get(NAME, {})

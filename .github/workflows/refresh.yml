@@ -19,6 +19,8 @@ on:
     paths: ['weather_storm.py', 'alerts.py', 'site-alerts.json', 'site/**', 'refresh.py', 'regulatory.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', 'source_reviews.py', 'safety_statistics.py', 'dob_notices.py', 'incident_watch.py', 'subcontractor_due_diligence.py', 'subcontractor-sources.json', 'weather_snapshot.py', 'camera_schedule.py', 'ny_traffic_layers.py', 'traffic-school-zones.json', 'camera-locations.json', 'statistics-sources.json', 'statistics-seed.json', 'source-reviews.json', '.github/workflows/refresh.yml']
   schedule:
     - cron: '17 * * * *'
+    - cron: '10,40 * * * 1,2'
+      timezone: America/New_York
     - cron: '0 6 * * *'
       timezone: America/New_York
 permissions: {}
@@ -69,15 +71,21 @@ jobs:
         if: github.event.schedule == '17 * * * *'
         run: python3 refresh.py --priority
       - name: Refresh NYSDOT work-zone camera schedule
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
         if: github.event.schedule != '17 * * * *'
         run: |
           if ! command -v pdftotext >/dev/null; then
             sudo apt-get update -qq
             sudo apt-get install -y poppler-utils
           fi
-          python3 camera_schedule.py
+          if [ "$SCHEDULE" = '10,40 * * * 1,2' ]; then
+            python3 camera_schedule.py --schedule-only
+          else
+            python3 camera_schedule.py
+          fi
       - name: Check feeds and APIs
-        if: github.event.schedule != '17 * * * *'
+        if: github.event.schedule != '17 * * * *' && github.event.schedule != '10,40 * * * 1,2'
         id: refresh
         continue-on-error: true
         run: |
@@ -89,7 +97,7 @@ jobs:
             exit "$status"
           fi
       - name: Cache official NWS forecasts for four public presets
-        if: github.event.schedule != '17 * * * *'
+        if: github.event.schedule != '17 * * * *' && github.event.schedule != '10,40 * * * 1,2'
         run: python3 weather_snapshot.py
       - name: Official OSHA and DOL alerts
         if: github.event.schedule == '17 * * * *'
@@ -98,6 +106,7 @@ jobs:
           DOL_API_KEY: ${{ secrets.DOL_API_KEY }}
         run: python3 alerts.py
       - name: Refresh Storm Watch
+        if: github.event.schedule != '10,40 * * * 1,2'
         continue-on-error: true
         run: python3 weather_storm.py
       - name: Save the archive and source check results

@@ -9,6 +9,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
+from zoneinfo import ZoneInfo
+
 import ny_traffic_layers
 
 ROOT = Path(__file__).parent
@@ -97,7 +99,7 @@ def make_snapshot(previous, entries, pdf_url, locations, checked, pdf_hash=None)
             "properties": {**item, "layer":"workzone", "status":"Scheduled", "source":pdf_url,
                            "direction":directions.get(label,label.title()) if label else None,
                            "municipality":town, "mapGroup":match.get("mapGroup") if match else None,
-                           "precision": match["label"] if match else None},
+                           "precision": match["label"] if match else "Not mapped"},
         })
     return {
         "type": "FeatureCollection", "features": features,
@@ -127,7 +129,7 @@ def refresh(download, previous, locations, checked, fixture=None):
               + (", changed" if snapshot["schedule"]["lastChanged"] == checked else ", unchanged"))
         return snapshot
     except (OSError, ValueError, subprocess.SubprocessError) as error:
-        print(f"NYSDOT camera schedule check failed: {type(error).__name__}: {error}")
+        print(f"NYSDOT camera schedule check failed: {type(error).__name__}")
         prior = previous.get("schedule", {})
         success = prior.get("lastSuccess") or (prior.get("lastChecked") if prior.get("status") == "verified" else None)
         return {"type": "FeatureCollection", **previous, "features": previous.get("features", []),
@@ -139,6 +141,7 @@ if __name__ == "__main__":
     from refresh import download
 
     parser = argparse.ArgumentParser()
+    parser.add_argument("--schedule-only", action="store_true")
     parser.add_argument("--verify-pdf", type=Path, help="Validate a local PDF without publishing it")
     args = parser.parse_args()
     previous = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
@@ -151,7 +154,12 @@ if __name__ == "__main__":
             print(row["start"], row["end"], row["county"], row["route"], row["location"])
     else:
         snapshot = refresh(download, previous, locations, checked)
-        layers, requests = ny_traffic_layers.collect(download, previous, checked)
+        if args.schedule_only:
+            layers = previous.get("layers", {})
+            requests = {k:v for k,v in previous.get("reviewRequests", {}).items()
+                        if not k.startswith(("NYSDOT mapping · ", "NYSDOT work-zone deployment PDF"))}
+        else:
+            layers, requests = ny_traffic_layers.collect(download, previous, checked)
         snapshot["layers"] = layers
         status = snapshot["schedule"]
         if status.get("reviewNeeded"):
@@ -159,9 +167,10 @@ if __name__ == "__main__":
             requests[title] = ny_traffic_layers.review(
                 title,SOURCE,status.get("pdf",SOURCE),"The posted deployment could not be validated. Review its dates and layout.",
                 checked,previous)
+        today = datetime.fromisoformat(checked).astimezone(ZoneInfo("America/New_York")).date().isoformat()
         for f in snapshot["features"]:
             row = f["properties"]
-            if f["geometry"] is None and row["end"] >= checked[:10]:
+            if f["geometry"] is None and row["end"] >= today:
                 title = "NYSDOT mapping · " + " · ".join((row["county"],row["route"],row["location"]))
                 requests[title] = ny_traffic_layers.review(
                     title,SOURCE,status.get("pdf",SOURCE),"The published location has no verified road geometry. Confirm the segment before mapping it.",

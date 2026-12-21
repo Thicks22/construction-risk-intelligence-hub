@@ -65,6 +65,17 @@
 </details></section>
 <section id="official-alerts" aria-labelledby="alerts-heading">
 <h2 class="section-title" id="alerts-heading">Official OSHA &amp; DOL Alerts</h2>
+<div id="alert-options" class="wrap" style="padding-block:.5rem">
+<div style="display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap">
+<strong><a href="regulatory.html#official-alerts">OSHA &amp; DOL Alerts</a></strong>
+<button type="button" id="enable-alerts">Enable browser alerts</button>
+<button type="button" id="test-alert">Send test alert</button>
+<a class="view-all" href="https://public.govdelivery.com/accounts/USDOL/subscriber/new">DOL email signup ↗</a>
+</div>
+<div class="meta">Browser alerts check every five minutes while this page is open. Email topics are managed by the U.S. Department of Labor.</div>
+<div class="meta" id="notification-status" role="status"></div>
+</div>
+<script defer src="notify.js"></script>
 <div class="tracker-filters"><label>Agency<select id="alert-agency">
 <option value="">All agencies</option><option>OSHA</option><option>DOL</option><option>MSHA</option></select></label>
 <a class="view-all" href="alerts.xml">Subscribe (Atom)</a></div>

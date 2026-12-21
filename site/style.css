@@ -300,3 +300,4 @@
 
 #monitor { overflow-wrap: anywhere; }
 #monitor .headline a { max-width: 100%; }
+@media print{#alert-options{display:none}}

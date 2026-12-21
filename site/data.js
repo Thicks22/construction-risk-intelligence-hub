@@ -13,6 +13,56 @@ window.HUB_DATA = {
   ],
   "articles": [
     {
+      "title": "Pipeline Safety: Repair Criteria for Hazardous Liquid and Gas Transmission Pipelines",
+      "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25869/pipeline-safety-repair-criteria-for-hazardous-liquid-and-gas-transmission-pipelines",
+      "date": "2026-12-21",
+      "source": "PHMSA",
+      "kind": "Proposed rule",
+      "category": "Utility infrastructure and excavation",
+      "summary": "PHMSA published a proposed rule concerning Pipeline Safety: Repair Criteria for Hazardous Liquid and Gas Transmission Pipelines.",
+      "impact": "Civil and utility teams can compare the issue with excavation plans, utility coordination and field inspections.",
+      "regions": [
+        "US"
+      ],
+      "jurisdiction": "U.S. federal",
+      "regulatoryWatch": true,
+      "regulatoryStatus": "Proposed rule",
+      "priorityRegulation": true,
+      "status": "Notice of advisory committee meetings; extension of comment period.",
+      "document": "2026-25869",
+      "officialText": "https://www.govinfo.gov/content/pkg/FR-2026-12-21/html/2026-25869.htm",
+      "standard": "49 CFR 192; 49 CFR 195",
+      "relevance": {
+        "score": 93,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 18,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Underground Utilities"
+        ],
+        "departments": [
+          "Utility Operations",
+          "Safety"
+        ],
+        "exposure": [
+          "Underground strikes, service interruption or excavation injuries."
+        ],
+        "review": [
+          "Review utility markings, locate requests and excavation plans."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Underground Utilities and a primary jurisdiction.",
+        "exception": ""
+      },
+      "fieldApplicability": [],
+      "retrievedAt": "2026-12-21T05:06:34+00:00"
+    },
+    {
       "title": "Construction Employment Increases in 38 States From November 2025 to November 2026",
       "url": "https://news.agc.org/economics/construction-employment-increases-in-38-states-from-november-2025-to-november-2026/",
       "date": "2026-12-18",
@@ -12706,7 +12756,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/news/newsreleases/search",
-      "checkedAt": "2026-12-21T04:00:24+00:00",
+      "checkedAt": "2026-12-21T05:06:34+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -12721,7 +12771,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/laws-regs/interpretations",
-      "checkedAt": "2026-12-21T04:00:24+00:00",
+      "checkedAt": "2026-12-21T05:06:34+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -12734,7 +12784,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/enforcement/directives/search",
-      "checkedAt": "2026-12-21T04:00:24+00:00",
+      "checkedAt": "2026-12-21T05:06:34+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -12748,12 +12798,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "occupational-safety-and-health-administration",
-      "checkedAt": "2026-12-21T04:00:24+00:00",
+      "checkedAt": "2026-12-21T05:06:34+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-17",
-      "lastSuccess": "2026-12-21T04:00:24+00:00"
+      "lastSuccess": "2026-12-21T05:06:34+00:00"
     },
     "Federal Register \u00b7 FMCSA": {
       "name": "Federal Register \u00b7 FMCSA",
@@ -12762,13 +12812,13 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "federal-motor-carrier-safety-administration",
-      "checkedAt": "2026-12-21T04:00:24+00:00",
+      "checkedAt": "2026-12-21T05:06:34+00:00",
       "count": 1,
       "error": null,
       "ok": true,
-      "latest": "2026-12-18",
+      "latest": "2026-12-21",
       "lastContentAt": "2026-12-20T05:43:56+00:00",
-      "lastSuccess": "2026-12-21T04:00:24+00:00"
+      "lastSuccess": "2026-12-21T05:06:34+00:00"
     },
     "Federal Register \u00b7 PHMSA": {
       "name": "Federal Register \u00b7 PHMSA",
@@ -12777,13 +12827,13 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "pipeline-and-hazardous-materials-safety-administration",
-      "checkedAt": "2026-12-21T04:00:24+00:00",
+      "checkedAt": "2026-12-21T05:06:34+00:00",
       "count": 1,
       "error": null,
       "ok": true,
-      "latest": "2026-12-17",
-      "lastContentAt": "2026-12-18T15:00:49+00:00",
-      "lastSuccess": "2026-12-21T04:00:24+00:00"
+      "latest": "2026-12-21",
+      "lastContentAt": "2026-12-21T05:06:34+00:00",
+      "lastSuccess": "2026-12-21T05:06:34+00:00"
     },
     "Federal Register \u00b7 U.S. Department of Transportation": {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
@@ -12792,12 +12842,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "transportation-department",
-      "checkedAt": "2026-12-21T04:00:24+00:00",
+      "checkedAt": "2026-12-21T05:06:34+00:00",
       "count": 2,
       "error": null,
       "ok": true,
-      "latest": "2026-12-18",
-      "lastSuccess": "2026-12-21T04:00:24+00:00"
+      "latest": "2026-12-21",
+      "lastSuccess": "2026-12-21T05:06:34+00:00"
     },
     "Federal Register \u00b7 EPA": {
       "name": "Federal Register \u00b7 EPA",
@@ -12806,12 +12856,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "environmental-protection-agency",
-      "checkedAt": "2026-12-21T04:00:24+00:00",
+      "checkedAt": "2026-12-21T05:06:34+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-18",
-      "lastSuccess": "2026-12-21T04:00:24+00:00"
+      "lastSuccess": "2026-12-21T05:06:34+00:00"
     },
     "Federal Register \u00b7 U.S. Coast Guard": {
       "name": "Federal Register \u00b7 U.S. Coast Guard",
@@ -12820,14 +12870,14 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "coast-guard",
-      "checkedAt": "2026-12-21T04:00:24+00:00",
+      "checkedAt": "2026-12-21T05:06:34+00:00",
       "count": 0,
       "error": null,
       "ok": true,
-      "latest": "2026-12-18",
-      "lastSuccess": "2026-12-21T04:00:24+00:00"
+      "latest": "2026-12-21",
+      "lastSuccess": "2026-12-21T05:06:34+00:00"
     }
   },
-  "priorityRun": "50724953878",
+  "priorityRun": "50732694894",
   "regulatoryAudit": "2026-12-20"
 };

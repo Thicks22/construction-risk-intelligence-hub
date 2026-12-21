@@ -3,7 +3,10 @@
 <title>Storm Watch | HG Construction Risk Intelligence Hub</title>
 <meta name="description" content="Storm Watch for construction safety, risk and operations teams.">
 <link rel="stylesheet" href="style.css?v=layout-1">
-<script defer src="storm-watch.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script defer src="weather.js?v=3"></script>
+<script defer src="storm-watch.js?v=map1"></script>
 <style>
 #storm .headline{overflow-wrap:anywhere}
 #storm summary{cursor:pointer;padding:.6rem 0;color:var(--navy);font-weight:700}
@@ -14,6 +17,16 @@
 #storm span[data-level=""]{background:var(--wash);color:var(--muted)}
 #storm pre{white-space:pre-wrap;font:inherit}
 #storm select{width:auto;max-width:100%}
+#weather-device[hidden]{display:none}
+#storm-map{height:clamp(260px,36vh,400px);isolation:isolate;background:var(--wash)}
+#storm-map[hidden]{display:none}
+#storm-dates,#point-list{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:.8rem 0}
+#point-list{grid-template-columns:1fr 1fr}
+#storm-dates button,#point-list button{background:white;color:var(--navy);border:1px solid var(--line);font-size:.88rem;white-space:pre-line}
+#storm-dates button[aria-pressed=true],#point-list button[aria-pressed=true]{background:var(--navy);color:white;border-bottom:3px solid var(--green)}
+#storm-map .storm-pin{background:var(--navy);color:white;border:2px solid white;text-align:center;white-space:pre-line;font:bold 12px/16px Arial;padding:4px 0;box-shadow:0 1px 5px #0005}
+#storm-map .storm-pin:after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-5px;border:5px solid transparent;border-top:6px solid var(--navy)}
+@media(max-width:650px){#storm-dates{grid-template-columns:repeat(4,1fr)}#storm-dates button{padding:.4rem .1rem}}
 </style></head>
 <body><header><div class="wrap masthead"><p><a class="masthead-brand masthead-brand-small" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span>HG Construction Risk Intelligence Hub</span></a></p><h1>Storm Watch</h1></div>
 <!-- NAV:START -->
@@ -63,11 +76,37 @@
 <script defer src="nav.js?v=1"></script>
 <p class="wrap meta breadcrumb"><a href="./">Home</a> &gt; Storm Watch</p>
 <!-- NAV:END --></header>
+<section id="weather-bar" class="wrap weather-bar" aria-labelledby="weather-location">
+<div class="weather-heading">
+<h2 id="weather-location">Long Island · Melville, NY</h2>
+<div class="weather-actions">
+<label for="weather-preset">Change location</label>
+<select id="weather-preset">
+<option value="long-island">Long Island</option>
+<option value="nyc">NYC</option>
+<option value="st-thomas">St. Thomas</option>
+<option value="st-croix">St. Croix</option>
+</select>
+<button id="weather-device" hidden type="button">Use my location</button>
+</div>
+</div>
+<div class="weather-scroll" id="weather-scroll" role="region" aria-label="Seven-day forecast" tabindex="0" hidden>
+<ul id="weather-days" class="weather-days"></ul>
+</div>
+<div class="weather-meta meta"><a id="weather-source" href="https://forecast.weather.gov/MapClick.php?lat=40.7934&amp;lon=-73.4151">Official NWS forecast</a>
+<span id="weather-status" role="status">Loading forecast…</span></div>
+<noscript>Enable JavaScript to display the seven-day forecast.</noscript>
+</section>
 <main id="storm" class="wrap traffic-page"><div class="intelligence-sections">
 <section><h2 class="section-title">Seven-day utility response screen</h2>
 <p>Use this screen to plan crew readiness. It does not predict outages, authorize deployment or replace current warnings.</p>
 <label>Forecast point <select id="storm-place"></select></label>
 <p id="storm-status" role="status">Loading official weather signals…</p>
+<div id="storm-dates" role="group" aria-label="Map forecast day"></div>
+<div id="storm-map" aria-label="Operating point forecasts"></div>
+<div id="map-health" role="status" class="meta"></div>
+<div id="point-list" aria-live="polite"></div>
+<p class="meta">Select a point to see its forecast. Wind values are peak NWS forecast gusts for the displayed local date. Points do not represent entire service areas. Map checks for new hourly data every five minutes.</p>
 <div id="timeline"></div></section>
 <section><h2 class="section-title">Official outlooks</h2>
 <p class="meta">Week-plus guidance is low-confidence. CPC temperature and precipitation probabilities describe departures from normal. A missing polygon is not an all-clear. Many mainland outlooks do not cover the USVI.</p>

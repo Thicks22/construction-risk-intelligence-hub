@@ -26,7 +26,7 @@ The homepage photo is served locally from the Unsplash image at https://images.u
 
 Codex Sites supports shared access, D1 storage, and recurring updates. A production Sites deployment would use a Worker to serve the archive from D1 and expose an authenticated refresh operation. A linked Sites automation would call that operation daily. Verify access and storage from an unattended run before enabling the schedule.
 
-The static alternative is a GitHub repository running the included workflow (full checks at 3 a.m., 8 a.m. and noon America/New_York every day, plus hourly priority checks at :17) with a static host configured to deploy the `site/` directory on pushes. Use a push-triggered host that observes commits made by the workflow, or deploy directly from the workflow. The repository keeps the historical archive and source check logs. The workflow is inert until placed in an Actions-enabled repository and no hosting is configured in this prototype.
+The static alternative is a GitHub repository running the included workflow (full checks at 8 a.m., noon and 3 p.m. America/New_York every day, plus hourly priority checks at :17) with a static host configured to deploy the `site/` directory on pushes. Use a push-triggered host that observes commits made by the workflow, or deploy directly from the workflow. The repository keeps the historical archive and source check logs. The workflow is inert until placed in an Actions-enabled repository and no hosting is configured in this prototype.
 
 ## GitHub Pages evaluation
 

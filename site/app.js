@@ -94,9 +94,9 @@ function easternClock(timestamp) {
 function briefingIsStale() {
   const clock = easternClock(Date.now());
   const due = new Date(clock);
-  const hour = [12, 8, 3].find(slot => slot <= due.getUTCHours());
+  const hour = [15, 12, 8].find(slot => slot <= due.getUTCHours());
   if (hour === undefined) due.setUTCDate(due.getUTCDate()-1);
-  due.setUTCHours(hour ?? 12,0,0,0);
+  due.setUTCHours(hour ?? 15,0,0,0);
   return !completedCheck || easternClock(completedCheck) < +due;
 }
 function renderFeatured(featured) {

@@ -4,7 +4,8 @@
 <meta name="description" content="Regulatory &amp; Compliance for construction safety, risk and operations teams.">
 <link rel="stylesheet" href="style.css?v=layout-1">
 <script defer src="laborpress.js"></script><script defer src="field-watch.js?v=calendar"></script>
-<script defer src="source-snapshot.js?v=1" data-view="app.js?v=sections"></script></head>
+<script defer src="source-snapshot.js?v=1" data-view="app.js?v=sections"></script><link rel="alternate" type="application/atom+xml" title="Official OSHA &amp; DOL Alerts" href="alerts.xml">
+<script defer src="alerts.js"></script></head>
 <body><header><div class="wrap masthead"><p><a class="masthead-brand masthead-brand-small" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span>HG Construction Risk Intelligence Hub</span></a></p><h1>Regulatory &amp; Compliance</h1></div>
 <!-- NAV:START -->
 <nav class="site-nav" aria-label="Sections"><div class="wrap nav">
@@ -62,6 +63,14 @@
 <h3>Upcoming Regulatory Dates</h3><div id="calendar"></div>
 <h3>Regulatory Updates Worth Watching</h3><div id="regulatory-updates"></div>
 </details></section>
+<section id="official-alerts" aria-labelledby="alerts-heading">
+<h2 class="section-title" id="alerts-heading">Official OSHA &amp; DOL Alerts</h2>
+<div class="tracker-filters"><label>Agency<select id="alert-agency">
+<option value="">All agencies</option><option>OSHA</option><option>DOL</option><option>MSHA</option></select></label>
+<a class="view-all" href="alerts.xml">Subscribe (Atom)</a></div>
+<p class="meta" id="alert-status" role="status">Loading official alerts…</p>
+<div id="alert-list"></div><button id="more-alerts" type="button" hidden>Show more alerts</button>
+</section>
 <section id="regional"><h2 class="section-title">Regional Regulatory Intelligence</h2><label for="region">Choose a jurisdiction</label><select id="region"></select><div id="region-resources"></div><div id="region-stories"></div><p class="meta"><a class="view-all" data-topic="regional" href="./?topic=regional#latest" aria-label="View all Regional Regulatory Intelligence">View all</a></p></section>
 <section id="dob-notices" aria-labelledby="dob-heading"><h2 id="dob-heading" class="section-title">NYC DOB Notices</h2>
 <div id="dob-urgent"></div><div id="dob-current"></div>

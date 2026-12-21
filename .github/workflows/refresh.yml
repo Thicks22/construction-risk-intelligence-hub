@@ -16,7 +16,7 @@ on:
         type: string
   push:
     branches: [main]
-    paths: ['site/**', 'refresh.py', 'regulatory.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', 'source_reviews.py', 'safety_statistics.py', 'dob_notices.py', 'incident_watch.py', 'subcontractor_due_diligence.py', 'subcontractor-sources.json', 'weather_snapshot.py', 'camera_schedule.py', 'ny_traffic_layers.py', 'traffic-school-zones.json', 'camera-locations.json', 'statistics-sources.json', 'statistics-seed.json', 'source-reviews.json', '.github/workflows/refresh.yml']
+    paths: ['alerts.py', 'site-alerts.json', 'site/**', 'refresh.py', 'regulatory.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', 'source_reviews.py', 'safety_statistics.py', 'dob_notices.py', 'incident_watch.py', 'subcontractor_due_diligence.py', 'subcontractor-sources.json', 'weather_snapshot.py', 'camera_schedule.py', 'ny_traffic_layers.py', 'traffic-school-zones.json', 'camera-locations.json', 'statistics-sources.json', 'statistics-seed.json', 'source-reviews.json', '.github/workflows/refresh.yml']
   schedule:
     - cron: '17 * * * *'
     - cron: '0 6 * * *'
@@ -91,11 +91,17 @@ jobs:
       - name: Cache official NWS forecasts for four public presets
         if: github.event.schedule != '17 * * * *'
         run: python3 weather_snapshot.py
+      - name: Official OSHA and DOL alerts
+        if: github.event.schedule == '17 * * * *'
+        continue-on-error: true
+        env:
+          DOL_API_KEY: ${{ secrets.DOL_API_KEY }}
+        run: python3 alerts.py
       - name: Save the archive and source check results
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data.js site/traffic.html site/work-zone-cameras.geojson site/weather-forecast.json
+          git add site/data.js site/traffic.html site/work-zone-cameras.geojson site/weather-forecast.json site/alerts.json site/alerts.xml site/alerts-state.json
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh construction risk archive'
             git push

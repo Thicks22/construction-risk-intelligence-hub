@@ -256,3 +256,16 @@ for (const entry of reviewState.history) {
 for (const source of hub.pausedSources || []) {
   row(source.name,source.website,[source.hold,'Last successful automated check · ' + stamp(source.lastSuccess)]);
 }
+
+const alertsHeading = document.createElement('h2');
+alertsHeading.textContent = 'Official OSHA & DOL Alerts';
+monitor.append(alertsHeading);
+fetch('alerts.json', {cache:'no-cache'}).then(response => response.json()).then(({checks}) => {
+  for (const [name, check] of Object.entries(checks)) {
+    row(name, check.url, [
+      check.ok ? 'Checked · ' + check.count + ' qualifying records' : check.error,
+      'Last attempt · ' + stamp(check.checkedAt) + ' · Last successful check · ' + stamp(check.lastSuccess),
+      ...(check.lastFailure ? ['Last failure · ' + stamp(check.lastFailure) + ' · ' + check.lastError] : [])
+    ]);
+  }
+}).catch(() => alertsHeading.append(' · Check results unavailable'));

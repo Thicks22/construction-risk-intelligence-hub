@@ -135,6 +135,8 @@ def grid(loc, url, now):
                 if field not in loc["missing"]:
                     loc["missing"].append(field)
                 continue
+            if field == "windGust":
+                day["peakGustMph"] = round(peak, 1)
             for level, limit in RULE["grid"].get(field,{}).items():
                 if peak + 1e-9 >= limit:
                     trigger(day,"grid",level,f"NWS {field} {peak:.2f} {unit} ≥ {limit} {unit}",url)
@@ -338,6 +340,11 @@ def generate(now):
                     day["outlooks"].extend(other["outlooks"])
                     day["reasons"].extend(other["reasons"])
     for loc in places.values():
+        # NHC point tracks span multiple basins. Keep only systems whose
+        # official cone covers this operating point for the same advisory.
+        cones = {o["value"] for o in loc["outlooks"] if o["source"] == "NHC forecast cones"}
+        loc["outlooks"] = [o for o in loc["outlooks"]
+                           if o["source"] != "NHC active systems" or o["value"] in cones]
         for day in loc["days"]:
             levels = [r["level"] for r in day["reasons"]]
             if levels:

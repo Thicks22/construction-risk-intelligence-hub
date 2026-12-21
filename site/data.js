@@ -13429,7 +13429,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/news/newsreleases/search",
-      "checkedAt": "2026-12-21T21:38:49+00:00",
+      "checkedAt": "2026-12-21T21:49:59+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -13454,7 +13454,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/laws-regs/interpretations",
-      "checkedAt": "2026-12-21T21:38:49+00:00",
+      "checkedAt": "2026-12-21T21:49:59+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -13477,7 +13477,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/enforcement/directives/search",
-      "checkedAt": "2026-12-21T21:38:49+00:00",
+      "checkedAt": "2026-12-21T21:49:59+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -13501,12 +13501,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "occupational-safety-and-health-administration",
-      "checkedAt": "2026-12-21T21:38:49+00:00",
+      "checkedAt": "2026-12-21T21:49:59+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-17",
-      "lastSuccess": "2026-12-21T21:38:49+00:00",
+      "lastSuccess": "2026-12-21T21:49:59+00:00",
       "discovered": 6,
       "collected": 0,
       "added": 0,
@@ -13525,13 +13525,13 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "federal-motor-carrier-safety-administration",
-      "checkedAt": "2026-12-21T21:38:49+00:00",
+      "checkedAt": "2026-12-21T21:49:59+00:00",
       "count": 1,
       "error": null,
       "ok": true,
       "latest": "2026-12-21",
       "lastContentAt": "2026-12-20T05:43:56+00:00",
-      "lastSuccess": "2026-12-21T21:38:49+00:00",
+      "lastSuccess": "2026-12-21T21:49:59+00:00",
       "discovered": 21,
       "collected": 1,
       "added": 0,
@@ -13552,13 +13552,13 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "pipeline-and-hazardous-materials-safety-administration",
-      "checkedAt": "2026-12-21T21:38:49+00:00",
+      "checkedAt": "2026-12-21T21:49:59+00:00",
       "count": 1,
       "error": null,
       "ok": true,
       "latest": "2026-12-21",
       "lastContentAt": "2026-12-21T05:06:34+00:00",
-      "lastSuccess": "2026-12-21T21:38:49+00:00",
+      "lastSuccess": "2026-12-21T21:49:59+00:00",
       "discovered": 4,
       "collected": 1,
       "added": 0,
@@ -13579,12 +13579,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "transportation-department",
-      "checkedAt": "2026-12-21T21:38:49+00:00",
+      "checkedAt": "2026-12-21T21:49:59+00:00",
       "count": 2,
       "error": null,
       "ok": true,
       "latest": "2026-12-21",
-      "lastSuccess": "2026-12-21T21:38:49+00:00",
+      "lastSuccess": "2026-12-21T21:49:59+00:00",
       "discovered": 71,
       "collected": 2,
       "added": 0,
@@ -13605,12 +13605,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "environmental-protection-agency",
-      "checkedAt": "2026-12-21T21:38:49+00:00",
+      "checkedAt": "2026-12-21T21:49:59+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-18",
-      "lastSuccess": "2026-12-21T21:38:49+00:00",
+      "lastSuccess": "2026-12-21T21:49:59+00:00",
       "discovered": 13,
       "collected": 0,
       "added": 0,
@@ -13629,12 +13629,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "coast-guard",
-      "checkedAt": "2026-12-21T21:38:49+00:00",
+      "checkedAt": "2026-12-21T21:49:59+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-21",
-      "lastSuccess": "2026-12-21T21:38:49+00:00",
+      "lastSuccess": "2026-12-21T21:49:59+00:00",
       "discovered": 15,
       "collected": 0,
       "added": 0,
@@ -13647,7 +13647,7 @@ window.HUB_DATA = {
       "tier": "hourly regulatory"
     }
   },
-  "priorityRun": "50905119530",
+  "priorityRun": "50907397257",
   "regulatoryAudit": "2026-12-20",
   "monitoring": {
     "sourcePerformance": {
@@ -14116,101 +14116,101 @@ window.HUB_DATA = {
       "priority:OSHA \u00b7 National releases": {
         "days": {
           "2026-12-21": {
-            "attempts": 1,
-            "failed": 1,
+            "attempts": 2,
+            "failed": 2,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-21T21:38:49+00:00"
+        "lastAttempt": "2026-12-21T21:49:59+00:00"
       },
       "priority:OSHA \u00b7 Interpretations": {
         "days": {
           "2026-12-21": {
-            "attempts": 1,
-            "failed": 1,
+            "attempts": 2,
+            "failed": 2,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-21T21:38:49+00:00"
+        "lastAttempt": "2026-12-21T21:49:59+00:00"
       },
       "priority:OSHA \u00b7 Enforcement directives": {
         "days": {
           "2026-12-21": {
-            "attempts": 1,
-            "failed": 1,
+            "attempts": 2,
+            "failed": 2,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-21T21:38:49+00:00"
+        "lastAttempt": "2026-12-21T21:49:59+00:00"
       },
       "priority:Federal Register \u00b7 OSHA": {
         "days": {
           "2026-12-21": {
-            "attempts": 1,
+            "attempts": 2,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-21T21:38:49+00:00"
+        "lastAttempt": "2026-12-21T21:49:59+00:00"
       },
       "priority:Federal Register \u00b7 FMCSA": {
         "days": {
           "2026-12-21": {
-            "attempts": 1,
+            "attempts": 2,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-21T21:38:49+00:00"
+        "lastAttempt": "2026-12-21T21:49:59+00:00"
       },
       "priority:Federal Register \u00b7 PHMSA": {
         "days": {
           "2026-12-21": {
-            "attempts": 1,
+            "attempts": 2,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-21T21:38:49+00:00"
+        "lastAttempt": "2026-12-21T21:49:59+00:00"
       },
       "priority:Federal Register \u00b7 U.S. Department of Transportation": {
         "days": {
           "2026-12-21": {
-            "attempts": 1,
+            "attempts": 2,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-21T21:38:49+00:00"
+        "lastAttempt": "2026-12-21T21:49:59+00:00"
       },
       "priority:Federal Register \u00b7 EPA": {
         "days": {
           "2026-12-21": {
-            "attempts": 1,
+            "attempts": 2,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-21T21:38:49+00:00"
+        "lastAttempt": "2026-12-21T21:49:59+00:00"
       },
       "priority:Federal Register \u00b7 U.S. Coast Guard": {
         "days": {
           "2026-12-21": {
-            "attempts": 1,
+            "attempts": 2,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-21T21:38:49+00:00"
+        "lastAttempt": "2026-12-21T21:49:59+00:00"
       }
     },
     "lastIndustryAttempt": "2026-12-21T21:38:49+00:00",
@@ -14219,6 +14219,6 @@ window.HUB_DATA = {
     "minimumScore": 40,
     "windowDays": 90,
     "lastFullAttempt": "2026-12-21T21:38:49+00:00",
-    "lastPriorityAttempt": "2026-12-21T21:38:51+00:00"
+    "lastPriorityAttempt": "2026-12-21T21:50:02+00:00"
   }
 };

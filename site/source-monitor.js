@@ -269,3 +269,14 @@ fetch('alerts.json', {cache:'no-cache'}).then(response => response.json()).then(
     ]);
   }
 }).catch(() => alertsHeading.append(' · Check results unavailable'));
+
+const stormHeading = document.createElement('h2');
+stormHeading.textContent = 'Storm Watch';
+monitor.append(stormHeading);
+fetch('storm-watch.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+  const failures = Object.entries(data.checks).filter(([,c])=>!c.ok);
+  row('Storm Watch source health','storm-watch.html#health',[
+    'Generated '+stamp(data.generatedAt)+' · '+failures.length+' unavailable checks',
+    ...failures.map(([name,c])=>name+' · '+c.error+' · '+stamp(c.checkedAt))
+  ]);
+}).catch(()=>stormHeading.append(' · Unavailable'));

@@ -20,6 +20,7 @@ from html import escape, unescape
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+import osha_enforcement
 from urllib.parse import urljoin, urlencode, urlsplit, urlunsplit
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -171,6 +172,8 @@ def canonical(url):
     parts = urlsplit(url)
     if parts.scheme != "https" or not parts.hostname:
         raise ValueError("Expected an HTTPS source link")
+    if url.startswith(osha_enforcement.DETAIL) and re.fullmatch(r"id=[0-9]+", parts.query):
+        return url
     path = parts.path.replace("/index.php/", "/").rstrip("/")
     if parts.hostname == "www.osha.gov":
         path = OSHA_ALIASES.get(path, path)
@@ -1281,6 +1284,7 @@ def refresh_priority(data, registry, profile):
         article["fieldApplicability"] = field_applicability(article)
 
     regulatory.run(data,registry,download,record,utc_stamp(),enrich)
+    osha_enforcement.run(data, registry, profile, record, utc_stamp(), enrich)
     data["priorityRun"] = os.environ.get("GITHUB_RUN_ID")
     temporary = DATA.with_suffix(".tmp")
     temporary.write_text(PREFIX + json.dumps(data, ensure_ascii=True, indent=2) + ";\n")

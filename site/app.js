@@ -539,7 +539,7 @@ function renderDaily(target, entries = dailyArticles, compact = false) {
     data.sources.some(source => source.ok) ? dailyEmpty : 'No automated source could be checked on the last attempt.',
     compact ? 'briefing-quiet' : ''));
   const unavailable = [...data.sources,...Object.values(data.priorityChecks || {}).map(source =>
-    ({...source,coverage:'Priority regulatory check'}))].filter(source => !source.ok);
+    ({...source,coverage:'Priority regulatory check'}))].filter(source => !source.ok && source.outcome !== 'not configured');
   if (unavailable.length) {
     const affected = node('ul','','meta');
     for (const source of unavailable) affected.append(node('li',

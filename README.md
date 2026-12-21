@@ -122,3 +122,28 @@ The New York traffic map also includes NYC DOT’s construction closure permits 
 In `sources.json`, `trustedPublishers` records established publisher identities by source name and exact official hostname. The separate `trustedPublisherEndpoints` list identifies exact, already-vetted endpoints that may skip a redundant publisher review. Keep restricted and manual sources in their existing reference and manual lists. Publisher trust does not authorize a different endpoint or waive article and specialist record validation.
 
 Fetch and parser outages are recorded in Source Monitoring and retried by the existing scheduled refresh. Retain human review for unresolved publisher identities or records requiring interpretation. Review decisions remain in `source-reviews.json`.
+
+### OSHA inspection and citation feed
+
+In GitHub, open Settings > Secrets and variables > Actions > New repository secret.
+Use the name `DOL_API_KEY` and enter the DOL key there only. No credentials are
+needed to run `python3 -B -m unittest discover -s tests` with synthetic fixtures.
+An absent key skips the collector and shows “Not configured” in Source Monitoring.
+
+Both refresh paths check the daily DOL [Inspection](https://apiprod.dol.gov/v4/datasets/10334)
+and [Violation](https://apiprod.dol.gov/v4/datasets/10338) datasets. The initial window is
+30 days, then a two-day overlap from the last successful check. DOL defines case_mod_date
+as including associated violation changes. Scope is construction (NAICS 23) in NY, VI,
+NJ and CT when primary. Feed dates use the latest citation issuance, falling back to
+inspection opening. Initial and current penalty totals are separate and require all
+amounts. A citation is not a final determination. There is no real-time guarantee.
+
+The inspection activity number joins the two official datasets and generates the OSHA
+detail link. The news-page HTML check does not apply to these structured records.
+A blocked OSHA website may still prevent a reader opening a detail page. Ambiguous
+establishment names and previously published inspections losing all citations are
+held for human review by activity number in Source Monitoring. Check the official
+record before any manual correction. DOL provides no guaranteed person-name classifier.
+The collector retains the previous archive and successful check on a failed batch,
+including exhaustion of its 40-request budget. Persistent limits need operator review.
+The rule 4c predicate is ready for a future dispatcher and does not send alerts.

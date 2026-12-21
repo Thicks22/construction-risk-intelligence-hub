@@ -16,7 +16,7 @@ on:
         type: string
   push:
     branches: [main]
-    paths: ['site/**', 'refresh.py', 'regulatory.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', 'source_reviews.py', 'safety_statistics.py', 'dob_notices.py', 'incident_watch.py', 'subcontractor_due_diligence.py', 'subcontractor-sources.json', 'weather_snapshot.py', 'camera_schedule.py', 'ny_traffic_layers.py', 'traffic-school-zones.json', 'camera-locations.json', 'statistics-sources.json', 'statistics-seed.json', 'source-reviews.json', '.github/workflows/refresh.yml']
+    paths: ['site/**', 'refresh.py', 'osha_enforcement.py', 'regulatory.py', 'relevance.py', 'field_applicability.py', 'long_island.py', 'operational-profile.json', 'sources.json', 'source_reviews.py', 'safety_statistics.py', 'dob_notices.py', 'incident_watch.py', 'subcontractor_due_diligence.py', 'subcontractor-sources.json', 'weather_snapshot.py', 'camera_schedule.py', 'ny_traffic_layers.py', 'traffic-school-zones.json', 'camera-locations.json', 'statistics-sources.json', 'statistics-seed.json', 'source-reviews.json', '.github/workflows/refresh.yml']
   schedule:
     - cron: '17 * * * *'
     - cron: '0 6 * * *'
@@ -67,6 +67,8 @@ jobs:
           wait
       - name: Hourly regulatory check
         if: github.event.schedule == '17 * * * *'
+        env:
+          DOL_API_KEY: ${{ secrets.DOL_API_KEY }}
         run: python3 refresh.py --priority
       - name: Refresh NYSDOT work-zone camera schedule
         if: github.event.schedule != '17 * * * *'
@@ -78,6 +80,8 @@ jobs:
           python3 camera_schedule.py
       - name: Check feeds and APIs
         if: github.event.schedule != '17 * * * *'
+        env:
+          DOL_API_KEY: ${{ secrets.DOL_API_KEY }}
         id: refresh
         continue-on-error: true
         run: |

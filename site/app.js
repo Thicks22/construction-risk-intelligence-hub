@@ -94,8 +94,9 @@ function easternClock(timestamp) {
 function briefingIsStale() {
   const clock = easternClock(Date.now());
   const due = new Date(clock);
-  if (due.getUTCHours() < 6) due.setUTCDate(due.getUTCDate()-1);
-  due.setUTCHours(6,0,0,0);
+  const hour = [12, 8, 3].find(slot => slot <= due.getUTCHours());
+  if (hour === undefined) due.setUTCDate(due.getUTCDate()-1);
+  due.setUTCHours(hour ?? 12,0,0,0);
   return !completedCheck || easternClock(completedCheck) < +due;
 }
 function renderFeatured(featured) {
@@ -530,7 +531,7 @@ if (!criticalSection.hidden) {
 const morningStories = [...priorityBriefs,...primaryStories(dailyArticles.filter(article => !article.priorityRegulation),Infinity)];
 function renderDaily(target, entries = dailyArticles, compact = false) {
   if (briefingIsStale()) target.append(node('p',
-    'Stale briefing · the 6:00 a.m. Eastern source check is overdue. ' +
+    'Stale briefing · the latest scheduled source check is overdue. ' +
     (completedCheck ? 'Last confirmed check · ' + stamp(completedCheck) : 'No confirmed check has been published.'),
     'meta'));
   if (!compact && data.previousSuccess && data.lastSuccess) target.append(node('p',

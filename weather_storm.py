@@ -111,18 +111,30 @@ def grid(loc, url, now):
         for row in layer.get("values",[]):
             if row["value"] is None:
                 continue
-            start,end = interval(row["validTime"])
+            try:
+                start,end = interval(row["validTime"])
+            except (ValueError, TypeError, KeyError):
+                if field not in loc["missing"]:
+                    loc["missing"].append(field)
+                continue
             for day in overlap(loc,start,end,now):
                 found = True
-                day["values"].setdefault(field,[]).append(dict(**row,unit=layer["uom"]))
-        if not found:
+                day["values"].setdefault(field,[]).append(dict(**row,unit=layer.get("uom") or "unit unavailable"))
+        if not found and field not in loc["missing"]:
             loc["missing"].append(field)
     if not any(d["values"] for d in loc["days"]):
         raise ValueError
     for day in loc["days"]:
         for field, rows in day["values"].items():
             unit = RULE["units"][field]
-            peak = max(convert(r["value"],r["unit"],unit) for r in rows)
+            if field not in RULE["grid"]:
+                continue
+            try:
+                peak = max(convert(r["value"],r["unit"],unit) for r in rows)
+            except (TypeError,KeyError,ValueError):
+                if field not in loc["missing"]:
+                    loc["missing"].append(field)
+                continue
             for level, limit in RULE["grid"].get(field,{}).items():
                 if peak + 1e-9 >= limit:
                     trigger(day,"grid",level,f"NWS {field} {peak:.2f} {unit} ≥ {limit} {unit}",url)
@@ -293,6 +305,8 @@ def generate(now):
             check(name+" · NWS "+kind,base+suffix if base else url,[loc],run)
         if base:
             loc["gridUrl"] = base
+        if loc["missing"]:
+            checks[name+" · NWS grid"].update(ok=False,error="Partial grid · missing or unsupported fields")
 
     def layer(task):
         name,service,index = task
@@ -328,7 +342,7 @@ def generate(now):
             levels = [r["level"] for r in day["reasons"]]
             if levels:
                 day["level"] = max(levels,key=LEVELS.index)
-            elif all(k in day["values"] for k in RULE["grid"]) and checks[loc["label"]+" · NWS alerts"]["ok"]:
+            elif all(k in day["values"] and k not in loc["missing"] for k in RULE["grid"]) and checks[loc["label"]+" · NWS alerts"]["ok"]:
                 day["level"] = LEVELS[0]
     return dict(generatedAt=now.isoformat(),locations=places,checks=dict(sorted(checks.items())),rules=RULE)
 

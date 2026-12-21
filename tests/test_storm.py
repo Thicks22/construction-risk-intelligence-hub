@@ -1,0 +1,50 @@
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+import weather_storm as storm
+
+NOW = storm.instant("2026-01-01T12:00:00Z")
+
+
+class StormWatch(unittest.TestCase):
+    def setUp(self):
+        self.loc = storm.location(dict(zone="America/St_Thomas",lat=2,lon=2),NOW)
+
+    def test_polygon(self):
+        outer = [[0,0],[4,0],[4,4],[0,4],[0,0]]
+        hole = [[1,1],[3,1],[3,3],[1,3],[1,1]]
+        self.assertTrue(storm.contains(self.loc,dict(type="MultiPolygon",coordinates=[[outer]])))
+        self.assertFalse(storm.contains(self.loc,dict(type="Polygon",coordinates=[outer,hole])))
+
+    def test_caps_and_units(self):
+        props = dict(updateTime=NOW.isoformat(),windGust=dict(uom="wmoUnit:km_h-1",values=[
+            dict(validTime=f"2026-01-0{i}T12:00:00Z/PT1H",value=v*1.609344)
+            for i,v in enumerate([30,40,55,55],1)]))
+        with patch.object(storm,"fetch",return_value=dict(properties=props)):
+            storm.grid(self.loc,"",NOW)
+        self.assertEqual([d["level"] for d in self.loc["days"][:4]],["Watch","Elevated","High","Watch"])
+        self.assertEqual(len(self.loc["days"][3]["reasons"]),3)
+        self.assertAlmostEqual(storm.convert(6.35,"wmoUnit:mm","in"),0.25)
+        self.assertAlmostEqual(storm.convert(152.4,"wmoUnit:mm","in"),6)
+
+    def test_tropical(self):
+        p = dict(status="Actual",messageType="Alert",effective=NOW.isoformat(),
+                 expires="2026-01-02T04:00:00Z",event="Hurricane Watch")
+        with patch.object(storm,"fetch",return_value=dict(features=[
+                dict(properties=p),dict(properties=dict(p,expires=NOW.isoformat()))])):
+            storm.alerts(self.loc,"https://api.weather.gov/alerts/active",NOW)
+        first,second=self.loc["days"][:2]
+        self.assertEqual(first["level"],"High")
+        self.assertEqual(len(first["alerts"]),1)
+        self.assertFalse(second["alerts"])
+
+    def test_partial(self):
+        def read(url):
+            if url.startswith(storm.API):
+                raise HTTPError(url,403,"private",{},None)
+            return {"features":[]}
+        with patch.object(storm,"fetch",read),patch("builtins.print"):
+            snapshot=storm.generate(NOW)
+        self.assertTrue(snapshot["checks"]["SPC Day 1"]["ok"])
+        self.assertEqual(snapshot["checks"]["OKX · HWO"]["error"],"HTTP 403")
+        self.assertIsNone(snapshot["locations"]["nyc"]["days"][0]["level"])

@@ -1,0 +1,20 @@
+{
+  "notice": "Hub screening thresholds, not official NWS criteria; to be confirmed by Operations/Safety",
+  "levels": ["Normal","Watch","Elevated","High"],
+  "grid": {
+    "windGust":{"Watch":30,"Elevated":40,"High":55},
+    "iceAccumulation":{"Elevated":0.10,"High":0.25},
+    "snowfallAmount":{"Elevated":6}
+  },
+  "units":{"windGust":"mph","windSpeed":"mph","iceAccumulation":"in","snowfallAmount":"in","quantitativePrecipitation":"in","probabilityOfThunder":"%"},
+  "alerts":{"Advisory":"Watch","Watch":"Elevated","Warning":"High"},
+  "warningHazards":"wind|ice|winter storm|blizzard|snow squall|tornado|severe thunderstorm|flash flood|hurricane|tropical storm",
+  "usviTropical":"hurricane|tropical storm",
+  "usviLevel":"High",
+  "spc":{"Watch":3,"Elevated":4,"High":5},
+  "spcNames":{"3":"Marginal","4":"Slight","5":"Enhanced","6":"Moderate","8":"High"},
+  "wpcRain":{"Watch":1},
+  "cpcHazard":"Watch",
+  "cap":{"fromDay":4,"level":"Watch","sources":["grid","CPC"]},
+  "confidence":["Near term · check active warnings before dispatch.","Near term · timing may change.","Near term · timing may change.","Lower confidence · grid and CPC capped at Watch.","Lower confidence · grid and CPC capped at Watch.","Lower confidence · grid and CPC capped at Watch.","Lower confidence · grid and CPC capped at Watch."]
+}

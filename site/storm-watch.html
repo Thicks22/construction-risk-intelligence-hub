@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storm Watch | HG Construction Risk Intelligence Hub</title>
+<meta name="description" content="Storm Watch for construction safety, risk and operations teams.">
+<link rel="stylesheet" href="style.css?v=layout-1">
+<script defer src="storm-watch.js"></script>
+<style>
+#storm .headline{overflow-wrap:anywhere}
+#storm summary{cursor:pointer;padding:.6rem 0;color:var(--navy);font-weight:700}
+#storm summary span{display:inline-block;padding:.25rem .5rem;background:var(--green-tint);color:var(--green);margin-left:.6rem}
+#storm span[data-level="Watch"]{background:#fff1c9;color:#684609}
+#storm span[data-level="Elevated"]{background:#ffe1c6;color:#813406}
+#storm span[data-level="High"]{background:#862925;color:white}
+#storm span[data-level=""]{background:var(--wash);color:var(--muted)}
+#storm pre{white-space:pre-wrap;font:inherit}
+#storm select{width:auto;max-width:100%}
+</style></head>
+<body><header><div class="wrap masthead"><p><a class="masthead-brand masthead-brand-small" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span>HG Construction Risk Intelligence Hub</span></a></p><h1>Storm Watch</h1></div>
+<!-- NAV:START -->
+<nav class="site-nav" aria-label="Sections"><div class="wrap nav">
+<a href="./">Home</a>
+<a href="./#latest">News &amp; Archive</a>
+<details class="nav-group is-current"><summary>Topics</summary><ul>
+<li><a href="./#safety">Health &amp; Safety</a></li>
+<li><a href="insurance.html#insurance">Insurance &amp; Claims</a></li>
+<li><a href="legal.html#legal">Legal &amp; Contractor Liability</a></li>
+<li><a href="labor.html#union-labor">Union &amp; Labor Intelligence</a></li>
+<li><a href="./#case-studies">Incidents &amp; Case Studies</a></li>
+<li><a href="traffic.html">Traffic &amp; Road Risk</a></li>
+<li><a href="underground-utilities.html">Underground Utilities</a></li>
+<li><a href="./#electrical">Electrical &amp; Energy Safety</a></li>
+<li><a href="storm-watch.html" aria-current="page">Storm Watch</a></li>
+<li><a href="./#environment">Environmental &amp; Climate Risk</a></li>
+<li><a href="./#marine">Marine &amp; Waterfront Risk</a></li>
+<li><a href="./#equipment-recalls">Equipment Recalls &amp; Product Safety</a></li>
+<li><a href="./#technology">Technology &amp; Cyber Risk</a></li>
+<li><a href="./#market">Market &amp; Financial Risk</a></li>
+</ul></details>
+<details class="nav-group"><summary>Regulatory</summary><ul>
+<li><a href="regulatory.html#watch">Regulatory Change Tracker</a></li>
+<li><a href="regulatory.html#deadlines">Compliance Calendar</a></li>
+<li><a href="regulatory.html#regional">Regional Regulatory Intelligence</a></li>
+<li><a href="regulatory.html#dob-notices">NYC DOB Notices</a></li>
+</ul></details>
+<details class="nav-group"><summary>Training</summary><ul>
+<li><a href="toolbox-talks.html">Toolbox Talks</a></li>
+<li><a href="safety-videos.html">Safety Videos</a></li>
+<li><a href="safety-certifications.html">Safety Manager Certifications</a></li>
+</ul></details>
+<a href="safety-statistics.html">Data &amp; Benchmarks</a>
+<details class="nav-group"><summary>Tools</summary><ul>
+<li><a href="subcontractors.html#subcontractor-due-diligence">Subcontractor Due Diligence</a></li>
+<li><a href="briefings.html#digest">Weekly Brief</a></li>
+<li><a href="briefings.html#daily-risk">Daily Brief</a></li>
+<li><a href="work-zone-cameras.html">NYSDOT Camera Schedule</a></li>
+</ul></details>
+<details class="nav-group"><summary>Resources</summary><ul>
+<li><a href="resources.html#library">Resource Library</a></li>
+<li><a href="sources.html#monitor">Source Monitoring &amp; Verification</a></li>
+<li><a href="sources.html#methodology">Editorial Methodology</a></li>
+</ul></details>
+</div></nav>
+<script defer src="nav.js?v=1"></script>
+<p class="wrap meta breadcrumb"><a href="./">Home</a> &gt; Storm Watch</p>
+<!-- NAV:END --></header>
+<main id="storm" class="wrap traffic-page"><div class="intelligence-sections">
+<section><h2 class="section-title">Seven-day utility response screen</h2>
+<p>Use this screen to plan crew readiness. It does not predict outages, authorize deployment or replace current warnings.</p>
+<label>Forecast point <select id="storm-place"></select></label>
+<p id="storm-status" role="status">Loading official weather signals…</p>
+<div id="timeline"></div></section>
+<section><h2 class="section-title">Official outlooks</h2>
+<p class="meta">Week-plus guidance is low-confidence. CPC temperature and precipitation probabilities describe departures from normal. A missing polygon is not an all-clear. Many mainland outlooks do not cover the USVI.</p>
+<div id="outlooks"></div></section>
+<section><h2 class="section-title">NWS office excerpts</h2><div id="excerpts"></div></section>
+<section><h2 class="section-title">How the screen works</h2><div id="rules"></div></section>
+<section id="health"><h2 class="section-title">Source health</h2><div id="storm-checks"></div></section>
+</div></main>
+<footer><div class="wrap foot"><!-- FOOTER:START -->
+<section><h2>About this hub</h2><p><a href="./">Home</a> · <a href="sources.html#methodology">Editorial methodology</a> · <a href="sources.html#monitor">Source Monitoring</a> · <a href="resources.html#library">Resource Library</a></p></section>
+<!-- FOOTER:END --></div></footer>
+</body></html>

@@ -23,9 +23,18 @@
     open.querySelector('summary').focus();
   });
 
+  // The dashboard keeps the real jurisdiction selector visible, with the
+  // existing results in a disclosure. Selecting a jurisdiction reveals them.
+  const region = document.querySelector('.dashboard-regional #region');
+  if (region) region.addEventListener('change', () => {
+    const results = document.querySelector('.dashboard-regional .regional-results');
+    if (results) results.open = true;
+  });
+
   // Open a collapsed topic group when the URL targets something inside it.
   function revealTarget() {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     const target = id && document.getElementById(id);
     if (!target) return;
     let opened = false;

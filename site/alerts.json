@@ -1,52 +1,52 @@
 {
   "checks": {
     "Federal Register \u00b7 OSHA": {
-      "checkedAt": "2026-12-22T18:59:39+00:00",
+      "checkedAt": "2026-12-22T19:55:50+00:00",
       "url": "https://www.federalregister.gov/agencies/occupational-safety-and-health-administration",
       "ok": true,
       "count": 5,
       "lastContentAt": "2026-12-21T16:53:48+00:00",
-      "lastSuccess": "2026-12-22T18:59:39+00:00",
+      "lastSuccess": "2026-12-22T19:55:50+00:00",
       "error": null
     },
     "Federal Register \u00b7 MSHA": {
-      "checkedAt": "2026-12-22T18:59:39+00:00",
+      "checkedAt": "2026-12-22T19:55:50+00:00",
       "url": "https://www.federalregister.gov/agencies/mine-safety-and-health-administration",
       "ok": true,
       "count": 0,
       "lastContentAt": "2026-12-21T16:53:48+00:00",
-      "lastSuccess": "2026-12-22T18:59:39+00:00",
+      "lastSuccess": "2026-12-22T19:55:50+00:00",
       "error": null,
       "lastFailure": "2026-12-21T16:55:45+00:00",
       "lastError": "Invalid response"
     },
     "Federal Register \u00b7 DOL": {
-      "checkedAt": "2026-12-22T18:59:39+00:00",
+      "checkedAt": "2026-12-22T19:55:50+00:00",
       "url": "https://www.federalregister.gov/agencies/labor-department",
       "ok": true,
       "count": 6,
       "lastContentAt": "2026-12-22T11:52:38+00:00",
-      "lastSuccess": "2026-12-22T18:59:39+00:00",
+      "lastSuccess": "2026-12-22T19:55:50+00:00",
       "error": null
     },
     "OSHA news": {
-      "checkedAt": "2026-12-22T18:59:39+00:00",
+      "checkedAt": "2026-12-22T19:55:50+00:00",
       "url": "https://www.osha.gov/news/newsreleases.xml",
       "ok": false,
       "count": 0,
       "lastContentAt": "2026-12-21T16:55:59+00:00",
       "lastSuccess": "2026-12-21T16:55:59+00:00",
       "error": "HTTP 403 request failed",
-      "lastFailure": "2026-12-22T18:59:39+00:00",
+      "lastFailure": "2026-12-22T19:55:50+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "DOL news": {
-      "checkedAt": "2026-12-22T18:59:39+00:00",
+      "checkedAt": "2026-12-22T19:55:50+00:00",
       "url": "https://www.dol.gov/rss/releases.xml",
       "ok": true,
       "count": 10,
-      "lastContentAt": "2026-12-21T19:52:20+00:00",
-      "lastSuccess": "2026-12-22T18:59:39+00:00",
+      "lastContentAt": "2026-12-22T19:55:50+00:00",
+      "lastSuccess": "2026-12-22T19:55:50+00:00",
       "error": null
     },
     "OSHA enforcement": {
@@ -55,8 +55,28 @@
       "url": "https://dataportal.dol.gov/datasets/10334"
     }
   },
-  "updated": "2026-12-22T18:59:39+00:00",
+  "updated": "2026-12-22T19:55:50+00:00",
   "alerts": [
+    {
+      "id": "news-645b034bc0d3e6749e41aad1b4e6ae4e5a33fbb0db49acb14cfcd285b65be17f",
+      "agency": "OSHA",
+      "type": "Official news release",
+      "title": "US Labor Department cites Illinois plumbing contractor for willfully, repeatedly exposing workers to trenching hazards",
+      "date": "2026-12-22",
+      "url": "https://www.dol.gov/newsroom/releases/osha/osha20261222",
+      "deadlines": {},
+      "summary": "PEORIA, IL \u2013 The U.S. Department of Labor has cited a Peoria plumbing contractor for willfully and repeatedly exposing employees to excavation safety hazards.The department\u2019s Occupational Safety and Health Administration initiated an inspection on July 8, 2026, following a complaint that Walters Waterworks LLC \u2013\u2026"
+    },
+    {
+      "id": "news-04ec60cdd0f030cd37817db78909aa0ca020e23f1ebcb84047c79bf9ef63d18d",
+      "agency": "DOL",
+      "type": "Official news release",
+      "title": "US Department of Labor launches 5 new Registered Apprenticeship innovation networks to drive engagement, program expansion",
+      "date": "2026-12-22",
+      "url": "https://www.dol.gov/newsroom/releases/eta/eta20261222",
+      "deadlines": {},
+      "summary": "WASHINGTON \u2013 The U.S. Department of Labor today announced the launch of five new industry-based Registered Apprenticeship innovation networks focused on advanced manufacturing, agriculture, healthcare, shipbuilding, and transportation.Each industry-based Registered Apprenticeship network connects stakeholders,\u2026"
+    },
     {
       "id": "fr-2026-26032",
       "agency": "DOL",

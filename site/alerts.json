@@ -1,52 +1,52 @@
 {
   "checks": {
     "Federal Register \u00b7 OSHA": {
-      "checkedAt": "2026-12-23T18:59:53+00:00",
+      "checkedAt": "2026-12-23T19:52:38+00:00",
       "url": "https://www.federalregister.gov/agencies/occupational-safety-and-health-administration",
       "ok": true,
       "count": 4,
       "lastContentAt": "2026-12-21T16:53:48+00:00",
-      "lastSuccess": "2026-12-23T18:59:53+00:00",
+      "lastSuccess": "2026-12-23T19:52:38+00:00",
       "error": null
     },
     "Federal Register \u00b7 MSHA": {
-      "checkedAt": "2026-12-23T18:59:53+00:00",
+      "checkedAt": "2026-12-23T19:52:38+00:00",
       "url": "https://www.federalregister.gov/agencies/mine-safety-and-health-administration",
       "ok": true,
       "count": 0,
       "lastContentAt": "2026-12-21T16:53:48+00:00",
-      "lastSuccess": "2026-12-23T18:59:53+00:00",
+      "lastSuccess": "2026-12-23T19:52:38+00:00",
       "error": null,
       "lastFailure": "2026-12-21T16:55:45+00:00",
       "lastError": "Invalid response"
     },
     "Federal Register \u00b7 DOL": {
-      "checkedAt": "2026-12-23T18:59:53+00:00",
+      "checkedAt": "2026-12-23T19:52:38+00:00",
       "url": "https://www.federalregister.gov/agencies/labor-department",
       "ok": true,
       "count": 5,
       "lastContentAt": "2026-12-22T11:52:38+00:00",
-      "lastSuccess": "2026-12-23T18:59:53+00:00",
+      "lastSuccess": "2026-12-23T19:52:38+00:00",
       "error": null
     },
     "OSHA news": {
-      "checkedAt": "2026-12-23T18:59:53+00:00",
+      "checkedAt": "2026-12-23T19:52:38+00:00",
       "url": "https://www.osha.gov/news/newsreleases.xml",
       "ok": false,
       "count": 0,
       "lastContentAt": "2026-12-21T16:55:59+00:00",
       "lastSuccess": "2026-12-21T16:55:59+00:00",
       "error": "HTTP 403 request failed",
-      "lastFailure": "2026-12-23T18:59:53+00:00",
+      "lastFailure": "2026-12-23T19:52:38+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "DOL news": {
-      "checkedAt": "2026-12-23T18:59:53+00:00",
+      "checkedAt": "2026-12-23T19:52:38+00:00",
       "url": "https://www.dol.gov/rss/releases.xml",
       "ok": true,
       "count": 10,
-      "lastContentAt": "2026-12-22T19:55:50+00:00",
-      "lastSuccess": "2026-12-23T18:59:53+00:00",
+      "lastContentAt": "2026-12-23T19:52:38+00:00",
+      "lastSuccess": "2026-12-23T19:52:38+00:00",
       "error": null
     },
     "OSHA enforcement": {
@@ -55,8 +55,28 @@
       "url": "https://dataportal.dol.gov/datasets/10334"
     }
   },
-  "updated": "2026-12-23T18:59:53+00:00",
+  "updated": "2026-12-23T19:52:38+00:00",
   "alerts": [
+    {
+      "id": "news-4903975eec3ce1dffba44e4768d44cdd9cef806f4ca2f56049c24f8c1f0d00ac",
+      "agency": "DOL",
+      "type": "Official news release",
+      "title": "Unemployment Insurance Weekly Claims Report",
+      "date": "2026-12-23",
+      "url": "https://www.dol.gov/newsroom/releases/eta/eta20261223",
+      "deadlines": {},
+      "summary": "In the week ending December 19, the advance figure for seasonally adjusted initial claims was 181,000, unchanged from the previous week's unrevised level of 181,000. The 4-week moving average was 184,500, a decrease of 2,500 from the previous week's unrevised average of 187,000."
+    },
+    {
+      "id": "news-39025db31481c55ff5ccd9312cabf822dca6aa92c8792ab2212ce62d86826bb3",
+      "agency": "DOL",
+      "type": "Official news release",
+      "title": "US Department of Labor unveils proposal aimed at lowering cost of banking, financial services for American families",
+      "date": "2026-12-23",
+      "url": "https://www.dol.gov/newsroom/releases/ebsa/ebsa20261223",
+      "deadlines": {},
+      "summary": "WASHINGTON \u2013 The U.S. Department of Labor\u2019s Employee Benefits Security Administration today announced a proposed class exemption that would make it easier for more financial institutions to offer relationship banking and brokerage programs to American families. The proposal would allow eligible banks and\u2026"
+    },
     {
       "id": "news-645b034bc0d3e6749e41aad1b4e6ae4e5a33fbb0db49acb14cfcd285b65be17f",
       "agency": "OSHA",

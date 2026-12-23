@@ -1,52 +1,52 @@
 {
   "checks": {
     "Federal Register \u00b7 OSHA": {
-      "checkedAt": "2026-12-23T04:59:13+00:00",
+      "checkedAt": "2026-12-23T05:57:04+00:00",
       "url": "https://www.federalregister.gov/agencies/occupational-safety-and-health-administration",
       "ok": true,
       "count": 4,
       "lastContentAt": "2026-12-21T16:53:48+00:00",
-      "lastSuccess": "2026-12-23T04:59:13+00:00",
+      "lastSuccess": "2026-12-23T05:57:04+00:00",
       "error": null
     },
     "Federal Register \u00b7 MSHA": {
-      "checkedAt": "2026-12-23T04:59:13+00:00",
+      "checkedAt": "2026-12-23T05:57:04+00:00",
       "url": "https://www.federalregister.gov/agencies/mine-safety-and-health-administration",
       "ok": true,
       "count": 0,
       "lastContentAt": "2026-12-21T16:53:48+00:00",
-      "lastSuccess": "2026-12-23T04:59:13+00:00",
+      "lastSuccess": "2026-12-23T05:57:04+00:00",
       "error": null,
       "lastFailure": "2026-12-21T16:55:45+00:00",
       "lastError": "Invalid response"
     },
     "Federal Register \u00b7 DOL": {
-      "checkedAt": "2026-12-23T04:59:13+00:00",
+      "checkedAt": "2026-12-23T05:57:04+00:00",
       "url": "https://www.federalregister.gov/agencies/labor-department",
       "ok": true,
       "count": 5,
       "lastContentAt": "2026-12-22T11:52:38+00:00",
-      "lastSuccess": "2026-12-23T04:59:13+00:00",
+      "lastSuccess": "2026-12-23T05:57:04+00:00",
       "error": null
     },
     "OSHA news": {
-      "checkedAt": "2026-12-23T04:59:13+00:00",
+      "checkedAt": "2026-12-23T05:57:04+00:00",
       "url": "https://www.osha.gov/news/newsreleases.xml",
       "ok": false,
       "count": 0,
       "lastContentAt": "2026-12-21T16:55:59+00:00",
       "lastSuccess": "2026-12-21T16:55:59+00:00",
       "error": "HTTP 403 request failed",
-      "lastFailure": "2026-12-23T04:59:13+00:00",
+      "lastFailure": "2026-12-23T05:57:04+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "DOL news": {
-      "checkedAt": "2026-12-23T04:59:13+00:00",
+      "checkedAt": "2026-12-23T05:57:04+00:00",
       "url": "https://www.dol.gov/rss/releases.xml",
       "ok": true,
       "count": 10,
       "lastContentAt": "2026-12-22T19:55:50+00:00",
-      "lastSuccess": "2026-12-23T04:59:13+00:00",
+      "lastSuccess": "2026-12-23T05:57:04+00:00",
       "error": null
     },
     "OSHA enforcement": {
@@ -55,7 +55,7 @@
       "url": "https://dataportal.dol.gov/datasets/10334"
     }
   },
-  "updated": "2026-12-23T04:59:13+00:00",
+  "updated": "2026-12-23T05:57:04+00:00",
   "alerts": [
     {
       "id": "news-645b034bc0d3e6749e41aad1b4e6ae4e5a33fbb0db49acb14cfcd285b65be17f",
@@ -3816,18 +3816,6 @@
         "effective": "2025-12-29"
       },
       "summary": "In this notice, OSHA grants a permanent variance to McNally Tunneling Corp./ASI Marine (McNally/ASI Marine) related to work in compressed-air environments."
-    },
-    {
-      "id": "fr-2025-23554",
-      "agency": "OSHA",
-      "type": "Notice",
-      "title": "Addendum to the Memorandum of Understanding With the Department of Energy (August 28, 1992); Oak Ridge, Tennessee Properties",
-      "date": "2025-12-22",
-      "url": "https://www.federalregister.gov/documents/2025/12/22/2025-23554/addendum-to-the-memorandum-of-understanding-with-the-department-of-energy-august-28-1992-oak-ridge",
-      "deadlines": {
-        "effective": "2025-12-22"
-      },
-      "summary": "This is a notice of an addendum to the 1992 interagency Memorandum of Understanding (MOU) between the U.S. Department of Labor (DOL), Occupational Safety and Health Administration (OSHA) and the U.S. Department of Energy (DOE). The 1992 and 2000 MOUs between the agencies establish specific interagency procedures\u2026"
     }
   ]
 }

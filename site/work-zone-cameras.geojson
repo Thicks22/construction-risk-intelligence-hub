@@ -697,8 +697,8 @@
     "pdf": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
     "firstDate": "2026-12-14",
     "lastDate": "2026-12-19",
-    "lastChecked": "2026-12-22T11:39:44+00:00",
-    "lastSuccess": "2026-12-22T11:39:44+00:00",
+    "lastChecked": "2026-12-23T11:39:09+00:00",
+    "lastSuccess": "2026-12-23T11:39:09+00:00",
     "lastChanged": "2026-12-14T21:31:30+00:00",
     "signature": "2fe5685b7b9ac42006ba8740244c6a87c6db63b4611d80b2d7a97ba275dbc28f",
     "pdfHash": "73ec1ac7164467e32d0e0bf7a5726a4ab6c7caf36f66562887472ff5778895ca",
@@ -748,11 +748,11 @@
     "roadwork": {
       "metadata": {
         "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-        "lastChecked": "2026-12-22T11:39:44+00:00",
+        "lastChecked": "2026-12-23T11:39:09+00:00",
         "status": "verified",
-        "signature": "eee1f5abb674589d87886ba6725c6e9b4d4b67f302673176797cac8a6abf2e67",
-        "lastChanged": "2026-12-21T15:16:56+00:00",
-        "lastSuccess": "2026-12-22T11:39:44+00:00"
+        "signature": "464c0ad0b74e6be38de1b6bb63a57481a976c245598198baef25834d890661b9",
+        "lastChanged": "2026-12-23T11:39:09+00:00",
+        "lastSuccess": "2026-12-23T11:39:09+00:00"
       },
       "features": [
         {
@@ -2885,38 +2885,6 @@
         },
         {
           "type": "Feature",
-          "id": "road-13692d88de57e5b534a07254b5c15af8e5d311b0fdc4cd4f73b1871230111268",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.93923092554527,
-                  40.8417114987312
-                ],
-                [
-                  -73.9388232333306,
-                  40.84224022388798
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "New York",
-            "municipality": "Manhattan",
-            "route": "St Nicholas Avenue",
-            "location": "Bend to West  170 Street · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-04",
-            "end": "2026-12-22",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
           "id": "road-1c4519105dbb5be358a67a429db7fe35da66ba9754bf54e870142dcc397367c3",
           "geometry": {
             "type": "MultiLineString",
@@ -3004,38 +2972,6 @@
             "location": "3 Avenue to 4 Avenue · Major Installation - Gas",
             "start": "2026-12-04",
             "end": "2027-01-03",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-9259e4a5981c015daa89cf71a9f4d34925629a6d26d4c7cdf078f47ff04cd711",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.93933455174137,
-                  40.84168045925009
-                ],
-                [
-                  -73.93923092554527,
-                  40.8417114987312
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "New York",
-            "municipality": "Manhattan",
-            "route": "St Nicholas Avenue",
-            "location": "Bend to West  170 Street · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-04",
-            "end": "2026-12-22",
             "status": "Closure permit window",
             "note": "Closures may apply for only part of the permit window. Check posted conditions.",
             "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
@@ -5484,38 +5420,6 @@
             "location": "Lenox Avenue to Mt Morris Park West · Major Installation - Gas",
             "start": "2026-12-18",
             "end": "2027-01-17",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-8fc87722ec2ea59c6df7860a5823f07d07186cb2a1af7c94e904d4806173b602",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.98567184151334,
-                  40.681642070818214
-                ],
-                [
-                  -73.98610388255541,
-                  40.68100852200981
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Nevins Street",
-            "location": "Butler Street to Douglass Street · Dep Contractor Major Installation Sewer",
-            "start": "2026-12-18",
-            "end": "2026-12-22",
             "status": "Closure permit window",
             "note": "Closures may apply for only part of the permit window. Check posted conditions.",
             "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",

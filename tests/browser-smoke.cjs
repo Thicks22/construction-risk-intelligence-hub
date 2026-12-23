@@ -32,6 +32,10 @@ async function nonempty(page, selector) {
         await nonempty(page, selector);
       }
       await page.waitForFunction(() => document.querySelectorAll('#weather-days li').length === 7);
+      assert.ok(await page.locator('#osha-preview > article:visible').count() <= 2, 'At most two regulatory alert headlines in the homepage preview');
+      assert.ok(await page.locator('#priority-dates > article:visible').count() <= 1, 'At most one upcoming date in the homepage preview');
+      assert.equal(await page.locator('#osha-priority a[href="regulatory.html#official-alerts"]').first().isVisible(), true);
+      assert.equal(await page.locator('#osha-priority a[href="#deadlines"]').isVisible(), true);
       const priority = await page.locator('#osha-priority').boundingBox();
       const ticker = await page.locator('#source-intelligence').boundingBox();
       assert.ok(priority.y < ticker.y, 'Regulatory alerts must appear before the ticker');

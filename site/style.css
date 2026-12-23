@@ -447,3 +447,22 @@
  .osha-resource{padding:.65rem}
 }
 @media print{.priority-desk{display:none!important}}
+
+/* Keep the homepage alert desk a brief preview; full data and controls remain
+   in the official alerts archive, OSHA center and calendar. Never cap urgent
+   critical-risk alerts, which are a separate verified action-required list. */
+.dashboard-home #osha-priority{margin-block:.65rem;padding:.65rem .85rem;border-top-width:3px}
+#osha-priority .priority-heading{padding-bottom:.35rem;gap:.3rem .75rem}
+#osha-priority .priority-heading h2{font-size:clamp(1.25rem,2.1vw,1.65rem)}
+#osha-priority .desk-link{font-size:.88rem}
+#osha-priority .priority-columns{gap:.45rem 1rem}
+#osha-priority .priority-columns h3{margin:.35rem 0 .1rem;font-size:1rem}
+#osha-priority .priority-item{padding:.25rem 0}
+#osha-priority .priority-item a{font-size:.94rem;line-height:1.25}
+#osha-priority .priority-item .meta{margin:0 0 .12rem}
+#osha-preview>article:nth-of-type(n+3),#priority-dates>article:nth-of-type(n+2){display:none}
+#osha-priority .priority-columns section>p.meta,#osha-priority #critical-status{margin:.3rem 0;font-size:.8rem}
+#osha-priority #osha-preview-status{margin:.35rem 0;font-size:.75rem}
+#osha-priority .priority-notifications{padding-top:.3rem}
+#osha-priority .priority-notifications>summary{font-size:.82rem}
+@media(max-width:760px){.dashboard-home #osha-priority{padding:.55rem .65rem}.priority-columns{gap:.2rem}}

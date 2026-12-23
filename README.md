@@ -14,6 +14,70 @@ Every page in `site/` shares one navigation and one footer so a topic has the sa
 - Canonical homes: Source Monitoring and Editorial methodology live on `sources.html`; the Resource Library lives on `resources.html`. Other pages link to them instead of repeating the content.
 - `site/sitemap.xml` lists the canonical pages. Add a line when a page is added.
 
+## Dashboard and feature inventory
+
+The homepage is the compact editorial dashboard. Its lead column contains the
+featured article and Top Five Stories; the right column contains the existing
+compliance calendar, One Number to Know, OSHA safety stories and alerts, and
+quarter-end countdown. The ticker, seven-day weather/location controls and daily quote remain above
+the dashboard; the real jurisdiction selector is in its right-hand rail. The archive
+keeps every search and operational-area filter; full topic previews and print
+brief previews can be expanded. Existing deep links open the applicable
+disclosure automatically. Information Sources remains at `./#sources`.
+
+| Feature / canonical route | Existing script and data contract retained |
+| --- | --- |
+| Homepage header, source ticker, featured, Top Five, critical alerts | `source-ticker.js`, `source-snapshot.js` → `app.js`, `data.js`; edition/update/source IDs, `#source-intelligence`, `#featured`, `#top`, `#critical-alerts` |
+| Weather and real jurisdiction selection | `weather.js`, `weather-forecast.json`, `weather-locations.json`; existing weather preset/device controls and `#regional` selection, stories and resources |
+| Quote and quarter countdown | `quote.js`, unchanged `quotes.json`, `quarter-end.js`; all quote and quarter IDs |
+| Compliance calendar and OSHA alerts | `regulatory.html#deadlines`, `#watch`, `#regional`, `#dob-notices`, `#official-alerts`; `app.js`, `field-watch.js`, `alerts.js`, `notify.js`, published alert files; homepage calendar and notification controls retained |
+| Intelligence and legal | `insurance.html`, `labor.html`, `legal.html`, `subcontractors.html`; `app.js` and `laborpress.js`; homepage topic IDs and specialized inputs remain in disclosures |
+| Incidents, market, technology, electrical, environmental, marine, recalls | Existing filtered news views `?topic=…#latest` and original homepage section anchors; no new duplicate data feeds |
+| Traffic, camera maps and schedules | `traffic.html`, `work-zone-cameras.html`, `work-zone-cameras.js`, `work-zone-cameras.geojson`; traffic generated regions untouched |
+| Storm Watch | `storm-watch.html`, `storm-watch.js`, weather and storm snapshots and thresholds |
+| Underground utilities | `underground-utilities.html#safe-digging`, `underground-lookup.js`, existing public references and both downloadable 811 PDFs |
+| Training and resources | `toolbox-talks.html`, `safety-videos.html`, `safety-certifications.html`, `resources.html#library`; existing libraries, scripts, JSON and links |
+| Statistics and benchmarks | `safety-statistics.html#benchmarking`, `safety-statistics.js`; the homepage statistic still uses the published snapshot |
+| Archive and article details | `./#latest`, `app.js`, `data.js`; query, categories, source, year, operation, trade, activity, role and article dialog unchanged |
+| Daily and weekly printable reports | `briefings.html#daily-risk`, `briefings.html#digest`; existing print buttons, story containers and hidden printable sections retained on homepage |
+| Source Monitoring and methodology | `sources.html#monitor`, `sources.html#methodology`, `source-monitor.js`, `source-reviews.json`; queue, source acceptance and verification unchanged |
+
+The shared navigation has seven groups: Dashboard, Intelligence, Safety &
+Compliance, Field Operations, Training & Resources, Data & Analytics, and
+Briefings. Detailed monitoring, methodology, source information and resources
+are in the footer; the compact source status and scrolling ticker stay on the
+homepage. No page routes were added or removed. The hourly refresh schedule,
+article collection, acceptance, verification, manual review and generated
+data files are not part of this layout change.
+
+### Alert-first OSHA Intelligence Center
+
+The first homepage block below navigation combines existing verified critical
+risk alerts with recent official regulatory publications and the three next
+verified calendar dates. Recent official alert previews cover a 30-day window
+and label final rules, proposals and notices separately. The status reports
+failed official checks rather than implying complete coverage.
+
+`osha.html` is the dedicated OSHA Intelligence Center, with official alerts
+defaulted to OSHA, a publication-type filter, upcoming published OSHA dates,
+notification controls and links to official standards, guidance and safety
+resources. It uses the existing `alerts.json` snapshot, not a new feed or
+acceptance rule. All other agency alerts remain accessible on the existing
+regulatory page. Quick links are alphabetical; the full archive follows
+the expandable category directory and briefing links. The source ticker,
+weather, quote, safety resources, calendar and region selector are preserved.
+
+### Layout regression checks
+
+`tests/layout_feature_baseline.json` inventories all 17 original pages,
+including element IDs and types, static links, and script/data-view dependencies.
+`test_dashboard_layout.py` checks that those contracts remain present.
+Generated traffic regions are intentionally excluded from this fixed inventory
+because the hourly refresh updates them. `test_site_structure.py` also checks
+all local links and anchors, duplicate IDs, and traffic marker preservation.
+Run `python3 apply_layout.py --check` and `python3 -m unittest discover tests`
+before committing a layout change.
+
 ## Data and editorial coverage
 
 The prototype checks the Federal Register for OSHA, FMCSA, PHMSA and DOT documents, plus the official OSHA and Construction Dive feeds. The current snapshot combines original editorial briefs with short metadata-based briefs. Federal Register records display structured effective dates, comment deadlines and CFR references when available. RSS coverage is limited to feed items whose headlines match the topic filters. Agency sources determine the status of proposed penalties, rule changes and deadlines.

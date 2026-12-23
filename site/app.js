@@ -388,11 +388,19 @@ for (const [index,entry] of deadlines.entries()) {
     body.append(node('p',entry.action));
   }
   row.append(time,body);
-  find(index === 0 ? 'calendar-preview' : 'calendar').append(row);
+  find(index < 3 ? 'calendar-preview' : 'calendar').append(row);
+  if (index < 3) {
+    const summary = node('article','','priority-item');
+    summary.append(node('p',entry.type + ' · ' + dateText(entry.date),'meta'),link(entry.title,entry.url));
+    find('priority-dates').append(summary);
+  }
 }
-if (deadlines.length <= 1) find('calendar').append(
+if (deadlines.length <= 3) find('calendar').append(
   node('p','No additional verified dates through ' + dateText(calendarEnd) + '.','meta'));
-if (!deadlines.length) find('calendar-preview').append(node('p','No major upcoming compliance dates verified.','muted'));
+if (!deadlines.length) {
+  find('calendar-preview').append(node('p','No major upcoming compliance dates verified.','muted'));
+  find('priority-dates').append(node('p','No upcoming compliance dates in the published snapshot.','meta'));
+}
 
 const dobWatch = dobNotices.filter(item => item.watch && !item.complianceDate).map(item => ({
   id:'dob-' + item.id,title:item.title,url:item.url,action:item.action,jurisdiction:item.scope,status:item.watchStatus || item.kind,
@@ -505,6 +513,9 @@ const urgentDates = deadlines.filter(entry => entry.date <= upcomingLimit.toISOS
 const alerts = dailyArticles.filter(article => significance(article) === 'Action Required' && riskPriority(article) === 'High');
 const criticalSection = find('critical-alerts');
 criticalSection.hidden = !alerts.length && !urgentDates.length;
+find('critical-status').textContent = criticalSection.hidden ?
+  'No new critical developments or urgent effective dates identified in the published snapshot.' : '';
+find('critical-status').hidden = !criticalSection.hidden;
 const placed = new Set();
 function primaryStories(entries, limit, seen = placed) {
   const selected = [];

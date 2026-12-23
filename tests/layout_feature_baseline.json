@@ -1,0 +1,910 @@
+{
+  "pages": {
+    "briefings.html": {
+      "ids": {
+        "daily-risk": "section",
+        "status": "span",
+        "print-button": "button",
+        "daily-stories": "div",
+        "digest": "section",
+        "digest-dates": "p",
+        "print-weekly": "button",
+        "digest-stories": "div",
+        "daily-brief": "section",
+        "weekly-brief": "section",
+        "article-brief": "dialog",
+        "brief-content": "div"
+      },
+      "links": [
+        "./",
+        "./?topic=digest#latest",
+        "sources.html#monitor"
+      ],
+      "scripts": [
+        [
+          "laborpress.js",
+          null
+        ],
+        [
+          "field-watch.js?v=calendar",
+          null
+        ],
+        [
+          "source-snapshot.js?v=1",
+          "app.js?v=sections"
+        ]
+      ]
+    },
+    "index.html": {
+      "ids": {
+        "edition-date": "time",
+        "last-updated": "span",
+        "attempt": "span",
+        "source-check-summary": "span",
+        "source-intelligence": "section",
+        "source-ticker-label": "h2",
+        "source-ticker-window": "div",
+        "source-ticker-track": "div",
+        "source-ticker-list": "ul",
+        "source-ticker-toggle": "button",
+        "alert-options": "div",
+        "enable-alerts": "button",
+        "test-alert": "button",
+        "notification-status": "div",
+        "weather-bar": "section",
+        "weather-location": "h2",
+        "weather-preset": "select",
+        "weather-device": "button",
+        "weather-scroll": "div",
+        "weather-days": "ul",
+        "weather-source": "a",
+        "weather-status": "span",
+        "quote-of-the-day": "section",
+        "quote-heading": "h2",
+        "quote-text": "blockquote",
+        "quote-author": "span",
+        "quarter-end": "section",
+        "quarter-end-heading": "h2",
+        "quarter-remaining": "p",
+        "quarter-label": "span",
+        "quarter-date": "time",
+        "main": "main",
+        "critical-alerts": "section",
+        "critical-stories": "div",
+        "featured": "section",
+        "top": "ol",
+        "deadlines": "section",
+        "calendar-preview": "div",
+        "calendar-more": "details",
+        "calendar": "div",
+        "regulatory-updates": "div",
+        "safety": "section",
+        "safety-trends": "div",
+        "safety-stories": "div",
+        "one-number": "aside",
+        "one-number-heading": "h2",
+        "weekly-statistic": "div",
+        "traffic": "section",
+        "traffic-stories": "div",
+        "insurance": "section",
+        "insurance-topic": "select",
+        "insurance-stories": "div",
+        "regional": "section",
+        "region": "select",
+        "region-resources": "div",
+        "region-stories": "div",
+        "union-labor": "section",
+        "labor-stories": "div",
+        "workforce-stories": "div",
+        "legal": "section",
+        "legal-stories": "div",
+        "subcontractor-due-diligence": "section",
+        "subcontractor-heading": "h3",
+        "subcontractor-jurisdiction": "select",
+        "subcontractor-issue": "select",
+        "subcontractor-status": "select",
+        "subcontractor-count": "p",
+        "subcontractor-results": "div",
+        "utility": "section",
+        "utility-stories": "div",
+        "electrical": "section",
+        "electrical-stories": "div",
+        "environment": "section",
+        "environment-stories": "div",
+        "marine": "section",
+        "marine-stories": "div",
+        "case-studies": "section",
+        "case-study-stories": "div",
+        "technology": "section",
+        "tech-stories": "div",
+        "market": "section",
+        "market-stories": "div",
+        "equipment-recalls": "section",
+        "equipment-recalls-stories": "div",
+        "watch": "section",
+        "regulation-search": "input",
+        "tracker-status": "select",
+        "tracker-count": "p",
+        "watch-stories": "div",
+        "dob-notices": "section",
+        "dob-heading": "h2",
+        "dob-urgent": "div",
+        "dob-current": "div",
+        "digest": "section",
+        "digest-dates": "p",
+        "print-weekly": "button",
+        "digest-stories": "div",
+        "latest": "section",
+        "latest-heading": "h2",
+        "query": "input",
+        "category": "select",
+        "source-filter": "select",
+        "year": "select",
+        "search-button": "button",
+        "operations": "fieldset",
+        "trade-filter": "select",
+        "activity-filter": "select",
+        "role-filter": "select",
+        "all-operations": "button",
+        "archive-results": "details",
+        "count": "p",
+        "stories": "div",
+        "more": "button",
+        "research-resources": "section",
+        "tools-heading": "h2",
+        "sources": "section",
+        "source-disclosure": "details",
+        "source-list": "ul",
+        "daily-risk": "section",
+        "status": "span",
+        "print-button": "button",
+        "daily-stories": "div",
+        "daily-brief": "section",
+        "weekly-brief": "section",
+        "article-brief": "dialog",
+        "brief-content": "div"
+      },
+      "links": [
+        "#case-studies",
+        "#deadlines",
+        "#digest",
+        "#dob-notices",
+        "#insurance",
+        "#latest",
+        "#legal",
+        "#main",
+        "#watch",
+        "./",
+        "?topic=case-studies#latest",
+        "?topic=digest#latest",
+        "?topic=electrical#latest",
+        "?topic=environment#latest",
+        "?topic=equipment-recalls#latest",
+        "?topic=insurance#latest",
+        "?topic=legal#latest",
+        "?topic=marine#latest",
+        "?topic=market#latest",
+        "?topic=regional#latest",
+        "?topic=safety#latest",
+        "?topic=technology#latest",
+        "?topic=traffic#latest",
+        "?topic=union-labor#latest",
+        "?topic=utility#latest",
+        "?topic=watch#latest",
+        "https://commongroundalliance.com/",
+        "https://forecast.weather.gov/MapClick.php?lat=40.7934&lon=-73.4151",
+        "https://member.everbridge.net/index/892807736729008#/login",
+        "https://newyork-811.com/",
+        "https://public.govdelivery.com/accounts/USDOL/subscriber/new",
+        "https://udigny.org/",
+        "https://www.businessinsurance.com/contractor-fails-to-halt-wrongful-death-lawsuit-on-comp-exclusivity/",
+        "https://www.businessinsurance.com/worker-prevails-in-scaffold-law-ruling-over-ladder-fall/",
+        "https://www.cdc.gov/niosh/construction/",
+        "https://www.census.gov/constructionspending",
+        "https://www.cisa.gov/stopransomware",
+        "https://www.cpsc.gov/Recalls",
+        "https://www.cpwr.com/research/data-center/data-reports/",
+        "https://www.dco.uscg.mil/Investigation/MMSA/",
+        "https://www.epa.gov/npdes/stormwater-discharges-construction-activities",
+        "https://www.federalregister.gov/",
+        "https://www.laborpress.org/category/blue-collar-buzz/",
+        "https://www.nhtsa.gov/recalls",
+        "https://www.nyc.gov/site/buildings/dob/sign-up-for-weather-advisories.page",
+        "https://www.osc.ny.gov/",
+        "https://www.osha.gov/",
+        "https://www.osha.gov/electrical",
+        "https://www.osha.gov/heat-exposure",
+        "https://www.osha.gov/maritime",
+        "https://www.osha.gov/news/newsreleases/atlanta/20260723",
+        "https://www.osha.gov/news/newsreleases/osha-national-news-release/20260401",
+        "https://www.osha.gov/quicktakes/subscribe",
+        "regulatory.html#official-alerts",
+        "resources.html",
+        "resources.html#library",
+        "safety-statistics.html",
+        "safety-statistics.html#benchmarking",
+        "safety-videos.html",
+        "sources.html#monitor",
+        "sources.html#source-review",
+        "toolbox-talks.html",
+        "traffic.html",
+        "underground-utilities.html"
+      ],
+      "scripts": [
+        [
+          "source-ticker.js?v=5",
+          null
+        ],
+        [
+          "laborpress.js",
+          null
+        ],
+        [
+          "field-watch.js?v=calendar",
+          null
+        ],
+        [
+          "source-snapshot.js?v=1",
+          "app.js?v=sections"
+        ],
+        [
+          "weather.js?v=3",
+          null
+        ],
+        [
+          "quote.js?v=3",
+          null
+        ],
+        [
+          "quarter-end.js?v=1",
+          null
+        ],
+        [
+          "notify.js",
+          null
+        ]
+      ]
+    },
+    "insurance.html": {
+      "ids": {
+        "insurance": "section",
+        "insurance-topic": "select",
+        "insurance-stories": "div",
+        "article-brief": "dialog",
+        "brief-content": "div"
+      },
+      "links": [
+        "./",
+        "./?topic=insurance#latest"
+      ],
+      "scripts": [
+        [
+          "laborpress.js",
+          null
+        ],
+        [
+          "field-watch.js?v=calendar",
+          null
+        ],
+        [
+          "source-snapshot.js?v=1",
+          "app.js?v=sections"
+        ]
+      ]
+    },
+    "labor.html": {
+      "ids": {
+        "union-labor": "section",
+        "labor-stories": "div",
+        "workforce-stories": "div",
+        "article-brief": "dialog",
+        "brief-content": "div"
+      },
+      "links": [
+        "./",
+        "./?topic=union-labor#latest",
+        "https://www.laborpress.org/category/blue-collar-buzz/"
+      ],
+      "scripts": [
+        [
+          "laborpress.js",
+          null
+        ],
+        [
+          "field-watch.js?v=calendar",
+          null
+        ],
+        [
+          "source-snapshot.js?v=1",
+          "app.js?v=sections"
+        ]
+      ]
+    },
+    "legal.html": {
+      "ids": {
+        "legal": "section",
+        "legal-stories": "div",
+        "article-brief": "dialog",
+        "brief-content": "div"
+      },
+      "links": [
+        "./",
+        "./?topic=legal#latest",
+        "https://www.businessinsurance.com/contractor-fails-to-halt-wrongful-death-lawsuit-on-comp-exclusivity/",
+        "https://www.businessinsurance.com/worker-prevails-in-scaffold-law-ruling-over-ladder-fall/",
+        "subcontractors.html#subcontractor-due-diligence"
+      ],
+      "scripts": [
+        [
+          "laborpress.js",
+          null
+        ],
+        [
+          "field-watch.js?v=calendar",
+          null
+        ],
+        [
+          "source-snapshot.js?v=1",
+          "app.js?v=sections"
+        ]
+      ]
+    },
+    "regulatory.html": {
+      "ids": {
+        "watch": "section",
+        "regulation-search": "input",
+        "tracker-status": "select",
+        "tracker-count": "p",
+        "watch-stories": "div",
+        "deadlines": "section",
+        "calendar-preview": "div",
+        "calendar-more": "details",
+        "calendar": "div",
+        "regulatory-updates": "div",
+        "official-alerts": "section",
+        "alerts-heading": "h2",
+        "alert-options": "div",
+        "enable-alerts": "button",
+        "test-alert": "button",
+        "notification-status": "div",
+        "alert-agency": "select",
+        "alert-status": "p",
+        "alert-list": "div",
+        "more-alerts": "button",
+        "regional": "section",
+        "region": "select",
+        "region-resources": "div",
+        "region-stories": "div",
+        "dob-notices": "section",
+        "dob-heading": "h2",
+        "dob-urgent": "div",
+        "dob-current": "div",
+        "article-brief": "dialog",
+        "brief-content": "div"
+      },
+      "links": [
+        "#deadlines",
+        "./",
+        "./?topic=regional#latest",
+        "./?topic=watch#latest",
+        "alerts.xml",
+        "https://public.govdelivery.com/accounts/USDOL/subscriber/new",
+        "https://www.nyc.gov/site/buildings/dob/sign-up-for-weather-advisories.page",
+        "https://www.osha.gov/quicktakes/subscribe",
+        "regulatory.html#official-alerts"
+      ],
+      "scripts": [
+        [
+          "laborpress.js",
+          null
+        ],
+        [
+          "field-watch.js?v=calendar",
+          null
+        ],
+        [
+          "source-snapshot.js?v=1",
+          "app.js?v=sections"
+        ],
+        [
+          "alerts.js",
+          null
+        ],
+        [
+          "notify.js",
+          null
+        ]
+      ]
+    },
+    "resources.html": {
+      "ids": {
+        "library": "section"
+      },
+      "links": [
+        "./",
+        "https://511ny.org/",
+        "https://call811.com/811-In-Your-State",
+        "https://dec.ny.gov/news/environmental-notice-bulletin?text=Nassau%20County",
+        "https://dec.ny.gov/news/environmental-notice-bulletin?text=Suffolk%20County",
+        "https://documents.dps.ny.gov/public/ExternalEnforcementRequest/ExternalEnforcementRequestForm",
+        "https://dol.ny.gov/bureau-public-work-and-prevailing-wage-enforcement",
+        "https://dos.ny.gov/state-register",
+        "https://pwwd.org/current-projects/",
+        "https://www.amwins.com/resources-and-insights/market-insights/article/rethinking-auto-liability-for-civil-construction-contractors",
+        "https://www.cdc.gov/niosh/face/topics/",
+        "https://www.cpwr.com/research/research-to-practice-r2p/r2p-library/toolbox-talks/",
+        "https://www.cpwr.com/wp-content/uploads/TT-Overhead_Power_Lines.pdf",
+        "https://www.cpwr.com/wp-content/uploads/TT-Traffic_Safety.pdf",
+        "https://www.cpwr.com/wp-content/uploads/TT-Trench_Safety.pdf",
+        "https://www.cpwr.com/wp-content/uploads/TT-Work_Zone_Safety_Working_Around_Vehicles.pdf",
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III",
+        "https://www.esfi.org/overhead-powerline-safety/",
+        "https://www.law.cornell.edu/regulations/new-york/title-16/chapter-VII/subchapter-F/part-753",
+        "https://www.marsh.com/en/industries/construction/expertise/builders-risk-insurance.html",
+        "https://www.marsh.com/en/industries/construction/insights/aligning-speciality-contractor-insurance-programs-risk-realities.html",
+        "https://www.nassaucountyny.gov/1865/Public-Works",
+        "https://www.nassaucountyny.gov/5406/Ongoing-Construction",
+        "https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program",
+        "https://www.nyscr.ny.gov/",
+        "https://www.nysenate.gov/legislation/laws/VAT/1180-E",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1926",
+        "https://www.osha.gov/laws-regs/standardinterpretations",
+        "https://www.psegliny.com/en/inthecommunity/currentinitiatives/reliabilityprojects",
+        "https://www.scwa.com/water-customers/water-updates/capital-projects-map/",
+        "https://www.suffolkcountyny.gov/Departments/Public-Works",
+        "https://www.vidol.gov/",
+        "https://www.weather.gov/okx/"
+      ],
+      "scripts": []
+    },
+    "safety-certifications.html": {
+      "ids": {
+        "main": "main",
+        "csp": "article",
+        "asp": "article",
+        "chst": "article",
+        "ssm": "article"
+      },
+      "links": [
+        "#asp",
+        "#chst",
+        "#csp",
+        "#main",
+        "#ssm",
+        "./",
+        "https://a810-dobnow.nyc.gov/publish/Index.html#!/",
+        "https://academy-pq.app.mometrix.com/practicequestion/products/ASP",
+        "https://academy-pq.app.mometrix.com/practicequestion/products/CHST",
+        "https://academy-pq.app.mometrix.com/practicequestion/products/CSP",
+        "https://archive.org/download/MIT8.01F16/MIT8_01F16_L04v01_360p.mp4",
+        "https://certification.bcsp.org/bcspssa/",
+        "https://online.fliphtml5.com/pbcyp/ijfs/",
+        "https://www.bcsp.org/associate-safety-professional-asp",
+        "https://www.bcsp.org/certified-safety-professional-csp",
+        "https://www.bcsp.org/construction-health-and-safety-technician-chst",
+        "https://www.bcsp.org/hubfs/Website/Blueprints-References/ASP-Blueprint.pdf",
+        "https://www.bcsp.org/hubfs/Website/Blueprints-References/ASP-References.pdf",
+        "https://www.bcsp.org/hubfs/Website/Blueprints-References/CHST-Blueprint.pdf",
+        "https://www.bcsp.org/hubfs/Website/Blueprints-References/CHST-References.pdf",
+        "https://www.bcsp.org/hubfs/Website/Blueprints-References/CSP-Blueprint.pdf",
+        "https://www.bcsp.org/hubfs/Website/Blueprints-References/CSP-References.pdf",
+        "https://www.bcsp.org/recertification",
+        "https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html",
+        "https://www.napofilm.net/en/napos-films/146/video/download?number=4",
+        "https://www.napofilm.net/en/napos-films/196/video/download?number=4",
+        "https://www.napofilm.net/en/napos-films/199/video/download?number=4",
+        "https://www.nyc.gov/assets/buildings/codes-pdf/cons_codes_2022/2022BC_Chapter33_Con_DemoSafetyWBwm.pdf",
+        "https://www.nyc.gov/assets/buildings/codes-pdf/cons_codes_2022/2022GAP_Chapter4_LicensingWBwm.pdf",
+        "https://www.nyc.gov/assets/buildings/rules/1_RCNY_104-01.pdf",
+        "https://www.nyc.gov/assets/buildings/rules/1_RCNY_104-08.pdf",
+        "https://www.nyc.gov/assets/buildings/rules/1_RCNY_3310-01.pdf",
+        "https://www.nyc.gov/site/buildings/industry/site-safety-manager-certification-renewal.page",
+        "https://www.nyc.gov/site/buildings/industry/site-safety-manager-certification.page",
+        "https://www.nyc.gov/site/buildings/safety/dob-approved-course-provider-list.page",
+        "https://www.osha.gov/incident-investigation",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1926",
+        "https://www.osha.gov/laws-regs/standardinterpretations/2016-08-23",
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5",
+        "https://www.osha.gov/safety-management",
+        "https://www.osha.gov/trenching-excavation",
+        "https://www.pearsonvue.com/us/en/bcsp.html"
+      ],
+      "scripts": []
+    },
+    "safety-statistics.html": {
+      "ids": {
+        "main": "main",
+        "status": "p",
+        "latest-stat-heading": "h2",
+        "latest-statistics": "div",
+        "all-stat-heading": "h2",
+        "stat-geography": "select",
+        "stat-topic": "select",
+        "stat-agency": "select",
+        "stat-period": "select",
+        "stat-count": "p",
+        "stat-topics": "div",
+        "benchmarking": "section",
+        "benchmark-heading": "h2",
+        "stat-source-heading": "h2",
+        "stat-sources": "ul"
+      },
+      "links": [
+        "#main",
+        "./",
+        "https://dirt.commongroundalliance.com/Portals/9/Common-Ground-Alliance-DIRT-Report-2024.pdf",
+        "https://www.cpwr.com/research/data-center/data-reports/",
+        "https://www.fmcsa.dot.gov/safety/data-and-statistics/large-truck-and-bus-crash-facts",
+        "https://www.irmi.com/",
+        "https://www.ncci.com/",
+        "https://www.ncci.com/Articles/Pages/Insights-AIS2026-SOTL-Report.aspx",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.501",
+        "https://www.osha.gov/top10citedstandards",
+        "sources.html#source-review"
+      ],
+      "scripts": [
+        [
+          "source-snapshot.js?v=1",
+          "safety-statistics.js?v=2"
+        ]
+      ]
+    },
+    "safety-videos.html": {
+      "ids": {
+        "main": "main",
+        "directory-heading": "h2",
+        "video-search": "input",
+        "video-category": "select",
+        "video-clear": "button",
+        "video-count": "p",
+        "video-results": "div"
+      },
+      "links": [
+        "#main",
+        "./"
+      ],
+      "scripts": [
+        [
+          "safety-videos.js?v=1",
+          null
+        ]
+      ]
+    },
+    "sources.html": {
+      "ids": {
+        "monitor": "main",
+        "source-review": "section",
+        "source-review-heading": "h2",
+        "source-review-queue": "div",
+        "source-review-history": "details",
+        "source-review-decisions": "div",
+        "source-health": "section",
+        "source-health-heading": "h2",
+        "source-completed": "p",
+        "source-cadence": "p",
+        "source-health-overview": "div",
+        "source-health-groups": "div",
+        "methodology": "section",
+        "methodology-heading": "h2"
+      },
+      "links": [
+        "./"
+      ],
+      "scripts": [
+        [
+          "source-snapshot.js?v=review-actions",
+          "source-monitor.js?v=acceptance-1"
+        ]
+      ]
+    },
+    "storm-watch.html": {
+      "ids": {
+        "weather-bar": "section",
+        "weather-location": "h2",
+        "weather-preset": "select",
+        "weather-device": "button",
+        "weather-scroll": "div",
+        "weather-days": "ul",
+        "weather-source": "a",
+        "weather-status": "span",
+        "storm": "main",
+        "storm-place": "select",
+        "storm-status": "p",
+        "storm-dates": "div",
+        "storm-map": "div",
+        "map-health": "div",
+        "point-list": "div",
+        "timeline": "div",
+        "outlooks": "div",
+        "excerpts": "div",
+        "rules": "div",
+        "health": "section",
+        "storm-checks": "div"
+      },
+      "links": [
+        "./",
+        "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css",
+        "https://forecast.weather.gov/MapClick.php?lat=40.7934&lon=-73.4151"
+      ],
+      "scripts": [
+        [
+          "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js",
+          null
+        ],
+        [
+          "weather.js?v=3",
+          null
+        ],
+        [
+          "storm-watch.js?v=map1",
+          null
+        ]
+      ]
+    },
+    "subcontractors.html": {
+      "ids": {
+        "subcontractor-due-diligence": "section",
+        "subcontractor-heading": "h3",
+        "subcontractor-jurisdiction": "select",
+        "subcontractor-issue": "select",
+        "subcontractor-status": "select",
+        "subcontractor-count": "p",
+        "subcontractor-results": "div",
+        "article-brief": "dialog",
+        "brief-content": "div"
+      },
+      "links": [
+        "./",
+        "sources.html#source-review"
+      ],
+      "scripts": [
+        [
+          "laborpress.js",
+          null
+        ],
+        [
+          "field-watch.js?v=calendar",
+          null
+        ],
+        [
+          "source-snapshot.js?v=1",
+          "app.js?v=sections"
+        ]
+      ]
+    },
+    "toolbox-talks.html": {
+      "ids": {
+        "main": "main",
+        "directory-heading": "h2",
+        "talk-search": "input",
+        "talk-category": "select",
+        "talk-sort": "select",
+        "talk-clear": "button",
+        "talk-count": "p",
+        "talk-results": "div"
+      },
+      "links": [
+        "#main",
+        "./"
+      ],
+      "scripts": [
+        [
+          "toolbox-talks.js?v=2",
+          null
+        ]
+      ]
+    },
+    "traffic.html": {
+      "ids": {
+        "main": "main",
+        "most-recent-article-brief": "section",
+        "recent-traffic-heading": "h2",
+        "driver-rules": "section",
+        "driver-rules-heading": "h2",
+        "rules-by-jurisdiction": "section",
+        "jurisdiction-heading": "h3",
+        "driver-jurisdiction-control": "div",
+        "driver-jurisdiction": "select",
+        "driver-jurisdiction-rules": "div",
+        "road-briefs": "h2",
+        "traffic-filters": "div",
+        "traffic-topic": "select",
+        "traffic-stories": "div",
+        "traffic-empty": "p",
+        "travel-sources-title": "h2"
+      },
+      "links": [
+        "#main",
+        "./",
+        "https://511ga.org/",
+        "https://bmv.vi.gov/drivers-license/points-system/",
+        "https://ctroads.org/",
+        "https://dds.georgia.gov/section-5-traffic-laws",
+        "https://dds.georgia.gov/section-9-sharing-road",
+        "https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-5-intersections-and-turns",
+        "https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-6-passing",
+        "https://dpw.vi.gov/news/",
+        "https://law.justia.com/codes/connecticut/title-14/chapter-248/section-14-279/",
+        "https://law.justia.com/codes/georgia/title-40/chapter-14/article-2/section-40-14-18/",
+        "https://law.justia.com/codes/georgia/title-40/chapter-6/article-2/section-40-6-21/",
+        "https://law.justia.com/codes/georgia/title-40/chapter-6/article-8/section-40-6-163/",
+        "https://law.justia.com/codes/new-jersey/title-39/section-39-4-115/",
+        "https://law.justia.com/codes/new-jersey/title-39/section-39-4-128-1/",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter89/Section8",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section14",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section17",
+        "https://mass511.com/",
+        "https://newengland511.org/",
+        "https://philapark.org/red-light-cameras/",
+        "https://portal.ct.gov/-/media/dmv/20/29/r12eng122019.pdf",
+        "https://portal.ct.gov/dot/programs/know-the-zone",
+        "https://workzonecameras.penndot.gov/",
+        "https://www.511nj.org/",
+        "https://www.511pa.com/",
+        "https://www.fl511.com/",
+        "https://www.flsenate.gov/Laws/Statutes/2026/0316.075",
+        "https://www.flsenate.gov/Laws/Statutes/2026/0316.0776",
+        "https://www.flsenate.gov/Laws/Statutes/2026/0316.172",
+        "https://www.flsenate.gov/Laws/Statutes/2026/0316.183",
+        "https://www.flsenate.gov/Laws/Statutes/2026/0316.1895",
+        "https://www.flsenate.gov/Laws/Statutes/2026/0318.18",
+        "https://www.governor.ny.gov/news/governor-hochul-announces-work-zone-speed-camera-program-now-effect-mta-bridges-and-tunnels",
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.031.012.000..HTM",
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.045.000..HTM",
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.065.000..HTM",
+        "https://www.lexisnexis.com/hottopics/vicode/",
+        "https://www.mass.gov/lists/drivers-manuals",
+        "https://www.nassaucountyny.gov/1935/Photo-Enforcement-Red-Light-Camera-Progr",
+        "https://www.nassaucountyny.gov/5510/School-Bus-Stop-Arm-Safety-Program",
+        "https://www.nj.gov/mvc/pdf/license/drivermanual.pdf",
+        "https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program",
+        "https://www.nyc.gov/html/dot/downloads/pdf/speed-camera-faq.pdf",
+        "https://www.nyc.gov/site/finance/vehicles/red-light-camera-violations.page",
+        "https://www.nysenate.gov/legislation/laws/VAT/1111",
+        "https://www.nysenate.gov/legislation/laws/VAT/1174",
+        "https://www.nysenate.gov/legislation/laws/VAT/1180",
+        "https://www.nysenate.gov/legislation/laws/VAT/1180-E",
+        "https://www.ohgo.com/",
+        "https://www.suffolkcountyny.gov/Departments/Traffic-and-Parking-Violations-Agency",
+        "work-zone-cameras.html"
+      ],
+      "scripts": []
+    },
+    "underground-utilities.html": {
+      "ids": {
+        "utility-intelligence": "section",
+        "source-completed": "p",
+        "utility-news": "div",
+        "safe-digging": "section",
+        "excavation-lookup": "section",
+        "utility-state-search": "input",
+        "utility-jurisdiction": "select",
+        "utility-state-count": "p",
+        "utility-guidance": "div",
+        "pre-excavation": "section",
+        "utility-statistics": "section",
+        "utility-figures": "div",
+        "locating-technology": "section",
+        "utility-technology-news": "div",
+        "utility-training": "section",
+        "utility-sources": "section"
+      },
+      "links": [
+        "./",
+        "./?topic=utility#latest",
+        "documents/Haugland_Group_811_State_By_State_Operational_Guide.pdf",
+        "documents/Haugland_Group_811_Subcontractor_Requirements_All_States.pdf",
+        "https://811beforeyoudig.com/811-in-your-state/",
+        "https://cbyd.com/",
+        "https://dirt.commongroundalliance.com/",
+        "https://documents.dps.ny.gov/public/ExternalEnforcementRequest/ExternalEnforcementRequestForm",
+        "https://newyork-811.com/",
+        "https://portal.ct.gov/pura/gas-pipeline-safety/call-before-you-dig",
+        "https://udigny.org/",
+        "https://www.apwa.org/",
+        "https://www.cdc.gov/niosh/construction/about/index.html",
+        "https://www.digsafe.com/",
+        "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+        "https://www.maine.gov/mpuc/",
+        "https://www.mass.gov/dig-safe",
+        "https://www.ntsb.gov/investigations/Pages/pipeline.aspx",
+        "https://www.osha.gov/enforcement/directives/cpl-02-00-161",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926SubpartP",
+        "https://www.osha.gov/trenching-excavation",
+        "https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-20-year-trends",
+        "resources.html",
+        "safety-statistics.html",
+        "safety-videos.html?topic=utility-locating",
+        "sources.html#monitor",
+        "toolbox-talks.html#utility-locating",
+        "toolbox-talks.html#utility-strikes"
+      ],
+      "scripts": [
+        [
+          "source-snapshot.js?v=1",
+          "underground-intelligence.js?v=1"
+        ],
+        [
+          "underground-lookup.js?v=2",
+          null
+        ]
+      ]
+    },
+    "work-zone-cameras.html": {
+      "ids": {
+        "main": "main",
+        "schedule-heading": "h2",
+        "camera-source": "p",
+        "camera-pdf": "span",
+        "camera-schedule-status": "p",
+        "camera-layer-sources": "ul",
+        "camera-directory": "h3",
+        "camera-today": "button",
+        "camera-upcoming": "button",
+        "camera-date": "input",
+        "camera-search": "input",
+        "camera-results-status": "p",
+        "camera-results": "div",
+        "camera-more": "button",
+        "camera-map-section": "section",
+        "camera-map-heading": "h3",
+        "camera-map-status": "p",
+        "camera-map": "div"
+      },
+      "links": [
+        "#camera-directory",
+        "#camera-map-section",
+        "#main",
+        "./",
+        "https://511ny.org/",
+        "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css",
+        "https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program",
+        "https://www.nyc.gov/html/dot/downloads/pdf/speed-camera-report.pdf",
+        "https://www.nyc.gov/html/dot/html/motorist/weektraf.shtml"
+      ],
+      "scripts": [
+        [
+          "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js",
+          null
+        ],
+        [
+          "work-zone-cameras.js?v=layers",
+          null
+        ]
+      ]
+    }
+  },
+  "shared_links": [
+    "./",
+    "./#case-studies",
+    "./#electrical",
+    "./#environment",
+    "./#equipment-recalls",
+    "./#latest",
+    "./#marine",
+    "./#market",
+    "./#safety",
+    "./#technology",
+    "briefings.html#daily-risk",
+    "briefings.html#digest",
+    "insurance.html#insurance",
+    "labor.html#union-labor",
+    "legal.html#legal",
+    "regulatory.html#deadlines",
+    "regulatory.html#dob-notices",
+    "regulatory.html#regional",
+    "regulatory.html#watch",
+    "resources.html#library",
+    "safety-certifications.html",
+    "safety-statistics.html",
+    "safety-videos.html",
+    "sources.html#methodology",
+    "sources.html#monitor",
+    "storm-watch.html",
+    "subcontractors.html#subcontractor-due-diligence",
+    "toolbox-talks.html",
+    "traffic.html",
+    "underground-utilities.html",
+    "work-zone-cameras.html"
+  ]
+}

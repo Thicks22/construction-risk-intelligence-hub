@@ -5,10 +5,24 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Verify shared layout
         run: python3 apply_layout.py --check
       - name: Verify source acceptance and internal links
         run: python3 -m unittest discover tests
+      - name: Install browser test runner
+        run: |
+          npm install --prefix "${RUNNER_TEMP}/hub-browser" --no-audit --no-fund playwright@1.56.1
+          "${RUNNER_TEMP}/hub-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify dashboard in desktop and mobile Chromium
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/hub-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8765/ > /dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="${RUNNER_TEMP}/hub-browser/node_modules" node tests/browser-smoke.cjs

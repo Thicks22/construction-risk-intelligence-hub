@@ -19,8 +19,8 @@ Every page in `site/` shares one navigation and one footer so a topic has the sa
 The homepage is the compact editorial dashboard. Its lead column contains the
 featured article and Top Five Stories; the right column contains the existing
 compliance calendar, One Number to Know, OSHA safety stories and alerts, and
-quarter-end countdown. The ticker, seven-day weather/location controls, real
-jurisdiction selector and daily quote remain above the dashboard. The archive
+quarter-end countdown. The ticker, seven-day weather/location controls and daily quote remain above
+the dashboard; the real jurisdiction selector is in its right-hand rail. The archive
 keeps every search and operational-area filter; full topic previews and print
 brief previews can be expanded. Existing deep links open the applicable
 disclosure automatically. Information Sources remains at `./#sources`.
@@ -49,6 +49,23 @@ are in the footer; the compact source status and scrolling ticker stay on the
 homepage. No page routes were added or removed. The hourly refresh schedule,
 article collection, acceptance, verification, manual review and generated
 data files are not part of this layout change.
+
+### Alert-first OSHA Intelligence Center
+
+The first homepage block below navigation combines existing verified critical
+risk alerts with recent official regulatory publications and the three next
+verified calendar dates. Recent official alert previews cover a 30-day window
+and label final rules, proposals and notices separately. The status reports
+failed official checks rather than implying complete coverage.
+
+`osha.html` is the dedicated OSHA Intelligence Center, with official alerts
+defaulted to OSHA, a publication-type filter, upcoming published OSHA dates,
+notification controls and links to official standards, guidance and safety
+resources. It uses the existing `alerts.json` snapshot, not a new feed or
+acceptance rule. All other agency alerts remain accessible on the existing
+regulatory page. Quick links are alphabetical; the full archive follows
+the expandable category directory and briefing links. The source ticker,
+weather, quote, safety resources, calendar and region selector are preserved.
 
 ### Layout regression checks
 

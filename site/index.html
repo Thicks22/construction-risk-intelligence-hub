@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Construction safety, infrastructure and regulatory news.">
-<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=editorial-dashboard-1">
+<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=editorial-dashboard-2">
 <script defer src="source-ticker.js?v=5"></script><script defer src="laborpress.js"></script><script defer src="field-watch.js?v=calendar"></script><script defer src="source-snapshot.js?v=1" data-view="app.js?v=sections"></script><script defer src="weather.js?v=3"></script><script defer src="quote.js?v=3"></script><script defer src="quarter-end.js?v=1"></script></head>
 <body class="dashboard-home"><a class="skip" href="#main">Skip to content</a>
 <header><div class="edition"><div class="wrap"><time id="edition-date"></time><div class="edition-source-status"><span id="last-updated"></span><span id="attempt"></span><span id="source-check-summary"></span><a href="sources.html#monitor">Source Monitoring</a></div></div></div>
@@ -22,6 +22,7 @@
 <li><a href="subcontractors.html#subcontractor-due-diligence">Subcontractor Due Diligence</a></li>
 </ul></details>
 <details class="nav-group"><summary>Safety &amp; Compliance</summary><ul>
+<li><a href="osha.html">OSHA Intelligence Center</a></li>
 <li><a href="./#safety">OSHA &amp; Construction Safety</a></li>
 <li><a href="regulatory.html#watch">Regulatory Change Tracker</a></li>
 <li><a href="regulatory.html#deadlines">Compliance Calendar</a></li>
@@ -56,6 +57,31 @@
 </div></nav>
 <script defer src="nav.js?v=2"></script>
 <!-- NAV:END -->
+<section id="osha-priority" class="wrap priority-desk" aria-labelledby="osha-priority-heading">
+<div class="priority-heading"><h2 id="osha-priority-heading">OSHA &amp; Regulatory Alerts</h2><a class="desk-link" href="osha.html">OSHA Intelligence Center →</a></div>
+<section id="critical-alerts" hidden><h3>Critical Developments &amp; Risk Alerts</h3><div id="critical-stories"></div></section>
+<p id="critical-status" class="meta" role="status">Checking the published critical-risk snapshot…</p>
+<div class="priority-columns">
+<section><h3>Recent official regulatory developments</h3><div id="osha-preview" aria-live="polite"><p class="meta">Loading official regulatory alerts…</p></div></section>
+<section><h3>Upcoming compliance dates</h3><div id="priority-dates"></div><p class="meta"><a href="#deadlines">Full Compliance Calendar</a> · <a href="regulatory.html#watch">Regulatory Change Tracker</a></p></section>
+</div>
+<p id="osha-preview-status" class="meta" role="status"></p>
+<details class="priority-notifications"><summary>Manage OSHA &amp; DOL notifications</summary>
+<div id="alert-options" class="notification-panel">
+<div class="notification-actions">
+<strong><a href="regulatory.html#official-alerts">OSHA &amp; DOL Alerts</a></strong>
+<button type="button" id="enable-alerts">Enable browser alerts</button>
+<button type="button" id="test-alert">Send test alert</button>
+<a class="view-all" href="https://public.govdelivery.com/accounts/USDOL/subscriber/new">DOL email signup ↗</a>
+<a class="view-all" href="https://www.osha.gov/quicktakes/subscribe">OSHA QuickTakes email signup ↗</a>
+</div>
+<div class="meta">Browser alerts check every five minutes while this page is open. Email topics are managed by the U.S. Department of Labor.</div>
+<div class="meta" id="notification-status" role="status"></div>
+</div>
+<script defer src="notify.js"></script>
+</details></section>
+<script defer src="osha-alerts.js?v=1"></script>
+
 
 <section id="source-intelligence" class="source-ticker" aria-labelledby="source-ticker-label">
 <h2 id="source-ticker-label"><a href="sources.html#monitor">Source Intelligence</a></h2>
@@ -85,9 +111,7 @@
 <span id="weather-status" role="status">Loading forecast…</span></div>
 <noscript>Enable JavaScript to display the seven-day forecast.</noscript>
 </section>
-<div class="wrap dashboard-regional">
-<section id="regional"><h2 class="section-title">Regional Regulatory Intelligence</h2><label for="region">Choose a jurisdiction</label><select id="region"></select><details class="regional-results"><summary>Regional developments &amp; resources</summary><div id="region-resources"></div><div id="region-stories"></div><p class="meta"><a class="view-all" data-topic="regional" href="?topic=regional#latest" aria-label="View all Regional Regulatory Intelligence">View all</a></p></details></section>
-</div>
+
 <section id="quote-of-the-day" class="wrap daily-quote" aria-labelledby="quote-heading">
 <h2 id="quote-heading">Quote of the Day</h2>
 <figure>
@@ -99,7 +123,7 @@
 <main class="wrap" id="main">
 <noscript><section class="noscript-links"><h2 class="section-title">Browse without JavaScript</h2><p>Story lists load with JavaScript. These pages and official sources work without it:</p><ul><li><a href="toolbox-talks.html">Toolbox Talks</a></li><li><a href="safety-videos.html">Safety Videos</a></li><li><a href="safety-statistics.html">Data &amp; Benchmarks</a></li><li><a href="traffic.html">Traffic &amp; Road Risk</a></li><li><a href="underground-utilities.html">Underground Utilities</a></li><li><a href="resources.html">Resource Library</a></li><li><a href="https://www.osha.gov/">OSHA</a></li><li><a href="https://www.cdc.gov/niosh/construction/">NIOSH Construction</a></li><li><a href="https://www.federalregister.gov/">Federal Register</a></li></ul></section></noscript>
 
-<section id="critical-alerts" hidden><h2 class="section-title">Critical Developments &amp; Risk Alerts</h2><div id="critical-stories"></div></section>
+
 <div class="dashboard-grid"><div class="dashboard-lead">
 <section id="featured" aria-label="Featured article"></section>
 <section class="dashboard-top"><h2 class="section-title">Top Five Stories</h2><ol id="top" class="ranked"></ol></section>
@@ -111,46 +135,38 @@
 <h3>Regulatory Updates Worth Watching</h3><div id="regulatory-updates"></div>
 </details></section>
 <aside id="one-number" aria-labelledby="one-number-heading"><h2 class="section-title" id="one-number-heading">One Number to Know</h2><div id="weekly-statistic"></div><p class="meta"><a href="safety-statistics.html">View Safety Statistics</a></p></aside>
-<section id="safety"><h2 class="section-title">OSHA &amp; Construction Health and Safety</h2><p class="meta">Research and prevention resources <a href="https://www.cpwr.com/research/data-center/data-reports/">CPWR Data Center</a> · <a href="https://www.cdc.gov/niosh/construction/">NIOSH Construction</a></p><div id="safety-trends"><div id="safety-stories"></div></div><p class="meta"><a class="view-all" data-topic="safety" href="?topic=safety#latest" aria-label="View all OSHA &amp; Construction Health and Safety">View all</a></p></section>
-<div id="alert-options" class="notification-panel">
-<div class="notification-actions">
-<strong><a href="regulatory.html#official-alerts">OSHA &amp; DOL Alerts</a></strong>
-<button type="button" id="enable-alerts">Enable browser alerts</button>
-<button type="button" id="test-alert">Send test alert</button>
-<a class="view-all" href="https://public.govdelivery.com/accounts/USDOL/subscriber/new">DOL email signup ↗</a>
-<a class="view-all" href="https://www.osha.gov/quicktakes/subscribe">OSHA QuickTakes email signup ↗</a>
-</div>
-<div class="meta">Browser alerts check every five minutes while this page is open. Email topics are managed by the U.S. Department of Labor.</div>
-<div class="meta" id="notification-status" role="status"></div>
-</div>
-<script defer src="notify.js"></script>
+<section id="safety"><h2 class="section-title">OSHA &amp; Construction Health and Safety</h2><p><a class="desk-link" href="osha.html">Open OSHA Intelligence Center →</a></p><details><summary>Latest safety stories &amp; research</summary><p class="meta">Research and prevention resources <a href="https://www.cpwr.com/research/data-center/data-reports/">CPWR Data Center</a> · <a href="https://www.cdc.gov/niosh/construction/">NIOSH Construction</a></p><div id="safety-trends"><div id="safety-stories"></div></div></details><p class="meta"><a class="view-all" data-topic="safety" href="?topic=safety#latest" aria-label="View all OSHA &amp; Construction Health and Safety">View all</a></p></section>
+
 
 <section id="quarter-end" aria-labelledby="quarter-end-heading" hidden>
 <h2 class="section-title" id="quarter-end-heading">Quarter End</h2>
 <p class="quarter-remaining" id="quarter-remaining"></p>
 <p class="meta"><span id="quarter-label"></span> · <time id="quarter-date"></time></p>
 </section>
+<div class="dashboard-regional">
+<section id="regional"><h2 class="section-title">Regional Regulatory Intelligence</h2><label for="region">Choose a jurisdiction</label><select id="region"></select><details class="regional-results"><summary>Regional developments &amp; resources</summary><div id="region-resources"></div><div id="region-stories"></div><p class="meta"><a class="view-all" data-topic="regional" href="?topic=regional#latest" aria-label="View all Regional Regulatory Intelligence">View all</a></p></details></section>
+</div>
 </aside></div>
 <section class="dashboard-quick" aria-labelledby="quick-access-heading">
 <h2 class="section-title" id="quick-access-heading">Quick Access</h2>
 <ul class="quick-access-grid">
-<li><a href="underground-utilities.html#safe-digging">Underground Utilities &amp; 811 Guides</a></li>
-<li><a href="work-zone-cameras.html">Traffic Cameras</a></li>
-<li><a href="toolbox-talks.html">Toolbox Talks</a></li>
+<li><a href="regulatory.html#deadlines">Compliance Calendar</a></li>
 <li><a href="briefings.html#daily-risk">Daily Risk &amp; Safety Briefing</a></li>
+<li><a href="./#equipment-recalls">Equipment Recalls</a></li>
+<li><a href="insurance.html#insurance">Insurance &amp; Claims</a></li>
+<li><a href="legal.html#legal">Legal &amp; Contractor Liability</a></li>
+<li><a href="osha.html">OSHA Intelligence</a></li>
+<li><a href="safety-statistics.html">Safety Statistics</a></li>
+<li><a href="storm-watch.html">Storm Watch</a></li>
+<li><a href="subcontractors.html#subcontractor-due-diligence">Subcontractor Due Diligence</a></li>
+<li><a href="toolbox-talks.html">Toolbox Talks</a></li>
+<li><a href="traffic.html">Traffic &amp; Road Risk</a></li>
+<li><a href="work-zone-cameras.html">Traffic Cameras</a></li>
+<li><a href="resources.html#library">Training Resources</a></li>
+<li><a href="underground-utilities.html#safe-digging">Underground Utilities &amp; 811 Guides</a></li>
+<li><a href="briefings.html#digest">Weekly Risk Intelligence Brief</a></li>
 </ul></section>
 <div class="dashboard-content">
-<section id="latest"><h2 class="section-title" tabindex="-1" id="latest-heading">Recent Intelligence &amp; News Archive</h2><div class="controls"><label>Search the archive<input id="query" type="search" placeholder="Search headlines, topics or standards"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Source<select id="source-filter"><option value="">All sources</option></select></label><label>Publication year<select id="year"><option value="">All years</option></select></label><button id="search-button" type="button">View results</button></div>
-<div><details class="archive-advanced operational-filter"><summary>Filter by Operational Area</summary>
-<fieldset id="operations"><legend>All Operations by default. Select any areas to narrow archive results.</legend></fieldset>
-<div class="controls">
-<label>Trade<select id="trade-filter"></select></label>
-<label>Field activity<select id="activity-filter"></select></label>
-<label>Field role<select id="role-filter"></select></label>
-</div>
-<button id="all-operations" type="button">Clear selections</button> <a href="#latest">View filtered archive</a>
-</details></div>
-<details id="archive-results"><summary>Browse archive results</summary><p id="count" role="status"></p><div id="stories"></div><button id="more" type="button" hidden>Show more articles</button></details></section>
 <section class="dashboard-directory" aria-labelledby="topic-directory-heading"><h2 class="section-title" id="topic-directory-heading">Explore Intelligence</h2>
 <h3 class="directory-label">Intelligence</h3><div class="dashboard-topic-grid">
 <div class="dashboard-topic"><h3><a href="insurance.html#insurance">Insurance &amp; Claims</a></h3><details><summary>Topic updates &amp; resources</summary><section id="insurance"><h2 class="section-title">Insurance, Claims &amp; Workers’ Compensation</h2><label for="insurance-topic">Insurance topic</label> <select id="insurance-topic"><option value="">All topics</option><option>Workers’ compensation</option><option>Commercial auto</option><option>General liability</option><option>Builders risk</option><option>Risk transfer</option><option>Claims</option><option>Market conditions</option></select><div id="insurance-stories"></div><p class="meta"><a class="view-all" data-topic="insurance" href="?topic=insurance#latest" aria-label="View all Insurance, Claims &amp; Workers’ Compensation">View all</a></p></section></details></div>
@@ -201,6 +217,17 @@
 <section id="digest"><h2 class="section-title">Weekly Risk &amp; Safety Intelligence Brief</h2><p id="digest-dates"></p>
 <div class="brief-actions"><button id="print-weekly" type="button">Print / Save as PDF</button></div><p class="meta"><a href="briefings.html#digest">Open full briefing</a></p><details><summary>Preview briefing</summary><div id="digest-stories"></div></details><p class="meta"><a class="view-all" data-topic="digest" href="?topic=digest#latest" aria-label="View all Weekly Risk &amp; Safety Intelligence Brief">View all</a></p></section>
 </div></section>
+<section id="latest"><h2 class="section-title" tabindex="-1" id="latest-heading">Recent Intelligence &amp; News Archive</h2><div class="controls"><label>Search the archive<input id="query" type="search" placeholder="Search headlines, topics or standards"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Source<select id="source-filter"><option value="">All sources</option></select></label><label>Publication year<select id="year"><option value="">All years</option></select></label><button id="search-button" type="button">View results</button></div>
+<div><details class="archive-advanced operational-filter"><summary>Filter by Operational Area</summary>
+<fieldset id="operations"><legend>All Operations by default. Select any areas to narrow archive results.</legend></fieldset>
+<div class="controls">
+<label>Trade<select id="trade-filter"></select></label>
+<label>Field activity<select id="activity-filter"></select></label>
+<label>Field role<select id="role-filter"></select></label>
+</div>
+<button id="all-operations" type="button">Clear selections</button> <a href="#latest">View filtered archive</a>
+</details></div>
+<details id="archive-results"><summary>Browse archive results</summary><p id="count" role="status"></p><div id="stories"></div><button id="more" type="button" hidden>Show more articles</button></details></section>
 <details class="dashboard-resource-panel"><summary>Resource Library &amp; Intelligence Tools</summary>
 <section id="research-resources"><h2 class="section-title">Resource Library &amp; Source Monitoring</h2><p><a href="resources.html#library">Browse the resource library</a> · <a href="sources.html#monitor">Check source performance and verification status</a></p><nav class="tools-nav" aria-labelledby="tools-heading"><div>
 <h2 id="tools-heading">Intelligence Tools</h2>

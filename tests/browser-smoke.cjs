@@ -28,10 +28,18 @@ async function nonempty(page, selector) {
       await page.clock.setFixedTime(snapshotTime);
       await page.goto(base, {waitUntil:'load'});
       for (const selector of ['#last-updated','#quote-author','#quarter-remaining','#featured',
-        '#top','#calendar-preview','#weekly-statistic','#daily-brief','#weekly-brief']) {
+        '#top','#calendar-preview','#weekly-statistic','#daily-brief','#weekly-brief','#priority-dates','#osha-preview-status']) {
         await nonempty(page, selector);
       }
       await page.waitForFunction(() => document.querySelectorAll('#weather-days li').length === 7);
+      const priority = await page.locator('#osha-priority').boundingBox();
+      const ticker = await page.locator('#source-intelligence').boundingBox();
+      assert.ok(priority.y < ticker.y, 'Regulatory alerts must appear before the ticker');
+      const cards = await page.locator('.quick-access-grid a').allTextContents();
+      assert.deepEqual(cards, [...cards].sort((a,b) => a.localeCompare(b,'en',{sensitivity:'base'})));
+      await page.locator('.priority-notifications > summary').click();
+      assert.equal(await page.locator('#enable-alerts').isVisible(),true);
+      await page.locator('.priority-notifications > summary').click();
       assert.equal(await page.locator('#weather-device').count(), 1);
       await page.locator('#weather-preset').selectOption('nyc');
       await page.waitForFunction(() => /NYC|New York/i.test(document.querySelector('#weather-location').textContent));
@@ -70,6 +78,13 @@ async function nonempty(page, selector) {
         // Allow locally fetched generated snapshots to render.
         await page.waitForLoadState('domcontentloaded');
         if (file === 'safety-statistics.html') await nonempty(page, '#latest-statistics');
+        if (file === 'osha.html') {
+          await page.waitForFunction(() => document.querySelector('#alert-status').textContent.startsWith('Showing'));
+          assert.equal(await page.locator('#alert-agency').inputValue(),'OSHA');
+          await page.locator('#alert-type').selectOption('Final rule');
+          await page.waitForFunction(() => [...document.querySelectorAll('#alert-list .meta')].every(n => /Final rule|Effective date|Comment deadline/.test(n.textContent)));
+          await nonempty(page,'#osha-center-dates');
+        }
         if (file === 'sources.html') await nonempty(page, '#source-health-overview');
       }
       assert.deepEqual(errors, [], 'Uncaught browser exceptions at ' + viewport.width + 'px');

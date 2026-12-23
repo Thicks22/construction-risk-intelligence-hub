@@ -64,11 +64,11 @@ class DashboardLayout(unittest.TestCase):
 
     def test_dashboard_order_and_print_contract(self):
         html = (SITE / "index.html").read_text()
-        anchors = ['id="source-intelligence"', 'id="weather-bar"', 'id="regional"',
-                   'id="quote-of-the-day"', 'id="critical-alerts"', 'id="featured"',
+        anchors = ['id="osha-priority"', 'id="critical-alerts"', 'id="source-intelligence"',
+                   'id="weather-bar"', 'id="quote-of-the-day"', 'id="featured"',
                    'id="top"', 'id="deadlines"', 'id="one-number"', 'id="safety"',
-                   'id="quarter-end"', 'id="quick-access-heading"', 'id="latest"',
-                   'id="daily-risk"', 'id="digest"', 'id="daily-brief"', 'id="weekly-brief"']
+                   'id="quarter-end"', 'id="regional"', 'id="quick-access-heading"',
+                   'id="daily-risk"', 'id="digest"', 'id="latest"', 'id="daily-brief"', 'id="weekly-brief"']
         self.assertEqual(sorted(html.index(anchor) for anchor in anchors),
                          [html.index(anchor) for anchor in anchors])
         self.assertIn('<details id="calendar-more">', html)
@@ -76,6 +76,20 @@ class DashboardLayout(unittest.TestCase):
         self.assertIn(".dashboard-grid,.dashboard-quick,.dashboard-content{display:none!important}", css)
         self.assertIn("#daily-brief[hidden]{display:block}", css)
         self.assertIn("body.print-weekly #weekly-brief{display:block}", css)
+
+    def test_priority_alerts_and_quick_card_order(self):
+        import html as entities
+        markup = (SITE / "index.html").read_text()
+        between = markup.split("<!-- NAV:END -->", 1)[1].lstrip()
+        self.assertTrue(between.startswith('<section id="osha-priority"'))
+        cards = re.search(r'<ul class="quick-access-grid">(.*?)</ul>', markup, re.S)[1]
+        labels = [entities.unescape(x).strip() for x in re.findall(r'<a [^>]+>([^<]+)</a>', cards)]
+        self.assertEqual(labels, sorted(labels, key=str.casefold))
+        self.assertIn('href="osha.html"', cards)
+        osha = (SITE / "osha.html").read_text()
+        self.assertIn('<option selected>OSHA</option>', osha)
+        self.assertIn('<select id="alert-type">', osha)
+        self.assertIn('osha.html', (SITE / "sitemap.xml").read_text())
 
 
 if __name__ == "__main__":

@@ -406,3 +406,44 @@
 @media print{
  .dashboard-grid,.dashboard-quick,.dashboard-content{display:none!important}
 }
+
+/* Alert-first editorial hierarchy: red is reserved for verified action-required
+   items, amber denotes proposals, and the rest stays navy/green. */
+.priority-desk{margin-block:1rem;border:1px solid var(--line);border-top:4px solid var(--navy);padding:clamp(.75rem,2vw,1.15rem);background:var(--wash)}
+.priority-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem 1rem;padding-bottom:.65rem;border-bottom:1px solid var(--line)}
+.priority-heading h2{font:700 clamp(1.35rem,2.5vw,2rem)/1.15 var(--serif);color:var(--navy);margin:0}
+.desk-link{font-weight:700;color:var(--green);text-decoration:underline}
+.priority-desk #critical-alerts{border-left:4px solid #a33232;padding:.5rem .75rem;margin:.7rem 0;background:#fff}
+.priority-desk #critical-alerts h3{color:#8f2929;margin:.15rem 0 .4rem;font:700 1.15rem var(--serif)}
+.priority-columns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem}
+.priority-columns section{min-width:0}
+.priority-columns h3{font:700 1.12rem var(--serif);color:var(--navy);margin:.65rem 0 .25rem}
+.priority-item{padding:.45rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.priority-item .meta{font-size:.76rem;margin:0 0 .18rem}
+.priority-item a{font:700 1rem/1.3 var(--serif);color:var(--navy);text-decoration:none}
+.priority-item a:hover{text-decoration:underline}
+.rule-final{color:var(--green)}
+.rule-proposed{color:#8a550f}
+.rule-other{color:var(--navy)}
+.priority-notifications{border-top:1px solid var(--line);padding-top:.55rem}
+.priority-notifications>summary{font-weight:650;color:var(--navy);font-size:.9rem}
+.priority-notifications .notification-panel{border-top:0;padding-bottom:0}
+.priority-desk #osha-preview-status{margin:.6rem 0;font-size:.78rem}
+.dashboard-rail .dashboard-regional{border:0;padding:0;background:var(--wash);padding:.75rem}
+.dashboard-rail #safety details{font-size:.9rem}
+.quick-access-grid li{display:flex;align-items:stretch;background:white}
+.quick-access-grid a{display:flex;align-items:center;width:100%;min-height:3.25rem;font-size:1rem;padding:.55rem .75rem}
+.osha-intro{font:1.15rem/1.45 var(--serif);color:var(--navy)}
+.osha-center{padding-bottom:2rem}
+.osha-center-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.3rem;align-items:start}
+.osha-center-grid>*{min-width:0}
+.osha-resource{border:1px solid var(--line);padding:.85rem;margin-bottom:1rem}
+.osha-resource .section-title{font-size:1.25rem}
+.osha-link-list{padding-left:1.15rem;line-height:1.6}
+.osha-center #alert-options{width:100%}
+@media(max-width:760px){
+ .priority-columns,.osha-center-grid{grid-template-columns:minmax(0,1fr)}
+ .priority-heading{align-items:flex-start}
+ .osha-resource{padding:.65rem}
+}
+@media print{.priority-desk{display:none!important}}

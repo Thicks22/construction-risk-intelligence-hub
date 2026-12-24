@@ -50,6 +50,29 @@ async function nonempty(page, selector) {
       assert.ok(banner.aspectError < .01, 'Homepage graphic must preserve its native aspect ratio');
       assert.ok(banner.width <= banner.containerWidth, 'Homepage graphic must fit viewport');
       assert.equal(await page.locator('#featured img').count(),0,'Do not duplicate the identity artwork in the featured story');
+      const groups = await page.evaluate(() => {
+        const box = s => document.querySelector(s).getBoundingClientRect();
+        const lead = box('.dashboard-lead'), rail = box('.dashboard-rail');
+        const signals = box('.dashboard-signals'), main = box('#main');
+        return {leadBottom:lead.bottom, railBottom:rail.bottom, signalsTop:signals.top,
+          signalsWidth:signals.width, mainWidth:main.width, statTop:box('#one-number').top,
+          safetyTop:box('#safety').top, operationsTop:box('.dashboard-operational').top};
+      });
+      assert.ok(groups.signalsTop >= Math.max(groups.leadBottom, groups.railBottom)-1,
+        'Safety and operations row must start below both upper columns');
+      assert.ok(groups.signalsTop - Math.max(groups.leadBottom, groups.railBottom) < 32,
+        'Safety row should not leave a blank spacer');
+      assert.ok(Math.abs(groups.signalsWidth-groups.mainWidth)<2,'Signals span the full dashboard');
+      if(viewport.width>1000) {
+        assert.ok(Math.abs(groups.statTop-groups.safetyTop)<2 && Math.abs(groups.statTop-groups.operationsTop)<2,
+          'Desktop compliance and safety cards must align in one row');
+        const heads = await page.locator('#osha-preview > article:visible').all();
+        if(heads.length===2) {
+          const boxes = await Promise.all(heads.map(h=>h.boundingBox()));
+          assert.ok(Math.abs(boxes[0].y-boxes[1].y)<2 && boxes[1].x>boxes[0].x,
+            'Desktop alert headlines occupy adjacent columns');
+        }
+      }
       const priority = await page.locator('#osha-priority').boundingBox();
       const ticker = await page.locator('#source-intelligence').boundingBox();
       assert.ok(priority.y < ticker.y, 'Regulatory alerts must appear before the ticker');

@@ -322,7 +322,7 @@
 .site-nav .nav-group>summary{font-family:var(--serif);font-size:1rem;line-height:1.35;white-space:nowrap}
 .site-nav .nav-group ul{max-width:min(21rem,calc(100vw - 2rem));z-index:1}
 .footer-links{list-style:none;padding:0;margin:.25rem 0;display:flex;flex-wrap:wrap;gap:.35rem 1.2rem}
-.dashboard-home{--dashboard-gap:1.25rem;--dashboard-space:.75rem}
+.dashboard-home{--dashboard-gap:1rem;--dashboard-space:.75rem}
 .dashboard-home .masthead{padding:1.2rem 0 1rem}
 .dashboard-home .masthead h1{font-size:clamp(1.8rem,4.2vw,3.6rem)}
 .dashboard-home .masthead-brand img{width:clamp(2.7rem,6vw,4.75rem)}
@@ -356,15 +356,29 @@
 .dashboard-top .ranked li{padding:.65rem .25rem}
 .dashboard-rail{display:grid;gap:var(--dashboard-gap);border-left:1px solid var(--line);padding-left:var(--dashboard-gap)}
 .dashboard-rail .section-title{font-size:1.35rem}
-.dashboard-rail #one-number{border:0;background:var(--wash);padding:.75rem}
-.dashboard-rail #one-number .section-title{border-top:0;padding-top:0}
+/* Give lower compliance/operational widgets their own full-width row.
+   Only the calendar shares the upper rail with lead + Top Five; this prevents
+   a tall sidebar from leaving a long empty stretch under the news column. */
+.dashboard-signals{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--dashboard-gap);align-items:stretch}
+.dashboard-signals>*{min-width:0}
+.dashboard-signals>#one-number,.dashboard-signals>#safety,.dashboard-operational{border:1px solid var(--line);background:var(--wash);padding:.85rem}
+.dashboard-signals .section-title{font-size:1.3rem;border-top:0;padding:0 0 .4rem}
+.dashboard-signals #weekly-statistic p{margin:.25rem 0 .4rem}
+.dashboard-signals #safety p{margin:.35rem 0}
+.dashboard-operational{display:grid;align-content:start;gap:.75rem}
+.dashboard-operational .dashboard-regional{border:0;border-top:1px solid var(--line);padding:.75rem 0 0}
+.dashboard-operational #regional{display:block}
+.dashboard-operational #regional label{display:block;margin:.3rem 0 .15rem}
+.dashboard-operational #regional select{width:100%}
+.dashboard-operational .regional-results{margin-top:.55rem}
 .dashboard-rail #deadlines{margin:0}
 .dashboard-rail .deadline{padding:.55rem 0}
 .dashboard-rail .deadline p{margin:.15rem 0}
 .dashboard-rail .deadline .meta{font-size:.82rem}
 .dashboard-rail #calendar-more{margin-top:.45rem}
-.dashboard-rail #quarter-end{background:var(--wash);padding:.75rem}
-.dashboard-rail #quarter-end .section-title{border:0;padding-top:0}
+.dashboard-operational #quarter-end{padding:0;margin:0}
+.dashboard-operational #quarter-end .quarter-remaining{margin:.1rem 0 .2rem}
+.dashboard-operational #quarter-end .meta{margin:.1rem 0}
 .notification-panel{border-top:1px solid var(--line);padding:.75rem 0}
 .notification-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;margin-bottom:.35rem}
 .notification-actions strong{flex-basis:100%;font:700 1.1rem var(--serif);color:var(--navy)}
@@ -405,6 +419,7 @@
  .site-nav .nav-group li a{padding:.5rem .55rem;overflow-wrap:anywhere}
  .dashboard-grid{grid-template-columns:minmax(0,1fr)}
  .dashboard-rail{border-left:0;padding-left:0}
+ .dashboard-signals{grid-template-columns:minmax(0,1fr)}
  .dashboard-topic-grid,.quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .dashboard-home .masthead h1{letter-spacing:-.035em}
 }
@@ -439,8 +454,7 @@
 .priority-notifications>summary{font-weight:650;color:var(--navy);font-size:.9rem}
 .priority-notifications .notification-panel{border-top:0;padding-bottom:0}
 .priority-desk #osha-preview-status{margin:.6rem 0;font-size:.78rem}
-.dashboard-rail .dashboard-regional{border:0;padding:0;background:var(--wash);padding:.75rem}
-.dashboard-rail #safety details{font-size:.9rem}
+.dashboard-signals #safety details{font-size:.9rem}
 .quick-access-grid li{display:flex;align-items:stretch;background:white}
 .quick-access-grid a{display:flex;align-items:center;width:100%;min-height:3.25rem;font-size:1rem;padding:.55rem .75rem}
 .osha-intro{font:1.15rem/1.45 var(--serif);color:var(--navy)}
@@ -476,3 +490,13 @@
 #osha-priority .priority-notifications{padding-top:.3rem}
 #osha-priority .priority-notifications>summary{font-size:.82rem}
 @media(max-width:760px){.dashboard-home #osha-priority{padding:.55rem .65rem}.priority-columns{gap:.2rem}}
+
+
+/* Use both regulatory headline slots side-by-side alongside the calendar
+   date on wide screens. The existing two-headline / one-date cap stays. */
+@media(min-width:1001px){
+ #osha-priority .priority-columns{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+ #osha-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:start}
+ #osha-preview>p{grid-column:1/-1}
+ #osha-priority .priority-columns>section+section{border-left:1px solid var(--line);padding-left:.8rem}
+}

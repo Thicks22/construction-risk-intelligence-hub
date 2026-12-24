@@ -69,9 +69,9 @@ class DashboardLayout(unittest.TestCase):
     def test_dashboard_order_and_print_contract(self):
         html = (SITE / "index.html").read_text()
         anchors = ['id="osha-priority"', 'id="critical-alerts"', 'id="source-intelligence"',
-                   'id="weather-bar"', 'id="quote-of-the-day"', 'id="featured"',
-                   'id="top"', 'id="deadlines"', 'id="one-number"', 'id="safety"',
-                   'id="quarter-end"', 'id="regional"', 'id="quick-access-heading"',
+                   'id="weather-bar"', 'id="quote-of-the-day"', 'id="one-number"',
+                   'id="quarter-end"', 'id="deadlines"', 'id="safety"', 'id="calendar-more"',
+                   'id="featured"', 'id="top"', 'id="regional"', 'id="quick-access-heading"',
                    'id="daily-risk"', 'id="digest"', 'id="latest"', 'id="daily-brief"', 'id="weekly-brief"']
         self.assertEqual(sorted(html.index(anchor) for anchor in anchors),
                          [html.index(anchor) for anchor in anchors])

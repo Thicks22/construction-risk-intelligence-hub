@@ -356,29 +356,6 @@
 .dashboard-top .ranked li{padding:.65rem .25rem}
 .dashboard-rail{display:grid;gap:var(--dashboard-gap);border-left:1px solid var(--line);padding-left:var(--dashboard-gap)}
 .dashboard-rail .section-title{font-size:1.35rem}
-/* Give lower compliance/operational widgets their own full-width row.
-   Only the calendar shares the upper rail with lead + Top Five; this prevents
-   a tall sidebar from leaving a long empty stretch under the news column. */
-.dashboard-signals{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--dashboard-gap);align-items:stretch}
-.dashboard-signals>*{min-width:0}
-.dashboard-signals>#one-number,.dashboard-signals>#safety,.dashboard-operational{border:1px solid var(--line);background:var(--wash);padding:.85rem}
-.dashboard-signals .section-title{font-size:1.3rem;border-top:0;padding:0 0 .4rem}
-.dashboard-signals #weekly-statistic p{margin:.25rem 0 .4rem}
-.dashboard-signals #safety p{margin:.35rem 0}
-.dashboard-operational{display:grid;align-content:start;gap:.75rem}
-.dashboard-operational .dashboard-regional{border:0;border-top:1px solid var(--line);padding:.75rem 0 0}
-.dashboard-operational #regional{display:block}
-.dashboard-operational #regional label{display:block;margin:.3rem 0 .15rem}
-.dashboard-operational #regional select{width:100%}
-.dashboard-operational .regional-results{margin-top:.55rem}
-.dashboard-rail #deadlines{margin:0}
-.dashboard-rail .deadline{padding:.55rem 0}
-.dashboard-rail .deadline p{margin:.15rem 0}
-.dashboard-rail .deadline .meta{font-size:.82rem}
-.dashboard-rail #calendar-more{margin-top:.45rem}
-.dashboard-operational #quarter-end{padding:0;margin:0}
-.dashboard-operational #quarter-end .quarter-remaining{margin:.1rem 0 .2rem}
-.dashboard-operational #quarter-end .meta{margin:.1rem 0}
 .notification-panel{border-top:1px solid var(--line);padding:.75rem 0}
 .notification-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;margin-bottom:.35rem}
 .notification-actions strong{flex-basis:100%;font:700 1.1rem var(--serif);color:var(--navy)}
@@ -419,7 +396,6 @@
  .site-nav .nav-group li a{padding:.5rem .55rem;overflow-wrap:anywhere}
  .dashboard-grid{grid-template-columns:minmax(0,1fr)}
  .dashboard-rail{border-left:0;padding-left:0}
- .dashboard-signals{grid-template-columns:minmax(0,1fr)}
  .dashboard-topic-grid,.quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .dashboard-home .masthead h1{letter-spacing:-.035em}
 }
@@ -454,7 +430,6 @@
 .priority-notifications>summary{font-weight:650;color:var(--navy);font-size:.9rem}
 .priority-notifications .notification-panel{border-top:0;padding-bottom:0}
 .priority-desk #osha-preview-status{margin:.6rem 0;font-size:.78rem}
-.dashboard-signals #safety details{font-size:.9rem}
 .quick-access-grid li{display:flex;align-items:stretch;background:white}
 .quick-access-grid a{display:flex;align-items:center;width:100%;min-height:3.25rem;font-size:1rem;padding:.55rem .75rem}
 .osha-intro{font:1.15rem/1.45 var(--serif);color:var(--navy)}
@@ -500,3 +475,44 @@
  #osha-preview>p{grid-column:1/-1}
  #osha-priority .priority-columns>section+section{border-left:1px solid var(--line);padding-left:.8rem}
 }
+
+
+/* Three-column editorial overview: use the former white margins for existing
+   operational content. Expanded calendar is a full-width sibling, never part
+   of a narrow sidebar. No cropping of the central identity artwork. */
+.dashboard-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);grid-template-areas:"left banner right";gap:var(--dashboard-gap);align-items:start;margin:var(--dashboard-gap) 0}
+.dashboard-overview .dashboard-banner{grid-area:banner;margin:0;max-width:none;min-width:0}
+.dashboard-overview-left{grid-area:left}
+.dashboard-overview-right{grid-area:right}
+.dashboard-overview-left,.dashboard-overview-right{display:grid;gap:.65rem;min-width:0}
+.dashboard-overview #one-number,.dashboard-overview #quarter-end,.dashboard-overview #deadlines,.dashboard-overview #safety{border:1px solid var(--line);background:var(--wash);padding:.65rem;margin:0;min-width:0}
+.dashboard-overview .section-title{border:0;padding:0 0 .3rem;font-size:1.14rem}
+.dashboard-overview p{margin:.25rem 0}
+.dashboard-overview #weekly-statistic .weekly-stat-value{font-size:2.1rem}
+.dashboard-overview #quarter-end .quarter-remaining{margin:.2rem 0;font-size:1.2rem}
+.dashboard-overview .compact-deadline{grid-template-columns:3.2rem minmax(0,1fr);gap:.45rem;padding:.4rem 0}
+.dashboard-overview .compact-deadline time{font-size:.8rem;padding:.25rem .15rem}
+.dashboard-overview .compact-deadline .meta{font-size:.72rem;line-height:1.25}
+.dashboard-overview .compact-deadline a{font:700 .92rem/1.22 var(--serif);overflow-wrap:anywhere}
+.dashboard-overview #safety details,.dashboard-overview #safety p{font-size:.85rem}
+.dashboard-home #calendar-more{margin:var(--dashboard-gap) 0;border:1px solid var(--line);background:var(--wash);padding:.75rem .95rem;scroll-margin-top:1rem}
+.dashboard-home #calendar-more>summary{font-size:1rem}
+.dashboard-home #calendar-more h3{font:700 1.25rem/1.2 var(--serif);color:var(--navy);margin:1rem 0 .55rem}
+.dashboard-date-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.dashboard-date-grid>.deadline,.dashboard-date-grid>.headline{min-width:0;background:white;border:1px solid var(--line);padding:.75rem;overflow-wrap:anywhere}
+.dashboard-date-grid>.deadline p{margin:.15rem 0}
+.dashboard-date-grid>.headline p{margin:.25rem 0}
+.dashboard-date-grid>p{grid-column:1/-1}
+.dashboard-home .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dashboard-home .dashboard-grid .dashboard-rail{border-left:1px solid var(--line);padding-left:var(--dashboard-gap)}
+.dashboard-region-row{grid-column:1/-1;min-width:0}
+@media(max-width:1000px){
+ .dashboard-overview{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"banner banner" "left right"}
+ .dashboard-overview .dashboard-banner{width:100%;max-width:40rem;margin-inline:auto}
+}
+@media(max-width:760px){
+ .dashboard-overview{grid-template-columns:minmax(0,1fr);grid-template-areas:"banner" "left" "right"}
+ .dashboard-home .dashboard-grid,.dashboard-date-grid{grid-template-columns:minmax(0,1fr)}
+ .dashboard-home .dashboard-grid .dashboard-rail{border-left:0;padding-left:0}
+}
+@media print{.dashboard-overview,.dashboard-home #calendar-more{display:none!important}}

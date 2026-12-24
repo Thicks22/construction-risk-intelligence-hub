@@ -17,7 +17,7 @@ async function nonempty(page, selector) {
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
-    for (const viewport of [{width: 1440,height: 1000}, {width: 390,height: 844}]) {
+    for (const viewport of [{width: 1440,height: 1000}, {width: 1180,height: 800}, {width: 390,height: 844}]) {
       const context = await browser.newContext({ viewport, timezoneId: 'America/New_York' });
       // Exercise the published forecast fallback rather than depend on live NWS
       // availability; no production request or configuration is altered.
@@ -50,22 +50,19 @@ async function nonempty(page, selector) {
       assert.ok(banner.aspectError < .01, 'Homepage graphic must preserve its native aspect ratio');
       assert.ok(banner.width <= banner.containerWidth, 'Homepage graphic must fit viewport');
       assert.equal(await page.locator('#featured img').count(),0,'Do not duplicate the identity artwork in the featured story');
-      const groups = await page.evaluate(() => {
+      const overview = await page.evaluate(() => {
         const box = s => document.querySelector(s).getBoundingClientRect();
-        const lead = box('.dashboard-lead'), rail = box('.dashboard-rail');
-        const signals = box('.dashboard-signals'), main = box('#main');
-        return {leadBottom:lead.bottom, railBottom:rail.bottom, signalsTop:signals.top,
-          signalsWidth:signals.width, mainWidth:main.width, statTop:box('#one-number').top,
-          safetyTop:box('#safety').top, operationsTop:box('.dashboard-operational').top};
+        const left=box('.dashboard-overview-left'), art=box('.dashboard-banner'), right=box('.dashboard-overview-right');
+        const whole=box('.dashboard-overview'), main=box('#main'), calendar=box('#calendar-more');
+        return {leftGap:art.left-left.right,rightGap:right.left-art.right,topError:Math.max(Math.abs(left.top-art.top),Math.abs(right.top-art.top)),
+          width:whole.width,mainWidth:main.width,calendarWidth:calendar.width,calendarTop:calendar.top,overviewBottom:whole.bottom};
       });
-      assert.ok(groups.signalsTop >= Math.max(groups.leadBottom, groups.railBottom)-1,
-        'Safety and operations row must start below both upper columns');
-      assert.ok(groups.signalsTop - Math.max(groups.leadBottom, groups.railBottom) < 32,
-        'Safety row should not leave a blank spacer');
-      assert.ok(Math.abs(groups.signalsWidth-groups.mainWidth)<2,'Signals span the full dashboard');
+      assert.ok(Math.abs(overview.width-overview.mainWidth)<2, 'Overview spans the full page');
+      assert.ok(Math.abs(overview.calendarWidth-overview.mainWidth)<2 && overview.calendarTop>=overview.overviewBottom-1,
+        'Calendar disclosure is a full-width row below the overview, not inside a sidebar');
       if(viewport.width>1000) {
-        assert.ok(Math.abs(groups.statTop-groups.safetyTop)<2 && Math.abs(groups.statTop-groups.operationsTop)<2,
-          'Desktop compliance and safety cards must align in one row');
+        assert.ok(overview.leftGap>=0 && overview.leftGap<=20 && overview.rightGap>=0 && overview.rightGap<=20 && overview.topError<2,
+          'Desktop image must be flanked by useful aligned content, without white gutters');
         const heads = await page.locator('#osha-preview > article:visible').all();
         if(heads.length===2) {
           const boxes = await Promise.all(heads.map(h=>h.boundingBox()));
@@ -94,8 +91,32 @@ async function nonempty(page, selector) {
       }
       await page.locator('#calendar-more > summary').click();
       assert.equal(await page.locator('#calendar-more').getAttribute('open'), '');
+      const expanded = await page.evaluate(() => {
+        const box=s=>document.querySelector(s).getBoundingClientRect();
+        const main=box('#main'), calendar=box('#calendar-more'), dates=box('#calendar'), watch=box('#regulatory-updates'), news=box('.dashboard-grid');
+        const compact=[...document.querySelectorAll('#calendar-preview .deadline a')].map(a=>a.href);
+        const all=[...document.querySelectorAll('#calendar .deadline a')].map(a=>a.href);
+        const cells=[...document.querySelectorAll('#calendar .deadline')].slice(0,2).map(e=>e.getBoundingClientRect());
+        return {main:main.width,calendar:calendar.width,dates:dates.width,watch:watch.width,calendarBottom:calendar.bottom,newsTop:news.top,
+          compactKept:compact.every(url=>all.includes(url)),cells:cells.map(r=>({x:r.x,y:r.y,width:r.width}))};
+      });
+      assert.ok(Math.abs(expanded.calendar-expanded.main)<2 && expanded.dates>expanded.main-42 && expanded.watch>expanded.main-42,
+        'Expanded calendar and regulatory updates must use both sides of the page');
+      assert.ok(expanded.newsTop>=expanded.calendarBottom-1,'News cannot leave a white column beside the expanded calendar');
+      assert.ok(expanded.compactKept,'All preview dates must retain their detailed entries in the full calendar');
+      if(viewport.width>1000 && expanded.cells.length===2) {
+        assert.ok(Math.abs(expanded.cells[0].y-expanded.cells[1].y)<2 && expanded.cells[1].x>expanded.cells[0].x,
+          'Calendar dates use two columns on desktop');
+      }
       await page.locator('#calendar-more > summary').click();
       assert.equal(await page.locator('#calendar-more').getAttribute('open'), null);
+      await page.goto(base + '#deadlines');
+      await page.waitForFunction(() => document.querySelector('#calendar-more').open);
+      await page.locator('#calendar-more > summary').click();
+      assert.equal(await page.locator('#calendar-more').getAttribute('open'), null);
+      await page.locator('.calendar-jump').click();
+      await page.waitForFunction(() => location.hash==='#calendar-more' && document.querySelector('#calendar-more').open);
+      await page.locator('#calendar-more > summary').click();
       await page.locator('#region').selectOption({index:1});
       assert.equal(await page.locator('.regional-results').getAttribute('open'), '');
       await page.goto(base + '#case-studies');
@@ -108,6 +129,8 @@ async function nonempty(page, selector) {
       await page.emulateMedia({media:'print'});
       assert.equal(await page.locator('#daily-brief').isVisible(), true);
       assert.equal(await page.locator('.dashboard-grid').isVisible(), false);
+      assert.equal(await page.locator('.dashboard-overview').isVisible(), false);
+      assert.equal(await page.locator('#calendar-more').isVisible(), false);
       await page.emulateMedia({media:'screen'});
       await page.goto(base);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

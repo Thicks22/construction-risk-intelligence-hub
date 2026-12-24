@@ -367,6 +367,7 @@ const deadlines = [...fieldWatch.dates,...fieldWatch.updates.filter(entry => ent
   .filter((entry,index,all) => all.findIndex(other => other.date === entry.date && other.url === entry.url && other.type === entry.type) === index)
   .sort((a,b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
 
+const compactHomeCalendar = document.body.classList.contains('dashboard-home');
 for (const [index,entry] of deadlines.entries()) {
   const row = node('div','','deadline');
   const time = node('time',dateText(entry.date,{month:'short',day:'numeric'}));
@@ -381,14 +382,28 @@ for (const [index,entry] of deadlines.entries()) {
     body.append(node('p',entry.action));
   }
   row.append(time,body);
-  find(index < 3 ? 'calendar-preview' : 'calendar').append(row);
+  if (compactHomeCalendar) {
+    // A narrow homepage column contains only the next three dates. Keep every
+    // date and its full action in the expanded panel spanning the whole page.
+    find('calendar').append(row);
+    if (index < 3) {
+      const preview = node('div','','deadline compact-deadline');
+      const previewTime = time.cloneNode(true);
+      const previewBody = node('div','');
+      previewBody.append(node('p',entry.type + ' · ' + entry.jurisdiction,'meta'),link(entry.title,entry.url));
+      preview.append(previewTime,previewBody);
+      find('calendar-preview').append(preview);
+    }
+  } else {
+    find(index < 3 ? 'calendar-preview' : 'calendar').append(row);
+  }
   if (index < 3) {
     const summary = node('article','','priority-item');
     summary.append(node('p',entry.type + ' · ' + dateText(entry.date),'meta'),link(entry.title,entry.url));
     find('priority-dates').append(summary);
   }
 }
-if (deadlines.length <= 3) find('calendar').append(
+if (compactHomeCalendar ? !deadlines.length : deadlines.length <= 3) find('calendar').append(
   node('p','No additional verified dates through ' + dateText(calendarEnd) + '.','meta'));
 if (!deadlines.length) {
   find('calendar-preview').append(node('p','No major upcoming compliance dates verified.','muted'));
@@ -419,13 +434,13 @@ calendarDisclosure.addEventListener('toggle', () => {
     ? 'Hide full calendar' : 'View full calendar';
 });
 function revealCalendarLink() {
-  if (location.hash === '#deadlines' || location.hash.startsWith('#regulatory-')) {
+  if (location.hash === '#deadlines' || location.hash === '#calendar-more' || location.hash.startsWith('#regulatory-')) {
     calendarDisclosure.open = true;
   }
 }
 revealCalendarLink();
 window.addEventListener('hashchange',revealCalendarLink);
-for (const anchor of document.querySelectorAll('a[href="#deadlines"]')) {
+for (const anchor of document.querySelectorAll('a[href="#deadlines"], a[href="#calendar-more"]')) {
   anchor.addEventListener('click',() => { calendarDisclosure.open = true; });
 }
 const reviewGuidance = {

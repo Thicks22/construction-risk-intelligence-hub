@@ -36,6 +36,20 @@ async function nonempty(page, selector) {
       assert.ok(await page.locator('#priority-dates > article:visible').count() <= 1, 'At most one upcoming date in the homepage preview');
       assert.equal(await page.locator('#osha-priority a[href="regulatory.html#official-alerts"]').first().isVisible(), true);
       assert.equal(await page.locator('#osha-priority a[href="#deadlines"]').isVisible(), true);
+      const art = page.locator('.dashboard-banner img');
+      await art.waitFor({state:'visible'});
+      await page.waitForFunction(() => document.querySelector('.dashboard-banner img').naturalWidth > 0);
+      const banner = await art.evaluate(img => {
+        const box = img.getBoundingClientRect();
+        const main = document.querySelector('#main').getBoundingClientRect();
+        return {centerError:Math.abs((box.left+box.right-main.left-main.right)/2),
+          aspectError:Math.abs(box.width/box.height-img.naturalWidth/img.naturalHeight),
+          width:box.width, containerWidth:main.width};
+      });
+      assert.ok(banner.centerError < 1, 'Homepage graphic must center across the main content');
+      assert.ok(banner.aspectError < .01, 'Homepage graphic must preserve its native aspect ratio');
+      assert.ok(banner.width <= banner.containerWidth, 'Homepage graphic must fit viewport');
+      assert.equal(await page.locator('#featured img').count(),0,'Do not duplicate the identity artwork in the featured story');
       const priority = await page.locator('#osha-priority').boundingBox();
       const ticker = await page.locator('#source-intelligence').boundingBox();
       assert.ok(priority.y < ticker.y, 'Regulatory alerts must appear before the ticker');

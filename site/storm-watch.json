@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T23:46:02.695770+00:00",
+ "generatedAt": "2026-12-24T01:11:14.782496+00:00",
  "locations": {
   "long-island": {
    "label": "Long Island",
@@ -29,11 +29,6 @@
      "values": {
       "windGust": [
        {
-        "validTime": "2026-12-23T23:00:00+00:00/PT2H",
-        "value": 40.744,
-        "unit": "wmoUnit:km_h-1"
-       },
-       {
         "validTime": "2026-12-24T01:00:00+00:00/PT1H",
         "value": 42.596,
         "unit": "wmoUnit:km_h-1"
@@ -56,16 +51,6 @@
       ],
       "windSpeed": [
        {
-        "validTime": "2026-12-23T23:00:00+00:00/PT1H",
-        "value": 20.372,
-        "unit": "wmoUnit:km_h-1"
-       },
-       {
-        "validTime": "2026-12-24T00:00:00+00:00/PT1H",
-        "value": 18.52,
-        "unit": "wmoUnit:km_h-1"
-       },
-       {
         "validTime": "2026-12-24T01:00:00+00:00/PT1H",
         "value": 20.372,
         "unit": "wmoUnit:km_h-1"
@@ -83,11 +68,6 @@
       ],
       "iceAccumulation": [
        {
-        "validTime": "2026-12-23T18:00:00+00:00/PT6H",
-        "value": 0,
-        "unit": "wmoUnit:mm"
-       },
-       {
         "validTime": "2026-12-24T00:00:00+00:00/PT6H",
         "value": 0,
         "unit": "wmoUnit:mm"
@@ -95,22 +75,12 @@
       ],
       "snowfallAmount": [
        {
-        "validTime": "2026-12-23T18:00:00+00:00/PT6H",
-        "value": 0,
-        "unit": "wmoUnit:mm"
-       },
-       {
         "validTime": "2026-12-24T00:00:00+00:00/PT6H",
         "value": 0,
         "unit": "wmoUnit:mm"
        }
       ],
       "quantitativePrecipitation": [
-       {
-        "validTime": "2026-12-23T18:00:00+00:00/PT6H",
-        "value": 0,
-        "unit": "wmoUnit:mm"
-       },
        {
         "validTime": "2026-12-24T00:00:00+00:00/PT6H",
         "value": 0,
@@ -136,24 +106,6 @@
      ],
      "outlooks": [],
      "hourly": [
-      {
-       "startTime": "2026-12-23T18:00:00-05:00",
-       "endTime": "2026-12-23T19:00:00-05:00",
-       "windSpeed": "13 mph",
-       "windDirection": "SE",
-       "shortForecast": "Cloudy",
-       "temperature": 57,
-       "temperatureUnit": "F"
-      },
-      {
-       "startTime": "2026-12-23T19:00:00-05:00",
-       "endTime": "2026-12-23T20:00:00-05:00",
-       "windSpeed": "12 mph",
-       "windDirection": "SE",
-       "shortForecast": "Cloudy",
-       "temperature": 57,
-       "temperatureUnit": "F"
-      },
       {
        "startTime": "2026-12-23T20:00:00-05:00",
        "endTime": "2026-12-23T21:00:00-05:00",
@@ -3151,22 +3103,12 @@
       ],
       "iceAccumulation": [
        {
-        "validTime": "2026-12-23T18:00:00+00:00/PT6H",
-        "value": 0,
-        "unit": "wmoUnit:mm"
-       },
-       {
         "validTime": "2026-12-24T00:00:00+00:00/PT6H",
         "value": 0,
         "unit": "wmoUnit:mm"
        }
       ],
       "snowfallAmount": [
-       {
-        "validTime": "2026-12-23T18:00:00+00:00/PT6H",
-        "value": 0,
-        "unit": "wmoUnit:mm"
-       },
        {
         "validTime": "2026-12-24T00:00:00+00:00/PT6H",
         "value": 0,
@@ -3175,11 +3117,6 @@
       ],
       "quantitativePrecipitation": [
        {
-        "validTime": "2026-12-23T18:00:00+00:00/PT6H",
-        "value": 0,
-        "unit": "wmoUnit:mm"
-       },
-       {
         "validTime": "2026-12-24T00:00:00+00:00/PT6H",
         "value": 0.254,
         "unit": "wmoUnit:mm"
@@ -3187,7 +3124,7 @@
       ],
       "probabilityOfThunder": [
        {
-        "validTime": "2026-12-23T14:00:00+00:00/PT22H",
+        "validTime": "2026-12-23T17:00:00+00:00/PT19H",
         "value": 0,
         "unit": "unit unavailable"
        }
@@ -3213,24 +3150,6 @@
       }
      ],
      "hourly": [
-      {
-       "startTime": "2026-12-23T18:00:00-05:00",
-       "endTime": "2026-12-23T19:00:00-05:00",
-       "windSpeed": "12 mph",
-       "windDirection": "SE",
-       "shortForecast": "Cloudy",
-       "temperature": 60,
-       "temperatureUnit": "F"
-      },
-      {
-       "startTime": "2026-12-23T19:00:00-05:00",
-       "endTime": "2026-12-23T20:00:00-05:00",
-       "windSpeed": "12 mph",
-       "windDirection": "SE",
-       "shortForecast": "Chance Light Rain",
-       "temperature": 60,
-       "temperatureUnit": "F"
-      },
       {
        "startTime": "2026-12-23T20:00:00-05:00",
        "endTime": "2026-12-23T21:00:00-05:00",
@@ -3613,7 +3532,7 @@
       ],
       "probabilityOfThunder": [
        {
-        "validTime": "2026-12-23T14:00:00+00:00/PT22H",
+        "validTime": "2026-12-23T17:00:00+00:00/PT19H",
         "value": 0,
         "unit": "unit unavailable"
        },
@@ -6195,7 +6114,7 @@
     "NHC forecast cones"
    ],
    "missing": [],
-   "gridUpdated": "2026-12-23T20:17:46+00:00",
+   "gridUpdated": "2026-12-23T23:16:25+00:00",
    "gridUrl": "https://api.weather.gov/gridpoints/OKX/34,45"
   },
   "st-thomas": {
@@ -6220,11 +6139,6 @@
      "values": {
       "windGust": [
        {
-        "validTime": "2026-12-23T22:00:00+00:00/PT2H",
-        "value": 29.632,
-        "unit": "wmoUnit:km_h-1"
-       },
-       {
         "validTime": "2026-12-24T00:00:00+00:00/PT2H",
         "value": 31.484,
         "unit": "wmoUnit:km_h-1"
@@ -6241,11 +6155,6 @@
        }
       ],
       "windSpeed": [
-       {
-        "validTime": "2026-12-23T23:00:00+00:00/PT2H",
-        "value": 22.224,
-        "unit": "wmoUnit:km_h-1"
-       },
        {
         "validTime": "2026-12-24T01:00:00+00:00/PT2H",
         "value": 24.076,
@@ -6284,24 +6193,6 @@
      "outlooks": [],
      "hourly": [
       {
-       "startTime": "2026-12-23T19:00:00-04:00",
-       "endTime": "2026-12-23T20:00:00-04:00",
-       "windSpeed": "14 mph",
-       "windDirection": "E",
-       "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
-       "temperatureUnit": "F"
-      },
-      {
-       "startTime": "2026-12-23T20:00:00-04:00",
-       "endTime": "2026-12-23T21:00:00-04:00",
-       "windSpeed": "14 mph",
-       "windDirection": "E",
-       "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
-       "temperatureUnit": "F"
-      },
-      {
        "startTime": "2026-12-23T21:00:00-04:00",
        "endTime": "2026-12-23T22:00:00-04:00",
        "windSpeed": "15 mph",
@@ -6316,7 +6207,7 @@
        "windSpeed": "15 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6325,7 +6216,7 @@
        "windSpeed": "16 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       }
      ],
@@ -6481,7 +6372,7 @@
        "windSpeed": "17 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6490,7 +6381,7 @@
        "windSpeed": "17 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6499,7 +6390,7 @@
        "windSpeed": "17 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6508,7 +6399,7 @@
        "windSpeed": "17 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6517,7 +6408,7 @@
        "windSpeed": "16 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6526,7 +6417,7 @@
        "windSpeed": "16 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6535,7 +6426,7 @@
        "windSpeed": "16 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6544,7 +6435,7 @@
        "windSpeed": "17 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6562,7 +6453,7 @@
        "windSpeed": "17 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -6625,7 +6516,7 @@
        "windSpeed": "15 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -6634,7 +6525,7 @@
        "windSpeed": "15 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -6679,7 +6570,7 @@
        "windSpeed": "17 mph",
        "windDirection": "ENE",
        "shortForecast": "Chance Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6688,7 +6579,7 @@
        "windSpeed": "17 mph",
        "windDirection": "ENE",
        "shortForecast": "Chance Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       }
      ],
@@ -6858,7 +6749,7 @@
        },
        {
         "validTime": "2026-12-25T16:00:00+00:00/PT6H",
-        "value": 9.398,
+        "value": 1.524,
         "unit": "wmoUnit:mm"
        },
        {
@@ -6877,7 +6768,7 @@
        "windSpeed": "18 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6886,7 +6777,7 @@
        "windSpeed": "20 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6895,7 +6786,7 @@
        "windSpeed": "20 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6904,7 +6795,7 @@
        "windSpeed": "20 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6913,7 +6804,7 @@
        "windSpeed": "18 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6922,7 +6813,7 @@
        "windSpeed": "17 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6931,7 +6822,7 @@
        "windSpeed": "17 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6940,7 +6831,7 @@
        "windSpeed": "17 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -6958,7 +6849,7 @@
        "windSpeed": "16 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -6984,7 +6875,7 @@
        "endTime": "2026-12-25T13:00:00-04:00",
        "windSpeed": "14 mph",
        "windDirection": "ENE",
-       "shortForecast": "Chance Showers And Thunderstorms",
+       "shortForecast": "Scattered Showers And Thunderstorms",
        "temperature": 83,
        "temperatureUnit": "F"
       },
@@ -6993,7 +6884,7 @@
        "endTime": "2026-12-25T14:00:00-04:00",
        "windSpeed": "14 mph",
        "windDirection": "ENE",
-       "shortForecast": "Chance Showers And Thunderstorms",
+       "shortForecast": "Scattered Showers And Thunderstorms",
        "temperature": 83,
        "temperatureUnit": "F"
       },
@@ -7002,7 +6893,7 @@
        "endTime": "2026-12-25T15:00:00-04:00",
        "windSpeed": "15 mph",
        "windDirection": "ENE",
-       "shortForecast": "Chance Showers And Thunderstorms",
+       "shortForecast": "Scattered Showers And Thunderstorms",
        "temperature": 83,
        "temperatureUnit": "F"
       },
@@ -7011,7 +6902,7 @@
        "endTime": "2026-12-25T16:00:00-04:00",
        "windSpeed": "16 mph",
        "windDirection": "ENE",
-       "shortForecast": "Chance Showers And Thunderstorms",
+       "shortForecast": "Scattered Showers And Thunderstorms",
        "temperature": 83,
        "temperatureUnit": "F"
       },
@@ -7020,8 +6911,8 @@
        "endTime": "2026-12-25T17:00:00-04:00",
        "windSpeed": "17 mph",
        "windDirection": "ENE",
-       "shortForecast": "Chance Showers And Thunderstorms",
-       "temperature": 83,
+       "shortForecast": "Scattered Showers And Thunderstorms",
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -7029,8 +6920,8 @@
        "endTime": "2026-12-25T18:00:00-04:00",
        "windSpeed": "17 mph",
        "windDirection": "ENE",
-       "shortForecast": "Chance Showers And Thunderstorms",
-       "temperature": 83,
+       "shortForecast": "Scattered Showers And Thunderstorms",
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -7075,7 +6966,7 @@
        "windSpeed": "12 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7084,7 +6975,7 @@
        "windSpeed": "9 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       }
      ],
@@ -7248,7 +7139,7 @@
        "windSpeed": "8 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7257,7 +7148,7 @@
        "windSpeed": "8 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7266,7 +7157,7 @@
        "windSpeed": "9 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7275,7 +7166,7 @@
        "windSpeed": "12 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7284,7 +7175,7 @@
        "windSpeed": "15 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7293,7 +7184,7 @@
        "windSpeed": "17 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7302,7 +7193,7 @@
        "windSpeed": "18 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7311,7 +7202,7 @@
        "windSpeed": "20 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7329,7 +7220,7 @@
        "windSpeed": "21 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -7392,7 +7283,7 @@
        "windSpeed": "18 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -7401,7 +7292,7 @@
        "windSpeed": "18 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -7446,7 +7337,7 @@
        "windSpeed": "20 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7455,7 +7346,7 @@
        "windSpeed": "20 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       }
      ],
@@ -7591,7 +7482,7 @@
        "windSpeed": "18 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7600,7 +7491,7 @@
        "windSpeed": "18 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7609,7 +7500,7 @@
        "windSpeed": "18 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7618,7 +7509,7 @@
        "windSpeed": "18 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7627,7 +7518,7 @@
        "windSpeed": "20 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7636,7 +7527,7 @@
        "windSpeed": "21 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7645,7 +7536,7 @@
        "windSpeed": "21 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7654,7 +7545,7 @@
        "windSpeed": "22 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7672,7 +7563,7 @@
        "windSpeed": "22 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -7735,7 +7626,7 @@
        "windSpeed": "23 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -7744,7 +7635,7 @@
        "windSpeed": "23 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -7789,7 +7680,7 @@
        "windSpeed": "22 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7798,7 +7689,7 @@
        "windSpeed": "21 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       }
      ],
@@ -7977,7 +7868,7 @@
        "windSpeed": "20 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7986,7 +7877,7 @@
        "windSpeed": "18 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -7995,7 +7886,7 @@
        "windSpeed": "17 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8004,7 +7895,7 @@
        "windSpeed": "17 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8013,7 +7904,7 @@
        "windSpeed": "17 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8022,7 +7913,7 @@
        "windSpeed": "16 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8031,7 +7922,7 @@
        "windSpeed": "16 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8040,7 +7931,7 @@
        "windSpeed": "16 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8058,7 +7949,7 @@
        "windSpeed": "15 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -8121,7 +8012,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -8130,7 +8021,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -8175,7 +8066,7 @@
        "windSpeed": "15 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8184,7 +8075,7 @@
        "windSpeed": "14 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       }
      ],
@@ -8293,7 +8184,7 @@
        "windSpeed": "14 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8302,7 +8193,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8311,7 +8202,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8320,7 +8211,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8329,7 +8220,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8338,7 +8229,7 @@
        "windSpeed": "14 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8347,7 +8238,7 @@
        "windSpeed": "14 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8356,7 +8247,7 @@
        "windSpeed": "14 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8374,7 +8265,7 @@
        "windSpeed": "14 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -8437,7 +8328,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -8446,7 +8337,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -8491,7 +8382,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8500,7 +8391,7 @@
        "windSpeed": "14 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       }
      ],
@@ -8567,7 +8458,7 @@
     "snowfallAmount",
     "probabilityOfThunder"
    ],
-   "gridUpdated": "2026-12-23T20:43:44+00:00",
+   "gridUpdated": "2026-12-24T00:03:08+00:00",
    "gridUrl": "https://api.weather.gov/gridpoints/SJU/256,120"
   },
   "st-croix": {
@@ -8585,14 +8476,14 @@
      "values": {
       "windGust": [
        {
-        "validTime": "2026-12-23T14:00:00+00:00/PT21H",
+        "validTime": "2026-12-23T18:00:00+00:00/PT17H",
         "value": 27.78,
         "unit": "wmoUnit:km_h-1"
        }
       ],
       "windSpeed": [
        {
-        "validTime": "2026-12-23T14:00:00+00:00/PT22H",
+        "validTime": "2026-12-23T18:00:00+00:00/PT18H",
         "value": 22.224,
         "unit": "wmoUnit:km_h-1"
        }
@@ -8609,30 +8500,12 @@
      "outlooks": [],
      "hourly": [
       {
-       "startTime": "2026-12-23T19:00:00-04:00",
-       "endTime": "2026-12-23T20:00:00-04:00",
-       "windSpeed": "14 mph",
-       "windDirection": "E",
-       "shortForecast": "Isolated Rain Showers",
-       "temperature": 80,
-       "temperatureUnit": "F"
-      },
-      {
-       "startTime": "2026-12-23T20:00:00-04:00",
-       "endTime": "2026-12-23T21:00:00-04:00",
-       "windSpeed": "14 mph",
-       "windDirection": "E",
-       "shortForecast": "Isolated Rain Showers",
-       "temperature": 79,
-       "temperatureUnit": "F"
-      },
-      {
        "startTime": "2026-12-23T21:00:00-04:00",
        "endTime": "2026-12-23T22:00:00-04:00",
        "windSpeed": "14 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 79,
+       "temperature": 78,
        "temperatureUnit": "F"
       },
       {
@@ -8641,7 +8514,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 79,
+       "temperature": 78,
        "temperatureUnit": "F"
       },
       {
@@ -8650,7 +8523,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 78,
+       "temperature": 77,
        "temperatureUnit": "F"
       }
      ],
@@ -8665,7 +8538,7 @@
      "values": {
       "windGust": [
        {
-        "validTime": "2026-12-23T14:00:00+00:00/PT21H",
+        "validTime": "2026-12-23T18:00:00+00:00/PT17H",
         "value": 27.78,
         "unit": "wmoUnit:km_h-1"
        },
@@ -8717,7 +8590,7 @@
       ],
       "windSpeed": [
        {
-        "validTime": "2026-12-23T14:00:00+00:00/PT22H",
+        "validTime": "2026-12-23T18:00:00+00:00/PT18H",
         "value": 22.224,
         "unit": "wmoUnit:km_h-1"
        },
@@ -8794,7 +8667,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 78,
+       "temperature": 77,
        "temperatureUnit": "F"
       },
       {
@@ -8803,7 +8676,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 77,
+       "temperature": 76,
        "temperatureUnit": "F"
       },
       {
@@ -8812,7 +8685,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 77,
+       "temperature": 76,
        "temperatureUnit": "F"
       },
       {
@@ -8821,7 +8694,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 77,
+       "temperature": 76,
        "temperatureUnit": "F"
       },
       {
@@ -8830,7 +8703,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 76,
+       "temperature": 75,
        "temperatureUnit": "F"
       },
       {
@@ -8839,7 +8712,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 76,
+       "temperature": 75,
        "temperatureUnit": "F"
       },
       {
@@ -8848,7 +8721,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 76,
+       "temperature": 75,
        "temperatureUnit": "F"
       },
       {
@@ -8857,7 +8730,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 78,
+       "temperature": 77,
        "temperatureUnit": "F"
       },
       {
@@ -8866,7 +8739,7 @@
        "windSpeed": "15 mph",
        "windDirection": "ENE",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 81,
+       "temperature": 80,
        "temperatureUnit": "F"
       },
       {
@@ -8947,7 +8820,7 @@
        "windSpeed": "15 mph",
        "windDirection": "ENE",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -8974,7 +8847,7 @@
        "windSpeed": "13 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 79,
+       "temperature": 78,
        "temperatureUnit": "F"
       },
       {
@@ -8992,7 +8865,7 @@
        "windSpeed": "14 mph",
        "windDirection": "NE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 78,
+       "temperature": 77,
        "temperatureUnit": "F"
       },
       {
@@ -9106,7 +8979,7 @@
        },
        {
         "validTime": "2026-12-25T16:00:00+00:00/PT6H",
-        "value": 4.572,
+        "value": 1.016,
         "unit": "wmoUnit:mm"
        },
        {
@@ -9125,7 +8998,7 @@
        "windSpeed": "14 mph",
        "windDirection": "NE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 77,
+       "temperature": 76,
        "temperatureUnit": "F"
       },
       {
@@ -9143,7 +9016,7 @@
        "windSpeed": "14 mph",
        "windDirection": "NE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 76,
+       "temperature": 75,
        "temperatureUnit": "F"
       },
       {
@@ -9152,7 +9025,7 @@
        "windSpeed": "14 mph",
        "windDirection": "NE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 76,
+       "temperature": 75,
        "temperatureUnit": "F"
       },
       {
@@ -9161,7 +9034,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 75,
+       "temperature": 74,
        "temperatureUnit": "F"
       },
       {
@@ -9170,7 +9043,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 75,
+       "temperature": 74,
        "temperatureUnit": "F"
       },
       {
@@ -9179,7 +9052,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 75,
+       "temperature": 74,
        "temperatureUnit": "F"
       },
       {
@@ -9188,7 +9061,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 77,
+       "temperature": 76,
        "temperatureUnit": "F"
       },
       {
@@ -9197,7 +9070,7 @@
        "windSpeed": "15 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 80,
+       "temperature": 79,
        "temperatureUnit": "F"
       },
       {
@@ -9232,7 +9105,7 @@
        "endTime": "2026-12-25T13:00:00-04:00",
        "windSpeed": "14 mph",
        "windDirection": "ENE",
-       "shortForecast": "Scattered Rain Showers",
+       "shortForecast": "Scattered Showers And Thunderstorms",
        "temperature": 87,
        "temperatureUnit": "F"
       },
@@ -9241,7 +9114,7 @@
        "endTime": "2026-12-25T14:00:00-04:00",
        "windSpeed": "13 mph",
        "windDirection": "ENE",
-       "shortForecast": "Scattered Rain Showers",
+       "shortForecast": "Scattered Showers And Thunderstorms",
        "temperature": 87,
        "temperatureUnit": "F"
       },
@@ -9250,7 +9123,7 @@
        "endTime": "2026-12-25T15:00:00-04:00",
        "windSpeed": "13 mph",
        "windDirection": "ENE",
-       "shortForecast": "Scattered Rain Showers",
+       "shortForecast": "Scattered Showers And Thunderstorms",
        "temperature": 87,
        "temperatureUnit": "F"
       },
@@ -9287,7 +9160,7 @@
        "windSpeed": "13 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 80,
+       "temperature": 79,
        "temperatureUnit": "F"
       },
       {
@@ -9296,7 +9169,7 @@
        "windSpeed": "13 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 79,
+       "temperature": 78,
        "temperatureUnit": "F"
       },
       {
@@ -9314,7 +9187,7 @@
        "windSpeed": "10 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 78,
+       "temperature": 77,
        "temperatureUnit": "F"
       },
       {
@@ -9323,7 +9196,7 @@
        "windSpeed": "9 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 78,
+       "temperature": 77,
        "temperatureUnit": "F"
       },
       {
@@ -9332,7 +9205,7 @@
        "windSpeed": "9 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 77,
+       "temperature": 76,
        "temperatureUnit": "F"
       }
      ],
@@ -9526,7 +9399,7 @@
        "windSpeed": "8 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 77,
+       "temperature": 76,
        "temperatureUnit": "F"
       },
       {
@@ -9535,7 +9408,7 @@
        "windSpeed": "7 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 76,
+       "temperature": 75,
        "temperatureUnit": "F"
       },
       {
@@ -9544,7 +9417,7 @@
        "windSpeed": "7 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 76,
+       "temperature": 75,
        "temperatureUnit": "F"
       },
       {
@@ -9553,7 +9426,7 @@
        "windSpeed": "9 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 76,
+       "temperature": 75,
        "temperatureUnit": "F"
       },
       {
@@ -9562,7 +9435,7 @@
        "windSpeed": "10 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 75,
+       "temperature": 74,
        "temperatureUnit": "F"
       },
       {
@@ -9571,7 +9444,7 @@
        "windSpeed": "13 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 75,
+       "temperature": 74,
        "temperatureUnit": "F"
       },
       {
@@ -9580,7 +9453,7 @@
        "windSpeed": "14 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 75,
+       "temperature": 74,
        "temperatureUnit": "F"
       },
       {
@@ -9607,7 +9480,7 @@
        "windSpeed": "17 mph",
        "windDirection": "ENE",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 83,
+       "temperature": 82,
        "temperatureUnit": "F"
       },
       {
@@ -9625,7 +9498,7 @@
        "windSpeed": "20 mph",
        "windDirection": "E",
        "shortForecast": "Scattered Rain Showers",
-       "temperature": 87,
+       "temperature": 86,
        "temperatureUnit": "F"
       },
       {
@@ -10620,7 +10493,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -10629,7 +10502,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 84,
+       "temperature": 83,
        "temperatureUnit": "F"
       },
       {
@@ -10638,7 +10511,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 86,
+       "temperature": 85,
        "temperatureUnit": "F"
       },
       {
@@ -10647,7 +10520,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 87,
+       "temperature": 86,
        "temperatureUnit": "F"
       },
       {
@@ -10656,7 +10529,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 87,
+       "temperature": 86,
        "temperatureUnit": "F"
       },
       {
@@ -10665,7 +10538,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 87,
+       "temperature": 86,
        "temperatureUnit": "F"
       },
       {
@@ -10674,7 +10547,7 @@
        "windSpeed": "13 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 85,
+       "temperature": 84,
        "temperatureUnit": "F"
       },
       {
@@ -10683,7 +10556,7 @@
        "windSpeed": "12 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
+       "temperature": 81,
        "temperatureUnit": "F"
       },
       {
@@ -10692,7 +10565,7 @@
        "windSpeed": "12 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 81,
+       "temperature": 80,
        "temperatureUnit": "F"
       },
       {
@@ -10701,7 +10574,7 @@
        "windSpeed": "12 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 79,
+       "temperature": 78,
        "temperatureUnit": "F"
       },
       {
@@ -10710,7 +10583,7 @@
        "windSpeed": "12 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 78,
+       "temperature": 77,
        "temperatureUnit": "F"
       },
       {
@@ -10719,7 +10592,7 @@
        "windSpeed": "10 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 78,
+       "temperature": 77,
        "temperatureUnit": "F"
       },
       {
@@ -10728,7 +10601,7 @@
        "windSpeed": "12 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 77,
+       "temperature": 76,
        "temperatureUnit": "F"
       },
       {
@@ -10737,7 +10610,7 @@
        "windSpeed": "12 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 77,
+       "temperature": 76,
        "temperatureUnit": "F"
       },
       {
@@ -10746,7 +10619,7 @@
        "windSpeed": "12 mph",
        "windDirection": "E",
        "shortForecast": "Isolated Rain Showers",
-       "temperature": 76,
+       "temperature": 75,
        "temperatureUnit": "F"
       }
      ],
@@ -10813,7 +10686,7 @@
     "snowfallAmount",
     "probabilityOfThunder"
    ],
-   "gridUpdated": "2026-12-23T20:43:44+00:00",
+   "gridUpdated": "2026-12-24T00:03:08+00:00",
    "gridUrl": "https://api.weather.gov/gridpoints/SJU/271,64"
   }
  },
@@ -10821,285 +10694,285 @@
   "CPC 6\u201310 day precipitation": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_6_10_day_outlk/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.512346+00:00"
+   "checkedAt": "2026-12-24T01:11:27.704709+00:00"
   },
   "CPC 6\u201310 day temperature": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_6_10_day_outlk/MapServer/0",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.499440+00:00"
+   "checkedAt": "2026-12-24T01:11:27.655258+00:00"
   },
   "CPC 8\u201314 day precipitation": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_8_14_day_outlk/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.539883+00:00"
+   "checkedAt": "2026-12-24T01:11:27.824534+00:00"
   },
   "CPC 8\u201314 day temperature": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_8_14_day_outlk/MapServer/0",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.537478+00:00"
+   "checkedAt": "2026-12-24T01:11:27.720573+00:00"
   },
   "CPC hazards fire/drought 3\u20137": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/7",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:23.446500+00:00"
+   "checkedAt": "2026-12-24T01:11:30.093326+00:00"
   },
   "CPC hazards fire/drought 8\u201314": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/8",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:23.500361+00:00"
+   "checkedAt": "2026-12-24T01:11:30.208740+00:00"
   },
   "CPC hazards precipitation 3\u20137": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/4",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:23.275935+00:00"
+   "checkedAt": "2026-12-24T01:11:30.006371+00:00"
   },
   "CPC hazards precipitation 8\u201314": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/6",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:23.285038+00:00"
+   "checkedAt": "2026-12-24T01:11:30.007400+00:00"
   },
   "CPC hazards temperature 3\u20137": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:22.837436+00:00"
+   "checkedAt": "2026-12-24T01:11:29.334129+00:00"
   },
   "CPC hazards temperature 8\u201314": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/3",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:23.066631+00:00"
+   "checkedAt": "2026-12-24T01:11:29.624941+00:00"
   },
   "Long Island \u00b7 NWS alerts": {
    "url": "https://api.weather.gov/alerts/active?point=40.7934,-73.4151",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:02.733421+00:00"
+   "checkedAt": "2026-12-24T01:11:14.787303+00:00"
   },
   "Long Island \u00b7 NWS grid": {
    "url": "https://api.weather.gov/gridpoints/OKX/53,49",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:06.076945+00:00"
+   "checkedAt": "2026-12-24T01:11:15.274248+00:00"
   },
   "Long Island \u00b7 NWS hourly": {
    "url": "https://api.weather.gov/gridpoints/OKX/53,49/forecast/hourly",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:09.075199+00:00"
+   "checkedAt": "2026-12-24T01:11:15.887127+00:00"
   },
   "Long Island \u00b7 NWS point": {
    "url": "https://api.weather.gov/points/40.7934,-73.4151",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:06.054885+00:00"
+   "checkedAt": "2026-12-24T01:11:15.212678+00:00"
   },
   "NHC 7-day development": {
    "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather_summary/MapServer/3",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:23.509325+00:00"
+   "checkedAt": "2026-12-24T01:11:30.258156+00:00"
   },
   "NHC active systems": {
    "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather_summary/MapServer/5",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:23.538123+00:00"
+   "checkedAt": "2026-12-24T01:11:30.402206+00:00"
   },
   "NHC forecast cones": {
    "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather_summary/MapServer/7",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:23.547428+00:00"
+   "checkedAt": "2026-12-24T01:11:30.421914+00:00"
   },
   "NYC \u00b7 NWS alerts": {
    "url": "https://api.weather.gov/alerts/active?point=40.7812,-73.9665",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:02.734171+00:00"
+   "checkedAt": "2026-12-24T01:11:14.788022+00:00"
   },
   "NYC \u00b7 NWS grid": {
    "url": "https://api.weather.gov/gridpoints/OKX/34,45",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:06.115333+00:00"
+   "checkedAt": "2026-12-24T01:11:15.456375+00:00"
   },
   "NYC \u00b7 NWS hourly": {
    "url": "https://api.weather.gov/gridpoints/OKX/34,45/forecast/hourly",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:06.152127+00:00"
+   "checkedAt": "2026-12-24T01:11:15.649010+00:00"
   },
   "NYC \u00b7 NWS point": {
    "url": "https://api.weather.gov/points/40.7812,-73.9665",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:06.063236+00:00"
+   "checkedAt": "2026-12-24T01:11:15.398815+00:00"
   },
   "OKX \u00b7 AFD": {
    "url": "https://api.weather.gov/products/types/AFD/locations/OKX",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:15.215180+00:00"
+   "checkedAt": "2026-12-24T01:11:17.376071+00:00"
   },
   "OKX \u00b7 HWO": {
    "url": "https://api.weather.gov/products/types/HWO/locations/OKX",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:12.317337+00:00"
+   "checkedAt": "2026-12-24T01:11:16.749026+00:00"
   },
   "SJU \u00b7 AFD": {
    "url": "https://api.weather.gov/products/types/AFD/locations/SJU",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:19.320246+00:00"
+   "checkedAt": "2026-12-24T01:11:17.788702+00:00"
   },
   "SJU \u00b7 HWO": {
    "url": "https://api.weather.gov/products/types/HWO/locations/SJU",
    "ok": false,
-   "checkedAt": "2026-12-23T23:46:17.518259+00:00",
+   "checkedAt": "2026-12-24T01:11:17.566796+00:00",
    "error": "Unavailable or invalid product"
   },
   "SPC Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:20.864938+00:00"
+   "checkedAt": "2026-12-24T01:11:18.168643+00:00"
   },
   "SPC Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/9",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:20.865191+00:00"
+   "checkedAt": "2026-12-24T01:11:18.168325+00:00"
   },
   "SPC Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/17",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:20.865402+00:00"
+   "checkedAt": "2026-12-24T01:11:18.168935+00:00"
   },
   "SPC Day 4": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/21",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:20.865602+00:00"
+   "checkedAt": "2026-12-24T01:11:18.169290+00:00"
   },
   "SPC Day 5": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/22",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:20.908942+00:00"
+   "checkedAt": "2026-12-24T01:11:18.640964+00:00"
   },
   "SPC Day 6": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/23",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:20.995131+00:00"
+   "checkedAt": "2026-12-24T01:11:18.642078+00:00"
   },
   "SPC Day 7": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/24",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.042460+00:00"
+   "checkedAt": "2026-12-24T01:11:18.875293+00:00"
   },
   "SPC Day 8": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/25",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.068997+00:00"
+   "checkedAt": "2026-12-24T01:11:18.899485+00:00"
   },
   "St. Croix \u00b7 NWS alerts": {
    "url": "https://api.weather.gov/alerts/active?point=17.7019,-64.7986",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:02.736992+00:00"
+   "checkedAt": "2026-12-24T01:11:14.790916+00:00"
   },
   "St. Croix \u00b7 NWS grid": {
    "url": "https://api.weather.gov/gridpoints/SJU/271,64",
    "ok": false,
-   "checkedAt": "2026-12-23T23:46:05.951477+00:00",
+   "checkedAt": "2026-12-24T01:11:15.416067+00:00",
    "error": "Partial grid \u00b7 missing or unsupported fields"
   },
   "St. Croix \u00b7 NWS hourly": {
    "url": "https://api.weather.gov/gridpoints/SJU/271,64/forecast/hourly",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:09.031292+00:00"
+   "checkedAt": "2026-12-24T01:11:15.846892+00:00"
   },
   "St. Croix \u00b7 NWS point": {
    "url": "https://api.weather.gov/points/17.7019,-64.7986",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:05.917101+00:00"
+   "checkedAt": "2026-12-24T01:11:15.316353+00:00"
   },
   "St. Thomas \u00b7 NWS alerts": {
    "url": "https://api.weather.gov/alerts/active?point=18.3373,-64.9734",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:02.734631+00:00"
+   "checkedAt": "2026-12-24T01:11:14.788500+00:00"
   },
   "St. Thomas \u00b7 NWS grid": {
    "url": "https://api.weather.gov/gridpoints/SJU/256,120",
    "ok": false,
-   "checkedAt": "2026-12-23T23:46:06.242553+00:00",
+   "checkedAt": "2026-12-24T01:11:15.497911+00:00",
    "error": "Partial grid \u00b7 missing or unsupported fields"
   },
   "St. Thomas \u00b7 NWS hourly": {
    "url": "https://api.weather.gov/gridpoints/SJU/256,120/forecast/hourly",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:08.808131+00:00"
+   "checkedAt": "2026-12-24T01:11:15.902242+00:00"
   },
   "St. Thomas \u00b7 NWS point": {
    "url": "https://api.weather.gov/points/18.3373,-64.9734",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:06.209467+00:00"
+   "checkedAt": "2026-12-24T01:11:15.376316+00:00"
   },
   "WPC ice >0.25 in Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/4",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.178769+00:00"
+   "checkedAt": "2026-12-24T01:11:20.183878+00:00"
   },
   "WPC ice >0.25 in Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/9",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.335124+00:00"
+   "checkedAt": "2026-12-24T01:11:26.443354+00:00"
   },
   "WPC ice >0.25 in Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/14",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.476075+00:00"
+   "checkedAt": "2026-12-24T01:11:27.624860+00:00"
   },
   "WPC rainfall Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer/0",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.079320+00:00"
+   "checkedAt": "2026-12-24T01:11:19.117687+00:00"
   },
   "WPC rainfall Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.214920+00:00"
+   "checkedAt": "2026-12-24T01:11:20.387435+00:00"
   },
   "WPC rainfall Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer/2",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.417468+00:00"
+   "checkedAt": "2026-12-24T01:11:26.649206+00:00"
   },
   "WPC snow 12 in Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/3",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.145324+00:00"
+   "checkedAt": "2026-12-24T01:11:19.928809+00:00"
   },
   "WPC snow 12 in Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/8",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.314938+00:00"
+   "checkedAt": "2026-12-24T01:11:26.097314+00:00"
   },
   "WPC snow 12 in Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/13",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.465762+00:00"
+   "checkedAt": "2026-12-24T01:11:27.510467+00:00"
   },
   "WPC snow 4 in Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.111053+00:00"
+   "checkedAt": "2026-12-24T01:11:19.354217+00:00"
   },
   "WPC snow 4 in Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/6",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.260648+00:00"
+   "checkedAt": "2026-12-24T01:11:20.626903+00:00"
   },
   "WPC snow 4 in Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/11",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.419294+00:00"
+   "checkedAt": "2026-12-24T01:11:26.850807+00:00"
   },
   "WPC snow 8 in Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/2",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.127694+00:00"
+   "checkedAt": "2026-12-24T01:11:19.651039+00:00"
   },
   "WPC snow 8 in Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/7",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.306208+00:00"
+   "checkedAt": "2026-12-24T01:11:25.798472+00:00"
   },
   "WPC snow 8 in Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/12",
    "ok": true,
-   "checkedAt": "2026-12-23T23:46:21.447235+00:00"
+   "checkedAt": "2026-12-24T01:11:27.453057+00:00"
   }
  },
  "rules": {

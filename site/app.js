@@ -101,16 +101,9 @@ function briefingIsStale() {
 function renderFeatured(featured) {
   if (!featured) return;
   const hero = node('article', '', 'hero');
-  const photo = node('figure','');
-  const image = node('img','');
-  image.src = 'Aerial%20construction%20risk%20intelligence%20hub.png';
-  image.width = 1536;
-  image.height = 1024;
-  image.alt = 'HG Construction Risk Intelligence Hub graphic showing an aerial view of an urban utility work zone';
-  photo.append(image);
   const title = node('h2','');
   title.append(briefLink(featured));
-  hero.append(photo,node('p','Lead story · ' + featured.kind,'kicker'),title,
+  hero.append(node('p','Lead story · ' + featured.kind,'kicker'),title,
     metadata(featured),node('p',featured.summary),articleDetails(featured),
     link('Original publication',featured.url));
   find('featured').append(hero);

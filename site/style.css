@@ -342,7 +342,17 @@
 .dashboard-lead #featured{min-width:0;border-top:3px solid var(--navy);padding-top:var(--dashboard-space)}
 .dashboard-lead #featured:empty{display:none}
 .dashboard-lead .hero h2{font-size:clamp(1.75rem,3.1vw,2.9rem)}
-.dashboard-lead .hero img{width:100%;max-height:23rem;object-fit:cover}
+/* Homepage identity artwork is independent of the rotating lead article.
+   Center the entire graphic across both editorial columns without cropping. */
+.dashboard-banner{margin:var(--dashboard-gap) auto 0;max-width:40rem}
+.dashboard-banner img{display:block;width:100%;height:auto;margin-inline:auto}
+@media(max-width:550px){
+ .dashboard-home .masthead-brand{flex-direction:column;gap:.35rem}
+ .dashboard-home .masthead-brand img{width:3rem}
+ .dashboard-home .masthead h1{font-size:clamp(1.7rem,6vw,2.2rem);line-height:1.08}
+ .dashboard-home .masthead p{font-size:.73rem;letter-spacing:.09em}
+}
+@media print{.dashboard-banner{display:none!important}}
 .dashboard-top .ranked li{padding:.65rem .25rem}
 .dashboard-rail{display:grid;gap:var(--dashboard-gap);border-left:1px solid var(--line);padding-left:var(--dashboard-gap)}
 .dashboard-rail .section-title{font-size:1.35rem}

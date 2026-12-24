@@ -52,7 +52,11 @@ class DashboardLayout(unittest.TestCase):
                 self.assertEqual({}, {id_: tag for id_, tag in baseline["ids"].items()
                                       if page.ids.get(id_) != tag})
                 self.assertFalse(set(baseline["links"]) - page.links)
-                self.assertTrue(all(script in page.scripts for script in baseline["scripts"]))
+                # Cache-busting query values may change without removing a script.
+                def script_paths(scripts):
+                    return {(src.split("?", 1)[0], view.split("?", 1)[0] if view else None)
+                            for src, view in scripts}
+                self.assertFalse(script_paths(baseline["scripts"]) - script_paths(page.scripts))
 
     def test_seven_navigation_groups_preserve_shared_links(self):
         nav = Inventory((ROOT / "layout/nav.html").read_text())

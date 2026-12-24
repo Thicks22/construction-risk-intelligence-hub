@@ -697,8 +697,8 @@
     "pdf": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
     "firstDate": "2026-12-14",
     "lastDate": "2026-12-19",
-    "lastChecked": "2026-12-23T19:48:47+00:00",
-    "lastSuccess": "2026-12-23T19:48:47+00:00",
+    "lastChecked": "2026-12-24T11:42:55+00:00",
+    "lastSuccess": "2026-12-24T11:42:55+00:00",
     "lastChanged": "2026-12-14T21:31:30+00:00",
     "signature": "2fe5685b7b9ac42006ba8740244c6a87c6db63b4611d80b2d7a97ba275dbc28f",
     "pdfHash": "73ec1ac7164467e32d0e0bf7a5726a4ab6c7caf36f66562887472ff5778895ca",
@@ -748,11 +748,11 @@
     "roadwork": {
       "metadata": {
         "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-        "lastChecked": "2026-12-23T19:48:47+00:00",
+        "lastChecked": "2026-12-24T11:42:55+00:00",
         "status": "verified",
-        "signature": "464c0ad0b74e6be38de1b6bb63a57481a976c245598198baef25834d890661b9",
-        "lastChanged": "2026-12-23T11:39:09+00:00",
-        "lastSuccess": "2026-12-23T19:48:47+00:00"
+        "signature": "1e02ff524a233d4015006405aa6670d2d3bdf51c66d2e251be662fe85de26629",
+        "lastChanged": "2026-12-24T11:42:55+00:00",
+        "lastSuccess": "2026-12-24T11:42:55+00:00"
       },
       "features": [
         {
@@ -5365,38 +5365,6 @@
         },
         {
           "type": "Feature",
-          "id": "road-3537923ca90635b2bdae726a8373c48a1f39a9a0863b38a323abdd7044baa4d2",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.98523672491987,
-                  40.68228130610921
-                ],
-                [
-                  -73.98567184151334,
-                  40.681642070818214
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Nevins Street",
-            "location": "Baltic Street to Butler Street · Dep Contractor Major Installation Sewer",
-            "start": "2026-12-18",
-            "end": "2026-12-23",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
           "id": "road-88cdb0a85ef5b27c256099fe6bbbe137878662c7735fe288741f78ba893a8f2d",
           "geometry": {
             "type": "MultiLineString",
@@ -5580,38 +5548,6 @@
             "location": "Bend to Bend · Major Installation - Gas",
             "start": "2026-12-19",
             "end": "2027-03-19",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-17268e9d5bc496f3497fc353ae180655414fa03cca140173155d214858c3e73f",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.98610388255541,
-                  40.68100852200981
-                ],
-                [
-                  -73.98413878016785,
-                  40.68024537021345
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Douglass Street",
-            "location": "3 Avenue to Nevins Street · Dep Contractor Major Installation Sewer",
-            "start": "2026-12-22",
-            "end": "2026-12-23",
             "status": "Closure permit window",
             "note": "Closures may apply for only part of the permit window. Check posted conditions.",
             "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Construction safety, infrastructure and regulatory news.">
-<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=balanced-dashboard-1">
-<script defer src="source-ticker.js?v=5"></script><script defer src="laborpress.js"></script><script defer src="field-watch.js?v=calendar"></script><script defer src="source-snapshot.js?v=1" data-view="app.js?v=centered-banner-1"></script><script defer src="weather.js?v=3"></script><script defer src="quote.js?v=3"></script><script defer src="quarter-end.js?v=1"></script></head>
+<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=three-column-overview-1">
+<script defer src="source-ticker.js?v=5"></script><script defer src="laborpress.js"></script><script defer src="field-watch.js?v=calendar"></script><script defer src="source-snapshot.js?v=1" data-view="app.js?v=full-width-calendar-1"></script><script defer src="weather.js?v=3"></script><script defer src="quote.js?v=3"></script><script defer src="quarter-end.js?v=1"></script></head>
 <body class="dashboard-home"><a class="skip" href="#main">Skip to content</a>
 <header><div class="edition"><div class="wrap"><time id="edition-date"></time><div class="edition-source-status"><span id="last-updated"></span><span id="attempt"></span><span id="source-check-summary"></span><a href="sources.html#monitor">Source Monitoring</a></div></div></div>
 <div class="wrap masthead"><h1><a class="masthead-brand" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span class="masthead-name">HG Construction Risk <span class="masthead-line">Intelligence Hub</span></span></a></h1><p>Safety, insurance, regulation &amp; infrastructure</p></div>
@@ -124,36 +124,36 @@
 <noscript><section class="noscript-links"><h2 class="section-title">Browse without JavaScript</h2><p>Story lists load with JavaScript. These pages and official sources work without it:</p><ul><li><a href="toolbox-talks.html">Toolbox Talks</a></li><li><a href="safety-videos.html">Safety Videos</a></li><li><a href="safety-statistics.html">Data &amp; Benchmarks</a></li><li><a href="traffic.html">Traffic &amp; Road Risk</a></li><li><a href="underground-utilities.html">Underground Utilities</a></li><li><a href="resources.html">Resource Library</a></li><li><a href="https://www.osha.gov/">OSHA</a></li><li><a href="https://www.cdc.gov/niosh/construction/">NIOSH Construction</a></li><li><a href="https://www.federalregister.gov/">Federal Register</a></li></ul></section></noscript>
 
 
+<section class="dashboard-overview" aria-label="Dashboard overview">
 <figure class="dashboard-banner">
 <img src="Aerial%20construction%20risk%20intelligence%20hub.png" width="1536" height="1024" alt="HG Construction Risk Intelligence Hub graphic showing an aerial view of an urban utility work zone">
 </figure>
-<div class="dashboard-grid"><div class="dashboard-lead">
-<section id="featured" aria-label="Featured article"></section>
-<section class="dashboard-top"><h2 class="section-title">Top Five Stories</h2><ol id="top" class="ranked"></ol></section>
-</div><aside class="dashboard-rail" aria-label="Compliance and safety intelligence">
-<section id="deadlines"><h2 class="section-title">Compliance Calendar</h2><div id="calendar-preview"></div>
-<details id="calendar-more"><summary>View full calendar</summary>
-<p class="meta"><a href="regulatory.html#deadlines">Open the regulatory calendar</a> · <a href="regulatory.html#official-alerts">Official OSHA &amp; DOL Alerts</a></p>
-<h3>Upcoming Regulatory Dates</h3><div id="calendar"></div>
-<h3>Regulatory Updates Worth Watching</h3><div id="regulatory-updates"></div>
-</details></section>
-</aside>
-<section class="dashboard-signals" aria-label="Safety and operational intelligence">
+<div class="dashboard-overview-left">
 <aside id="one-number" aria-labelledby="one-number-heading"><h2 class="section-title" id="one-number-heading">One Number to Know</h2><div id="weekly-statistic"></div><p class="meta"><a href="safety-statistics.html">View Safety Statistics</a></p></aside>
-<section id="safety"><h2 class="section-title">OSHA &amp; Construction Health and Safety</h2><p><a class="desk-link" href="osha.html">Open OSHA Intelligence Center →</a></p><details><summary>Latest safety stories &amp; research</summary><p class="meta">Research and prevention resources <a href="https://www.cpwr.com/research/data-center/data-reports/">CPWR Data Center</a> · <a href="https://www.cdc.gov/niosh/construction/">NIOSH Construction</a></p><div id="safety-trends"><div id="safety-stories"></div></div></details><p class="meta"><a class="view-all" data-topic="safety" href="?topic=safety#latest" aria-label="View all OSHA &amp; Construction Health and Safety">View all</a></p></section>
-
-
-<div class="dashboard-operational">
 <section id="quarter-end" aria-labelledby="quarter-end-heading" hidden>
 <h2 class="section-title" id="quarter-end-heading">Quarter End</h2>
 <p class="quarter-remaining" id="quarter-remaining"></p>
 <p class="meta"><span id="quarter-label"></span> · <time id="quarter-date"></time></p>
 </section>
-<div class="dashboard-regional">
+</div>
+<div class="dashboard-overview-right">
+<section id="deadlines"><h2 class="section-title">Compliance Calendar</h2><div id="calendar-preview"></div>
+<p class="meta"><a class="calendar-jump" href="#calendar-more">View full calendar ↓</a></p></section>
+<section id="safety"><h2 class="section-title">OSHA &amp; Construction Health and Safety</h2><p><a class="desk-link" href="osha.html">Open OSHA Intelligence Center →</a></p><details><summary>Latest safety stories &amp; research</summary><p class="meta">Research and prevention resources <a href="https://www.cpwr.com/research/data-center/data-reports/">CPWR Data Center</a> · <a href="https://www.cdc.gov/niosh/construction/">NIOSH Construction</a></p><div id="safety-trends"><div id="safety-stories"></div></div></details><p class="meta"><a class="view-all" data-topic="safety" href="?topic=safety#latest" aria-label="View all OSHA &amp; Construction Health and Safety">View all</a></p></section>
+</div>
+</section>
+<details id="calendar-more"><summary>View full calendar</summary>
+<p class="meta"><a href="regulatory.html#deadlines">Open the regulatory calendar</a> · <a href="regulatory.html#official-alerts">Official OSHA &amp; DOL Alerts</a></p>
+<h3>Upcoming Regulatory Dates</h3><div id="calendar" class="dashboard-date-grid"></div>
+<h3>Regulatory Updates Worth Watching</h3><div id="regulatory-updates" class="dashboard-date-grid"></div>
+</details>
+<div class="dashboard-grid">
+<div class="dashboard-lead"><section id="featured" aria-label="Featured article"></section></div>
+<div class="dashboard-rail"><section class="dashboard-top"><h2 class="section-title">Top Five Stories</h2><ol id="top" class="ranked"></ol></section></div>
+<div class="dashboard-region-row"><div class="dashboard-regional">
 <section id="regional"><h2 class="section-title">Regional Regulatory Intelligence</h2><label for="region">Choose a jurisdiction</label><select id="region"></select><details class="regional-results"><summary>Regional developments &amp; resources</summary><div id="region-resources"></div><div id="region-stories"></div><p class="meta"><a class="view-all" data-topic="regional" href="?topic=regional#latest" aria-label="View all Regional Regulatory Intelligence">View all</a></p></details></section>
+</div></div>
 </div>
-</div>
-</section></div>
 <section class="dashboard-quick" aria-labelledby="quick-access-heading">
 <h2 class="section-title" id="quick-access-heading">Quick Access</h2>
 <ul class="quick-access-grid">

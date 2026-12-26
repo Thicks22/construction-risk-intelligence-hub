@@ -697,8 +697,8 @@
     "pdf": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
     "firstDate": "2026-12-14",
     "lastDate": "2026-12-19",
-    "lastChecked": "2026-12-25T11:37:12+00:00",
-    "lastSuccess": "2026-12-25T11:37:12+00:00",
+    "lastChecked": "2026-12-26T11:27:53+00:00",
+    "lastSuccess": "2026-12-26T11:27:53+00:00",
     "lastChanged": "2026-12-14T21:31:30+00:00",
     "signature": "2fe5685b7b9ac42006ba8740244c6a87c6db63b4611d80b2d7a97ba275dbc28f",
     "pdfHash": "73ec1ac7164467e32d0e0bf7a5726a4ab6c7caf36f66562887472ff5778895ca",
@@ -748,11 +748,11 @@
     "roadwork": {
       "metadata": {
         "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-        "lastChecked": "2026-12-25T11:37:12+00:00",
+        "lastChecked": "2026-12-26T11:27:53+00:00",
         "status": "verified",
-        "signature": "1e02ff524a233d4015006405aa6670d2d3bdf51c66d2e251be662fe85de26629",
-        "lastChanged": "2026-12-24T11:42:55+00:00",
-        "lastSuccess": "2026-12-25T11:37:12+00:00"
+        "signature": "9c363b65efb4118b1b4ae8d866d2bd095fa8833663f62aac0c0ef81e5460fc80",
+        "lastChanged": "2026-12-26T11:27:53+00:00",
+        "lastSuccess": "2026-12-26T11:27:53+00:00"
       },
       "features": [
         {
@@ -3013,38 +3013,6 @@
         },
         {
           "type": "Feature",
-          "id": "road-07ba7d53b5315df60e4753fd6c4757684c398651249b1cee7887fa7db7c33954",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.97486899941426,
-                  40.6186429176412
-                ],
-                [
-                  -73.97449567230935,
-                  40.61669681737279
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Mc Donald Avenue",
-            "location": "Bay Parkway to Washington Cemetery Boundary · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-05",
-            "end": "2026-12-25",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
           "id": "road-07c0ee348949c7e4b02f1545cb0d1c3d3101cb393a988e5a8221f383b54a9334",
           "geometry": {
             "type": "MultiLineString",
@@ -3068,70 +3036,6 @@
             "location": "Atlantic Avenue to Nycta Subway · D.D.C. Contractor Major Reconstruction",
             "start": "2026-12-05",
             "end": "2027-03-05",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-0bab6761dd4f071c311e32c1a3d6aca8107c3eb5df3a54db35702d3bd3ef99d6",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.97521920509426,
-                  40.62684678519618
-                ],
-                [
-                  -73.97507611312372,
-                  40.626113767105934
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "East    2 Street",
-            "location": "Avenue I to Elmwood Avenue · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-05",
-            "end": "2026-12-25",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-0bb01ee4366097d52c88501c873e7fb382651c550712416ba96c14368f05dbb1",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.97399319429402,
-                  40.6140298940212
-                ],
-                [
-                  -73.97290327003583,
-                  40.614152968617205
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Avenue N",
-            "location": "East    2 Street to Nycta Subway · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-05",
-            "end": "2026-12-25",
             "status": "Closure permit window",
             "note": "Closures may apply for only part of the permit window. Check posted conditions.",
             "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
@@ -3292,38 +3196,6 @@
             "location": "Nycta Subway to Van Sinderen Avenue · D.D.C. Contractor Major Reconstruction",
             "start": "2026-12-05",
             "end": "2027-03-05",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-3d0b4f6df65a6958a14dfd22bd0baf6ab355a7d53dc6bd41cbb992b53a68b56b",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.97623453725775,
-                  40.62597634992293
-                ],
-                [
-                  -73.97580132192691,
-                  40.623593546576316
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Mc Donald Avenue",
-            "location": "20 Avenue to Avenue J · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-05",
-            "end": "2026-12-25",
             "status": "Closure permit window",
             "note": "Closures may apply for only part of the permit window. Check posted conditions.",
             "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
@@ -3593,38 +3465,6 @@
         },
         {
           "type": "Feature",
-          "id": "road-a1998e554da891668caca9daf2c9fc18bc83e0481b036db4b55a4f87327e94bc",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.97580132192691,
-                  40.623593546576316
-                ],
-                [
-                  -73.97529586347294,
-                  40.620913355649215
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Mc Donald Avenue",
-            "location": "Avenue J to Bay Parkway · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-05",
-            "end": "2026-12-25",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
           "id": "road-a8bcc8fb7fc8fcdb377495ab9c9ffef34c33daf592cf916ad310ca3a7d22c163",
           "geometry": {
             "type": "MultiLineString",
@@ -3817,70 +3657,6 @@
         },
         {
           "type": "Feature",
-          "id": "road-c9450a50dd8b835d698ef28788f89cced24520d329f25f85e7f2473ddcad5dd8",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.97486899941426,
-                  40.6186429176412
-                ],
-                [
-                  -73.97449567230935,
-                  40.61669681737279
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Mc Donald Avenue",
-            "location": "Avenue M to Washington Cemetery Boundary · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-05",
-            "end": "2026-12-25",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-caa0e315c39cbbe77a04d50e6c9c539918fbd6e58928abf83f0dffbc5c99f42d",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.97449567230935,
-                  40.61669681737279
-                ],
-                [
-                  -73.97444328476209,
-                  40.61642164259835
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Mc Donald Avenue",
-            "location": "Avenue M to Washington Cemetery Boundary · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-05",
-            "end": "2026-12-25",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
           "id": "road-cfd12520a69a762f338bf0576c0769dc6c2999cec389d9b7f401be9fb92ea29d",
           "geometry": {
             "type": "MultiLineString",
@@ -3945,38 +3721,6 @@
         },
         {
           "type": "Feature",
-          "id": "road-da6e79ce5ae1e88acef92be3a87a80b6e2211e68e5f9c73e724cf73f4972390c",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.97486899941426,
-                  40.6186429176412
-                ],
-                [
-                  -73.97449567230935,
-                  40.61669681737279
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Mc Donald Avenue",
-            "location": "Washington Cemetery Boundary to Washington Cemetery Boundary · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-05",
-            "end": "2026-12-25",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
           "id": "road-dddd56c7c9a70c23e3fcb58852a8c47d30e7cdc57b58eeaaacc67981a81730e9",
           "geometry": {
             "type": "MultiLineString",
@@ -4000,70 +3744,6 @@
             "location": "Amboy Street to Bend · D.D.C. Contractor Major Reconstruction",
             "start": "2026-12-05",
             "end": "2027-03-05",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-ddf508b4937dfac9b85363dc6d94b716384ad4c93f9562f334f8f0f6a6c8cd17",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.97529586347294,
-                  40.620913355649215
-                ],
-                [
-                  -73.97493239070303,
-                  40.61899297914827
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Mc Donald Avenue",
-            "location": "Bay Parkway to Washington Cemetery Boundary · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-05",
-            "end": "2026-12-25",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-df113927c55e64c5824c8349a2c9641cc6071baf6e946d0774b7dcff44372cc0",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.97444328476209,
-                  40.61642164259835
-                ],
-                [
-                  -73.97399319429402,
-                  40.6140298940212
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Mc Donald Avenue",
-            "location": "24 Avenue to Avenue M · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-05",
-            "end": "2026-12-25",
             "status": "Closure permit window",
             "note": "Closures may apply for only part of the permit window. Check posted conditions.",
             "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
@@ -4172,102 +3852,6 @@
             "location": "East New York Avenue to Herkimer Street · D.D.C. Contractor Major Reconstruction",
             "start": "2026-12-05",
             "end": "2027-03-05",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-f56750a07b0e5790d98cb726651f0f299465e5616420dced9b39ecf9ca83d898",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.97493239070303,
-                  40.61899297914827
-                ],
-                [
-                  -73.97486899941426,
-                  40.6186429176412
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Mc Donald Avenue",
-            "location": "Bay Parkway to Washington Cemetery Boundary · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-05",
-            "end": "2026-12-25",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-faff2e58d71e934f0a5c1d6be83a2cd73e53e78e26c655a8ab61feb44c64d490",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.97527433161089,
-                  40.62712913704666
-                ],
-                [
-                  -73.97521920509426,
-                  40.62684678519618
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "East    2 Street",
-            "location": "Avenue I to Elmwood Avenue · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-05",
-            "end": "2026-12-25",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-fb00a74b96859112b365a91a8ca16b714c797a281b6032e142dd292315d369d3",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.97580132192691,
-                  40.623593546576316
-                ],
-                [
-                  -73.97462513151474,
-                  40.62372365228176
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Avenue J",
-            "location": "East    2 Street to Mc Donald Avenue · Rapid Transit Construct/ Alteration",
-            "start": "2026-12-05",
-            "end": "2026-12-25",
             "status": "Closure permit window",
             "note": "Closures may apply for only part of the permit window. Check posted conditions.",
             "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",

@@ -13346,7 +13346,7 @@ window.HUB_DATA = {
         "inspectUrl": "https://www.laborpress.org/fake-safety-cards-put-20000-construction-workers-at-risk-final-guilty-plea-follows-death-of-worker-who-received-fake-training",
         "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
         "scope": "existing",
-        "flaggedAt": "2026-12-27T17:40:00+00:00",
+        "flaggedAt": "2026-12-27T18:51:53+00:00",
         "name": "Incident Watch \u00b7 2e61930c80c69f6b",
         "id": "59c60c3049092b068a3ee33e",
         "lastSuccess": null,
@@ -13358,7 +13358,7 @@ window.HUB_DATA = {
         "inspectUrl": "https://www.laborpress.org/liuna-local-79-workers-speak-out-on-alleged-labor-broker-abuses-in-affordable-housing",
         "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
         "scope": "existing",
-        "flaggedAt": "2026-12-27T17:40:00+00:00",
+        "flaggedAt": "2026-12-27T18:51:53+00:00",
         "name": "Incident Watch \u00b7 af7f13f97764337a",
         "id": "2e7e92bc02801b3bfcabdbbd",
         "lastSuccess": null,
@@ -13370,7 +13370,7 @@ window.HUB_DATA = {
         "inspectUrl": "https://www.safetyandhealthmagazine.com/federal-court-strikes-down-oshas-revision-to-its-worker-walkaround-representation-rule",
         "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
         "scope": "existing",
-        "flaggedAt": "2026-12-27T17:40:00+00:00",
+        "flaggedAt": "2026-12-27T18:51:53+00:00",
         "name": "Incident Watch \u00b7 dac42032745fc97d",
         "id": "77650d03c19a1e7d6934cf39",
         "lastSuccess": null,
@@ -15092,7 +15092,7 @@ window.HUB_DATA = {
       "inspectUrl": "https://www.laborpress.org/fake-safety-cards-put-20000-construction-workers-at-risk-final-guilty-plea-follows-death-of-worker-who-received-fake-training",
       "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
       "scope": "existing",
-      "flaggedAt": "2026-12-27T17:40:00+00:00"
+      "flaggedAt": "2026-12-27T18:51:53+00:00"
     },
     "Incident Watch \u00b7 af7f13f97764337a": {
       "category": "Industry Incident Watch",
@@ -15100,7 +15100,7 @@ window.HUB_DATA = {
       "inspectUrl": "https://www.laborpress.org/liuna-local-79-workers-speak-out-on-alleged-labor-broker-abuses-in-affordable-housing",
       "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
       "scope": "existing",
-      "flaggedAt": "2026-12-27T17:40:00+00:00"
+      "flaggedAt": "2026-12-27T18:51:53+00:00"
     },
     "Incident Watch \u00b7 dac42032745fc97d": {
       "category": "Industry Incident Watch",
@@ -15108,7 +15108,7 @@ window.HUB_DATA = {
       "inspectUrl": "https://www.safetyandhealthmagazine.com/federal-court-strikes-down-oshas-revision-to-its-worker-walkaround-representation-rule",
       "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
       "scope": "existing",
-      "flaggedAt": "2026-12-27T17:40:00+00:00"
+      "flaggedAt": "2026-12-27T18:51:53+00:00"
     }
   },
   "subcontractors": [
@@ -15324,7 +15324,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/news/newsreleases/search",
-      "checkedAt": "2026-12-27T17:40:00+00:00",
+      "checkedAt": "2026-12-27T18:51:53+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -15349,7 +15349,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/laws-regs/interpretations",
-      "checkedAt": "2026-12-27T17:40:00+00:00",
+      "checkedAt": "2026-12-27T18:51:53+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -15372,7 +15372,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/enforcement/directives/search",
-      "checkedAt": "2026-12-27T17:40:00+00:00",
+      "checkedAt": "2026-12-27T18:51:53+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -15396,12 +15396,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "occupational-safety-and-health-administration",
-      "checkedAt": "2026-12-27T17:40:00+00:00",
+      "checkedAt": "2026-12-27T18:51:53+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-17",
-      "lastSuccess": "2026-12-27T17:40:00+00:00",
+      "lastSuccess": "2026-12-27T18:51:53+00:00",
       "discovered": 1,
       "collected": 0,
       "added": 0,
@@ -15420,13 +15420,13 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "federal-motor-carrier-safety-administration",
-      "checkedAt": "2026-12-27T17:40:00+00:00",
+      "checkedAt": "2026-12-27T18:51:53+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-21",
       "lastContentAt": "2026-12-20T05:43:56+00:00",
-      "lastSuccess": "2026-12-27T17:40:00+00:00",
+      "lastSuccess": "2026-12-27T18:51:53+00:00",
       "discovered": 4,
       "collected": 0,
       "added": 0,
@@ -15445,7 +15445,7 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "pipeline-and-hazardous-materials-safety-administration",
-      "checkedAt": "2026-12-27T17:40:00+00:00",
+      "checkedAt": "2026-12-27T18:51:53+00:00",
       "count": 4,
       "error": "Original article link could not be verified | Original article link could not be verified",
       "ok": false,
@@ -15474,7 +15474,7 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "transportation-department",
-      "checkedAt": "2026-12-27T17:40:00+00:00",
+      "checkedAt": "2026-12-27T18:51:53+00:00",
       "count": 7,
       "error": "Original article link could not be verified | Original article link could not be verified | Original article link could not be verified",
       "ok": false,
@@ -15502,12 +15502,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "environmental-protection-agency",
-      "checkedAt": "2026-12-27T17:40:00+00:00",
+      "checkedAt": "2026-12-27T18:51:53+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-23",
-      "lastSuccess": "2026-12-27T17:40:00+00:00",
+      "lastSuccess": "2026-12-27T18:51:53+00:00",
       "discovered": 23,
       "collected": 0,
       "added": 0,
@@ -15526,12 +15526,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "coast-guard",
-      "checkedAt": "2026-12-27T17:40:00+00:00",
+      "checkedAt": "2026-12-27T18:51:53+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-23",
-      "lastSuccess": "2026-12-27T17:40:00+00:00",
+      "lastSuccess": "2026-12-27T18:51:53+00:00",
       "discovered": 6,
       "collected": 0,
       "added": 0,
@@ -15544,7 +15544,7 @@ window.HUB_DATA = {
       "tier": "hourly regulatory"
     }
   },
-  "priorityRun": "52146507561",
+  "priorityRun": "52155320973",
   "regulatoryAudit": "2026-12-27",
   "monitoring": {
     "sourcePerformance": {
@@ -17561,13 +17561,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-27": {
-            "attempts": 19,
-            "failed": 19,
+            "attempts": 20,
+            "failed": 20,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T17:40:00+00:00"
+        "lastAttempt": "2026-12-27T18:51:53+00:00"
       },
       "priority:OSHA \u00b7 Interpretations": {
         "days": {
@@ -17608,13 +17608,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-27": {
-            "attempts": 19,
-            "failed": 19,
+            "attempts": 20,
+            "failed": 20,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T17:40:00+00:00"
+        "lastAttempt": "2026-12-27T18:51:53+00:00"
       },
       "priority:OSHA \u00b7 Enforcement directives": {
         "days": {
@@ -17655,13 +17655,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-27": {
-            "attempts": 19,
-            "failed": 19,
+            "attempts": 20,
+            "failed": 20,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T17:40:00+00:00"
+        "lastAttempt": "2026-12-27T18:51:53+00:00"
       },
       "priority:Federal Register \u00b7 OSHA": {
         "days": {
@@ -17702,13 +17702,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-27": {
-            "attempts": 19,
+            "attempts": 20,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T17:40:00+00:00"
+        "lastAttempt": "2026-12-27T18:51:53+00:00"
       },
       "priority:Federal Register \u00b7 FMCSA": {
         "days": {
@@ -17749,13 +17749,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-27": {
-            "attempts": 19,
+            "attempts": 20,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T17:40:00+00:00"
+        "lastAttempt": "2026-12-27T18:51:53+00:00"
       },
       "priority:Federal Register \u00b7 PHMSA": {
         "days": {
@@ -17796,13 +17796,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-27": {
-            "attempts": 19,
-            "failed": 19,
+            "attempts": 20,
+            "failed": 20,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T17:40:00+00:00"
+        "lastAttempt": "2026-12-27T18:51:53+00:00"
       },
       "priority:Federal Register \u00b7 U.S. Department of Transportation": {
         "days": {
@@ -17843,13 +17843,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-27": {
-            "attempts": 19,
-            "failed": 19,
+            "attempts": 20,
+            "failed": 20,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T17:40:00+00:00"
+        "lastAttempt": "2026-12-27T18:51:53+00:00"
       },
       "priority:Federal Register \u00b7 EPA": {
         "days": {
@@ -17890,13 +17890,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-27": {
-            "attempts": 19,
+            "attempts": 20,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T17:40:00+00:00"
+        "lastAttempt": "2026-12-27T18:51:53+00:00"
       },
       "priority:Federal Register \u00b7 U.S. Coast Guard": {
         "days": {
@@ -17937,13 +17937,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-27": {
-            "attempts": 19,
+            "attempts": 20,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T17:40:00+00:00"
+        "lastAttempt": "2026-12-27T18:51:53+00:00"
       }
     },
     "lastIndustryAttempt": "2026-12-27T17:40:00+00:00",
@@ -17952,7 +17952,7 @@ window.HUB_DATA = {
     "minimumScore": 40,
     "windowDays": 90,
     "lastFullAttempt": "2026-12-27T11:36:18+00:00",
-    "lastPriorityAttempt": "2026-12-27T17:40:04+00:00"
+    "lastPriorityAttempt": "2026-12-27T18:51:58+00:00"
   },
   "editorialBackfill": {
     "https://www.laborpress.org/fake-safety-cards-put-20000-construction-workers-at-risk-final-guilty-plea-follows-death-of-worker-who-received-fake-training": {

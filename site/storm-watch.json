@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T01:19:09.019381+00:00",
+ "generatedAt": "2026-12-28T02:57:29.892778+00:00",
  "locations": {
   "long-island": {
    "label": "Long Island",
@@ -16,11 +16,6 @@
      "values": {
       "windGust": [
        {
-        "validTime": "2026-12-28T01:00:00+00:00/PT1H",
-        "value": 16.668,
-        "unit": "wmoUnit:km_h-1"
-       },
-       {
         "validTime": "2026-12-28T02:00:00+00:00/PT2H",
         "value": 20.372,
         "unit": "wmoUnit:km_h-1"
@@ -32,11 +27,6 @@
        }
       ],
       "windSpeed": [
-       {
-        "validTime": "2026-12-28T01:00:00+00:00/PT1H",
-        "value": 9.26,
-        "unit": "wmoUnit:km_h-1"
-       },
        {
         "validTime": "2026-12-28T02:00:00+00:00/PT3H",
         "value": 11.112,
@@ -75,15 +65,6 @@
      "alerts": [],
      "outlooks": [],
      "hourly": [
-      {
-       "startTime": "2026-12-27T20:00:00-05:00",
-       "endTime": "2026-12-27T21:00:00-05:00",
-       "windSpeed": "6 mph",
-       "windDirection": "NE",
-       "shortForecast": "Cloudy",
-       "temperature": 45,
-       "temperatureUnit": "F"
-      },
       {
        "startTime": "2026-12-27T21:00:00-05:00",
        "endTime": "2026-12-27T22:00:00-05:00",
@@ -2749,11 +2730,6 @@
      "values": {
       "windGust": [
        {
-        "validTime": "2026-12-28T00:00:00+00:00/PT2H",
-        "value": 16.668,
-        "unit": "wmoUnit:km_h-1"
-       },
-       {
         "validTime": "2026-12-28T02:00:00+00:00/PT1H",
         "value": 18.52,
         "unit": "wmoUnit:km_h-1"
@@ -2813,15 +2789,6 @@
      "alerts": [],
      "outlooks": [],
      "hourly": [
-      {
-       "startTime": "2026-12-27T20:00:00-05:00",
-       "endTime": "2026-12-27T21:00:00-05:00",
-       "windSpeed": "5 mph",
-       "windDirection": "NE",
-       "shortForecast": "Mostly Cloudy",
-       "temperature": 46,
-       "temperatureUnit": "F"
-      },
       {
        "startTime": "2026-12-27T21:00:00-05:00",
        "endTime": "2026-12-27T22:00:00-05:00",
@@ -5498,15 +5465,6 @@
      "outlooks": [],
      "hourly": [
       {
-       "startTime": "2026-12-27T21:00:00-04:00",
-       "endTime": "2026-12-27T22:00:00-04:00",
-       "windSpeed": "23 mph",
-       "windDirection": "E",
-       "shortForecast": "Isolated Rain Showers",
-       "temperature": 82,
-       "temperatureUnit": "F"
-      },
-      {
        "startTime": "2026-12-27T22:00:00-04:00",
        "endTime": "2026-12-27T23:00:00-04:00",
        "windSpeed": "23 mph",
@@ -7674,7 +7632,7 @@
     "snowfallAmount",
     "probabilityOfThunder"
    ],
-   "gridUpdated": "2026-12-28T00:02:19+00:00",
+   "gridUpdated": "2026-12-28T01:22:17+00:00",
    "gridUrl": "https://api.weather.gov/gridpoints/SJU/256,120"
   },
   "st-croix": {
@@ -7692,11 +7650,6 @@
      "values": {
       "windGust": [
        {
-        "validTime": "2026-12-28T01:00:00+00:00/PT1H",
-        "value": 33.336,
-        "unit": "wmoUnit:km_h-1"
-       },
-       {
         "validTime": "2026-12-28T02:00:00+00:00/PT1H",
         "value": 37.04,
         "unit": "wmoUnit:km_h-1"
@@ -7708,11 +7661,6 @@
        }
       ],
       "windSpeed": [
-       {
-        "validTime": "2026-12-28T01:00:00+00:00/PT1H",
-        "value": 25.928,
-        "unit": "wmoUnit:km_h-1"
-       },
        {
         "validTime": "2026-12-28T02:00:00+00:00/PT1H",
         "value": 29.632,
@@ -7743,15 +7691,6 @@
      ],
      "outlooks": [],
      "hourly": [
-      {
-       "startTime": "2026-12-27T21:00:00-04:00",
-       "endTime": "2026-12-27T22:00:00-04:00",
-       "windSpeed": "16 mph",
-       "windDirection": "E",
-       "shortForecast": "Isolated Rain Showers",
-       "temperature": 77,
-       "temperatureUnit": "F"
-      },
       {
        "startTime": "2026-12-27T22:00:00-04:00",
        "endTime": "2026-12-27T23:00:00-04:00",
@@ -9963,7 +9902,7 @@
     "snowfallAmount",
     "probabilityOfThunder"
    ],
-   "gridUpdated": "2026-12-28T00:02:19+00:00",
+   "gridUpdated": "2026-12-28T01:22:17+00:00",
    "gridUrl": "https://api.weather.gov/gridpoints/SJU/271,64"
   }
  },
@@ -9971,285 +9910,285 @@
   "CPC 6\u201310 day precipitation": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_6_10_day_outlk/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.988062+00:00"
+   "checkedAt": "2026-12-28T02:57:33.085658+00:00"
   },
   "CPC 6\u201310 day temperature": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_6_10_day_outlk/MapServer/0",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.966045+00:00"
+   "checkedAt": "2026-12-28T02:57:33.061516+00:00"
   },
   "CPC 8\u201314 day precipitation": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_8_14_day_outlk/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.995100+00:00"
+   "checkedAt": "2026-12-28T02:57:33.190461+00:00"
   },
   "CPC 8\u201314 day temperature": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_8_14_day_outlk/MapServer/0",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.988852+00:00"
+   "checkedAt": "2026-12-28T02:57:33.142166+00:00"
   },
   "CPC hazards fire/drought 3\u20137": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/7",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:22.610194+00:00"
+   "checkedAt": "2026-12-28T02:57:35.490457+00:00"
   },
   "CPC hazards fire/drought 8\u201314": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/8",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:22.681127+00:00"
+   "checkedAt": "2026-12-28T02:57:35.491304+00:00"
   },
   "CPC hazards precipitation 3\u20137": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/4",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:22.550587+00:00"
+   "checkedAt": "2026-12-28T02:57:35.172226+00:00"
   },
   "CPC hazards precipitation 8\u201314": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/6",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:22.607341+00:00"
+   "checkedAt": "2026-12-28T02:57:35.444979+00:00"
   },
   "CPC hazards temperature 3\u20137": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:21.573320+00:00"
+   "checkedAt": "2026-12-28T02:57:34.589804+00:00"
   },
   "CPC hazards temperature 8\u201314": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/cpc_weather_hazards/MapServer/3",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:22.530910+00:00"
+   "checkedAt": "2026-12-28T02:57:35.154218+00:00"
   },
   "Long Island \u00b7 NWS alerts": {
    "url": "https://api.weather.gov/alerts/active?point=40.7934,-73.4151",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:09.026554+00:00"
+   "checkedAt": "2026-12-28T02:57:29.915091+00:00"
   },
   "Long Island \u00b7 NWS grid": {
    "url": "https://api.weather.gov/gridpoints/OKX/53,49",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:12.688818+00:00"
+   "checkedAt": "2026-12-28T02:57:30.275065+00:00"
   },
   "Long Island \u00b7 NWS hourly": {
    "url": "https://api.weather.gov/gridpoints/OKX/53,49/forecast/hourly",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:14.170279+00:00"
+   "checkedAt": "2026-12-28T02:57:30.514217+00:00"
   },
   "Long Island \u00b7 NWS point": {
    "url": "https://api.weather.gov/points/40.7934,-73.4151",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:11.614937+00:00"
+   "checkedAt": "2026-12-28T02:57:30.207290+00:00"
   },
   "NHC 7-day development": {
    "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather_summary/MapServer/3",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:22.708122+00:00"
+   "checkedAt": "2026-12-28T02:57:35.556140+00:00"
   },
   "NHC active systems": {
    "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather_summary/MapServer/5",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:22.739193+00:00"
+   "checkedAt": "2026-12-28T02:57:35.643461+00:00"
   },
   "NHC forecast cones": {
    "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather_summary/MapServer/7",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:22.758031+00:00"
+   "checkedAt": "2026-12-28T02:57:35.675021+00:00"
   },
   "NYC \u00b7 NWS alerts": {
    "url": "https://api.weather.gov/alerts/active?point=40.7812,-73.9665",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:09.027307+00:00"
+   "checkedAt": "2026-12-28T02:57:29.915815+00:00"
   },
   "NYC \u00b7 NWS grid": {
    "url": "https://api.weather.gov/gridpoints/OKX/34,45",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:11.867512+00:00"
+   "checkedAt": "2026-12-28T02:57:30.308790+00:00"
   },
   "NYC \u00b7 NWS hourly": {
    "url": "https://api.weather.gov/gridpoints/OKX/34,45/forecast/hourly",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:12.025272+00:00"
+   "checkedAt": "2026-12-28T02:57:30.478093+00:00"
   },
   "NYC \u00b7 NWS point": {
    "url": "https://api.weather.gov/points/40.7812,-73.9665",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:11.707930+00:00"
+   "checkedAt": "2026-12-28T02:57:30.192796+00:00"
   },
   "OKX \u00b7 AFD": {
    "url": "https://api.weather.gov/products/types/AFD/locations/OKX",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:17.137813+00:00"
+   "checkedAt": "2026-12-28T02:57:31.227626+00:00"
   },
   "OKX \u00b7 HWO": {
    "url": "https://api.weather.gov/products/types/HWO/locations/OKX",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:16.110101+00:00"
+   "checkedAt": "2026-12-28T02:57:30.963573+00:00"
   },
   "SJU \u00b7 AFD": {
    "url": "https://api.weather.gov/products/types/AFD/locations/SJU",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:18.505321+00:00"
+   "checkedAt": "2026-12-28T02:57:31.668165+00:00"
   },
   "SJU \u00b7 HWO": {
    "url": "https://api.weather.gov/products/types/HWO/locations/SJU",
    "ok": false,
-   "checkedAt": "2026-12-28T01:19:18.089928+00:00",
+   "checkedAt": "2026-12-28T02:57:31.532553+00:00",
    "error": "Unavailable or invalid product"
   },
   "SPC Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.342586+00:00"
+   "checkedAt": "2026-12-28T02:57:31.957087+00:00"
   },
   "SPC Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/9",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.342824+00:00"
+   "checkedAt": "2026-12-28T02:57:31.957313+00:00"
   },
   "SPC Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/17",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.343235+00:00"
+   "checkedAt": "2026-12-28T02:57:31.957473+00:00"
   },
   "SPC Day 4": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/21",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.343060+00:00"
+   "checkedAt": "2026-12-28T02:57:31.957648+00:00"
   },
   "SPC Day 5": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/22",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.481733+00:00"
+   "checkedAt": "2026-12-28T02:57:32.232870+00:00"
   },
   "SPC Day 6": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/23",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.495339+00:00"
+   "checkedAt": "2026-12-28T02:57:32.237707+00:00"
   },
   "SPC Day 7": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/24",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.495619+00:00"
+   "checkedAt": "2026-12-28T02:57:32.238062+00:00"
   },
   "SPC Day 8": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/25",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.502285+00:00"
+   "checkedAt": "2026-12-28T02:57:32.240907+00:00"
   },
   "St. Croix \u00b7 NWS alerts": {
    "url": "https://api.weather.gov/alerts/active?point=17.7019,-64.7986",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:09.029827+00:00"
+   "checkedAt": "2026-12-28T02:57:29.918519+00:00"
   },
   "St. Croix \u00b7 NWS grid": {
    "url": "https://api.weather.gov/gridpoints/SJU/271,64",
    "ok": false,
-   "checkedAt": "2026-12-28T01:19:12.927495+00:00",
+   "checkedAt": "2026-12-28T02:57:30.343082+00:00",
    "error": "Partial grid \u00b7 missing or unsupported fields"
   },
   "St. Croix \u00b7 NWS hourly": {
    "url": "https://api.weather.gov/gridpoints/SJU/271,64/forecast/hourly",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:14.384221+00:00"
+   "checkedAt": "2026-12-28T02:57:30.634465+00:00"
   },
   "St. Croix \u00b7 NWS point": {
    "url": "https://api.weather.gov/points/17.7019,-64.7986",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:11.826915+00:00"
+   "checkedAt": "2026-12-28T02:57:30.213789+00:00"
   },
   "St. Thomas \u00b7 NWS alerts": {
    "url": "https://api.weather.gov/alerts/active?point=18.3373,-64.9734",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:09.027724+00:00"
+   "checkedAt": "2026-12-28T02:57:29.916257+00:00"
   },
   "St. Thomas \u00b7 NWS grid": {
    "url": "https://api.weather.gov/gridpoints/SJU/256,120",
    "ok": false,
-   "checkedAt": "2026-12-28T01:19:13.053557+00:00",
+   "checkedAt": "2026-12-28T02:57:30.256476+00:00",
    "error": "Partial grid \u00b7 missing or unsupported fields"
   },
   "St. Thomas \u00b7 NWS hourly": {
    "url": "https://api.weather.gov/gridpoints/SJU/256,120/forecast/hourly",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:14.514310+00:00"
+   "checkedAt": "2026-12-28T02:57:30.526996+00:00"
   },
   "St. Thomas \u00b7 NWS point": {
    "url": "https://api.weather.gov/points/18.3373,-64.9734",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:11.836917+00:00"
+   "checkedAt": "2026-12-28T02:57:30.147497+00:00"
   },
   "WPC ice >0.25 in Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/4",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.679039+00:00"
+   "checkedAt": "2026-12-28T02:57:32.561580+00:00"
   },
   "WPC ice >0.25 in Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/9",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.777971+00:00"
+   "checkedAt": "2026-12-28T02:57:32.794063+00:00"
   },
   "WPC ice >0.25 in Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/14",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.913302+00:00"
+   "checkedAt": "2026-12-28T02:57:33.005686+00:00"
   },
   "WPC rainfall Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer/0",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.593849+00:00"
+   "checkedAt": "2026-12-28T02:57:32.402857+00:00"
   },
   "WPC rainfall Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.704111+00:00"
+   "checkedAt": "2026-12-28T02:57:32.611215+00:00"
   },
   "WPC rainfall Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer/2",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.803340+00:00"
+   "checkedAt": "2026-12-28T02:57:32.816866+00:00"
   },
   "WPC snow 12 in Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/3",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.627562+00:00"
+   "checkedAt": "2026-12-28T02:57:32.429983+00:00"
   },
   "WPC snow 12 in Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/8",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.754900+00:00"
+   "checkedAt": "2026-12-28T02:57:32.712752+00:00"
   },
   "WPC snow 12 in Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/13",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.894471+00:00"
+   "checkedAt": "2026-12-28T02:57:32.946714+00:00"
   },
   "WPC snow 4 in Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/1",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.616527+00:00"
+   "checkedAt": "2026-12-28T02:57:32.405040+00:00"
   },
   "WPC snow 4 in Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/6",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.712007+00:00"
+   "checkedAt": "2026-12-28T02:57:32.617673+00:00"
   },
   "WPC snow 4 in Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/11",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.876051+00:00"
+   "checkedAt": "2026-12-28T02:57:32.822795+00:00"
   },
   "WPC snow 8 in Day 1": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/2",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.623159+00:00"
+   "checkedAt": "2026-12-28T02:57:32.426627+00:00"
   },
   "WPC snow 8 in Day 2": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/7",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.721535+00:00"
+   "checkedAt": "2026-12-28T02:57:32.624458+00:00"
   },
   "WPC snow 8 in Day 3": {
    "url": "https://mapservices.weather.noaa.gov/vector/rest/services/precip/wpc_prob_winter_precip/MapServer/12",
    "ok": true,
-   "checkedAt": "2026-12-28T01:19:19.880998+00:00"
+   "checkedAt": "2026-12-28T02:57:32.900558+00:00"
   }
  },
  "rules": {

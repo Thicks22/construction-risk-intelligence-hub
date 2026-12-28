@@ -13638,7 +13638,7 @@ window.HUB_DATA = {
         "inspectUrl": "https://www.laborpress.org/fake-safety-cards-put-20000-construction-workers-at-risk-final-guilty-plea-follows-death-of-worker-who-received-fake-training",
         "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
         "scope": "existing",
-        "flaggedAt": "2026-12-27T23:41:08+00:00",
+        "flaggedAt": "2026-12-28T01:18:59+00:00",
         "name": "Incident Watch \u00b7 2e61930c80c69f6b",
         "id": "59c60c3049092b068a3ee33e",
         "lastSuccess": null,
@@ -13650,7 +13650,7 @@ window.HUB_DATA = {
         "inspectUrl": "https://www.laborpress.org/liuna-local-79-workers-speak-out-on-alleged-labor-broker-abuses-in-affordable-housing",
         "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
         "scope": "existing",
-        "flaggedAt": "2026-12-27T23:41:08+00:00",
+        "flaggedAt": "2026-12-28T01:18:59+00:00",
         "name": "Incident Watch \u00b7 af7f13f97764337a",
         "id": "2e7e92bc02801b3bfcabdbbd",
         "lastSuccess": null,
@@ -13662,7 +13662,7 @@ window.HUB_DATA = {
         "inspectUrl": "https://www.safetyandhealthmagazine.com/federal-court-strikes-down-oshas-revision-to-its-worker-walkaround-representation-rule",
         "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
         "scope": "existing",
-        "flaggedAt": "2026-12-27T23:41:08+00:00",
+        "flaggedAt": "2026-12-28T01:18:59+00:00",
         "name": "Incident Watch \u00b7 dac42032745fc97d",
         "id": "77650d03c19a1e7d6934cf39",
         "lastSuccess": null,
@@ -15396,7 +15396,7 @@ window.HUB_DATA = {
       "inspectUrl": "https://www.laborpress.org/fake-safety-cards-put-20000-construction-workers-at-risk-final-guilty-plea-follows-death-of-worker-who-received-fake-training",
       "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
       "scope": "existing",
-      "flaggedAt": "2026-12-27T23:41:08+00:00"
+      "flaggedAt": "2026-12-28T01:18:59+00:00"
     },
     "Incident Watch \u00b7 af7f13f97764337a": {
       "category": "Industry Incident Watch",
@@ -15404,7 +15404,7 @@ window.HUB_DATA = {
       "inspectUrl": "https://www.laborpress.org/liuna-local-79-workers-speak-out-on-alleged-labor-broker-abuses-in-affordable-housing",
       "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
       "scope": "existing",
-      "flaggedAt": "2026-12-27T23:41:08+00:00"
+      "flaggedAt": "2026-12-28T01:18:59+00:00"
     },
     "Incident Watch \u00b7 dac42032745fc97d": {
       "category": "Industry Incident Watch",
@@ -15412,7 +15412,7 @@ window.HUB_DATA = {
       "inspectUrl": "https://www.safetyandhealthmagazine.com/federal-court-strikes-down-oshas-revision-to-its-worker-walkaround-representation-rule",
       "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
       "scope": "existing",
-      "flaggedAt": "2026-12-27T23:41:08+00:00"
+      "flaggedAt": "2026-12-28T01:18:59+00:00"
     },
     "Incident Watch \u00b7 cf87cbc7ea125ca8": {
       "category": "Industry Incident Watch",
@@ -15636,7 +15636,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/news/newsreleases/search",
-      "checkedAt": "2026-12-27T23:41:08+00:00",
+      "checkedAt": "2026-12-28T01:18:59+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -15661,7 +15661,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/laws-regs/interpretations",
-      "checkedAt": "2026-12-27T23:41:08+00:00",
+      "checkedAt": "2026-12-28T01:18:59+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -15684,7 +15684,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/enforcement/directives/search",
-      "checkedAt": "2026-12-27T23:41:08+00:00",
+      "checkedAt": "2026-12-28T01:18:59+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -15708,12 +15708,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "occupational-safety-and-health-administration",
-      "checkedAt": "2026-12-27T23:41:08+00:00",
+      "checkedAt": "2026-12-28T01:18:59+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-17",
-      "lastSuccess": "2026-12-27T23:41:08+00:00",
+      "lastSuccess": "2026-12-28T01:18:59+00:00",
       "discovered": 1,
       "collected": 0,
       "added": 0,
@@ -15732,13 +15732,13 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "federal-motor-carrier-safety-administration",
-      "checkedAt": "2026-12-27T23:41:08+00:00",
+      "checkedAt": "2026-12-28T01:18:59+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-21",
       "lastContentAt": "2026-12-20T05:43:56+00:00",
-      "lastSuccess": "2026-12-27T23:41:08+00:00",
+      "lastSuccess": "2026-12-28T01:18:59+00:00",
       "discovered": 4,
       "collected": 0,
       "added": 0,
@@ -15757,7 +15757,7 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "pipeline-and-hazardous-materials-safety-administration",
-      "checkedAt": "2026-12-27T23:41:08+00:00",
+      "checkedAt": "2026-12-28T01:18:59+00:00",
       "count": 4,
       "error": "Original article link could not be verified | Original article link could not be verified",
       "ok": false,
@@ -15786,7 +15786,7 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "transportation-department",
-      "checkedAt": "2026-12-27T23:41:08+00:00",
+      "checkedAt": "2026-12-28T01:18:59+00:00",
       "count": 7,
       "error": "Original article link could not be verified | Original article link could not be verified | Original article link could not be verified",
       "ok": false,
@@ -15814,12 +15814,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "environmental-protection-agency",
-      "checkedAt": "2026-12-27T23:41:08+00:00",
+      "checkedAt": "2026-12-28T01:18:59+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-23",
-      "lastSuccess": "2026-12-27T23:41:08+00:00",
+      "lastSuccess": "2026-12-28T01:18:59+00:00",
       "discovered": 23,
       "collected": 0,
       "added": 0,
@@ -15838,12 +15838,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "coast-guard",
-      "checkedAt": "2026-12-27T23:41:08+00:00",
+      "checkedAt": "2026-12-28T01:18:59+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-23",
-      "lastSuccess": "2026-12-27T23:41:08+00:00",
+      "lastSuccess": "2026-12-28T01:18:59+00:00",
       "discovered": 6,
       "collected": 0,
       "added": 0,
@@ -15856,18 +15856,12 @@ window.HUB_DATA = {
       "tier": "hourly regulatory"
     }
   },
-  "priorityRun": "52189548015",
+  "priorityRun": "52201304798",
   "regulatoryAudit": "2026-12-27",
   "monitoring": {
     "sourcePerformance": {
       "regular:Federal Register \u00b7 OSHA": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 0,
@@ -15909,12 +15903,6 @@ window.HUB_DATA = {
       },
       "regular:Federal Register \u00b7 FMCSA": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 0,
@@ -15956,12 +15944,6 @@ window.HUB_DATA = {
       },
       "regular:Federal Register \u00b7 PHMSA": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 0,
@@ -16003,12 +15985,6 @@ window.HUB_DATA = {
       },
       "regular:Federal Register \u00b7 U.S. Department of Transportation": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 0,
@@ -16050,12 +16026,6 @@ window.HUB_DATA = {
       },
       "regular:Federal Register \u00b7 EPA": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 0,
@@ -16097,12 +16067,6 @@ window.HUB_DATA = {
       },
       "regular:Federal Register \u00b7 U.S. Coast Guard": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 0,
@@ -16144,12 +16108,6 @@ window.HUB_DATA = {
       },
       "regular:Construction Dive": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16191,12 +16149,6 @@ window.HUB_DATA = {
       },
       "regular:Utility Dive": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16238,12 +16190,6 @@ window.HUB_DATA = {
       },
       "regular:Insurance Journal": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16285,12 +16231,6 @@ window.HUB_DATA = {
       },
       "regular:Business Insurance \u00b7 Construction": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16332,12 +16272,6 @@ window.HUB_DATA = {
       },
       "regular:Commercial Risk \u00b7 Construction": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 1,
@@ -16379,12 +16313,6 @@ window.HUB_DATA = {
       },
       "regular:Safety+Health": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 1,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16426,12 +16354,6 @@ window.HUB_DATA = {
       },
       "regular:Virgin Islands Department of Labor": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16473,12 +16395,6 @@ window.HUB_DATA = {
       },
       "regular:New York State Department of Transportation": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16520,12 +16436,6 @@ window.HUB_DATA = {
       },
       "regular:NYC Department of Buildings": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16567,12 +16477,6 @@ window.HUB_DATA = {
       },
       "regular:New York State Workers\u2019 Compensation Board": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16614,12 +16518,6 @@ window.HUB_DATA = {
       },
       "regular:CPSC Recalls": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16661,12 +16559,6 @@ window.HUB_DATA = {
       },
       "regular:Engineering News-Record": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16708,12 +16600,6 @@ window.HUB_DATA = {
       },
       "regular:AGC Construction Risk Insights": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16755,12 +16641,6 @@ window.HUB_DATA = {
       },
       "regular:RegScan": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16802,12 +16682,6 @@ window.HUB_DATA = {
       },
       "regular:NYC Buildings enforcement bulletins": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16849,12 +16723,6 @@ window.HUB_DATA = {
       },
       "regular:NYC DOT": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16896,12 +16764,6 @@ window.HUB_DATA = {
       },
       "regular:New York State Department of Labor": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16943,12 +16805,6 @@ window.HUB_DATA = {
       },
       "regular:Travelers": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -16990,12 +16846,6 @@ window.HUB_DATA = {
       },
       "regular:AXA XL": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -17037,12 +16887,6 @@ window.HUB_DATA = {
       },
       "regular:New York Building Congress": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 2,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 1,
@@ -17084,12 +16928,6 @@ window.HUB_DATA = {
       },
       "regular:Federal Register \u00b7 PHMSA excavation advisories": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 0,
@@ -17131,12 +16969,6 @@ window.HUB_DATA = {
       },
       "regular:Virgin Islands Water and Power Authority": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -17178,12 +17010,6 @@ window.HUB_DATA = {
       },
       "regular:USVI DPNR \u00b7 Public notices": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -17225,12 +17051,6 @@ window.HUB_DATA = {
       },
       "regular:USVI DPNR \u00b7 Press releases": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -17272,12 +17092,6 @@ window.HUB_DATA = {
       },
       "regular:EHS Today \u00b7 Construction": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 1,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -17319,12 +17133,6 @@ window.HUB_DATA = {
       },
       "regular:CPWR Update": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 0,
@@ -17366,12 +17174,6 @@ window.HUB_DATA = {
       },
       "regular:PSEG Long Island": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -17413,12 +17215,6 @@ window.HUB_DATA = {
       },
       "regular:NWS New York/Upton": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -17460,12 +17256,6 @@ window.HUB_DATA = {
       },
       "regular:LaborPress": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 2,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 4,
             "failed": 0,
@@ -17507,12 +17297,6 @@ window.HUB_DATA = {
       },
       "regular:Suffolk County Police": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 2,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 1,
@@ -17554,12 +17338,6 @@ window.HUB_DATA = {
       },
       "regular:Nassau County Police": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 0,
@@ -17601,12 +17379,6 @@ window.HUB_DATA = {
       },
       "regular:News 12 Long Island": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 0,
@@ -17648,12 +17420,6 @@ window.HUB_DATA = {
       },
       "regular:Greater Long Island": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 0,
@@ -17695,12 +17461,6 @@ window.HUB_DATA = {
       },
       "regular:U.S. Virgin Islands Police": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 0,
@@ -17742,12 +17502,6 @@ window.HUB_DATA = {
       },
       "regular:U.S. Department of Labor \u00b7 OSHA incident follow-up": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 2,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 1,
@@ -17789,12 +17543,6 @@ window.HUB_DATA = {
       },
       "regular:Subcontractor Due Diligence \u00b7 Manhattan District Attorney\u2019s Office": {
         "days": {
-          "2026-12-21": {
-            "attempts": 2,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 1,
             "failed": 0,
@@ -17836,12 +17584,6 @@ window.HUB_DATA = {
       },
       "priority:OSHA \u00b7 National releases": {
         "days": {
-          "2026-12-21": {
-            "attempts": 5,
-            "failed": 5,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 24,
             "failed": 24,
@@ -17877,18 +17619,18 @@ window.HUB_DATA = {
             "failed": 25,
             "added": 0,
             "updated": 0
+          },
+          "2026-12-28": {
+            "attempts": 1,
+            "failed": 1,
+            "added": 0,
+            "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T23:41:08+00:00"
+        "lastAttempt": "2026-12-28T01:18:59+00:00"
       },
       "priority:OSHA \u00b7 Interpretations": {
         "days": {
-          "2026-12-21": {
-            "attempts": 5,
-            "failed": 5,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 24,
             "failed": 24,
@@ -17924,18 +17666,18 @@ window.HUB_DATA = {
             "failed": 25,
             "added": 0,
             "updated": 0
+          },
+          "2026-12-28": {
+            "attempts": 1,
+            "failed": 1,
+            "added": 0,
+            "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T23:41:08+00:00"
+        "lastAttempt": "2026-12-28T01:18:59+00:00"
       },
       "priority:OSHA \u00b7 Enforcement directives": {
         "days": {
-          "2026-12-21": {
-            "attempts": 5,
-            "failed": 5,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 24,
             "failed": 24,
@@ -17971,18 +17713,18 @@ window.HUB_DATA = {
             "failed": 25,
             "added": 0,
             "updated": 0
+          },
+          "2026-12-28": {
+            "attempts": 1,
+            "failed": 1,
+            "added": 0,
+            "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T23:41:08+00:00"
+        "lastAttempt": "2026-12-28T01:18:59+00:00"
       },
       "priority:Federal Register \u00b7 OSHA": {
         "days": {
-          "2026-12-21": {
-            "attempts": 5,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 24,
             "failed": 0,
@@ -18018,18 +17760,18 @@ window.HUB_DATA = {
             "failed": 0,
             "added": 0,
             "updated": 0
-          }
-        },
-        "lastAttempt": "2026-12-27T23:41:08+00:00"
-      },
-      "priority:Federal Register \u00b7 FMCSA": {
-        "days": {
-          "2026-12-21": {
-            "attempts": 5,
+          },
+          "2026-12-28": {
+            "attempts": 1,
             "failed": 0,
             "added": 0,
             "updated": 0
-          },
+          }
+        },
+        "lastAttempt": "2026-12-28T01:18:59+00:00"
+      },
+      "priority:Federal Register \u00b7 FMCSA": {
+        "days": {
           "2026-12-22": {
             "attempts": 24,
             "failed": 0,
@@ -18065,18 +17807,18 @@ window.HUB_DATA = {
             "failed": 0,
             "added": 0,
             "updated": 0
-          }
-        },
-        "lastAttempt": "2026-12-27T23:41:08+00:00"
-      },
-      "priority:Federal Register \u00b7 PHMSA": {
-        "days": {
-          "2026-12-21": {
-            "attempts": 5,
+          },
+          "2026-12-28": {
+            "attempts": 1,
             "failed": 0,
             "added": 0,
             "updated": 0
-          },
+          }
+        },
+        "lastAttempt": "2026-12-28T01:18:59+00:00"
+      },
+      "priority:Federal Register \u00b7 PHMSA": {
+        "days": {
           "2026-12-22": {
             "attempts": 24,
             "failed": 0,
@@ -18112,18 +17854,18 @@ window.HUB_DATA = {
             "failed": 25,
             "added": 0,
             "updated": 0
+          },
+          "2026-12-28": {
+            "attempts": 1,
+            "failed": 1,
+            "added": 0,
+            "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T23:41:08+00:00"
+        "lastAttempt": "2026-12-28T01:18:59+00:00"
       },
       "priority:Federal Register \u00b7 U.S. Department of Transportation": {
         "days": {
-          "2026-12-21": {
-            "attempts": 5,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 24,
             "failed": 14,
@@ -18159,18 +17901,18 @@ window.HUB_DATA = {
             "failed": 25,
             "added": 0,
             "updated": 0
+          },
+          "2026-12-28": {
+            "attempts": 1,
+            "failed": 1,
+            "added": 0,
+            "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T23:41:08+00:00"
+        "lastAttempt": "2026-12-28T01:18:59+00:00"
       },
       "priority:Federal Register \u00b7 EPA": {
         "days": {
-          "2026-12-21": {
-            "attempts": 5,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 24,
             "failed": 0,
@@ -18206,18 +17948,18 @@ window.HUB_DATA = {
             "failed": 0,
             "added": 0,
             "updated": 0
+          },
+          "2026-12-28": {
+            "attempts": 1,
+            "failed": 0,
+            "added": 0,
+            "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T23:41:08+00:00"
+        "lastAttempt": "2026-12-28T01:18:59+00:00"
       },
       "priority:Federal Register \u00b7 U.S. Coast Guard": {
         "days": {
-          "2026-12-21": {
-            "attempts": 5,
-            "failed": 0,
-            "added": 0,
-            "updated": 0
-          },
           "2026-12-22": {
             "attempts": 24,
             "failed": 0,
@@ -18253,9 +17995,15 @@ window.HUB_DATA = {
             "failed": 0,
             "added": 0,
             "updated": 0
+          },
+          "2026-12-28": {
+            "attempts": 1,
+            "failed": 0,
+            "added": 0,
+            "updated": 0
           }
         },
-        "lastAttempt": "2026-12-27T23:41:08+00:00"
+        "lastAttempt": "2026-12-28T01:18:59+00:00"
       }
     },
     "lastIndustryAttempt": "2026-12-27T23:41:08+00:00",
@@ -18264,7 +18012,7 @@ window.HUB_DATA = {
     "minimumScore": 40,
     "windowDays": 90,
     "lastFullAttempt": "2026-12-27T11:36:18+00:00",
-    "lastPriorityAttempt": "2026-12-27T23:41:16+00:00"
+    "lastPriorityAttempt": "2026-12-28T01:19:08+00:00"
   },
   "editorialBackfill": {
     "https://www.laborpress.org/fake-safety-cards-put-20000-construction-workers-at-risk-final-guilty-plea-follows-death-of-worker-who-received-fake-training": {

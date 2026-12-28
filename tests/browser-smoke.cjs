@@ -151,6 +151,43 @@ async function nonempty(page, selector) {
         }
         if (file === 'sources.html') await nonempty(page, '#source-health-overview');
       }
+      if (viewport.width === 1440) {
+        const data = JSON.parse(fs.readFileSync('site/data.js','utf8').replace(/^window\.HUB_DATA = /,'').replace(/;\s*$/,''));
+        data.sources.push({name:'Partial coverage fixture',url:'https://example.invalid/',ok:true,
+          discovered:4,added:1,unverifiedLinks:2,rejections:{unverifiedLink:2},checkedAt:snapshotTime.toISOString()});
+        data.sources.push({name:'Empty index fixture',url:'https://example.invalid/',ok:true,
+          discovered:0,added:0,rejections:{},checkedAt:snapshotTime.toISOString()});
+        const routeData = '**/data.js?*';
+        await context.route(routeData,route=>route.fulfill({contentType:'application/javascript',body:'window.HUB_DATA = '+JSON.stringify(data)+';'}));
+        await page.goto(base+'sources.html');
+        await page.getByRole('heading',{name:'Partial coverage fixture'}).waitFor();
+        const partial = page.locator('article').filter({has:page.getByRole('heading',{name:'Partial coverage fixture'})});
+        const empty = page.locator('article').filter({has:page.getByRole('heading',{name:'Empty index fixture'})});
+        assert.match(await partial.innerText(),/Partial coverage · candidate links unverified/);
+        assert.match(await empty.innerText(),/Checked · no records detected/);
+        await page.getByLabel('Filter Industry, regional and daily specialist checks').selectOption('failed');
+        assert.ok(await partial.isVisible(),'Partial detection remains in incomplete-check filter even when some articles added');
+        assert.equal(await empty.isVisible(),false);
+        await context.unroute(routeData);
+
+        const storm = JSON.parse(fs.readFileSync('site/storm-watch.json','utf8'));
+        const day = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(snapshotTime);
+        const loc = storm.locations['long-island'];
+        storm.generatedAt = snapshotTime.toISOString();
+        loc.days = [{...loc.days[0],date:day,level:'High',alerts:[{
+          event:'High Wind Warning',headline:'High Wind Warning fixture',
+          url:'https://api.weather.gov/alerts/active',
+          start:snapshotTime.toISOString(),end:new Date(snapshotTime.getTime()+3600000).toISOString(),
+          expires:new Date(snapshotTime.getTime()-1000).toISOString(),
+        }]}];
+        await context.route('**/storm-watch.json',route=>route.fulfill({json:storm}));
+        await page.goto(base+'storm-watch.html');
+        await page.locator('#storm-place').selectOption('long-island');
+        await page.getByText(/High Wind Warning fixture · expected through/).waitFor();
+        assert.match(await page.getByText(/High Wind Warning fixture · expected through/).innerText(),/message refresh due; verify latest NWS warning/);
+        assert.match(await page.locator('#storm-status').innerText(),/NWS alert message refresh due/);
+        await context.unroute('**/storm-watch.json');
+      }
       assert.deepEqual(errors, [], 'Uncaught browser exceptions at ' + viewport.width + 'px');
       await context.close();
     }

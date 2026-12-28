@@ -144,6 +144,6 @@ def record_monitoring(data, checks, stamp, lane):
         entry["lastAttempt"] = when
         bucket = entry["days"].setdefault(day, {"attempts":0,"failed":0,"added":0,"updated":0})
         bucket["attempts"] += 1
-        bucket["failed"] += int(not check.get("ok"))
+        bucket["failed"] += int(not check.get("ok") or bool(check.get("unverifiedLinks")))
         bucket["added"] += check.get("added") or 0
         bucket["updated"] += check.get("updated") or 0

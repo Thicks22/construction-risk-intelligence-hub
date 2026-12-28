@@ -43,7 +43,8 @@ const reasons = {
 const priority = Object.values(hub.priorityChecks || {});
 const regular = hub.sources || [];
 const overview = document.getElementById('source-health-overview');
-const measured = [...priority,...regular].filter(source => source.ok && source.rejections);
+const incomplete = source => !source.ok || Boolean(source.unverifiedLinks);
+const measured = [...priority,...regular].filter(source => !incomplete(source) && source.rejections);
 function metric(label,value) {
   const card = document.createElement('div'); card.className = 'monitor-metric';
   const number = document.createElement('strong'); number.textContent = String(value);
@@ -67,7 +68,7 @@ if (measured.length) {
 } else {
   metric('Acceptance counts','Pending refresh');
 }
-metric('Unavailable automated checks',[...priority,...regular].filter(source=>!source.ok).length);
+metric('Unavailable or incomplete checks',[...priority,...regular].filter(incomplete).length);
 metric('Manual coverage gaps',(hub.manualChecks || []).length);
 const groups = document.getElementById('source-health-groups');
 function sourceGroup(label,sources,lane) {
@@ -82,15 +83,20 @@ function sourceGroup(label,sources,lane) {
   const entries = [];
   for (const source of sources) {
     const changes = (source.added || 0) + (source.updated || 0);
-    const state = !source.ok ? 'failed' : changes ? 'new' : 'empty';
-    const status = state === 'failed' ? 'Unavailable or incomplete' : state === 'new' ? 'Checked · new or updated articles' :
-      source.unverifiedLinks ? 'Checked · candidate links unverified' : 'Checked · no qualifying new articles';
+    const state = incomplete(source) ? 'failed' : changes ? 'new' : 'empty';
+    const status = !source.ok ? 'Unavailable or incomplete' :
+      source.unverifiedLinks ? 'Partial coverage · candidate links unverified' :
+      changes ? 'Checked · new or updated articles' :
+      source.discovered === 0 ? 'Checked · no records detected' : 'Checked · no qualifying new articles';
     const lines = [
       [status,sourceTrust(source.name,source.website || source.url),source.classification,source.coverage,source.method,source.error].filter(Boolean).join(' · '),
       'Last attempt · ' + stamp(source.checkedAt || hub.lastAttempt) + ' · Last successful check · ' + stamp(source.lastSuccess),
       'Last new or updated material · ' + stamp(source.lastContentAt),
     ];
     if (source.retryFrom) lines.push('Recovery window begins · ' + source.retryFrom);
+    if (source.officialAlternates) lines.push(source.officialAlternates + ' document(s) verified via alternate official GovInfo text; original Federal Register listings retained.');
+    if (source.ok && source.discovered === 0) lines.push('An empty result does not confirm that the publisher has no new material.');
+    if (source.unverifiedLinks) lines.push('Unverified candidates were not published; coverage remains incomplete.');
     const days = Object.values(policy?.sourcePerformance?.[lane+':'+source.name]?.days || {});
     if (days.length) {
       const sum = field => days.reduce((total,day)=>total+(day[field]||0),0);
@@ -102,10 +108,13 @@ function sourceGroup(label,sources,lane) {
         ' | Updated · ' + (source.updated ?? 0) + ' | Adapter scope/date exclusions · ' + (source.outOfScope ?? 0));
       const reasonLine = Object.entries(source.rejections).map(([key,n])=>(reasons[key]||key)+' · '+n).join(' | ');
       if (reasonLine) lines.push(reasonLine);
-      if (!source.ok) lines.push('Counts reflect partial results; the check did not complete.');
+      if (incomplete(source)) lines.push('Counts reflect partial results; coverage is not complete.');
     } else {
       lines.push('Rule-level counters not yet available for this check.');
       if (source.ok && source.discovered !== undefined) lines.push('Discovered · '+source.discovered+' | New · '+(source.added ?? 0)+' | Duplicates · '+(source.duplicates ?? 0));
+    }
+    if (!source.ok && /^OSHA · /.test(source.name)) {
+      lines.push('The direct OSHA check is still incomplete. Official OSHA & DOL Alerts and Federal Register checks provide separate coverage, not a replacement for every direct OSHA release or directive.');
     }
     entries.push([row(source.name,source.website||source.url,lines,section),state]);
   }

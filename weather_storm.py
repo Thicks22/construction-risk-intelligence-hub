@@ -162,13 +162,19 @@ def alerts(loc,url,now):
             continue
         event = p["event"]
         start = instant(p.get("onset") or p["effective"])
-        end = min(instant(p.get("ends") or p["expires"]),instant(p["expires"]))
+        # NWS CAP "expires" is the message refresh deadline, not the
+        # hazard's expected end. An unexpired warning can concern a future
+        # event whose onset is at or after that deadline.
+        expires = instant(p["expires"])
+        if expires <= now:
+            continue
+        end = instant(p.get("ends") or p["expires"])
         link = p.get("id") or feature.get("id") or url
         if not link.startswith(API+"/alerts/"):
             link = url
         for day in overlap(loc,start,end,now):
             day["alerts"].append(dict(event=event, headline=p.get("headline"),url=link,
-                                      start=start.isoformat(),end=end.isoformat()))
+                                      start=start.isoformat(),end=end.isoformat(),expires=expires.isoformat()))
             for kind,level in RULE["alerts"].items():
                 if kind in event and (kind!="Warning" or re.search(RULE["warningHazards"],event,re.I)):
                     trigger(day,"NWS",level,"NWS · "+event,link)

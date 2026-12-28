@@ -117,6 +117,68 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(data["articles"][0]["acceptance"]["decision"],"auto")
         self.assertEqual(data["priorityChecks"][SOURCE]["rejections"]["duplicate"],1)
 
+    def test_priority_regulation_uses_exact_verified_official_alternate(self):
+        source=next(s for s in REGISTRY["priorityRegulatory"] if s["name"]==SOURCE)
+        registry=dict(REGISTRY,priorityRegulatory=[source])
+        title="Construction trench protection standard"
+        number="2026-12345"
+        row=dict(title=title,html_url=URL,document_number=number,
+                 publication_date=TODAY.isoformat(),type="Rule")
+        official=f"https://www.govinfo.gov/content/pkg/FR-{TODAY}/html/{number}.htm"
+        detail=source["url"].removesuffix(".json")+"/"+number+".json"
+        def download(endpoint):
+            if endpoint == detail: return json.dumps(row).encode()
+            if endpoint == official:
+                return f"<h1>{title}</h1> Federal Register December 21, 2026 [FR Doc No: {number}]".encode()
+            raise AssertionError(endpoint)
+        def enrich(article): article["relevance"]=SCORE
+        def link(url):
+            if url==URL: raise OSError("HTTP 403")
+            self.assertEqual(url,official)
+            return url
+        data={"articles":[]}
+        with patch("regulatory.collect",return_value=[row]):
+            regulatory.run(data,registry,download,record,"2026-12-21T15:00:00+00:00",enrich,
+                           profile=PROFILE,check_link=link,canonical=canonical,history=[])
+            regulatory.run(data,registry,download,record,"2026-12-21T16:00:00+00:00",enrich,
+                           profile=PROFILE,check_link=link,canonical=canonical,history=[])
+        self.assertEqual(len(data["articles"]),1)
+        article=data["articles"][0]
+        self.assertEqual(article["url"],official)
+        self.assertEqual(article["federalRegisterUrl"],URL)
+        self.assertEqual(article["acceptance"]["publisher"],"GovInfo · Federal Register")
+        check=data["priorityChecks"][SOURCE]
+        self.assertTrue(check["ok"])
+        self.assertEqual(check["officialAlternates"],1)
+        self.assertEqual(check["duplicates"],1)
+        self.assertEqual(check["updated"],0)
+        self.assertNotIn("retryFrom",check)
+        self.assertNotIn(SOURCE,REGISTRY.get("articlePublisherAliases",{}))
+
+        def run_with(f, link):
+            data={"articles":[]}
+            with patch("regulatory.collect",return_value=[row]):
+                regulatory.run(data,registry,f,record,"2026-12-21T15:00:00+00:00",enrich,
+                               profile=PROFILE,check_link=link,canonical=canonical,history=[])
+            self.assertFalse(data["articles"])
+            check=data["priorityChecks"][SOURCE]
+            self.assertFalse(check["ok"])
+            self.assertEqual(check["unverifiedLinks"],1)
+            self.assertTrue(check["retryFrom"])
+        def wrong_document(endpoint):
+            return download(endpoint).replace(number.encode(),b"2026-99999") if endpoint==official else download(endpoint)
+        run_with(wrong_document,link)
+        def unavailable(_): raise OSError("HTTP 403")
+        run_with(download,unavailable)
+
+    def test_partial_link_coverage_counts_as_incomplete(self):
+        data={}
+        check=dict(name="Example",ok=True,unverifiedLinks=2,added=1,checkedAt="2026-12-21T15:00:00Z")
+        record_monitoring(data,[check],check["checkedAt"],"regular")
+        stats=data["monitoring"]["sourcePerformance"]["regular:Example"]["days"]["2026-12-21"]
+        self.assertEqual(stats["failed"],1)
+        self.assertEqual(stats["added"],1)
+
     def test_industry_refresh_publishes_relevant_fixture_and_preserves_daily_checks(self):
         published = format_datetime(datetime.now(timezone.utc))
         url = "https://www.constructiondive.com/news/test-hub-fall-protection-fixture/"

@@ -174,7 +174,7 @@ async function nonempty(page, selector) {
         const day = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(snapshotTime);
         const loc = storm.locations['long-island'];
         storm.generatedAt = snapshotTime.toISOString();
-        loc.days = [{...loc.days[0],date:day,level:'High',alerts:[{
+        loc.days = [{...loc.days[0],date:day,level:'High',reasons:[{level:'High',reason:'Legacy warning collection fixture',url:'https://api.weather.gov/alerts/active?point=40.79,-73.41'}],alerts:[{
           event:'High Wind Warning',headline:'High Wind Warning fixture',
           url:'https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fixture.001.1',
           start:snapshotTime.toISOString(),end:new Date(snapshotTime.getTime()+3600000).toISOString(),
@@ -186,6 +186,7 @@ async function nonempty(page, selector) {
         await page.getByText(/High Wind Warning fixture · expected through/).waitFor();
         assert.match(await page.getByText(/High Wind Warning fixture · expected through/).innerText(),/message refresh due; verify latest NWS warning/);
         assert.match(await page.locator('#storm-status').innerText(),/NWS alert message refresh due/);
+        assert.equal(await page.getByRole('link',{name:/Legacy warning collection fixture/}).getAttribute('href'),'https://www.weather.gov/alerts');
         const exactUrl = loc.days[0].alerts[0].url;
         const notice = page.getByRole('link',{name:/High Wind Warning fixture · expected through/});
         assert.match(await notice.getAttribute('href'),/^weather-alert\.html\?notice=/);

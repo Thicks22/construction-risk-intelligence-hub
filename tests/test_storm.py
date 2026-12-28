@@ -57,6 +57,22 @@ class StormWatch(unittest.TestCase):
         self.assertEqual(monday["alerts"][0]["end"], alert["ends"])
         self.assertFalse(loc["days"][2]["alerts"])
 
+    def test_alert_links_use_individual_nws_notice(self):
+        urn = "urn:oid:2.49.0.1.840.0.fixture.001.1"
+        exact = storm.API + "/alerts/" + urn
+        props = dict(status="Actual",messageType="Alert",effective=NOW.isoformat(),
+                     expires="2026-01-02T04:00:00Z",event="High Wind Warning",id=urn)
+        for feature in (dict(id=exact,properties=props),
+                        dict(properties=dict(props,**{"@id":exact})),
+                        dict(properties=props)):
+            self.assertEqual(storm.alert_publication_url(feature),exact)
+        with patch.object(storm,"fetch",return_value=dict(features=[dict(id=exact,properties=props)])):
+            storm.alerts(self.loc,"https://api.weather.gov/alerts/active?point=2,2",NOW)
+        self.assertEqual(self.loc["days"][0]["alerts"][0]["url"],exact)
+        self.assertEqual(self.loc["days"][0]["reasons"][0]["url"],exact)
+        self.assertEqual(storm.alert_publication_url({"properties":{"id":"https://evil.invalid/alerts/urn:oid:fixture"}}),
+                         "https://www.weather.gov/alerts")
+
     def test_partial(self):
         def read(url):
             if url.startswith(storm.API):

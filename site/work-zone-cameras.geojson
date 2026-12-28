@@ -697,8 +697,8 @@
     "pdf": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
     "firstDate": "2026-12-14",
     "lastDate": "2026-12-19",
-    "lastChecked": "2026-12-27T11:35:34+00:00",
-    "lastSuccess": "2026-12-27T11:35:34+00:00",
+    "lastChecked": "2026-12-28T11:44:09+00:00",
+    "lastSuccess": "2026-12-28T11:44:09+00:00",
     "lastChanged": "2026-12-14T21:31:30+00:00",
     "signature": "2fe5685b7b9ac42006ba8740244c6a87c6db63b4611d80b2d7a97ba275dbc28f",
     "pdfHash": "73ec1ac7164467e32d0e0bf7a5726a4ab6c7caf36f66562887472ff5778895ca",
@@ -748,45 +748,13 @@
     "roadwork": {
       "metadata": {
         "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-        "lastChecked": "2026-12-27T11:35:34+00:00",
+        "lastChecked": "2026-12-28T11:44:09+00:00",
         "status": "verified",
-        "signature": "9c363b65efb4118b1b4ae8d866d2bd095fa8833663f62aac0c0ef81e5460fc80",
-        "lastChanged": "2026-12-26T11:27:53+00:00",
-        "lastSuccess": "2026-12-27T11:35:34+00:00"
+        "signature": "d4e91d461b015e5ed799664563bfd40e1dd3b4eb5670358a4bf41fb7815c7269",
+        "lastChanged": "2026-12-28T11:44:09+00:00",
+        "lastSuccess": "2026-12-28T11:44:09+00:00"
       },
       "features": [
-        {
-          "type": "Feature",
-          "id": "road-1dce1a61843d9c207ae97c69958184e55cc18a43291ffe59428f0b6cf6e30159",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.82625673906776,
-                  40.85973524475129
-                ],
-                [
-                  -73.82638863111896,
-                  40.859983889002
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Bronx",
-            "municipality": "The Bronx",
-            "route": "De Reimer Avenue",
-            "location": "Bassett Avenue to Erskine Place · Rapid Transit Construct/ Alteration",
-            "start": "2026-09-28",
-            "end": "2026-12-27",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
         {
           "type": "Feature",
           "id": "road-1513c07c448e1550226f8d7cc51a175bdc58d6f17c710f4f19d7086b3062947c",

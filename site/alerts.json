@@ -1,56 +1,56 @@
 {
   "checks": {
     "Federal Register \u00b7 OSHA": {
-      "checkedAt": "2026-12-28T21:48:30+00:00",
+      "checkedAt": "2026-12-28T22:50:55+00:00",
       "url": "https://www.federalregister.gov/agencies/occupational-safety-and-health-administration",
       "ok": true,
       "count": 1,
       "lastContentAt": "2026-12-28T05:17:16+00:00",
-      "lastSuccess": "2026-12-28T21:48:30+00:00",
+      "lastSuccess": "2026-12-28T22:50:55+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "Federal Register \u00b7 MSHA": {
-      "checkedAt": "2026-12-28T21:48:30+00:00",
+      "checkedAt": "2026-12-28T22:50:55+00:00",
       "url": "https://www.federalregister.gov/agencies/mine-safety-and-health-administration",
       "ok": true,
       "count": 0,
       "lastContentAt": "2026-12-21T16:53:48+00:00",
-      "lastSuccess": "2026-12-28T21:48:30+00:00",
+      "lastSuccess": "2026-12-28T22:50:55+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "Federal Register \u00b7 DOL": {
-      "checkedAt": "2026-12-28T21:48:30+00:00",
+      "checkedAt": "2026-12-28T22:50:55+00:00",
       "url": "https://www.federalregister.gov/agencies/labor-department",
       "ok": true,
       "count": 2,
       "lastContentAt": "2026-12-22T11:52:38+00:00",
-      "lastSuccess": "2026-12-28T21:48:30+00:00",
+      "lastSuccess": "2026-12-28T22:50:55+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "OSHA news": {
-      "checkedAt": "2026-12-28T21:48:30+00:00",
+      "checkedAt": "2026-12-28T22:50:55+00:00",
       "url": "https://www.osha.gov/news/newsreleases.xml",
       "ok": false,
       "count": 0,
       "lastContentAt": "2026-12-21T16:55:59+00:00",
       "lastSuccess": "2026-12-21T16:55:59+00:00",
       "error": "HTTP 403 request failed",
-      "lastFailure": "2026-12-28T21:48:30+00:00",
+      "lastFailure": "2026-12-28T22:50:55+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "DOL news": {
-      "checkedAt": "2026-12-28T21:48:30+00:00",
+      "checkedAt": "2026-12-28T22:50:55+00:00",
       "url": "https://www.dol.gov/rss/releases.xml",
       "ok": true,
       "count": 10,
-      "lastContentAt": "2026-12-28T19:54:06+00:00",
-      "lastSuccess": "2026-12-28T21:48:30+00:00",
+      "lastContentAt": "2026-12-28T22:50:55+00:00",
+      "lastSuccess": "2026-12-28T22:50:55+00:00",
       "error": null
     },
     "OSHA enforcement": {
@@ -59,8 +59,18 @@
       "url": "https://dataportal.dol.gov/datasets/10334"
     }
   },
-  "updated": "2026-12-28T21:48:30+00:00",
+  "updated": "2026-12-28T22:50:55+00:00",
   "alerts": [
+    {
+      "id": "news-cf37bed4021f78bede4bd081eb6839ca7fcf2716ef4fece132a0b549db98b042",
+      "agency": "DOL",
+      "type": "Official news release",
+      "title": "US Department of Labor awards $11M to boost competitiveness of American fishers, tackle abusive labor practices on foreign fishing boats",
+      "date": "2026-12-28",
+      "url": "https://www.dol.gov/newsroom/releases/ilab/ilab20261228",
+      "deadlines": {},
+      "summary": "WASHINGTON \u2013 The U.S. Department of Labor today announced the award of $11 million to the University of Rhode Island to combat slave labor and other abusive labor practices in the global seafood supply chain and boost the competitiveness of American fishers.Administered by the department\u2019s Bureau of International\u2026"
+    },
     {
       "id": "news-3c2d07202fbf08f789b3819b774c320b82bd45db2f0203e56860db0419a0f3d9",
       "agency": "DOL",

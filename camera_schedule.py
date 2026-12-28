@@ -19,6 +19,15 @@ OFFICIAL_HOSTS = {"www.ny.gov", "ny.gov", "www.dot.ny.gov", "dot.ny.gov"}
 DAY = r"\d{1,2}/\d{1,2}/\d{4}"
 ROW = re.compile(rf"\s*({DAY})\s+({DAY})\s+(\S.*?)\s{{2,}}([A-Za-z0-9_-]+)\s{{2,}}(\S.*?)\s*$")
 
+# Poppler may collapse the county/road column gap to a single space in the
+# compact "Road" table. Only accept that alternative under its known header
+# and with a recognizable route token, never by guessing column boundaries.
+COMPACT_HEADER = re.compile(r"\s*Start Date\s+End Date\s+County\s+Road\s+Location\s*", re.I)
+COMPACT_ROW = re.compile(
+    rf"\s*({DAY})\s+({DAY})\s+([A-Za-z.]+(?:\s+[A-Za-z.]+)*)"
+    r"\s+((?:IN|NY|US|SR)_\d+[A-Za-z]?)\s{2,}(\S.*?)\s*$", re.I
+)
+
 
 class ScheduleLinks(HTMLParser):
     def __init__(self):
@@ -53,10 +62,15 @@ def parse_schedule(pdf, source_url):
     entries = []
     for page in result.stdout.decode("utf-8").split("\f"):
         last = None
+        compact_table = False
         for line in page.splitlines():
             if not line.strip():
                 continue
-            row = ROW.fullmatch(line)
+            if COMPACT_HEADER.fullmatch(line):
+                compact_table = True
+                last = None
+                continue
+            row = (COMPACT_ROW.fullmatch(line) if compact_table else None) or ROW.fullmatch(line)
             if row:
                 start, end, county, route, location = row.groups()
                 start, end = (datetime.strptime(value, "%m/%d/%Y").date() for value in (start, end))

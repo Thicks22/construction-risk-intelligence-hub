@@ -697,12 +697,13 @@
     "pdf": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
     "firstDate": "2026-12-14",
     "lastDate": "2026-12-19",
-    "lastChecked": "2026-12-28T11:44:09+00:00",
+    "lastChecked": "2026-12-28T15:48:20+00:00",
     "lastSuccess": "2026-12-28T11:44:09+00:00",
     "lastChanged": "2026-12-14T21:31:30+00:00",
     "signature": "2fe5685b7b9ac42006ba8740244c6a87c6db63b4611d80b2d7a97ba275dbc28f",
     "pdfHash": "73ec1ac7164467e32d0e0bf7a5726a4ab6c7caf36f66562887472ff5778895ca",
-    "status": "verified"
+    "status": "unavailable",
+    "reviewNeeded": true
   },
   "layers": {
     "school": {
@@ -748,11 +749,11 @@
     "roadwork": {
       "metadata": {
         "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-        "lastChecked": "2026-12-28T11:44:09+00:00",
+        "lastChecked": "2026-12-28T15:48:20+00:00",
         "status": "verified",
-        "signature": "d4e91d461b015e5ed799664563bfd40e1dd3b4eb5670358a4bf41fb7815c7269",
-        "lastChanged": "2026-12-28T11:44:09+00:00",
-        "lastSuccess": "2026-12-28T11:44:09+00:00"
+        "signature": "531fd48b4925363c901d05ded2a361968a8aae402186707dcd4ae5d890bcf572",
+        "lastChanged": "2026-12-28T15:48:20+00:00",
+        "lastSuccess": "2026-12-28T15:48:20+00:00"
       },
       "features": [
         {
@@ -5109,6 +5110,934 @@
         },
         {
           "type": "Feature",
+          "id": "road-25c460de6eb43589a0bf72274f4eb8e855ee1045808ed8ede1cb0d9f8b4c3b93",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.8586577225216,
+                  40.742271899796
+                ],
+                [
+                  -73.85692118501714,
+                  40.74317578377288
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "51 Avenue",
+            "location": "103 Street to Alstyne Avenue · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-21",
+            "end": "2027-01-31",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-d253088c47f06283d42dc6e1eeb5158a3d75cd24fe0d4a1f76a7dcde74299880",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.98523672491987,
+                  40.68228130610921
+                ],
+                [
+                  -73.98567184151334,
+                  40.681642070818214
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "Nevins Street",
+            "location": "Baltic Street to Butler Street · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-23",
+            "end": "2027-01-08",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-0049768dbfbd72e90af1da674bddec38f4439acd0761ef8e07946b32d58d471e",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.7523081289403,
+                  40.6623748553149
+                ],
+                [
+                  -73.75146833985183,
+                  40.66206016644451
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "145 Avenue",
+            "location": "227 Street to 228 Street · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-06cdf8ce949a9203a40bebb3870603dcda016aa8eab09db0962181fa3e7c928e",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.75146833985183,
+                  40.66206016644451
+                ],
+                [
+                  -73.75211481290901,
+                  40.661074691488444
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "228 Street",
+            "location": "145 Avenue to 145 Road · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-2b5cee787d0b4971b151bc6f0899eaffb960157ade0f401a60da6a63647ee9a8",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.73327133141933,
+                  40.71192054595761
+                ],
+                [
+                  -73.73356064929627,
+                  40.71126826160185
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "221 Street",
+            "location": "103 Avenue to 104 Avenue · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-3ae41f50f358c39aeaa5736441de24d6a99fa71ed495b877d21b2e685f87147f",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.7320659150488,
+                  40.71016737964977
+                ],
+                [
+                  -73.73235003408215,
+                  40.709517076214254
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "223 Street",
+            "location": "105 Avenue to 106 Avenue · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-3ca38c4a4aefeed9f2749b23eea154174b075a8ec35a141516dffb5459421166",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.73149386518898,
+                  40.711470019567166
+                ],
+                [
+                  -73.73178055610872,
+                  40.710818579967416
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "223 Street",
+            "location": "103 Avenue to 104 Avenue · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-51ca4770b3d31562aceffdded5a8cfafdedb4bf142aa596c922686a4bbd896c9",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.82044404037322,
+                  40.68075518635783
+                ],
+                [
+                  -73.81958777777204,
+                  40.67900661129287
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "120 Street",
+            "location": "111 Avenue to Linden Boulevard · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-5eff1627bc08a0e3da494d5e40ca818bcbd06ba2718667c6d0ad8c296ec45491",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.9865330296601,
+                  40.68037263886024
+                ],
+                [
+                  -73.98456912329566,
+                  40.67961234011788
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "De Graw Street",
+            "location": "3 Avenue to Nevins Street · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2026-12-29",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-61f69deaef9d4c8c0737269063ccc20f5b3ded23c0ba8fe2ea53c93cfaceabfa",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.7504195504067,
+                  40.663684748719184
+                ],
+                [
+                  -73.75146833985183,
+                  40.66206016644451
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "228 Street",
+            "location": "144 Avenue to 145 Avenue · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-6c3cf77d76fbf5faab89eeb251be27df140a800d578f064a3e15fffb80a19b8b",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.73412932672129,
+                  40.709966855404026
+                ],
+                [
+                  -73.73235003408215,
+                  40.709517076214254
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "106 Avenue",
+            "location": "221 Street to 223 Street · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-750c0950fd2c8d9848759c455276b09033d5c9bb9f40ce040fdfcfc138ae806b",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.81958777777204,
+                  40.67900661129287
+                ],
+                [
+                  -73.81872943921812,
+                  40.67725935890653
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "120 Street",
+            "location": "115 Avenue to Linden Boulevard · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-7cc50155ebc4a3e7dfb4ade849f18826d338c2478f24b57ed2b76d10a5cba1d9",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.73235003408215,
+                  40.709517076214254
+                ],
+                [
+                  -73.73263774170309,
+                  40.70886465515392
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "223 Street",
+            "location": "106 Avenue to 107 Avenue · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-8b9f92e17a764a605e8601918a7b3ccc161318dd298d5daed1f86b8db6937036",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.86854017148055,
+                  40.82878486349373
+                ],
+                [
+                  -73.8687203252623,
+                  40.82955797334505
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Bronx",
+            "municipality": "The Bronx",
+            "route": "Rosedale Avenue",
+            "location": "Gleason Avenue to Watson Avenue · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-9361750e08e4be4978dd00966c7c681a58cf4efa93b09f4b6db6f9ed81046581",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.7512613004669,
+                  40.66400068220448
+                ],
+                [
+                  -73.7504195504067,
+                  40.663684748719184
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "144 Avenue",
+            "location": "227 Street to 228 Street · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-998c4f1b08857d2a88614f6da4e8b41980c1b77e17c38255b40742d638e7c7bb",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.73384347652028,
+                  40.7106189151585
+                ],
+                [
+                  -73.7320659150488,
+                  40.71016737964977
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "105 Avenue",
+            "location": "221 Street to 223 Street · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-9a681f2e6215fba4dad6c8292a3593e5ece6fcb2a0726945ea52f67f63ebf142",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.73178055610872,
+                  40.710818579967416
+                ],
+                [
+                  -73.7320659150488,
+                  40.71016737964977
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "223 Street",
+            "location": "104 Avenue to 105 Avenue · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-e69f44af91de62f6fd320767cda905c4523c314a7b048035bfa31405f45e3f95",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.73470507132612,
+                  40.711599934823816
+                ],
+                [
+                  -73.73356064929627,
+                  40.71126826160185
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "104 Avenue",
+            "location": "220 Street to 221 Street · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-efaf4853fe88a46d170994b3eef5746df5bc1a5e52403f4be0587887979e55f9",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.73356064929627,
+                  40.71126826160185
+                ],
+                [
+                  -73.73384347652028,
+                  40.7106189151585
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "221 Street",
+            "location": "104 Avenue to 105 Avenue · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-f5c56fe5c04a2fa45215efc71ea1ff7866372a10c97a96fce92f096c9bbed761",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.86822341671099,
+                  40.82742545531565
+                ],
+                [
+                  -73.86854017148055,
+                  40.82878486349373
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Bronx",
+            "municipality": "The Bronx",
+            "route": "Rosedale Avenue",
+            "location": "Gleason Avenue to Watson Avenue · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-28",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-460fb669d51a07d60f667b46abec0938418eb330c705d3cd1c037d3426fbc40c",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -74.03958111006665,
+                  40.62934957247802
+                ],
+                [
+                  -74.03857697758842,
+                  40.62911341930153
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "Harbor Lane",
+            "location": "Dead End to Harbor View Terrace · Major Installation - Gas",
+            "start": "2026-12-29",
+            "end": "2027-03-29",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-a5a6cbd30a039c8900b663f8e33e40185cb82fce3e707df3e772ef701966ed4a",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.9865330296601,
+                  40.68037263886024
+                ],
+                [
+                  -73.98696009726,
+                  40.679743507683774
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "Nevins Street",
+            "location": "De Graw Street to Sackett Street · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-29",
+            "end": "2026-12-31",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-df8e0a480847025391a2a940db990adee78520ad9afa3f5791ed72a96075e4b3",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.98523672491987,
+                  40.68228130610921
+                ],
+                [
+                  -73.98567184151334,
+                  40.681642070818214
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "Nevins Street",
+            "location": "Baltic Street to Butler Street · Dep Contractor Major Installation Sewer",
+            "start": "2026-12-31",
+            "end": "2027-01-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-1a5e44a3037c89bdf5727a5f5053800f4f71fd87baa9db15a0c09fa7ed9212a1",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.85757000540417,
+                  40.68020118379778
+                ],
+                [
+                  -73.85725774357108,
+                  40.679574650369986
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "81 Street",
+            "location": "102 Avenue to 102 Road · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-01",
+            "end": "2027-01-25",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-22abce34391b7fc532939ab0dfcf488d24b4f84e97ab9a92e8555fdda1772db7",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -74.1739126031669,
+                  40.52315407596687
+                ],
+                [
+                  -74.17369959058085,
+                  40.52288361001489
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Richmond",
+            "municipality": "Staten Island",
+            "route": "Bertram Avenue",
+            "location": "Dead End to Zephyr Avenue · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-04-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-23f09ff7823fc7d07ad6f630d7d3ca14e0d123db486d78553fde0f4682b032db",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.94814042219703,
+                  40.79215097729345
+                ],
+                [
+                  -73.94677198531195,
+                  40.79156945499628
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "New York",
+            "municipality": "Manhattan",
+            "route": "East  105 Street",
+            "location": "Lexington Avenue to Metro-North Rr · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-01-31",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-248518da59e93bd81577a2a70dbf3e728ca61d4aaba9f7a13edffa7599eb59a3",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.94930197961236,
+                  40.79099902091551
+                ],
+                [
+                  -73.94884621628627,
+                  40.791622317112136
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "New York",
+            "municipality": "Manhattan",
+            "route": "Park Avenue",
+            "location": "East  103 Street to East  104 Street · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-01-31",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-34c0e13346829c5ebe2d04fa892254aaab99e9245cd13ad158b55b4a18ad83a8",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.85878576860672,
+                  40.680630463169635
+                ],
+                [
+                  -73.85819836068865,
+                  40.67943084843097
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "80 Street",
+            "location": "101 Avenue to Liberty Avenue · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-01",
+            "end": "2027-01-25",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-445f59dfef6528b63913fa551719a7951c98173913dcbde9d6a9879390f4cff4",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.98525920258129,
+                  40.68629410960217
+                ],
+                [
+                  -73.98568969253854,
+                  40.68566045444779
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "Bond Street",
+            "location": "Dean Street to Pacific Street · Dep Contractor Major Installation Sewer",
+            "start": "2027-01-01",
+            "end": "2027-02-15",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
           "id": "road-4905fde7336385034266a04c76caf3d19309e1165d3f8b194c0ae6e253512ddc",
           "geometry": {
             "type": "MultiLineString",
@@ -5138,9 +6067,1074 @@
             "precision": "Agency street segment",
             "layer": "roadwork"
           }
+        },
+        {
+          "type": "Feature",
+          "id": "road-56a6ae06e9fb7ac92f51354273e5d14bcecfbd33b3de3da23c7e94eb2351fb47",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -74.17468024324693,
+                  40.524180757324
+                ],
+                [
+                  -74.17444151436095,
+                  40.52381976829112
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Richmond",
+            "municipality": "Staten Island",
+            "route": "Bertram Avenue",
+            "location": "Dead End to Kenwood Avenue · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-04-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-56d13d6f2616e2ed81b53e6ba2a0a9770d7902f32103862e517357d09623d6d4",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.9482574910238,
+                  40.7922007249251
+                ],
+                [
+                  -73.94819376567712,
+                  40.79217364526654
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "New York",
+            "municipality": "Manhattan",
+            "route": "East  105 Street",
+            "location": "Lexington Avenue to Metro-North Rr · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-01-31",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-5b0398929d6aa47e37bd6c65a550c5c3c9db7a5d501e08d3afc3bd4f4872baf1",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.85819836068865,
+                  40.67943084843097
+                ],
+                [
+                  -73.85779268475552,
+                  40.67945571528509
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "Liberty Avenue",
+            "location": "80 Street to 81 Street · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-01",
+            "end": "2027-01-25",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-5c84a5598d909c1e1fedf0c4609b40fef82a92888fd9381baec394c7f1e17cce",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -74.10933577935086,
+                  40.600892916111526
+                ],
+                [
+                  -74.10928009126066,
+                  40.60079552349497
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Richmond",
+            "municipality": "Staten Island",
+            "route": "Woodhaven Avenue",
+            "location": "Hunt Lane to Whitwell Place · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-04-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-5ef2f65a03a6bedb3a8c32bc28da66f692775fb9df1fc512f4c33a6cd44f07a5",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -74.10692405159733,
+                  40.611768073514654
+                ],
+                [
+                  -74.10766938813852,
+                  40.61144358700797
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Richmond",
+            "municipality": "Staten Island",
+            "route": "Cattaraugus Street",
+            "location": "Dobbs Place to Otsego Avenue · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-04-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-84a17e5aa5a391fc19188c0e618288d484235a2122969393d4769228cfa8683f",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.85779268475552,
+                  40.67945571528509
+                ],
+                [
+                  -73.85721078503586,
+                  40.67948586430392
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "Liberty Avenue",
+            "location": "80 Street to 81 Street · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-01",
+            "end": "2027-01-25",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-86d0db0602b2158ec71d237a2234b0f82f537e8fc78d2c47eef181a1e9127f04",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.98785886727364,
+                  40.68650344047793
+                ],
+                [
+                  -73.98568969253854,
+                  40.68566045444779
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "Dean Street",
+            "location": "Bond Street to Hoyt Street · Dep Contractor Major Installation Sewer",
+            "start": "2027-01-01",
+            "end": "2027-02-15",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-87e5da2a57c135c985620dac7eb5fb443a24e24a4e46ebcc883445ef9d0f3da3",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.854703622412,
+                  40.68028274369873
+                ],
+                [
+                  -73.8530143987837,
+                  40.68076240105705
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "102 Road",
+            "location": "84 Street to 86 Street · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-01",
+            "end": "2027-01-25",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-92d5e9e4b98f92006eef870c4ab2ac5c62ef77e5a8eb33c670a874cdb9c5c59c",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.85858962541734,
+                  40.67940272958546
+                ],
+                [
+                  -73.85819836068865,
+                  40.67943084843097
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "Liberty Avenue",
+            "location": "79 Street to 80 Street · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-01",
+            "end": "2027-01-25",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-9a6c9959ffb4a491f2d804b334a8a1addb2b9142b325fe100d4755c37abb4477",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.94819376567712,
+                  40.79217364526654
+                ],
+                [
+                  -73.94814042219703,
+                  40.79215097729345
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "New York",
+            "municipality": "Manhattan",
+            "route": "East  105 Street",
+            "location": "Lexington Avenue to Metro-North Rr · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-01-31",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-a356fa4d69d3a2fe1af6e709dfedfe8c09cf4ea68ef211f71e3dafca1c320029",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.85790670420413,
+                  40.680879931372125
+                ],
+                [
+                  -73.85757000540417,
+                  40.68020118379778
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "81 Street",
+            "location": "101 Avenue to 102 Avenue · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-01",
+            "end": "2027-01-25",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-a83ff2e0b838b639687d3086a9682da800d68c040ed746fb342d18e54a85fbeb",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -74.11132424966316,
+                  40.598200199280235
+                ],
+                [
+                  -74.11130480797908,
+                  40.59811991125748
+                ],
+                [
+                  -74.11129077729736,
+                  40.59803897051471
+                ],
+                [
+                  -74.11128219693782,
+                  40.59795758863872
+                ],
+                [
+                  -74.11127908850021,
+                  40.59787597813325
+                ],
+                [
+                  -74.11128145823027,
+                  40.597794354217804
+                ],
+                [
+                  -74.11128930173649,
+                  40.59771292941966
+                ],
+                [
+                  -74.11130259808797,
+                  40.597631916281486
+                ],
+                [
+                  -74.11132131336022,
+                  40.59755152825823
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Richmond",
+            "municipality": "Staten Island",
+            "route": "Todt Hill Road",
+            "location": "Whitwell Place to Willow Pond Road · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-04-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-b5529849f827ab5797b306a916f6095bcf6ee7ec1d2e389e5f205102fc8240cb",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -74.10928009126066,
+                  40.60079552349497
+                ],
+                [
+                  -74.10896732860598,
+                  40.600248509653255
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Richmond",
+            "municipality": "Staten Island",
+            "route": "Woodhaven Avenue",
+            "location": "Hunt Lane to Whitwell Place · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-04-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-bec45c4647b87b526f9689f627fa1bf529a5eae72c1b627d8f6b717bb82c6aaa",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.85819836068865,
+                  40.67943084843097
+                ],
+                [
+                  -73.85779268475552,
+                  40.67945571528509
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "Liberty Avenue",
+            "location": "79 Street to 80 Street · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-01",
+            "end": "2027-01-25",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-c86949715e3cfce28939c3a546307711c7aab0c7275841caacba0595345c4940",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -74.11300822685934,
+                  40.60013620039767
+                ],
+                [
+                  -74.11273301224213,
+                  40.59972835186016
+                ],
+                [
+                  -74.11244275003095,
+                  40.5993264167011
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Richmond",
+            "municipality": "Staten Island",
+            "route": "Todt Hill Road",
+            "location": "Whitwell Place to Willow Pond Road · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-04-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-d065d49d1e7f01b105ee5bf4603cc4e3e3b8c078494eede5eb167ff7a6d73f08",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -74.11244275003095,
+                  40.5993264167011
+                ],
+                [
+                  -74.11221129608661,
+                  40.59903230245565
+                ],
+                [
+                  -74.1119691846522,
+                  40.59874338963766
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Richmond",
+            "municipality": "Staten Island",
+            "route": "Todt Hill Road",
+            "location": "Whitwell Place to Willow Pond Road · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-04-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-eb5203a89b39541cbe97f970af049ff012f08e69efae7722e552f7b5671f537a",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -74.1119691846522,
+                  40.59874338963766
+                ],
+                [
+                  -74.11182852335473,
+                  40.59859464311153
+                ],
+                [
+                  -74.11182839317243,
+                  40.59859450815973
+                ],
+                [
+                  -74.11182825117594,
+                  40.598594373219434
+                ],
+                [
+                  -74.11167311961268,
+                  40.59845357419041
+                ],
+                [
+                  -74.11150467749913,
+                  40.59832185613445
+                ],
+                [
+                  -74.11150459469488,
+                  40.598321793178165
+                ],
+                [
+                  -74.11150451190566,
+                  40.59832173922711
+                ],
+                [
+                  -74.11132424966316,
+                  40.598200199280235
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Richmond",
+            "municipality": "Staten Island",
+            "route": "Todt Hill Road",
+            "location": "Whitwell Place to Willow Pond Road · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-04-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-ec6f6b699587f2d7c4d0379a9d69e37418e9559d19294f1e35bc8513b4398b16",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.98568969253854,
+                  40.68566045444779
+                ],
+                [
+                  -73.98611912200151,
+                  40.68502433009844
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "Bond Street",
+            "location": "Bergen Street to Dean Street · Dep Contractor Major Installation Sewer",
+            "start": "2027-01-01",
+            "end": "2027-02-15",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-f1f24156c9aa414430d4d56d300b6e3d146885737fed21e7386b1daf74b2a7d2",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -74.06337696914922,
+                  40.61246843903476
+                ],
+                [
+                  -74.06317278672829,
+                  40.612203663063795
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Richmond",
+            "municipality": "Staten Island",
+            "route": "Courtney Loop",
+            "location": "Bend to New Lane · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-04-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-facbc7732c1a18964e3e9d21444fd02a447acb88f27de2df50f59de1186f6d5f",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.94838605245106,
+                  40.79225593821903
+                ],
+                [
+                  -73.9482574910238,
+                  40.7922007249251
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "New York",
+            "municipality": "Manhattan",
+            "route": "East  105 Street",
+            "location": "Lexington Avenue to Metro-North Rr · Major Installation - Gas",
+            "start": "2027-01-01",
+            "end": "2027-01-31",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-2c88f4956ed7891379d4f4499ff06141464502cd0dd71458a77e9177a3f2a8ae",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.92358228644778,
+                  40.72005835007126
+                ],
+                [
+                  -73.92315863763136,
+                  40.72015328803283
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "58 Road",
+            "location": "47 Street to Dead End · Dep Contractor Major Installation Sewer",
+            "start": "2027-01-04",
+            "end": "2027-02-01",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-f88ad0c3dd2cacf069342933cb4f7c280293b642e4bb07f12b38f6812f4ef0c3",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.76615535983764,
+                  40.71005012827328
+                ],
+                [
+                  -73.76522810205262,
+                  40.71027335142205
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Queens",
+            "municipality": "Queens",
+            "route": "99 Avenue",
+            "location": "193 Street to 194 Street · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-04",
+            "end": "2027-01-16",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-4992ad1b775ee5194b9f52f702061ba5e72c6d11dbbed60d7a4177cf1a52f98f",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.99829450500624,
+                  40.621619402816584
+                ],
+                [
+                  -73.99838944988183,
+                  40.621259458110025
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "New Utrecht Avenue",
+            "location": "67 Street to 68 Street · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-05",
+            "end": "2027-02-08",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-50450368a65a309c3c6b8c79e2158e75703d11c7f461012bbad168f94b85882e",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.99794034481592,
+                  40.62283289307205
+                ],
+                [
+                  -73.99798570038423,
+                  40.62256685319315
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "New Utrecht Avenue",
+            "location": "15 Avenue to 66 Street · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-05",
+            "end": "2027-02-08",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-70626f9e73ae57ab1df62fbf2aec7766566bb71e9ae7e723623f6b0c7e97c4c2",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.99838944988183,
+                  40.621259458110025
+                ],
+                [
+                  -73.99859543358606,
+                  40.620501690029194
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "New Utrecht Avenue",
+            "location": "68 Street to Bay Ridge Avenue · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-05",
+            "end": "2027-02-08",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-981a4ff883726cd043dd3fc8aa0aa9f6f3167f4f4a37021928e6bc52e9d7f41e",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.99775199710618,
+                  40.62272784386299
+                ],
+                [
+                  -73.99652024336754,
+                  40.62197469910239
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "66 Street",
+            "location": "15 Avenue to Duryea Court · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-05",
+            "end": "2027-02-08",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-989696a515a2da8dfe2b4e2429e7f0c9d418941057bfa8bf6b5241989cff3984",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.99771358990922,
+                  40.62368026923907
+                ],
+                [
+                  -73.99794034481592,
+                  40.62283289307205
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "New Utrecht Avenue",
+            "location": "65 Street to 66 Street · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-05",
+            "end": "2027-02-08",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-9f4f9b6082357d16ff03e117c0e72e69f969500f6930d5f201028c21e4191032",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.99838944988183,
+                  40.621259458110025
+                ],
+                [
+                  -73.99670935089009,
+                  40.62027352267568
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "68 Street",
+            "location": "16 Avenue to New Utrecht Avenue · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-05",
+            "end": "2027-02-08",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-b2e12de6ee4a50f450fa588d472d97d7a2704c713ac8f41872570e693c2840e7",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.99859543358606,
+                  40.620501690029194
+                ],
+                [
+                  -73.99728485297818,
+                  40.619711351794265
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "Bay Ridge Avenue",
+            "location": "16 Avenue to New Utrecht Avenue · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-05",
+            "end": "2027-02-08",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-de84269cb2ff6b81cd494c152e12eb5e951287788641c541c918f2446d183c77",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.99652024336754,
+                  40.62197469910239
+                ],
+                [
+                  -73.99554647611691,
+                  40.62139251515278
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "66 Street",
+            "location": "16 Avenue to Duryea Court · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-05",
+            "end": "2027-02-08",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "road-f88949cc0f1804c3e86b9f8f1add2e27906516a15ce4297764ef3803b1483008",
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  -73.99798570038423,
+                  40.62256685319315
+                ],
+                [
+                  -73.99829450500624,
+                  40.621619402816584
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "county": "Kings",
+            "municipality": "Brooklyn",
+            "route": "New Utrecht Avenue",
+            "location": "15 Avenue to 67 Street · Rapid Transit Construct/ Alteration",
+            "start": "2027-01-05",
+            "end": "2027-02-08",
+            "status": "Closure permit window",
+            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
+            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
+            "precision": "Agency street segment",
+            "layer": "roadwork"
+          }
         }
       ]
     }
   },
-  "reviewRequests": {}
+  "reviewRequests": {
+    "NYSDOT work-zone deployment PDF": {
+      "category": "New York traffic mapping",
+      "website": "https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program",
+      "inspectUrl": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
+      "reason": "The posted deployment could not be validated. Review its dates and layout.",
+      "scope": "existing",
+      "flaggedAt": "2026-12-28T15:48:20+00:00"
+    }
+  }
 }

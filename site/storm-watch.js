@@ -15,7 +15,7 @@
   const labels = {windGust:'Gust',windSpeed:'Wind',iceAccumulation:'Ice',snowfallAmount:'Snow',
     quantitativePrecipitation:'Precipitation',probabilityOfThunder:'Thunder probability'};
   const picker = byId('weather-preset');
-  let snapshot, selectedDate, lastToday, map, points, region, refreshing = false;
+  let snapshot, selectedDate, lastToday, map, points, region, lastExpiredMessages, refreshing = false;
   const localDate = zone => new Intl.DateTimeFormat('sv-SE',{timeZone:zone}).format(new Date());
   function choose(key) {
     if (!snapshot?.locations[key]) return;
@@ -76,6 +76,8 @@
     }
     if (!loc.days.some(d=>d.date===selectedDate)) add(byId('point-list'),'p','Waiting for the next official forecast window.','meta');
   }
+  const expiredMessages = loc => loc.days.flatMap(day => day.alerts)
+    .filter(alert => alert.expires && Date.parse(alert.expires) <= Date.now() && Date.parse(alert.end) > Date.now()).length;
   function render(data) {
     const loc = data.locations[select.value];
     const clock = d => new Date(d).toLocaleString('en-US',{timeZone:loc.zone,dateStyle:'medium',timeStyle:'short'});
@@ -87,6 +89,8 @@
     const health = add(status,'a',missing.length+' unavailable checks');
     health.href = '#health';
     if (loc.missing.length) status.append(' · Missing grid fields: '+loc.missing.map(k=>labels[k]).join(', '));
+    lastExpiredMessages = expiredMessages(loc);
+    if (lastExpiredMessages) status.append(' · NWS alert message refresh due; verify current official warnings.');
     for (const id of ['timeline','outlooks','excerpts','storm-checks','rules']) byId(id).replaceChildren();
     const rules = data.rules;
     const panel = byId('rules');
@@ -111,7 +115,11 @@
         link(add(box,'p',''),reason.level+' · '+reason.reason,reason.url);
       }
       for (const alert of day.alerts) {
-        link(add(box,'p',''),(alert.headline || alert.event)+' · through '+clock(alert.end),alert.url);
+        const expired = alert.expires && Date.parse(alert.expires) <= Date.now();
+        const timing = alert.expires ? ' · expected through '+clock(alert.end) : ' · through '+clock(alert.end);
+        const freshness = expired ? ' · message refresh due; verify latest NWS warning' :
+          alert.expires ? ' · message update due by '+clock(alert.expires) : '';
+        link(add(box,'p',''),(alert.headline || alert.event)+timing+freshness,alert.url);
       }
       for (const item of day.outlooks) link(add(box,'p',''),item.source+' · '+item.value,item.url);
       if (Object.keys(day.values).length) {
@@ -185,7 +193,8 @@
       render(snapshot);
       picker.dispatchEvent(new Event('change'));
       refresh();
-    } else if (Date.now()-Date.parse(snapshot.generatedAt)>10800000 && !byId('storm-status').textContent.startsWith('Stale')) render(snapshot);
+    } else if (expiredMessages(snapshot.locations[select.value]) !== lastExpiredMessages ||
+      (Date.now()-Date.parse(snapshot.generatedAt)>10800000 && !byId('storm-status').textContent.startsWith('Stale'))) render(snapshot);
   }
   refresh();
   setInterval(refresh,300000);

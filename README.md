@@ -242,7 +242,7 @@ Never reset that file to replay history. No email service or address list is use
   content change, adapter scope, publication counts and reason-specific filter
   counts per source. Raw feed item counts and post-filter adapter candidate
   counts are not interchangeable. The aggregate is the latest measured attempt
-  per source, excluding incomplete checks; it is not a historical trend. Each source also retains seven calendar days of check attempts, failures, new articles and updates, starting at rollout.
+  per source, excluding incomplete checks; it is not a historical trend. Each source also retains seven calendar days of check attempts, failures, new articles and updates, starting at rollout. A successful response with unverified article candidates is labeled partial coverage and remains visible in the incomplete-check filter, even when some candidates were accepted. Empty responses are labeled separately from responses that contained no qualifying new articles.
 - LaborPress is already a configured trusted publisher. The collector now looks
   for its publicly advertised same-host RSS feed from the construction/trades
   category page; if none is advertised or the fetch fails, it records the gap.
@@ -270,3 +270,17 @@ Never reset that file to replay history. No email service or address list is use
   equivalent to OSHA press releases, NIOSH bulletins, local incident releases
   or highway advisories. Official OSHA/DOL alerts remain independently monitored.
   No proxy, alternate user-agent impersonation, or 403 bypass is used.
+- In the priority Federal Register lane only, if the public article link
+  cannot be verified, the exact official GovInfo edition/document may be
+  used after the API detail and GovInfo title, publication date, and document
+  number agree and the alternate URL independently passes the same acceptance
+  checks. The original Federal Register listing remains linked, and the
+  monitor counts verified official alternates. A failure of both routes
+  retains the recovery window; no unverified item is published.
+- Storm Watch uses NWS CAP event onset and expected ending time for the
+  forecast timeline and message expiration for freshness. It discards
+  expired messages at collection time; a warning issued before its onset
+  remains visible for the expected event interval even when the message
+  needs a refresh before the event begins. The UI flags messages whose
+  refresh deadline has passed and directs readers to current NWS warnings.
+  This follows the [NWS CAP training distinction](https://www.weather.gov/media/wrn/calendar/2023NWS-CAP-User-Training.pdf#page=15).

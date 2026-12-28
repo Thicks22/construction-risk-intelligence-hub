@@ -38,6 +38,25 @@ class StormWatch(unittest.TestCase):
         self.assertEqual(len(first["alerts"]),1)
         self.assertFalse(second["alerts"])
 
+    def test_issued_warning_keeps_expected_event_interval(self):
+        now = storm.instant("2026-12-28T04:05:27Z")
+        loc = storm.location(dict(zone="America/New_York",lat=40.79,lon=-73.41),now)
+        alert = dict(status="Actual",messageType="Alert",effective="2026-12-27T20:00:00-05:00",
+                     onset="2026-12-28T04:00:00-05:00",expires="2026-12-28T04:00:00-05:00",
+                     ends="2026-12-28T19:00:00-05:00",event="High Wind Warning")
+        stale = dict(alert,expires=now.isoformat(),event="Winter Storm Warning")
+        cancelled = dict(alert,messageType="Cancel")
+        with patch.object(storm,"fetch",return_value=dict(features=[
+                dict(properties=a) for a in (alert,stale,cancelled)])):
+            storm.alerts(loc,"https://api.weather.gov/alerts/active",now)
+        self.assertFalse(loc["days"][0]["alerts"])
+        monday = loc["days"][1]
+        self.assertEqual(monday["level"],"High")
+        self.assertEqual([a["event"] for a in monday["alerts"]],["High Wind Warning"])
+        self.assertEqual(monday["alerts"][0]["expires"], alert["expires"])
+        self.assertEqual(monday["alerts"][0]["end"], alert["ends"])
+        self.assertFalse(loc["days"][2]["alerts"])
+
     def test_partial(self):
         def read(url):
             if url.startswith(storm.API):

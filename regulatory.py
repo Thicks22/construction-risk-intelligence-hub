@@ -114,6 +114,24 @@ def verify(row, source, download, record, evidence):
     return item
 
 
+def verified_govinfo_alternative(article, source):
+    """Return only the GovInfo text already cross-checked by verify().
+
+    The exact edition/document path is intentionally required; no arbitrary
+    publisher redirects or other sources qualify for this alternate.
+    """
+    if source["method"] != "Federal Register API" or not article.get("document"):
+        return None
+    number = article["document"]
+    if not re.fullmatch(r"[0-9A-Za-z-]+", number):
+        return None
+    day = date.fromisoformat(article["date"])
+    expected = f"https://www.govinfo.gov/content/pkg/FR-{day}/html/{number}.htm"
+    if article.get("officialText") != expected:
+        return None
+    return dict(article, url=expected, federalRegisterUrl=article["url"])
+
+
 def run(data, registry, download, record, stamp, enrich, *, profile, check_link, canonical, history):
     now = datetime.fromisoformat(stamp).astimezone(ZoneInfo("America/New_York"))
     today = now.date()
@@ -128,7 +146,7 @@ def run(data, registry, download, record, stamp, enrich, *, profile, check_link,
         previous = checks.get(name,{})
         check = dict(previous, **source, checkedAt=stamp, count=0, error=None, ok=False, discovered=0,
                      collected=0, added=0, updated=0, excluded=0, duplicates=0, unverifiedLinks=0,
-                     outOfScope=0, rejections={}, tier="hourly regulatory")
+                     outOfScope=0, rejections={}, officialAlternates=0, tier="hourly regulatory")
         checks[name] = check
         start = today - timedelta(days=profile["acceptance"]["priorityAuditDays"] - 1 if weekly else 6)
         if previous.get("retryFrom"):
@@ -176,20 +194,52 @@ def run(data, registry, download, record, stamp, enrich, *, profile, check_link,
                     count_rejection(check,"duplicate")
                     continue
                 enrich(article)
-                audit, verified, reason = acceptance_decision(article, profile, registry, name,
-                    today=today, score=article["relevance"], check_link=check_link, canonical=canonical,
-                    existing=entries.values(), check_duplicate=not bool(old))
+                alternate = verified_govinfo_alternative(article, source)
+                # Keep a previously published, verified GovInfo URL stable.
+                if old and alternate and old.get("url") == alternate["url"]:
+                    article = alternate
+                def accept(candidate):
+                    # Allow this exact alternate only in the priority lane
+                    # after verify() cross-checked the official document. Do
+                    # not broaden the regular collector's publisher allowlist.
+                    trusted = registry
+                    if candidate.get("federalRegisterUrl"):
+                        trusted = dict(registry, articlePublisherAliases={
+                            **registry.get("articlePublisherAliases", {}),
+                            name: [*registry.get("articlePublisherAliases", {}).get(name, []),
+                                   "GovInfo · Federal Register"]})
+                    return acceptance_decision(candidate, profile, trusted, name,
+                        today=today, score=candidate["relevance"], check_link=check_link,
+                        canonical=canonical, existing=entries.values(), check_duplicate=not bool(old))
+                audit, verified, reason = accept(article)
+                if reason == "unverifiedLink" and alternate and article["url"] != alternate["url"]:
+                    # The original API detail and official GovInfo text already
+                    # matched title/date/document number. Independently validate
+                    # the exact official alternate URL through shared acceptance.
+                    article = alternate
+                    audit, verified, reason = accept(article)
                 if reason:
                     count_rejection(check,reason)
                     if reason == "unverifiedLink":
-                        errors.append("Original article link could not be verified")
+                        errors.append(f'{title[:90]} · Original or official alternate link could not be verified')
                     continue
                 article["url"] = verified
+                if article.get("federalRegisterUrl"):
+                    check["officialAlternates"] += 1
+                if old and all(old.get(k) == v for k,v in article.items()):
+                    count_rejection(check,"duplicate")
+                    continue
                 if not old and incident_review(article,"",history,incident_reviews,stamp):
                     count_rejection(check,"manualReview")
                     continue
                 if old:
                     old_key = canonical(old["url"])
+                    if old_key != canonical(verified) and article.get("federalRegisterUrl"):
+                        # Keep the current acceptance publisher consistent with
+                        # the new official link, without undoing a human review.
+                        if old.get("acceptance", {}).get("decision") == "human-reviewed":
+                            audit["decision"] = "human-reviewed"
+                        article["acceptance"] = audit
                     old.update(article,updatedAt=stamp)
                     if old_key != canonical(verified):
                         entries.pop(old_key,None)

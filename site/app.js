@@ -706,7 +706,8 @@ function articleDetails(article) {
   if (article.localPlaces?.length) details.append(node('p','Location · ' + article.localPlaces.join(', ')));
   if (article.expires) details.append(node('p','Expires · ' + stamp(article.expires)));
   if (article.status) details.append(node('p','Status · ' + article.status));
-  if (article.officialText) details.append(link("Official text on GovInfo",article.officialText));
+  if (article.officialText && article.officialText !== article.url) details.append(link("Official text on GovInfo",article.officialText));
+  if (article.federalRegisterUrl) details.append(link("Federal Register listing",article.federalRegisterUrl));
   if (article.standard) details.append(node('p','Regulation or standard · ' + article.standard));
   if (article.effective) details.append(node('p','Effective · ' + dateText(article.effective)));
   if (regulatoryStatus(article)) details.append(node('p','Regulatory status · ' + regulatoryStatus(article)));
@@ -869,11 +870,12 @@ window.addEventListener('afterprint',() => document.body.classList.remove('print
 find('last-updated').textContent = data.lastSuccess ? 'Last Updated · ' + stamp(data.lastSuccess)
   : 'No successful archive refresh recorded';
 find('attempt').textContent = completedCheck ? 'Last completed source check · ' + stamp(completedCheck) : 'Source checks have not run.';
-const successfulChecks = data.sources.filter(source => source.ok).length;
-const unavailableChecks = data.sources.length - successfulChecks;
+const successfulChecks = data.sources.filter(source => source.ok && !source.unverifiedLinks).length;
+const unavailableChecks = data.sources.filter(source => !source.ok).length;
+const partialChecks = data.sources.filter(source => source.ok && source.unverifiedLinks).length;
 find('source-check-summary').textContent = data.sources.length
   ? successfulChecks + (successfulChecks === 1 ? ' source' : ' sources') +
-    ' checked successfully · ' + unavailableChecks + ' unavailable'
+    ' fully checked · ' + unavailableChecks + ' unavailable' + (partialChecks ? ' · ' + partialChecks + ' partial' : '')
   : 'No automated source results recorded.';
 if (data.manualChecks?.length) find('source-check-summary').append(
   document.createTextNode(' · ' + data.manualChecks.length + ' manual verification'));
@@ -884,8 +886,9 @@ sourceDisclosure.addEventListener('toggle', () => {
 for (const source of data.sources) {
   const line = node('li','');
   line.append(link(source.name,source.website || source.url), document.createTextNode(' · ' +
-    (source.ok ? (source.added || source.updated ? 'Checked · new or updated qualifying items'
-      : source.unverifiedLinks ? 'Checked · candidate links awaiting verification' : 'Checked · no qualifying updates')
+    (source.ok ? (source.unverifiedLinks ? 'Partial coverage · candidate links awaiting verification'
+      : source.added || source.updated ? 'Checked · new or updated qualifying items'
+      : source.discovered === 0 ? 'Checked · no records detected' : 'Checked · no qualifying updates')
       : source.outcome === 'parse-failed' ? 'Could not parse source response · ' + source.error
       : source.outcome === 'processing-failed' ? 'Source processing failed · ' + source.error : source.pendingVerification
       ? 'Automation candidate · verification incomplete · ' + source.error : 'Unavailable · ' + source.error) +

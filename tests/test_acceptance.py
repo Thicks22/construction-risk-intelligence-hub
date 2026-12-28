@@ -65,6 +65,25 @@ class AcceptanceTests(unittest.TestCase):
         self.assertIsNone(self.decide(a,source="AGC Construction Risk Insights")[2])
         self.assertEqual(self.decide(a,source="OSHA · National releases")[2],"untrustedPublisher")
 
+    def test_exact_publisher_link_repairs_keep_archive_identity(self):
+        for old, new in refresh.PUBLISHER_URL_REPAIRS.items():
+            article = dict(ARTICLE, url=old, relatedSources=[["Source", old]], alternateUrls=[old])
+            refresh.repair_archived_links(article)
+            self.assertEqual(article["url"], new)
+            self.assertEqual(article["previousPublisherUrl"], old)
+            self.assertEqual(article["relatedSources"], [["Source", new]])
+            self.assertEqual(refresh.canonical(old), refresh.canonical(new))
+            self.assertEqual(refresh.publisher_url(old + "/unrelated"), old + "/unrelated")
+            self.assertEqual(article["date"], ARTICLE["date"])
+            refresh.repair_archived_links(article)
+            self.assertEqual(article["previousPublisherUrl"], old)
+
+    def test_200_verification_pages_are_not_articles(self):
+        for heading in ("Just a moment...", "Vercel Security Checkpoint", "Access Denied", "404 | Department of Transportation", "Verify you are human"):
+            self.assertTrue(refresh.inaccessible_html(("<html><title>" + heading + "</title></html>").encode()))
+        self.assertFalse(refresh.inaccessible_html(b"<title>Construction safety guidance</title><script src='/captcha.js'></script>"))
+        self.assertFalse(refresh.inaccessible_html(b"<title>Security checks improve safety</title>"))
+
     def test_reason_counts(self):
         counts={}
         count_rejection(counts,"duplicate")

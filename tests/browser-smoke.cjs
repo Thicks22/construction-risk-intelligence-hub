@@ -176,7 +176,7 @@ async function nonempty(page, selector) {
         storm.generatedAt = snapshotTime.toISOString();
         loc.days = [{...loc.days[0],date:day,level:'High',alerts:[{
           event:'High Wind Warning',headline:'High Wind Warning fixture',
-          url:'https://api.weather.gov/alerts/active',
+          url:'https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fixture.001.1',
           start:snapshotTime.toISOString(),end:new Date(snapshotTime.getTime()+3600000).toISOString(),
           expires:new Date(snapshotTime.getTime()-1000).toISOString(),
         }]}];
@@ -186,6 +186,23 @@ async function nonempty(page, selector) {
         await page.getByText(/High Wind Warning fixture · expected through/).waitFor();
         assert.match(await page.getByText(/High Wind Warning fixture · expected through/).innerText(),/message refresh due; verify latest NWS warning/);
         assert.match(await page.locator('#storm-status').innerText(),/NWS alert message refresh due/);
+        const exactUrl = loc.days[0].alerts[0].url;
+        const notice = page.getByRole('link',{name:/High Wind Warning fixture · expected through/});
+        assert.match(await notice.getAttribute('href'),/^weather-alert\.html\?notice=/);
+        await context.route(exactUrl,route=>route.fulfill({json:{properties:{
+          event:'High Wind Warning',headline:'Fixture wind warning',description:'Official notice text',
+          instruction:'Take precautions',senderName:'NWS fixture',areaDesc:'Fixture region',
+          sent:snapshotTime.toISOString(),expires:new Date(snapshotTime.getTime()+3600000).toISOString(),
+        }}}));
+        await notice.click();
+        await page.getByRole('heading',{name:'Fixture wind warning'}).waitFor();
+        assert.match(await page.locator('#alert-record').innerText(),/Official notice text/);
+        assert.equal(await page.locator('#alert-raw').getAttribute('href'),exactUrl);
+        await context.unroute(exactUrl);
+        await page.goto(base+'weather-alert.html?notice='+encodeURIComponent('https://example.invalid/alerts/urn:oid:test'));
+        assert.match(await page.locator('#alert-status').innerText(),/No valid National Weather Service notice/);
+        await page.goto(base+'weather-alert.html?notice='+encodeURIComponent(exactUrl));
+        await page.getByText(/This specific notice is no longer available/).waitFor();
         await context.unroute('**/storm-watch.json');
       }
       assert.deepEqual(errors, [], 'Uncaught browser exceptions at ' + viewport.width + 'px');

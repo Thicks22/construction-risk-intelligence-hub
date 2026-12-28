@@ -10,7 +10,7 @@
     return el;
   }
   function link(parent, label, url) {
-    if (url.startsWith('https://')) add(parent,'a',label).href = url;
+    if (url.startsWith('https://')) add(parent,'a',label).href = window.hubPublicLink(url);
   }
   const labels = {windGust:'Gust',windSpeed:'Wind',iceAccumulation:'Ice',snowfallAmount:'Snow',
     quantitativePrecipitation:'Precipitation',probabilityOfThunder:'Thunder probability'};

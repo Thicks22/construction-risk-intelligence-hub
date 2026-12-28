@@ -284,3 +284,12 @@ Never reset that file to replay history. No email service or address list is use
   needs a refresh before the event begins. The UI flags messages whose
   refresh deadline has passed and directs readers to current NWS warnings.
   This follows the [NWS CAP training distinction](https://www.weather.gov/media/wrn/calendar/2023NWS-CAP-User-Training.pdf#page=15).
+- Hyperlink repairs are exact, not blanket redirects: archived retired WAPA
+  and NYSDOT URLs resolve to the matching, independently verified official
+  PDF or state publication, including related sources. Archive identity and
+  previous publisher URL are retained. Link checks reject visible security
+  verification and not-found headings even when a publisher returns HTTP 200.
+  Other publisher access restrictions are not bypassed. Public NWS alerts
+  open a readable rendering of the exact notice, with the original JSON
+  available explicitly and a current-alert fallback if that notice expires
+  or cannot be fetched. Source Monitoring still retains technical links.

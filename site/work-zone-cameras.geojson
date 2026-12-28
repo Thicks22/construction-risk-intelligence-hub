@@ -3,101 +3,7 @@
   "features": [
     {
       "type": "Feature",
-      "id": "464a22a70a288f79",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -74.0003638,
-          40.6864201
-        ]
-      },
-      "properties": {
-        "start": "2026-12-14",
-        "end": "2026-12-18",
-        "county": "Kings",
-        "route": "I-278",
-        "location": "Brooklyn Queens Expressway at Kane Street",
-        "layer": "workzone",
-        "status": "Scheduled",
-        "source": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
-        "direction": null,
-        "municipality": "Brooklyn",
-        "mapGroup": null,
-        "precision": "Approximate · Kane Street crossing"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "45f6b9730baaa73a",
-      "geometry": null,
-      "properties": {
-        "start": "2026-12-14",
-        "end": "2026-12-15",
-        "county": "Oneida",
-        "route": "NY 5S",
-        "location": "Rte 5S Eastbound under railroad bridge",
-        "layer": "workzone",
-        "status": "Scheduled",
-        "source": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
-        "direction": "Eastbound",
-        "municipality": null,
-        "mapGroup": null,
-        "precision": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "165607f34cdc02c3",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -76.1313103,
-          43.0514426
-        ]
-      },
-      "properties": {
-        "start": "2026-12-14",
-        "end": "2026-12-18",
-        "county": "Onondaga",
-        "route": "I-690",
-        "location": "EB at Lodi Bridge",
-        "layer": "workzone",
-        "status": "Scheduled",
-        "source": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
-        "direction": "Eastbound",
-        "municipality": "Syracuse",
-        "mapGroup": null,
-        "precision": "Approximate · Lodi Street crossing"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "e3e02ef1021847b4",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -76.1403286,
-          43.0264358
-        ]
-      },
-      "properties": {
-        "start": "2026-12-14",
-        "end": "2026-12-18",
-        "county": "Onondaga",
-        "route": "I-81",
-        "location": "D265478 - South of Colvin Street Bridge",
-        "layer": "workzone",
-        "status": "Scheduled",
-        "source": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
-        "direction": null,
-        "municipality": "Syracuse",
-        "mapGroup": null,
-        "precision": "Approximate · Colvin Street bridge area"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "053b7a27c3cc1000",
+      "id": "28aa87810936ea42",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -360,8 +266,8 @@
         ]
       },
       "properties": {
-        "start": "2026-12-14",
-        "end": "2026-12-19",
+        "start": "2026-12-28",
+        "end": "2026-12-30",
         "county": "Suffolk",
         "route": "NY 27",
         "location": "NY 27 EB Exits 65 to 66",
@@ -376,7 +282,7 @@
     },
     {
       "type": "Feature",
-      "id": "ba3b6d214489f338",
+      "id": "ece700166a7fa440",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -639,8 +545,8 @@
         ]
       },
       "properties": {
-        "start": "2026-12-14",
-        "end": "2026-12-19",
+        "start": "2026-12-28",
+        "end": "2026-12-30",
         "county": "Suffolk",
         "route": "NY 27",
         "location": "NY 27 WB Exits 65 to 66",
@@ -652,58 +558,19 @@
         "mapGroup": "ny27-65-66",
         "precision": "Published corridor · NY 27 from Exit 65 (NY 24) to Exit 66 (CR 39); shared centerline"
       }
-    },
-    {
-      "type": "Feature",
-      "id": "d5b6536e8252f8f7",
-      "geometry": null,
-      "properties": {
-        "start": "2026-12-15",
-        "end": "2026-12-15",
-        "county": "Oneida",
-        "route": "NY 49",
-        "location": "Rte 49 EB left lane",
-        "layer": "workzone",
-        "status": "Scheduled",
-        "source": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
-        "direction": "Eastbound",
-        "municipality": null,
-        "mapGroup": null,
-        "precision": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "96ee29a2e9b5724b",
-      "geometry": null,
-      "properties": {
-        "start": "2026-12-15",
-        "end": "2026-12-15",
-        "county": "Oneida",
-        "route": "NY 49",
-        "location": "Rte 49 WB left lane",
-        "layer": "workzone",
-        "status": "Scheduled",
-        "source": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
-        "direction": "Westbound",
-        "municipality": null,
-        "mapGroup": null,
-        "precision": null
-      }
     }
   ],
   "schedule": {
     "source": "https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program",
     "pdf": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
-    "firstDate": "2026-12-14",
-    "lastDate": "2026-12-19",
-    "lastChecked": "2026-12-28T16:07:37+00:00",
-    "lastSuccess": "2026-12-28T11:44:09+00:00",
-    "lastChanged": "2026-12-14T21:31:30+00:00",
-    "signature": "2fe5685b7b9ac42006ba8740244c6a87c6db63b4611d80b2d7a97ba275dbc28f",
-    "pdfHash": "73ec1ac7164467e32d0e0bf7a5726a4ab6c7caf36f66562887472ff5778895ca",
-    "status": "unavailable",
-    "reviewNeeded": true
+    "firstDate": "2026-12-28",
+    "lastDate": "2026-12-30",
+    "lastChecked": "2026-12-28T21:36:10+00:00",
+    "lastSuccess": "2026-12-28T21:36:10+00:00",
+    "lastChanged": "2026-12-28T21:36:10+00:00",
+    "signature": "30b54ca058623ce6321a5538908c6484d113815e1aef732c9808b4f6b15236f7",
+    "pdfHash": "dd27a0d5df9caa364e1fdce6e4a0c7fb92219b9dec1406dedca8799420681977",
+    "status": "verified"
   },
   "layers": {
     "school": {
@@ -749,11 +616,11 @@
     "roadwork": {
       "metadata": {
         "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-        "lastChecked": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:10+00:00",
         "status": "verified",
         "signature": "531fd48b4925363c901d05ded2a361968a8aae402186707dcd4ae5d890bcf572",
         "lastChanged": "2026-12-28T15:48:20+00:00",
-        "lastSuccess": "2026-12-28T16:07:37+00:00"
+        "lastSuccess": "2026-12-28T21:36:10+00:00"
       },
       "features": [
         {
@@ -7127,14 +6994,5 @@
       ]
     }
   },
-  "reviewRequests": {
-    "NYSDOT work-zone deployment PDF": {
-      "category": "New York traffic mapping",
-      "website": "https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program",
-      "inspectUrl": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
-      "reason": "The posted deployment could not be validated. Review its dates and layout.",
-      "scope": "existing",
-      "flaggedAt": "2026-12-28T15:48:20+00:00"
-    }
-  }
+  "reviewRequests": {}
 }

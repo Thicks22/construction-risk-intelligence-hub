@@ -173,6 +173,503 @@ window.HUB_DATA = {
       "retrievedAt": "2026-12-28T15:49:15+00:00"
     },
     {
+      "title": "Don\u2019t Miss AGC\u2019s Winter 2027 Construction Safety & Health Conference",
+      "url": "https://news.agc.org/safety-health/dont-miss-agcs-winter-2027-construction-safety-health-conference/",
+      "date": "2026-12-28",
+      "source": "AGC Construction Risk Insights",
+      "kind": "Industry news",
+      "category": "Construction safety",
+      "summary": "AGC Construction Risk Insights reported a development related to construction safety. The original publication provides the details.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "desk": "",
+      "jurisdiction": "See original reporting",
+      "regions": [],
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 76,
+        "rating": "Relevant",
+        "components": {
+          "operation": 35,
+          "geography": 12,
+          "impact": 12,
+          "authority": 7,
+          "timeliness": 10
+        },
+        "areas": [
+          "Health & Safety"
+        ],
+        "departments": [
+          "Safety",
+          "Operations"
+        ],
+        "exposure": [
+          "Potential worker injury, illness or compliance exposure."
+        ],
+        "review": [
+          "Review affected tasks, protective equipment and training."
+        ],
+        "geography": "Transferable or industry-wide",
+        "explanation": "Covers Health & Safety and may offer transferable guidance.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Health & Safety"
+      ],
+      "relevanceImpactSignal": false,
+      "acceptance": {
+        "decision": "auto",
+        "version": "1",
+        "score": 76,
+        "explanation": "Covers Health & Safety and may offer transferable guidance.",
+        "publisher": "AGC \u00b7 Newsroom"
+      },
+      "retrievedAt": "2026-12-28T21:36:31+00:00"
+    },
+    {
+      "title": "Apprenticeship recruitment: Iron Workers Local Union# 9 JAC of Niagara County (opens 5/7/27)",
+      "url": "https://dol.ny.gov/news/iron-workers-local-union-9-jac-niagara-county",
+      "date": "2026-12-28",
+      "source": "New York State Department of Labor",
+      "kind": "Agency apprenticeship notice",
+      "category": "Industry research and best practices",
+      "summary": "New York State Department of Labor published a building trades apprenticeship recruitment notice with application dates and eligibility requirements.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "regions": [
+        "NY"
+      ],
+      "extraCategories": [
+        "Union & Labor Intelligence"
+      ],
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Union & Labor"
+        ],
+        "departments": [
+          "Labor Relations",
+          "Human Resources"
+        ],
+        "exposure": [
+          "Potential workforce, wage or labor agreement implications."
+        ],
+        "review": [
+          "Check jurisdiction, workforce needs and relevant agreements."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Union & Labor and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Union & Labor"
+      ],
+      "relevanceImpactSignal": false,
+      "acceptance": {
+        "decision": "auto",
+        "version": "1",
+        "score": 87,
+        "explanation": "Covers Union & Labor and a primary jurisdiction.",
+        "publisher": "New York State Department of Labor"
+      },
+      "retrievedAt": "2026-12-28T21:36:31+00:00"
+    },
+    {
+      "title": "Apprenticeship recruitment: Electricians JAC of Ithaca #241 (opens 4/1/27)",
+      "url": "https://dol.ny.gov/news/electricians-jac-ithaca-241-0",
+      "date": "2026-12-28",
+      "source": "New York State Department of Labor",
+      "kind": "Agency apprenticeship notice",
+      "category": "Industry research and best practices",
+      "summary": "New York State Department of Labor published a building trades apprenticeship recruitment notice with application dates and eligibility requirements.",
+      "impact": "Safety leads can assess whether the evidence applies to their crews and work methods.",
+      "regions": [
+        "NY"
+      ],
+      "extraCategories": [
+        "Union & Labor Intelligence"
+      ],
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 87,
+        "rating": "High relevance",
+        "components": {
+          "operation": 35,
+          "geography": 20,
+          "impact": 12,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [
+          "Union & Labor"
+        ],
+        "departments": [
+          "Labor Relations",
+          "Human Resources"
+        ],
+        "exposure": [
+          "Potential workforce, wage or labor agreement implications."
+        ],
+        "review": [
+          "Check jurisdiction, workforce needs and relevant agreements."
+        ],
+        "geography": "Primary jurisdiction",
+        "explanation": "Covers Union & Labor and a primary jurisdiction.",
+        "exception": ""
+      },
+      "relevanceSignals": [
+        "Union & Labor"
+      ],
+      "relevanceImpactSignal": false,
+      "acceptance": {
+        "decision": "auto",
+        "version": "1",
+        "score": 87,
+        "explanation": "Covers Union & Labor and a primary jurisdiction.",
+        "publisher": "New York State Department of Labor"
+      },
+      "retrievedAt": "2026-12-28T21:36:31+00:00"
+    },
+    {
+      "title": "Coastal Flood Warning \u00b7 Nassau, Suffolk",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e09aeded2da0d94dd4fad1bf8534830ed7abb804.006.1",
+      "date": "2026-12-28",
+      "source": "NWS New York/Upton",
+      "kind": "Weather alert",
+      "category": "Construction safety",
+      "summary": "The National Weather Service issued this alert for Nassau, Suffolk forecast zones. Check the original for affected areas and timing.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "LI",
+        "NY",
+        "NASSAU",
+        "SUFFOLK"
+      ],
+      "expires": "2026-12-28T18:00:00-05:00",
+      "weatherAlert": true,
+      "status": "Alert captured during the Hub\u2019s daily check",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 40,
+        "rating": "Secondary intelligence",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "relevanceSignals": [],
+      "relevanceImpactSignal": false,
+      "acceptance": {
+        "decision": "auto",
+        "version": "1",
+        "score": 40,
+        "explanation": "No specific operational topic was substantiated.",
+        "publisher": "NWS New York/Upton"
+      },
+      "retrievedAt": "2026-12-28T21:36:31+00:00"
+    },
+    {
+      "title": "Coastal Flood Warning \u00b7 Suffolk",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e09aeded2da0d94dd4fad1bf8534830ed7abb804.005.1",
+      "date": "2026-12-28",
+      "source": "NWS New York/Upton",
+      "kind": "Weather alert",
+      "category": "Construction safety",
+      "summary": "The National Weather Service issued this alert for Suffolk forecast zones. Check the original for affected areas and timing.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "LI",
+        "NY",
+        "SUFFOLK"
+      ],
+      "expires": "2026-12-28T23:00:00-05:00",
+      "weatherAlert": true,
+      "status": "Alert captured during the Hub\u2019s daily check",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 40,
+        "rating": "Secondary intelligence",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "relevanceSignals": [],
+      "relevanceImpactSignal": false,
+      "acceptance": {
+        "decision": "auto",
+        "version": "1",
+        "score": 40,
+        "explanation": "No specific operational topic was substantiated.",
+        "publisher": "NWS New York/Upton"
+      },
+      "retrievedAt": "2026-12-28T21:36:31+00:00"
+    },
+    {
+      "title": "Coastal Flood Advisory \u00b7 Suffolk",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e09aeded2da0d94dd4fad1bf8534830ed7abb804.005.2",
+      "date": "2026-12-28",
+      "source": "NWS New York/Upton",
+      "kind": "Weather alert",
+      "category": "Construction safety",
+      "summary": "The National Weather Service issued this alert for Suffolk forecast zones. Check the original for affected areas and timing.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "LI",
+        "NY",
+        "SUFFOLK"
+      ],
+      "expires": "2026-12-28T23:00:00-05:00",
+      "weatherAlert": true,
+      "status": "Alert captured during the Hub\u2019s daily check",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 40,
+        "rating": "Secondary intelligence",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "relevanceSignals": [],
+      "relevanceImpactSignal": false,
+      "acceptance": {
+        "decision": "auto",
+        "version": "1",
+        "score": 40,
+        "explanation": "No specific operational topic was substantiated.",
+        "publisher": "NWS New York/Upton"
+      },
+      "retrievedAt": "2026-12-28T21:36:31+00:00"
+    },
+    {
+      "title": "Coastal Flood Advisory \u00b7 Suffolk",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e09aeded2da0d94dd4fad1bf8534830ed7abb804.001.2",
+      "date": "2026-12-28",
+      "source": "NWS New York/Upton",
+      "kind": "Weather alert",
+      "category": "Construction safety",
+      "summary": "The National Weather Service issued this alert for Suffolk forecast zones. Check the original for affected areas and timing.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "LI",
+        "NY",
+        "SUFFOLK"
+      ],
+      "expires": "2026-12-28T23:00:00-05:00",
+      "weatherAlert": true,
+      "status": "Alert captured during the Hub\u2019s daily check",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 40,
+        "rating": "Secondary intelligence",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "relevanceSignals": [],
+      "relevanceImpactSignal": false,
+      "acceptance": {
+        "decision": "auto",
+        "version": "1",
+        "score": 40,
+        "explanation": "No specific operational topic was substantiated.",
+        "publisher": "NWS New York/Upton"
+      },
+      "retrievedAt": "2026-12-28T21:36:31+00:00"
+    },
+    {
+      "title": "Coastal Flood Advisory \u00b7 Suffolk",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e09aeded2da0d94dd4fad1bf8534830ed7abb804.001.3",
+      "date": "2026-12-28",
+      "source": "NWS New York/Upton",
+      "kind": "Weather alert",
+      "category": "Construction safety",
+      "summary": "The National Weather Service issued this alert for Suffolk forecast zones. Check the original for affected areas and timing.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "LI",
+        "NY",
+        "SUFFOLK"
+      ],
+      "expires": "2026-12-28T23:00:00-05:00",
+      "weatherAlert": true,
+      "status": "Alert captured during the Hub\u2019s daily check",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 40,
+        "rating": "Secondary intelligence",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "relevanceSignals": [],
+      "relevanceImpactSignal": false,
+      "acceptance": {
+        "decision": "auto",
+        "version": "1",
+        "score": 40,
+        "explanation": "No specific operational topic was substantiated.",
+        "publisher": "NWS New York/Upton"
+      },
+      "retrievedAt": "2026-12-28T21:36:31+00:00"
+    },
+    {
+      "title": "Flood Watch \u00b7 Nassau, Suffolk",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be061f54d2258eae0dec4b6cf06fa0d431374d6c.001.1",
+      "date": "2026-12-28",
+      "source": "NWS New York/Upton",
+      "kind": "Weather alert",
+      "category": "Construction safety",
+      "summary": "The National Weather Service issued this alert for Nassau, Suffolk forecast zones. Check the original for affected areas and timing.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "LI",
+        "NY",
+        "NASSAU",
+        "SUFFOLK"
+      ],
+      "expires": "2026-12-28T22:45:00-05:00",
+      "weatherAlert": true,
+      "status": "Alert captured during the Hub\u2019s daily check",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 40,
+        "rating": "Secondary intelligence",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "relevanceSignals": [],
+      "relevanceImpactSignal": false,
+      "acceptance": {
+        "decision": "auto",
+        "version": "1",
+        "score": 40,
+        "explanation": "No specific operational topic was substantiated.",
+        "publisher": "NWS New York/Upton"
+      },
+      "retrievedAt": "2026-12-28T21:36:31+00:00"
+    },
+    {
+      "title": "High Wind Warning \u00b7 Nassau, Suffolk",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ac2e996585282d58c3cfbcf08445913c3e4e3e1.001.1",
+      "date": "2026-12-28",
+      "source": "NWS New York/Upton",
+      "kind": "Weather alert",
+      "category": "Construction safety",
+      "summary": "The National Weather Service issued this alert for Nassau, Suffolk forecast zones. Check the original for affected areas and timing.",
+      "impact": "Site supervisors can compare the issue with their pre-task planning and field inspections.",
+      "regions": [
+        "LI",
+        "NY",
+        "NASSAU",
+        "SUFFOLK"
+      ],
+      "expires": "2026-12-28T19:00:00-05:00",
+      "weatherAlert": true,
+      "status": "Alert captured during the Hub\u2019s daily check",
+      "fieldApplicability": [],
+      "relevance": {
+        "score": 40,
+        "rating": "Secondary intelligence",
+        "components": {
+          "operation": 0,
+          "geography": 20,
+          "impact": 0,
+          "authority": 10,
+          "timeliness": 10
+        },
+        "areas": [],
+        "departments": [],
+        "exposure": [],
+        "review": [],
+        "geography": "Primary jurisdiction",
+        "explanation": "No specific operational topic was substantiated.",
+        "exception": ""
+      },
+      "relevanceSignals": [],
+      "relevanceImpactSignal": false,
+      "acceptance": {
+        "decision": "auto",
+        "version": "1",
+        "score": 40,
+        "explanation": "No specific operational topic was substantiated.",
+        "publisher": "NWS New York/Upton"
+      },
+      "retrievedAt": "2026-12-28T21:36:31+00:00"
+    },
+    {
       "title": "Flood Watch \u00b7 Nassau, Suffolk",
       "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9f172428674519d9a663666be6fef05fb88cfa60.001.1",
       "date": "2026-12-27",
@@ -11988,9 +12485,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 OSHA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-28T16:07:47+00:00",
+      "checkedAt": "2026-12-28T21:36:31+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:48+00:00",
+      "lastSuccess": "2026-12-28T21:36:32+00:00",
       "lastContentAt": null,
       "coverageSince": "2026-12-16T16:45:33+00:00",
       "website": "https://www.federalregister.gov/",
@@ -12016,9 +12513,9 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 FMCSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-28T16:07:48+00:00",
+      "checkedAt": "2026-12-28T21:36:32+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:48+00:00",
+      "lastSuccess": "2026-12-28T21:36:33+00:00",
       "lastContentAt": null,
       "coverageSince": "2026-12-10T16:30:13+00:00",
       "website": "https://www.federalregister.gov/",
@@ -12044,11 +12541,11 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 PHMSA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-28T16:07:48+00:00",
+      "checkedAt": "2026-12-28T21:36:33+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:48+00:00",
+      "lastSuccess": "2026-12-28T21:36:34+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:48+00:00",
+      "coverageSince": "2026-12-28T21:36:33+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -12070,11 +12567,11 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 U.S. Department of Transportation",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-28T16:07:48+00:00",
+      "checkedAt": "2026-12-28T21:36:34+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:49+00:00",
+      "lastSuccess": "2026-12-28T21:36:35+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:48+00:00",
+      "coverageSince": "2026-12-28T21:36:34+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -12096,11 +12593,11 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 EPA",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-28T16:07:49+00:00",
+      "checkedAt": "2026-12-28T21:36:35+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:49+00:00",
+      "lastSuccess": "2026-12-28T21:36:35+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:49+00:00",
+      "coverageSince": "2026-12-28T21:36:35+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -12120,11 +12617,11 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 U.S. Coast Guard",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-28T16:07:49+00:00",
+      "checkedAt": "2026-12-28T21:36:35+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:49+00:00",
+      "lastSuccess": "2026-12-28T21:36:35+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:49+00:00",
+      "coverageSince": "2026-12-28T21:36:35+00:00",
       "website": "https://www.federalregister.gov/",
       "coverage": "Regulatory Watch",
       "classification": "Official Authority",
@@ -12146,11 +12643,11 @@ window.HUB_DATA = {
     {
       "name": "Construction Dive",
       "url": "https://www.constructiondive.com/feeds/news/",
-      "checkedAt": "2026-12-28T16:07:49+00:00",
+      "checkedAt": "2026-12-28T21:36:35+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:49+00:00",
+      "lastSuccess": "2026-12-28T21:36:35+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:49+00:00",
+      "coverageSince": "2026-12-28T21:36:35+00:00",
       "website": "https://www.constructiondive.com/",
       "coverage": "Construction risk",
       "classification": "Industry Journalism",
@@ -12172,11 +12669,11 @@ window.HUB_DATA = {
     {
       "name": "Utility Dive",
       "url": "https://www.utilitydive.com/feeds/news/",
-      "checkedAt": "2026-12-28T16:07:49+00:00",
+      "checkedAt": "2026-12-28T21:36:35+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:49+00:00",
+      "lastSuccess": "2026-12-28T21:36:36+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:49+00:00",
+      "coverageSince": "2026-12-28T21:36:35+00:00",
       "website": "https://www.utilitydive.com/",
       "coverage": "Utility infrastructure & excavation",
       "classification": "Industry Journalism",
@@ -12196,37 +12693,35 @@ window.HUB_DATA = {
     {
       "name": "Insurance Journal",
       "url": "https://www.insurancejournal.com/rss/news/",
-      "checkedAt": "2026-12-28T16:07:49+00:00",
+      "checkedAt": "2026-12-28T21:36:36+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:49+00:00",
+      "lastSuccess": "2026-12-28T21:36:36+00:00",
       "lastContentAt": "2026-12-23T17:44:08+00:00",
-      "coverageSince": "2026-12-28T16:07:49+00:00",
+      "coverageSince": "2026-12-28T21:36:36+00:00",
       "website": "https://www.insurancejournal.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
       "method": "RSS",
       "tier": "six-hour industry and regional",
-      "rejections": {
-        "duplicate": 1
-      },
+      "rejections": {},
       "discovered": 30,
-      "collected": 1,
+      "collected": 0,
       "added": 0,
       "updated": 0,
       "excluded": 0,
-      "duplicates": 1,
+      "duplicates": 0,
       "discoveryScope": "feed items",
-      "outOfScope": 29,
+      "outOfScope": 30,
       "outcome": "no-updates"
     },
     {
       "name": "Business Insurance \u00b7 Construction",
       "url": "https://www.businessinsurance.com/topic/construction/feed/",
-      "checkedAt": "2026-12-28T16:07:49+00:00",
+      "checkedAt": "2026-12-28T21:36:36+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:50+00:00",
+      "lastSuccess": "2026-12-28T21:36:36+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:49+00:00",
+      "coverageSince": "2026-12-28T21:36:36+00:00",
       "website": "https://www.businessinsurance.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
@@ -12249,11 +12744,11 @@ window.HUB_DATA = {
     {
       "name": "Commercial Risk \u00b7 Construction",
       "url": "https://www.commercialriskonline.com/construction-risk-manager-cat/feed/",
-      "checkedAt": "2026-12-28T16:07:50+00:00",
+      "checkedAt": "2026-12-28T21:36:36+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:51+00:00",
+      "lastSuccess": "2026-12-28T21:36:37+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:50+00:00",
+      "coverageSince": "2026-12-28T21:36:36+00:00",
       "website": "https://www.commercialriskonline.com/",
       "coverage": "Insurance & Claims",
       "classification": "Industry Journalism",
@@ -12276,11 +12771,11 @@ window.HUB_DATA = {
     {
       "name": "Safety+Health",
       "url": "https://www.safetyandhealthmagazine.com/rss",
-      "checkedAt": "2026-12-28T16:07:51+00:00",
+      "checkedAt": "2026-12-28T21:36:37+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:52+00:00",
+      "lastSuccess": "2026-12-28T21:36:39+00:00",
       "lastContentAt": "2026-12-22T17:51:34+00:00",
-      "coverageSince": "2026-12-28T16:07:51+00:00",
+      "coverageSince": "2026-12-28T21:36:37+00:00",
       "website": "https://www.safetyandhealthmagazine.com/",
       "coverage": "Health & Safety",
       "classification": "Trade coverage",
@@ -12300,11 +12795,11 @@ window.HUB_DATA = {
     {
       "name": "Virgin Islands Department of Labor",
       "url": "https://www.vidol.gov/feed/",
-      "checkedAt": "2026-12-28T16:07:52+00:00",
+      "checkedAt": "2026-12-28T21:36:39+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:52+00:00",
+      "lastSuccess": "2026-12-28T21:36:39+00:00",
       "lastContentAt": "2026-12-23T17:44:08+00:00",
-      "coverageSince": "2026-12-28T16:07:52+00:00",
+      "coverageSince": "2026-12-28T21:36:39+00:00",
       "website": "https://www.vidol.gov/",
       "coverage": "Regional",
       "classification": "Official Authority",
@@ -12326,11 +12821,11 @@ window.HUB_DATA = {
     {
       "name": "New York State Department of Transportation",
       "url": "https://dot.ny.gov/news",
-      "checkedAt": "2026-12-28T16:07:52+00:00",
+      "checkedAt": "2026-12-28T21:36:39+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:52+00:00",
+      "lastSuccess": "2026-12-28T21:36:39+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:52+00:00",
+      "coverageSince": "2026-12-28T21:36:39+00:00",
       "website": "https://www.dot.ny.gov/",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
@@ -12352,11 +12847,11 @@ window.HUB_DATA = {
     {
       "name": "NYC Department of Buildings",
       "url": "https://www.nyc.gov/site/buildings/dob/weather-advisories.page",
-      "checkedAt": "2026-12-28T16:07:52+00:00",
+      "checkedAt": "2026-12-28T21:36:39+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:52+00:00",
+      "lastSuccess": "2026-12-28T21:36:40+00:00",
       "lastContentAt": "2026-12-22T17:51:34+00:00",
-      "coverageSince": "2026-12-28T16:07:52+00:00",
+      "coverageSince": "2026-12-28T21:36:39+00:00",
       "website": "https://www.nyc.gov/site/buildings/",
       "coverage": "Health & Safety",
       "classification": "Official Authority",
@@ -12378,11 +12873,11 @@ window.HUB_DATA = {
     {
       "name": "New York State Workers\u2019 Compensation Board",
       "url": "https://www.wcb.ny.gov/content/main/SubjectNos/subjectNos.jsp",
-      "checkedAt": "2026-12-28T16:07:52+00:00",
+      "checkedAt": "2026-12-28T21:36:40+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:52+00:00",
+      "lastSuccess": "2026-12-28T21:36:40+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:52+00:00",
+      "coverageSince": "2026-12-28T21:36:40+00:00",
       "website": "https://www.wcb.ny.gov/",
       "coverage": "Insurance & Claims",
       "classification": "Official Authority",
@@ -12404,11 +12899,11 @@ window.HUB_DATA = {
     {
       "name": "CPSC Recalls",
       "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-09-29",
-      "checkedAt": "2026-12-28T16:07:52+00:00",
+      "checkedAt": "2026-12-28T21:36:40+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:52+00:00",
+      "lastSuccess": "2026-12-28T21:36:41+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:52+00:00",
+      "coverageSince": "2026-12-28T21:36:40+00:00",
       "website": "https://www.cpsc.gov/Recalls",
       "coverage": "Equipment recalls",
       "classification": "Official Authority",
@@ -12430,11 +12925,11 @@ window.HUB_DATA = {
     {
       "name": "Engineering News-Record",
       "url": "https://www.enr.com/rss/articles",
-      "checkedAt": "2026-12-28T16:07:52+00:00",
+      "checkedAt": "2026-12-28T21:36:41+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:53+00:00",
+      "lastSuccess": "2026-12-28T21:36:41+00:00",
       "lastContentAt": "2026-12-24T02:11:34+00:00",
-      "coverageSince": "2026-12-28T16:07:52+00:00",
+      "coverageSince": "2026-12-28T21:36:41+00:00",
       "website": "https://www.enr.com/rss",
       "coverage": "Infrastructure & contractor risk",
       "classification": "Industry Journalism",
@@ -12458,38 +12953,38 @@ window.HUB_DATA = {
     {
       "name": "AGC Construction Risk Insights",
       "url": "https://news.agc.org/feed/",
-      "checkedAt": "2026-12-28T16:07:53+00:00",
+      "checkedAt": "2026-12-28T21:36:41+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:53+00:00",
-      "lastContentAt": "2026-12-23T17:44:08+00:00",
-      "coverageSince": "2026-12-28T16:07:53+00:00",
+      "lastSuccess": "2026-12-28T21:36:42+00:00",
+      "lastContentAt": "2026-12-28T21:36:31+00:00",
+      "coverageSince": "2026-12-28T21:36:41+00:00",
       "website": "https://www.agc.org/industry-priorities/risk-management",
       "coverage": "Construction risk & safety",
       "classification": "Labor & Industry Stakeholder",
       "method": "RSS",
       "tier": "six-hour industry and regional",
       "rejections": {
-        "duplicate": 4,
-        "belowRelevance": 6
+        "belowRelevance": 5,
+        "duplicate": 4
       },
       "discovered": 10,
       "collected": 10,
-      "added": 0,
+      "added": 1,
       "updated": 0,
-      "excluded": 6,
+      "excluded": 5,
       "duplicates": 4,
       "discoveryScope": "feed items",
       "outOfScope": 0,
-      "outcome": "no-updates"
+      "outcome": "updated"
     },
     {
       "name": "RegScan",
       "url": "https://www.regscan.com/feed/",
-      "checkedAt": "2026-12-28T16:07:53+00:00",
+      "checkedAt": "2026-12-28T21:36:42+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:54+00:00",
+      "lastSuccess": "2026-12-28T21:36:43+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:53+00:00",
+      "coverageSince": "2026-12-28T21:36:42+00:00",
       "website": "https://www.regscan.com/",
       "coverage": "Regulatory compliance",
       "classification": "Commercial research",
@@ -12509,11 +13004,11 @@ window.HUB_DATA = {
     {
       "name": "NYC Buildings enforcement bulletins",
       "url": "https://www.nyc.gov/site/buildings/dob/press-releases.page",
-      "checkedAt": "2026-12-28T16:07:54+00:00",
+      "checkedAt": "2026-12-28T21:36:43+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:54+00:00",
+      "lastSuccess": "2026-12-28T21:36:43+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:54+00:00",
+      "coverageSince": "2026-12-28T21:36:43+00:00",
       "website": "https://www.nyc.gov/site/buildings/dob/press-releases.page",
       "coverage": "Health & Safety / Regulatory Watch",
       "classification": "Official Authority",
@@ -12535,11 +13030,11 @@ window.HUB_DATA = {
     {
       "name": "NYC DOT",
       "url": "https://www.nyc.gov/html/dot/html/about/pr_main.shtml",
-      "checkedAt": "2026-12-28T16:07:54+00:00",
+      "checkedAt": "2026-12-28T21:36:43+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:54+00:00",
+      "lastSuccess": "2026-12-28T21:36:43+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:54+00:00",
+      "coverageSince": "2026-12-28T21:36:43+00:00",
       "website": "https://www.nyc.gov/html/dot/html/about/pr_main.shtml",
       "coverage": "Traffic & Road Risk",
       "classification": "Official Authority",
@@ -12561,11 +13056,11 @@ window.HUB_DATA = {
     {
       "name": "New York State Department of Labor",
       "url": "https://dol.ny.gov/apprenticeship/apprenticeship-announcements",
-      "checkedAt": "2026-12-28T16:07:54+00:00",
+      "checkedAt": "2026-12-28T21:36:43+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:54+00:00",
-      "lastContentAt": "2026-12-22T17:51:34+00:00",
-      "coverageSince": "2026-12-28T16:07:54+00:00",
+      "lastSuccess": "2026-12-28T21:36:44+00:00",
+      "lastContentAt": "2026-12-28T21:36:31+00:00",
+      "coverageSince": "2026-12-28T21:36:43+00:00",
       "website": "https://dol.ny.gov/apprenticeship/apprenticeship-announcements",
       "coverage": "Union & Labor Intelligence",
       "classification": "Official Authority",
@@ -12574,24 +13069,24 @@ window.HUB_DATA = {
       "rejections": {
         "duplicate": 5
       },
-      "discovered": 5,
-      "collected": 5,
-      "added": 0,
+      "discovered": 7,
+      "collected": 7,
+      "added": 2,
       "updated": 0,
       "excluded": 0,
       "duplicates": 5,
       "discoveryScope": "adapter candidates",
       "outOfScope": 0,
-      "outcome": "no-updates"
+      "outcome": "updated"
     },
     {
       "name": "Travelers",
       "url": "https://www.travelers.com/resources/business-industries/construction",
-      "checkedAt": "2026-12-28T16:07:54+00:00",
+      "checkedAt": "2026-12-28T21:36:44+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:58+00:00",
+      "lastSuccess": "2026-12-28T21:36:51+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:54+00:00",
+      "coverageSince": "2026-12-28T21:36:44+00:00",
       "website": "https://www.travelers.com/resources/business-industries/construction",
       "coverage": "Insurance & Claims",
       "classification": "Insurer guidance",
@@ -12613,11 +13108,11 @@ window.HUB_DATA = {
     {
       "name": "AXA XL",
       "url": "https://axaxl.com/fast-fast-forward",
-      "checkedAt": "2026-12-28T16:07:58+00:00",
+      "checkedAt": "2026-12-28T21:36:51+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:59+00:00",
+      "lastSuccess": "2026-12-28T21:36:51+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:58+00:00",
+      "coverageSince": "2026-12-28T21:36:51+00:00",
       "website": "https://axaxl.com/fast-fast-forward",
       "coverage": "Insurance & Claims",
       "classification": "Insurer guidance",
@@ -12637,11 +13132,11 @@ window.HUB_DATA = {
     {
       "name": "New York Building Congress",
       "url": "https://buildingcongress.com/wp-json/wp/v2/report?per_page=12&_fields=date,link,title",
-      "checkedAt": "2026-12-28T16:07:59+00:00",
+      "checkedAt": "2026-12-28T21:36:51+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:08:01+00:00",
+      "lastSuccess": "2026-12-28T21:36:53+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:07:59+00:00",
+      "coverageSince": "2026-12-28T21:36:51+00:00",
       "website": "https://buildingcongress.com/wp-json/wp/v2/report?per_page=12&_fields=date,link,title",
       "coverage": "Union & Labor Intelligence",
       "classification": "Industry research",
@@ -12663,11 +13158,11 @@ window.HUB_DATA = {
     {
       "name": "Federal Register \u00b7 PHMSA excavation advisories",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
-      "checkedAt": "2026-12-28T16:08:01+00:00",
+      "checkedAt": "2026-12-28T21:36:53+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:08:03+00:00",
+      "lastSuccess": "2026-12-28T21:36:54+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:08:01+00:00",
+      "coverageSince": "2026-12-28T21:36:53+00:00",
       "website": "https://www.federalregister.gov/api/v1/documents.json",
       "coverage": "Utility infrastructure & excavation",
       "classification": "Official Authority",
@@ -12689,11 +13184,11 @@ window.HUB_DATA = {
     {
       "name": "Virgin Islands Water and Power Authority",
       "url": "https://www.viwapa.vi/news-information/press-releases",
-      "checkedAt": "2026-12-28T16:08:03+00:00",
+      "checkedAt": "2026-12-28T21:36:54+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:08:03+00:00",
+      "lastSuccess": "2026-12-28T21:36:54+00:00",
       "lastContentAt": "2026-12-21T11:42:52+00:00",
-      "coverageSince": "2026-12-28T16:08:03+00:00",
+      "coverageSince": "2026-12-28T21:36:54+00:00",
       "website": "https://www.viwapa.vi/news-information/press-releases",
       "coverage": "USVI utility and infrastructure notices",
       "classification": "Official Authority",
@@ -12715,11 +13210,11 @@ window.HUB_DATA = {
     {
       "name": "USVI DPNR \u00b7 Public notices",
       "url": "https://dpnr.vi.gov/wp-json/wp/v2/public_notices?per_page=40&_fields=date,link,title,excerpt,content",
-      "checkedAt": "2026-12-28T16:08:03+00:00",
+      "checkedAt": "2026-12-28T21:36:54+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:08:04+00:00",
+      "lastSuccess": "2026-12-28T21:36:55+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:08:03+00:00",
+      "coverageSince": "2026-12-28T21:36:54+00:00",
       "website": "https://dpnr.vi.gov/public-notices/",
       "coverage": "USVI environmental and permitting notices",
       "classification": "Official Authority",
@@ -12741,11 +13236,11 @@ window.HUB_DATA = {
     {
       "name": "USVI DPNR \u00b7 Press releases",
       "url": "https://dpnr.vi.gov/wp-json/wp/v2/press_releases?per_page=40&_fields=date,link,title,excerpt,content",
-      "checkedAt": "2026-12-28T16:08:04+00:00",
+      "checkedAt": "2026-12-28T21:36:55+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:08:05+00:00",
+      "lastSuccess": "2026-12-28T21:36:56+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:08:04+00:00",
+      "coverageSince": "2026-12-28T21:36:55+00:00",
       "website": "https://dpnr.vi.gov/press-releases/",
       "coverage": "USVI environmental and permitting notices",
       "classification": "Official Authority",
@@ -12767,11 +13262,11 @@ window.HUB_DATA = {
     {
       "name": "EHS Today \u00b7 Construction",
       "url": "https://www.ehstoday.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22construction%22%7D",
-      "checkedAt": "2026-12-28T16:08:05+00:00",
+      "checkedAt": "2026-12-28T21:36:56+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:08:05+00:00",
+      "lastSuccess": "2026-12-28T21:36:57+00:00",
       "lastContentAt": "2026-12-21T21:38:30+00:00",
-      "coverageSince": "2026-12-28T16:08:05+00:00",
+      "coverageSince": "2026-12-28T21:36:56+00:00",
       "website": "https://www.ehstoday.com/construction",
       "coverage": "Construction safety",
       "classification": "Trade coverage",
@@ -12794,11 +13289,11 @@ window.HUB_DATA = {
     {
       "name": "CPWR Update",
       "url": "https://www.cpwr.com/news-and-events/cpwr-updates/",
-      "checkedAt": "2026-12-28T16:08:05+00:00",
+      "checkedAt": "2026-12-28T21:36:57+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:08:05+00:00",
+      "lastSuccess": "2026-12-28T21:36:57+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:08:05+00:00",
+      "coverageSince": "2026-12-28T21:36:57+00:00",
       "website": "https://www.cpwr.com/news-and-events/cpwr-updates/",
       "coverage": "Construction safety",
       "classification": "Research organization",
@@ -12820,11 +13315,11 @@ window.HUB_DATA = {
     {
       "name": "PSEG Long Island",
       "url": "https://www.psegliny.com/newsroom",
-      "checkedAt": "2026-12-28T16:08:05+00:00",
+      "checkedAt": "2026-12-28T21:36:57+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:08:05+00:00",
+      "lastSuccess": "2026-12-28T21:36:57+00:00",
       "lastContentAt": null,
-      "coverageSince": "2026-12-28T16:08:05+00:00",
+      "coverageSince": "2026-12-28T21:36:57+00:00",
       "website": "https://www.psegliny.com/newsroom",
       "coverage": "Long Island electrical distribution",
       "classification": "Official publisher",
@@ -12844,38 +13339,36 @@ window.HUB_DATA = {
     {
       "name": "NWS New York/Upton",
       "url": "https://api.weather.gov/alerts/active?zone=NYZ176,NYZ177,NYZ078,NYZ079,NYZ080,NYZ081",
-      "checkedAt": "2026-12-28T16:08:05+00:00",
+      "checkedAt": "2026-12-28T21:36:57+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:08:07+00:00",
-      "lastContentAt": "2026-12-28T07:37:41+00:00",
-      "coverageSince": "2026-12-28T16:08:05+00:00",
+      "lastSuccess": "2026-12-28T21:37:00+00:00",
+      "lastContentAt": "2026-12-28T21:36:31+00:00",
+      "coverageSince": "2026-12-28T21:36:57+00:00",
       "website": "https://api.weather.gov/alerts/active?zone=NYZ176,NYZ177,NYZ078,NYZ079,NYZ080,NYZ081",
       "coverage": "Nassau and Suffolk weather alerts",
       "classification": "Official publisher",
       "method": "Official alerts API",
       "tier": "six-hour industry and regional",
-      "rejections": {
-        "duplicate": 5
-      },
-      "discovered": 5,
-      "collected": 5,
-      "added": 0,
+      "rejections": {},
+      "discovered": 7,
+      "collected": 7,
+      "added": 7,
       "updated": 0,
       "excluded": 0,
-      "duplicates": 5,
+      "duplicates": 0,
       "discoveryScope": "adapter candidates",
       "outOfScope": 0,
-      "activeItems": 5,
-      "outcome": "no-updates"
+      "activeItems": 7,
+      "outcome": "updated"
     },
     {
       "name": "LaborPress",
       "url": "https://www.laborpress.org/category/blue-collar-buzz/",
-      "checkedAt": "2026-12-28T16:08:07+00:00",
+      "checkedAt": "2026-12-28T21:37:00+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:08:08+00:00",
+      "lastSuccess": "2026-12-28T21:37:03+00:00",
       "lastContentAt": "2026-12-27T23:40:46+00:00",
-      "coverageSince": "2026-12-28T16:08:07+00:00",
+      "coverageSince": "2026-12-28T21:37:00+00:00",
       "website": "https://www.laborpress.org/category/blue-collar-buzz/",
       "coverage": "Construction trades and labor",
       "classification": "Trade coverage",
@@ -12902,7 +13395,7 @@ window.HUB_DATA = {
       "classification": "Official Authority",
       "coverage": "Industry Incident Watch",
       "method": "RSS",
-      "checkedAt": "2026-12-28T16:07:44+00:00",
+      "checkedAt": "2026-12-28T21:36:27+00:00",
       "lastSuccess": null,
       "discovered": 0,
       "added": 0,
@@ -12921,13 +13414,13 @@ window.HUB_DATA = {
       "classification": "Official Authority",
       "coverage": "Industry Incident Watch",
       "method": "RSS",
-      "checkedAt": "2026-12-28T16:07:44+00:00",
-      "lastSuccess": "2026-12-28T16:07:44+00:00",
-      "discovered": 58,
+      "checkedAt": "2026-12-28T21:36:27+00:00",
+      "lastSuccess": "2026-12-28T21:36:27+00:00",
+      "discovered": 60,
       "added": 0,
       "updated": 0,
       "duplicates": 0,
-      "excluded": 58,
+      "excluded": 60,
       "ok": true,
       "outcome": "no-updates",
       "collected": 0,
@@ -12940,8 +13433,8 @@ window.HUB_DATA = {
       "classification": "Local reporting",
       "coverage": "Industry Incident Watch",
       "method": "Publisher headlines and article metadata",
-      "checkedAt": "2026-12-28T16:07:44+00:00",
-      "lastSuccess": "2026-12-28T16:07:44+00:00",
+      "checkedAt": "2026-12-28T21:36:27+00:00",
+      "lastSuccess": "2026-12-28T21:36:27+00:00",
       "discovered": 0,
       "added": 0,
       "updated": 0,
@@ -12959,8 +13452,8 @@ window.HUB_DATA = {
       "classification": "Local reporting",
       "coverage": "Industry Incident Watch",
       "method": "RSS",
-      "checkedAt": "2026-12-28T16:07:44+00:00",
-      "lastSuccess": "2026-12-28T16:07:44+00:00",
+      "checkedAt": "2026-12-28T21:36:27+00:00",
+      "lastSuccess": "2026-12-28T21:36:27+00:00",
       "discovered": 10,
       "added": 0,
       "updated": 0,
@@ -12978,8 +13471,8 @@ window.HUB_DATA = {
       "classification": "Official Authority",
       "coverage": "Industry Incident Watch",
       "method": "RSS",
-      "checkedAt": "2026-12-28T16:07:44+00:00",
-      "lastSuccess": "2026-12-28T16:07:44+00:00",
+      "checkedAt": "2026-12-28T21:36:27+00:00",
+      "lastSuccess": "2026-12-28T21:36:27+00:00",
       "discovered": 10,
       "added": 0,
       "updated": 0,
@@ -12997,7 +13490,7 @@ window.HUB_DATA = {
       "classification": "Official Authority",
       "coverage": "Industry Incident Watch",
       "method": "RSS",
-      "checkedAt": "2026-12-28T16:07:44+00:00",
+      "checkedAt": "2026-12-28T21:36:27+00:00",
       "lastSuccess": null,
       "discovered": 0,
       "added": 0,
@@ -13016,16 +13509,16 @@ window.HUB_DATA = {
       "coverage": "Subcontractor Due Diligence",
       "classification": "Official Authority",
       "method": "Publisher WordPress API",
-      "checkedAt": "2026-12-28T16:07:46+00:00",
+      "checkedAt": "2026-12-28T21:36:29+00:00",
       "ok": true,
-      "lastSuccess": "2026-12-28T16:07:46+00:00",
+      "lastSuccess": "2026-12-28T21:36:29+00:00",
       "outcome": "no-updates",
       "discovered": 22,
       "lastContentAt": null
     }
   ],
-  "lastAttempt": "2026-12-28T16:08:08+00:00",
-  "lastSuccess": "2026-12-28T16:08:08+00:00",
+  "lastAttempt": "2026-12-28T21:37:03+00:00",
+  "lastSuccess": "2026-12-28T21:37:03+00:00",
   "regions": {
     "STT": "St. Thomas",
     "STX": "St. Croix",
@@ -13763,7 +14256,7 @@ window.HUB_DATA = {
       "Reference only \u00b7 public guidance"
     ]
   ],
-  "previousSuccess": "2026-12-28T15:59:42+00:00",
+  "previousSuccess": "2026-12-28T16:08:08+00:00",
   "operations": [
     "Electrical & Energy Infrastructure",
     "Civil & Heavy Highway",
@@ -13776,14 +14269,16 @@ window.HUB_DATA = {
     "Health & Safety",
     "Union & Labor"
   ],
-  "lastCompleted": "2026-12-28T16:08:08+00:00",
-  "refreshRun": "52333131192",
+  "lastCompleted": "2026-12-28T21:37:03+00:00",
+  "refreshRun": "52389993163",
   "activeWeather": [
-    "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d53bba9eb6f6ef4c7c97ad3135dac86f7baa4f28.001.1",
-    "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79a4db51361275d34fc6e7deef1afb07ce2e1f20.001.1",
-    "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b217c5e5587fa3e1f208b4ac71b0e35d52f661c.004.2",
-    "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b217c5e5587fa3e1f208b4ac71b0e35d52f661c.001.2",
-    "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b217c5e5587fa3e1f208b4ac71b0e35d52f661c.001.3"
+    "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e09aeded2da0d94dd4fad1bf8534830ed7abb804.006.1",
+    "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e09aeded2da0d94dd4fad1bf8534830ed7abb804.005.1",
+    "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e09aeded2da0d94dd4fad1bf8534830ed7abb804.005.2",
+    "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e09aeded2da0d94dd4fad1bf8534830ed7abb804.001.2",
+    "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e09aeded2da0d94dd4fad1bf8534830ed7abb804.001.3",
+    "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be061f54d2258eae0dec4b6cf06fa0d431374d6c.001.1",
+    "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ac2e996585282d58c3cfbcf08445913c3e4e3e1.001.1"
   ],
   "manualChecks": [
     {
@@ -13970,24 +14465,12 @@ window.HUB_DATA = {
         "lastReview": null
       },
       {
-        "category": "New York traffic mapping",
-        "website": "https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program",
-        "inspectUrl": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
-        "reason": "The posted deployment could not be validated. Review its dates and layout.",
-        "scope": "existing",
-        "flaggedAt": "2026-12-28T15:48:20+00:00",
-        "name": "NYSDOT work-zone deployment PDF",
-        "id": "6f913746af621e0d010d92a7",
-        "lastSuccess": null,
-        "lastReview": null
-      },
-      {
         "category": "Industry Incident Watch",
         "website": "https://www.laborpress.org/",
         "inspectUrl": "https://www.laborpress.org/fake-safety-cards-put-20000-construction-workers-at-risk-final-guilty-plea-follows-death-of-worker-who-received-fake-training",
         "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
         "scope": "existing",
-        "flaggedAt": "2026-12-28T20:50:34+00:00",
+        "flaggedAt": "2026-12-28T21:37:03+00:00",
         "name": "Incident Watch \u00b7 2e61930c80c69f6b",
         "id": "59c60c3049092b068a3ee33e",
         "lastSuccess": null,
@@ -13999,7 +14482,7 @@ window.HUB_DATA = {
         "inspectUrl": "https://www.laborpress.org/liuna-local-79-workers-speak-out-on-alleged-labor-broker-abuses-in-affordable-housing",
         "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
         "scope": "existing",
-        "flaggedAt": "2026-12-28T20:50:34+00:00",
+        "flaggedAt": "2026-12-28T21:37:03+00:00",
         "name": "Incident Watch \u00b7 af7f13f97764337a",
         "id": "2e7e92bc02801b3bfcabdbbd",
         "lastSuccess": null,
@@ -14011,7 +14494,7 @@ window.HUB_DATA = {
         "inspectUrl": "https://www.safetyandhealthmagazine.com/federal-court-strikes-down-oshas-revision-to-its-worker-walkaround-representation-rule",
         "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
         "scope": "existing",
-        "flaggedAt": "2026-12-28T20:50:34+00:00",
+        "flaggedAt": "2026-12-28T21:37:03+00:00",
         "name": "Incident Watch \u00b7 dac42032745fc97d",
         "id": "77650d03c19a1e7d6934cf39",
         "lastSuccess": null,
@@ -14023,7 +14506,7 @@ window.HUB_DATA = {
         "inspectUrl": "https://www.enr.com/articles/64624-weekly-construction-awards-military-and-water-infrastructure-lead-97m-in-project-specific-contracts",
         "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
         "scope": "existing",
-        "flaggedAt": "2026-12-28T16:07:47+00:00",
+        "flaggedAt": "2026-12-28T21:36:31+00:00",
         "name": "Incident Watch \u00b7 cf87cbc7ea125ca8",
         "id": "8ad8f0a523233676665df040",
         "lastSuccess": null,
@@ -14756,92 +15239,92 @@ window.HUB_DATA = {
         "version": 1
       }
     ],
-    "lastChecked": "2026-12-28T16:07:37+00:00",
+    "lastChecked": "2026-12-28T21:36:11+00:00",
     "lastUpdated": "2026-12-17T23:14:55+00:00",
     "checks": {
       "bls-us": {
-        "lastChecked": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:11+00:00",
         "lastSuccess": null,
         "lastContentAt": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "bls-events": {
-        "lastChecked": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:11+00:00",
         "lastSuccess": null,
         "lastContentAt": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "bls-injuries": {
-        "lastChecked": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:11+00:00",
         "lastSuccess": null,
         "lastContentAt": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "bls-ny": {
-        "lastChecked": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:11+00:00",
         "lastSuccess": null,
         "lastContentAt": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "bls-nyc": {
-        "lastChecked": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:11+00:00",
         "lastSuccess": null,
         "lastContentAt": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "dob": {
-        "lastChecked": "2026-12-28T16:07:37+00:00",
-        "lastSuccess": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:11+00:00",
+        "lastSuccess": "2026-12-28T21:36:11+00:00",
         "lastContentAt": null,
         "outcome": "No change"
       },
       "osha-inspections": {
-        "lastChecked": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:11+00:00",
         "lastSuccess": null,
         "lastContentAt": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "fmcsa": {
-        "lastChecked": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:11+00:00",
         "lastSuccess": null,
         "lastContentAt": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "osha-citations": {
-        "lastChecked": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:11+00:00",
         "lastSuccess": null,
         "lastContentAt": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "niosh": {
-        "lastChecked": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:11+00:00",
         "lastSuccess": null,
         "lastContentAt": null,
         "outcome": "Unavailable",
         "detail": "HTTP Error 403: Forbidden"
       },
       "ny-work-zone": {
-        "lastChecked": "2026-12-28T16:07:37+00:00",
-        "lastSuccess": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:11+00:00",
+        "lastSuccess": "2026-12-28T21:36:11+00:00",
         "lastContentAt": null,
         "outcome": "No change"
       },
       "bls-usvi": {
-        "lastChecked": "2026-12-28T16:07:37+00:00",
-        "lastSuccess": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:11+00:00",
+        "lastSuccess": "2026-12-28T21:36:11+00:00",
         "lastContentAt": null,
         "outcome": "No change"
       },
       "fmcsa-pocket": {
-        "lastChecked": "2026-12-28T16:07:37+00:00",
+        "lastChecked": "2026-12-28T21:36:11+00:00",
         "lastSuccess": null,
         "lastContentAt": null,
         "outcome": "Unavailable",
@@ -15680,33 +16163,33 @@ window.HUB_DATA = {
       "Buildings Bulletins and Construction Advisories": {
         "name": "Buildings Bulletins and Construction Advisories",
         "url": "https://www.nyc.gov/site/buildings/codes/building-bulletins.page",
-        "lastChecked": "2026-12-28T16:07:39+00:00",
+        "lastChecked": "2026-12-28T21:36:14+00:00",
         "lastContentAt": null,
-        "lastSuccess": "2026-12-28T16:07:39+00:00",
+        "lastSuccess": "2026-12-28T21:36:14+00:00",
         "outcome": "Checked \u00b7 no qualifying changes"
       },
       "DOB Service Updates": {
         "name": "DOB Service Updates",
         "url": "https://www.nyc.gov/site/buildings/dob/service-updates.page",
-        "lastChecked": "2026-12-28T16:07:39+00:00",
+        "lastChecked": "2026-12-28T21:36:14+00:00",
         "lastContentAt": null,
-        "lastSuccess": "2026-12-28T16:07:39+00:00",
+        "lastSuccess": "2026-12-28T21:36:14+00:00",
         "outcome": "Checked \u00b7 no qualifying changes"
       },
       "Buildings News and Enforcement Bulletins": {
         "name": "Buildings News and Enforcement Bulletins",
         "url": "https://www.nyc.gov/site/buildings/dob/news-media.page",
-        "lastChecked": "2026-12-28T16:07:39+00:00",
+        "lastChecked": "2026-12-28T21:36:14+00:00",
         "lastContentAt": null,
-        "lastSuccess": "2026-12-28T16:07:39+00:00",
+        "lastSuccess": "2026-12-28T21:36:14+00:00",
         "outcome": "Checked \u00b7 no qualifying changes"
       },
       "DOB Weather Advisories": {
         "name": "DOB Weather Advisories",
         "url": "https://www.nyc.gov/site/buildings/dob/sign-up-for-weather-advisories.page",
-        "lastChecked": "2026-12-28T16:07:39+00:00",
+        "lastChecked": "2026-12-28T21:36:14+00:00",
         "lastContentAt": "2026-12-23T11:39:11+00:00",
-        "lastSuccess": "2026-12-28T16:07:39+00:00",
+        "lastSuccess": "2026-12-28T21:36:14+00:00",
         "outcome": "Checked \u00b7 no qualifying changes"
       }
     },
@@ -15736,7 +16219,7 @@ window.HUB_DATA = {
         "flaggedAt": "2026-12-15T02:11:53+00:00"
       }
     },
-    "lastChecked": "2026-12-28T16:07:39+00:00"
+    "lastChecked": "2026-12-28T21:36:14+00:00"
   },
   "incidentReviews": {
     "Incident Watch \u00b7 2e61930c80c69f6b": {
@@ -15745,7 +16228,7 @@ window.HUB_DATA = {
       "inspectUrl": "https://www.laborpress.org/fake-safety-cards-put-20000-construction-workers-at-risk-final-guilty-plea-follows-death-of-worker-who-received-fake-training",
       "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
       "scope": "existing",
-      "flaggedAt": "2026-12-28T20:50:34+00:00"
+      "flaggedAt": "2026-12-28T21:37:03+00:00"
     },
     "Incident Watch \u00b7 af7f13f97764337a": {
       "category": "Industry Incident Watch",
@@ -15753,7 +16236,7 @@ window.HUB_DATA = {
       "inspectUrl": "https://www.laborpress.org/liuna-local-79-workers-speak-out-on-alleged-labor-broker-abuses-in-affordable-housing",
       "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
       "scope": "existing",
-      "flaggedAt": "2026-12-28T20:50:34+00:00"
+      "flaggedAt": "2026-12-28T21:37:03+00:00"
     },
     "Incident Watch \u00b7 dac42032745fc97d": {
       "category": "Industry Incident Watch",
@@ -15761,7 +16244,7 @@ window.HUB_DATA = {
       "inspectUrl": "https://www.safetyandhealthmagazine.com/federal-court-strikes-down-oshas-revision-to-its-worker-walkaround-representation-rule",
       "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
       "scope": "existing",
-      "flaggedAt": "2026-12-28T20:50:34+00:00"
+      "flaggedAt": "2026-12-28T21:37:03+00:00"
     },
     "Incident Watch \u00b7 cf87cbc7ea125ca8": {
       "category": "Industry Incident Watch",
@@ -15769,7 +16252,7 @@ window.HUB_DATA = {
       "inspectUrl": "https://www.enr.com/articles/64624-weekly-construction-awards-military-and-water-infrastructure-lead-97m-in-project-specific-contracts",
       "reason": "Verify attributed incident, enforcement or legal reporting, identities and status before publication.",
       "scope": "existing",
-      "flaggedAt": "2026-12-28T16:07:47+00:00"
+      "flaggedAt": "2026-12-28T21:36:31+00:00"
     }
   },
   "subcontractors": [
@@ -15797,15 +16280,14 @@ window.HUB_DATA = {
     "work-zone schedule": {
       "source": "https://www.ny.gov/work-zone-safety-awareness/automated-work-zone-speed-enforcement-program",
       "pdf": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
-      "firstDate": "2026-12-14",
-      "lastDate": "2026-12-19",
-      "lastChecked": "2026-12-28T16:07:37+00:00",
-      "lastSuccess": "2026-12-28T11:44:09+00:00",
-      "lastChanged": "2026-12-14T21:31:30+00:00",
-      "signature": "2fe5685b7b9ac42006ba8740244c6a87c6db63b4611d80b2d7a97ba275dbc28f",
-      "pdfHash": "73ec1ac7164467e32d0e0bf7a5726a4ab6c7caf36f66562887472ff5778895ca",
-      "status": "unavailable",
-      "reviewNeeded": true
+      "firstDate": "2026-12-28",
+      "lastDate": "2026-12-30",
+      "lastChecked": "2026-12-28T21:36:10+00:00",
+      "lastSuccess": "2026-12-28T21:36:10+00:00",
+      "lastChanged": "2026-12-28T21:36:10+00:00",
+      "signature": "30b54ca058623ce6321a5538908c6484d113815e1aef732c9808b4f6b15236f7",
+      "pdfHash": "dd27a0d5df9caa364e1fdce6e4a0c7fb92219b9dec1406dedca8799420681977",
+      "status": "verified"
     },
     "school": {
       "source": "https://www.nyc.gov/mayors-office/news/2026/03/mayor-mamdani-announces-15-mph-slow-zones-at-all-eligible-nyc-sc",
@@ -15817,11 +16299,11 @@ window.HUB_DATA = {
     },
     "roadwork": {
       "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-      "lastChecked": "2026-12-28T16:07:37+00:00",
+      "lastChecked": "2026-12-28T21:36:10+00:00",
       "status": "verified",
       "signature": "531fd48b4925363c901d05ded2a361968a8aae402186707dcd4ae5d890bcf572",
       "lastChanged": "2026-12-28T15:48:20+00:00",
-      "lastSuccess": "2026-12-28T16:07:37+00:00"
+      "lastSuccess": "2026-12-28T21:36:10+00:00"
     }
   },
   "trustedPublishers": {
@@ -15986,7 +16468,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/news/newsreleases/search",
-      "checkedAt": "2026-12-28T20:50:34+00:00",
+      "checkedAt": "2026-12-28T21:37:03+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -16012,7 +16494,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/laws-regs/interpretations",
-      "checkedAt": "2026-12-28T20:50:34+00:00",
+      "checkedAt": "2026-12-28T21:37:03+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -16036,7 +16518,7 @@ window.HUB_DATA = {
       "publisher": "OSHA",
       "host": "www.osha.gov",
       "url": "https://www.osha.gov/enforcement/directives/search",
-      "checkedAt": "2026-12-28T20:50:34+00:00",
+      "checkedAt": "2026-12-28T21:37:03+00:00",
       "count": 0,
       "error": "HTTP Error 403: Forbidden",
       "ok": false,
@@ -16061,12 +16543,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "occupational-safety-and-health-administration",
-      "checkedAt": "2026-12-28T20:50:34+00:00",
+      "checkedAt": "2026-12-28T21:37:03+00:00",
       "count": 1,
       "error": null,
       "ok": true,
       "latest": "2026-12-28",
-      "lastSuccess": "2026-12-28T20:50:34+00:00",
+      "lastSuccess": "2026-12-28T21:37:03+00:00",
       "discovered": 1,
       "collected": 1,
       "added": 0,
@@ -16089,7 +16571,7 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "federal-motor-carrier-safety-administration",
-      "checkedAt": "2026-12-28T20:50:34+00:00",
+      "checkedAt": "2026-12-28T21:37:03+00:00",
       "count": 0,
       "error": "'results'",
       "ok": false,
@@ -16116,13 +16598,13 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "pipeline-and-hazardous-materials-safety-administration",
-      "checkedAt": "2026-12-28T20:50:34+00:00",
+      "checkedAt": "2026-12-28T21:37:03+00:00",
       "count": 2,
       "error": null,
       "ok": true,
       "latest": "2026-12-28",
       "lastContentAt": "2026-12-28T15:49:15+00:00",
-      "lastSuccess": "2026-12-28T20:50:34+00:00",
+      "lastSuccess": "2026-12-28T21:37:03+00:00",
       "discovered": 3,
       "collected": 2,
       "added": 0,
@@ -16144,12 +16626,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "transportation-department",
-      "checkedAt": "2026-12-28T20:50:34+00:00",
+      "checkedAt": "2026-12-28T21:37:03+00:00",
       "count": 3,
       "error": null,
       "ok": true,
       "latest": "2026-12-28",
-      "lastSuccess": "2026-12-28T20:50:34+00:00",
+      "lastSuccess": "2026-12-28T21:37:03+00:00",
       "discovered": 27,
       "collected": 3,
       "added": 0,
@@ -16172,12 +16654,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "environmental-protection-agency",
-      "checkedAt": "2026-12-28T20:50:34+00:00",
+      "checkedAt": "2026-12-28T21:37:03+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-28",
-      "lastSuccess": "2026-12-28T20:50:34+00:00",
+      "lastSuccess": "2026-12-28T21:37:03+00:00",
       "discovered": 23,
       "collected": 0,
       "added": 0,
@@ -16197,12 +16679,12 @@ window.HUB_DATA = {
       "host": "www.federalregister.gov",
       "url": "https://www.federalregister.gov/api/v1/documents.json",
       "agency": "coast-guard",
-      "checkedAt": "2026-12-28T20:50:34+00:00",
+      "checkedAt": "2026-12-28T21:37:03+00:00",
       "count": 0,
       "error": null,
       "ok": true,
       "latest": "2026-12-23",
-      "lastSuccess": "2026-12-28T20:50:34+00:00",
+      "lastSuccess": "2026-12-28T21:37:03+00:00",
       "discovered": 3,
       "collected": 0,
       "added": 0,
@@ -16216,7 +16698,7 @@ window.HUB_DATA = {
       "officialAlternates": 0
     }
   },
-  "priorityRun": "52382902447",
+  "priorityRun": "52389993163",
   "regulatoryAudit": "2026-12-27",
   "monitoring": {
     "sourcePerformance": {
@@ -16259,13 +16741,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
-            "failed": 3,
+            "attempts": 5,
+            "failed": 4,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:47+00:00"
+        "lastAttempt": "2026-12-28T21:36:31+00:00"
       },
       "regular:Federal Register \u00b7 FMCSA": {
         "days": {
@@ -16306,13 +16788,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
-            "failed": 3,
+            "attempts": 5,
+            "failed": 4,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:48+00:00"
+        "lastAttempt": "2026-12-28T21:36:32+00:00"
       },
       "regular:Federal Register \u00b7 PHMSA": {
         "days": {
@@ -16353,13 +16835,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
+            "attempts": 5,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:48+00:00"
+        "lastAttempt": "2026-12-28T21:36:33+00:00"
       },
       "regular:Federal Register \u00b7 U.S. Department of Transportation": {
         "days": {
@@ -16400,13 +16882,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
+            "attempts": 5,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:48+00:00"
+        "lastAttempt": "2026-12-28T21:36:34+00:00"
       },
       "regular:Federal Register \u00b7 EPA": {
         "days": {
@@ -16447,13 +16929,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
+            "attempts": 5,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:49+00:00"
+        "lastAttempt": "2026-12-28T21:36:35+00:00"
       },
       "regular:Federal Register \u00b7 U.S. Coast Guard": {
         "days": {
@@ -16494,13 +16976,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
+            "attempts": 5,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:49+00:00"
+        "lastAttempt": "2026-12-28T21:36:35+00:00"
       },
       "regular:Construction Dive": {
         "days": {
@@ -16541,13 +17023,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:49+00:00"
+        "lastAttempt": "2026-12-28T21:36:35+00:00"
       },
       "regular:Utility Dive": {
         "days": {
@@ -16588,13 +17070,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:49+00:00"
+        "lastAttempt": "2026-12-28T21:36:35+00:00"
       },
       "regular:Insurance Journal": {
         "days": {
@@ -16635,13 +17117,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:49+00:00"
+        "lastAttempt": "2026-12-28T21:36:36+00:00"
       },
       "regular:Business Insurance \u00b7 Construction": {
         "days": {
@@ -16682,13 +17164,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:49+00:00"
+        "lastAttempt": "2026-12-28T21:36:36+00:00"
       },
       "regular:Commercial Risk \u00b7 Construction": {
         "days": {
@@ -16729,13 +17211,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 1,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:50+00:00"
+        "lastAttempt": "2026-12-28T21:36:36+00:00"
       },
       "regular:Safety+Health": {
         "days": {
@@ -16776,13 +17258,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:51+00:00"
+        "lastAttempt": "2026-12-28T21:36:37+00:00"
       },
       "regular:Virgin Islands Department of Labor": {
         "days": {
@@ -16823,13 +17305,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:52+00:00"
+        "lastAttempt": "2026-12-28T21:36:39+00:00"
       },
       "regular:New York State Department of Transportation": {
         "days": {
@@ -16870,13 +17352,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:52+00:00"
+        "lastAttempt": "2026-12-28T21:36:39+00:00"
       },
       "regular:NYC Department of Buildings": {
         "days": {
@@ -16917,13 +17399,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:52+00:00"
+        "lastAttempt": "2026-12-28T21:36:39+00:00"
       },
       "regular:New York State Workers\u2019 Compensation Board": {
         "days": {
@@ -16964,13 +17446,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:52+00:00"
+        "lastAttempt": "2026-12-28T21:36:40+00:00"
       },
       "regular:CPSC Recalls": {
         "days": {
@@ -17011,13 +17493,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:52+00:00"
+        "lastAttempt": "2026-12-28T21:36:40+00:00"
       },
       "regular:Engineering News-Record": {
         "days": {
@@ -17058,13 +17540,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:52+00:00"
+        "lastAttempt": "2026-12-28T21:36:41+00:00"
       },
       "regular:AGC Construction Risk Insights": {
         "days": {
@@ -17105,13 +17587,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
-            "added": 0,
+            "added": 1,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:53+00:00"
+        "lastAttempt": "2026-12-28T21:36:41+00:00"
       },
       "regular:RegScan": {
         "days": {
@@ -17152,13 +17634,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:53+00:00"
+        "lastAttempt": "2026-12-28T21:36:42+00:00"
       },
       "regular:NYC Buildings enforcement bulletins": {
         "days": {
@@ -17199,13 +17681,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:54+00:00"
+        "lastAttempt": "2026-12-28T21:36:43+00:00"
       },
       "regular:NYC DOT": {
         "days": {
@@ -17246,13 +17728,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:54+00:00"
+        "lastAttempt": "2026-12-28T21:36:43+00:00"
       },
       "regular:New York State Department of Labor": {
         "days": {
@@ -17293,13 +17775,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
-            "added": 0,
+            "added": 2,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:54+00:00"
+        "lastAttempt": "2026-12-28T21:36:43+00:00"
       },
       "regular:Travelers": {
         "days": {
@@ -17340,13 +17822,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:54+00:00"
+        "lastAttempt": "2026-12-28T21:36:44+00:00"
       },
       "regular:AXA XL": {
         "days": {
@@ -17387,13 +17869,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:58+00:00"
+        "lastAttempt": "2026-12-28T21:36:51+00:00"
       },
       "regular:New York Building Congress": {
         "days": {
@@ -17434,13 +17916,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
+            "attempts": 5,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:59+00:00"
+        "lastAttempt": "2026-12-28T21:36:51+00:00"
       },
       "regular:Federal Register \u00b7 PHMSA excavation advisories": {
         "days": {
@@ -17481,13 +17963,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
+            "attempts": 5,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:08:01+00:00"
+        "lastAttempt": "2026-12-28T21:36:53+00:00"
       },
       "regular:Virgin Islands Water and Power Authority": {
         "days": {
@@ -17528,13 +18010,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:08:03+00:00"
+        "lastAttempt": "2026-12-28T21:36:54+00:00"
       },
       "regular:USVI DPNR \u00b7 Public notices": {
         "days": {
@@ -17575,13 +18057,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:08:03+00:00"
+        "lastAttempt": "2026-12-28T21:36:54+00:00"
       },
       "regular:USVI DPNR \u00b7 Press releases": {
         "days": {
@@ -17622,13 +18104,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:08:04+00:00"
+        "lastAttempt": "2026-12-28T21:36:55+00:00"
       },
       "regular:EHS Today \u00b7 Construction": {
         "days": {
@@ -17669,13 +18151,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:08:05+00:00"
+        "lastAttempt": "2026-12-28T21:36:56+00:00"
       },
       "regular:CPWR Update": {
         "days": {
@@ -17716,13 +18198,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
+            "attempts": 5,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:08:05+00:00"
+        "lastAttempt": "2026-12-28T21:36:57+00:00"
       },
       "regular:PSEG Long Island": {
         "days": {
@@ -17763,13 +18245,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:08:05+00:00"
+        "lastAttempt": "2026-12-28T21:36:57+00:00"
       },
       "regular:NWS New York/Upton": {
         "days": {
@@ -17810,13 +18292,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 0,
-            "added": 2,
+            "added": 9,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:08:05+00:00"
+        "lastAttempt": "2026-12-28T21:36:57+00:00"
       },
       "regular:LaborPress": {
         "days": {
@@ -17857,13 +18339,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 5,
+            "attempts": 6,
             "failed": 1,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:08:07+00:00"
+        "lastAttempt": "2026-12-28T21:37:00+00:00"
       },
       "regular:Suffolk County Police": {
         "days": {
@@ -17904,13 +18386,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
-            "failed": 4,
+            "attempts": 5,
+            "failed": 5,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:44+00:00"
+        "lastAttempt": "2026-12-28T21:36:27+00:00"
       },
       "regular:Nassau County Police": {
         "days": {
@@ -17951,13 +18433,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
+            "attempts": 5,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:44+00:00"
+        "lastAttempt": "2026-12-28T21:36:27+00:00"
       },
       "regular:News 12 Long Island": {
         "days": {
@@ -17998,13 +18480,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
+            "attempts": 5,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:44+00:00"
+        "lastAttempt": "2026-12-28T21:36:27+00:00"
       },
       "regular:Greater Long Island": {
         "days": {
@@ -18045,13 +18527,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
+            "attempts": 5,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:44+00:00"
+        "lastAttempt": "2026-12-28T21:36:27+00:00"
       },
       "regular:U.S. Virgin Islands Police": {
         "days": {
@@ -18092,13 +18574,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
+            "attempts": 5,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:44+00:00"
+        "lastAttempt": "2026-12-28T21:36:27+00:00"
       },
       "regular:U.S. Department of Labor \u00b7 OSHA incident follow-up": {
         "days": {
@@ -18139,13 +18621,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
-            "failed": 4,
+            "attempts": 5,
+            "failed": 5,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:44+00:00"
+        "lastAttempt": "2026-12-28T21:36:27+00:00"
       },
       "regular:Subcontractor Due Diligence \u00b7 Manhattan District Attorney\u2019s Office": {
         "days": {
@@ -18186,13 +18668,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 4,
+            "attempts": 5,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T16:07:46+00:00"
+        "lastAttempt": "2026-12-28T21:36:29+00:00"
       },
       "priority:OSHA \u00b7 National releases": {
         "days": {
@@ -18233,13 +18715,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 21,
-            "failed": 21,
+            "attempts": 22,
+            "failed": 22,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T20:50:34+00:00"
+        "lastAttempt": "2026-12-28T21:37:03+00:00"
       },
       "priority:OSHA \u00b7 Interpretations": {
         "days": {
@@ -18280,13 +18762,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 21,
-            "failed": 21,
+            "attempts": 22,
+            "failed": 22,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T20:50:34+00:00"
+        "lastAttempt": "2026-12-28T21:37:03+00:00"
       },
       "priority:OSHA \u00b7 Enforcement directives": {
         "days": {
@@ -18327,13 +18809,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 21,
-            "failed": 21,
+            "attempts": 22,
+            "failed": 22,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T20:50:34+00:00"
+        "lastAttempt": "2026-12-28T21:37:03+00:00"
       },
       "priority:Federal Register \u00b7 OSHA": {
         "days": {
@@ -18374,13 +18856,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 21,
+            "attempts": 22,
             "failed": 9,
             "added": 1,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T20:50:34+00:00"
+        "lastAttempt": "2026-12-28T21:37:03+00:00"
       },
       "priority:Federal Register \u00b7 FMCSA": {
         "days": {
@@ -18421,13 +18903,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 21,
-            "failed": 18,
+            "attempts": 22,
+            "failed": 19,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T20:50:34+00:00"
+        "lastAttempt": "2026-12-28T21:37:03+00:00"
       },
       "priority:Federal Register \u00b7 PHMSA": {
         "days": {
@@ -18468,13 +18950,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 21,
+            "attempts": 22,
             "failed": 12,
             "added": 2,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T20:50:34+00:00"
+        "lastAttempt": "2026-12-28T21:37:03+00:00"
       },
       "priority:Federal Register \u00b7 U.S. Department of Transportation": {
         "days": {
@@ -18515,13 +18997,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 21,
+            "attempts": 22,
             "failed": 12,
             "added": 1,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T20:50:34+00:00"
+        "lastAttempt": "2026-12-28T21:37:03+00:00"
       },
       "priority:Federal Register \u00b7 EPA": {
         "days": {
@@ -18562,13 +19044,13 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 21,
+            "attempts": 22,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T20:50:34+00:00"
+        "lastAttempt": "2026-12-28T21:37:03+00:00"
       },
       "priority:Federal Register \u00b7 U.S. Coast Guard": {
         "days": {
@@ -18609,22 +19091,22 @@ window.HUB_DATA = {
             "updated": 0
           },
           "2026-12-28": {
-            "attempts": 21,
+            "attempts": 22,
             "failed": 0,
             "added": 0,
             "updated": 0
           }
         },
-        "lastAttempt": "2026-12-28T20:50:34+00:00"
+        "lastAttempt": "2026-12-28T21:37:03+00:00"
       }
     },
-    "lastIndustryAttempt": "2026-12-28T16:08:08+00:00",
+    "lastIndustryAttempt": "2026-12-28T21:37:03+00:00",
     "intervalHours": 6,
     "acceptanceVersion": "1",
     "minimumScore": 40,
     "windowDays": 90,
-    "lastFullAttempt": "2026-12-28T16:08:08+00:00",
-    "lastPriorityAttempt": "2026-12-28T20:50:36+00:00"
+    "lastFullAttempt": "2026-12-28T21:37:03+00:00",
+    "lastPriorityAttempt": "2026-12-28T21:37:13+00:00"
   },
   "editorialBackfill": {
     "https://www.laborpress.org/fake-safety-cards-put-20000-construction-workers-at-risk-final-guilty-plea-follows-death-of-worker-who-received-fake-training": {

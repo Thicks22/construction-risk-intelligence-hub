@@ -168,8 +168,18 @@ def download(url, accept=None, *, timeout=20, retry_delays=(2,)):
             print(f"Retrying {url} in {delay}s after {error}", file=sys.stderr)
             time.sleep(delay)
 
+# Exact matching current official publications for retired public links.
+PUBLISHER_URL_REPAIRS = {
+    "https://www.dot.ny.gov/news/press-releases/2026/2026-07-202":
+        "https://dot.ny.gov/news/state-department-transportation-announces-major-enhancement-highway-safety-expansion-automated",
+    "https://www.dot.ny.gov/news/press-releases/2026/2026-09-04":
+        "https://www.governor.ny.gov/news/governor-hochul-suspends-construction-related-lane-closures-labor-day-weekend-1",
+    "https://www.viwapa.vi/news-information/press-releases/press-release-details/2026/12/16/wapa-confirms-resolution-of-frederiksted-drinking-water-quality-concern":
+        "https://www.viwapa.vi/docs/default-source/press-releases/2026/press-release-%2812.16.26%29-wapa-confirms-resolution-of-frederiksted-drinking-water-quality-concern.pdf",
+}
+
 def canonical(url):
-    parts = urlsplit(url)
+    parts = urlsplit(PUBLISHER_URL_REPAIRS.get(url, url))
     if parts.scheme != "https" or not parts.hostname:
         raise ValueError("Expected an HTTPS source link")
     path = parts.path.replace("/index.php/", "/").rstrip("/")
@@ -179,10 +189,24 @@ def canonical(url):
 
 
 def publisher_url(url):
-    parts = urlsplit(url.strip())
+    url = PUBLISHER_URL_REPAIRS.get(url.strip(), url.strip())
+    parts = urlsplit(url)
     if parts.hostname == "www.osha.gov" and parts.path.replace("/index.php/", "/").rstrip("/") in OSHA_ALIASES:
         return canonical(url)
     return url.strip()
+
+def repair_archived_links(article):
+    original = article["url"]
+    if original in PUBLISHER_URL_REPAIRS:
+        article["url"] = publisher_url(original)
+        article["previousPublisherUrl"] = original
+        if original == "https://www.dot.ny.gov/news/press-releases/2026/2026-09-04":
+            article["title"] = "Governor Hochul Suspends Construction-Related Lane Closures for Labor Day Weekend"
+    if article.get("relatedSources"):
+        article["relatedSources"] = [[label, publisher_url(url)] for label, url in article["relatedSources"]]
+    if article.get("alternateUrls"):
+        article["alternateUrls"] = list(dict.fromkeys(publisher_url(url) for url in article["alternateUrls"]))
+
 
 def category_for(text, default=0):
     return next((key for key, pattern in PATTERNS.items() if re.search(pattern, text, re.I)), default)
@@ -574,6 +598,19 @@ def publisher_feed(page_url, source, stats=None):
     yield from rss(endpoint, source, stats=stats)
 
 
+def inaccessible_html(body):
+    """An HTML 200 can still represent a publisher security or error screen.
+    Match visible page headings, not incidental CAPTCHA scripts in real articles.
+    """
+    text = body.decode("utf-8", errors="replace")
+    headings = re.findall(r"<(?:title|h1)\b[^>]*>(.*?)</(?:title|h1)>", text, re.I | re.S)
+    for heading in headings:
+        label = unescape(re.sub(r"<[^>]+>", "", heading)).strip()
+        if re.search(r"^(?:just a moment\b|attention required\b|access denied\b|request blocked\b|vercel security checkpoint\b|security check(?:point)?\b|verify (?:that )?you are human\b|checking your browser\b|404\b|page not found\b|file or directory not found\b|error: the request could not be satisfied\b)", label, re.I):
+            return True
+    return False
+
+
 def original_article(url):
     request = Request(url, headers={"User-Agent": "ConstructionRiskHub/1.0 link verification", "Accept": "text/html,application/pdf;q=0.9,*/*;q=0.1"})
     with urlopen(request, timeout=15) as response:
@@ -583,8 +620,12 @@ def original_article(url):
             allowed.update({"application/geo+json", "application/ld+json", "application/json"})
         if response.headers.get_content_type() not in allowed:
             raise ValueError(f"Unexpected article content type: {url}")
-        if urlsplit(url).path.lower().endswith(".pdf") and response.read(5) != b"%PDF-":
-            raise ValueError(f"Expected a PDF report: {url}")
+        if urlsplit(url).path.lower().endswith(".pdf"):
+            if response.read(5) != b"%PDF-":
+                raise ValueError(f"Expected a PDF report: {url}")
+        elif response.headers.get_content_type() in {"text/html", "application/xhtml+xml"}:
+            if inaccessible_html(response.read(64_000)):
+                raise ValueError(f"Publisher returned a verification or error page: {url}")
     canonical(final)
     incoming = urlsplit(url)
     resolved = urlsplit(final)
@@ -924,7 +965,8 @@ def refresh(*, industry_only=False):
     editorial_targets = {canonical(url) for url in profile["acceptance"].get("recheckPublishedUrls", ())}
     for article in data["articles"]:
         original = article["url"]
-        article["url"] = publisher_url(original)
+        repair_archived_links(article)
+        article["url"] = publisher_url(article["url"])
         inferred = regions_for(article["title"], article.get("jurisdiction", ""), article["source"])
         article["regions"] = list(dict.fromkeys(article.get("regions", []) + inferred + (["US"] if article.get("document") or article.get("jurisdiction") == "U.S. federal" else [])))
         authority = article.get("relevance", {}).get("components", {}).get("authority",
@@ -1320,6 +1362,8 @@ def refresh_priority(data, registry, profile):
         article["fieldApplicability"] = field_applicability(article)
 
     now = utc_stamp()
+    for article in data["articles"]:
+        repair_archived_links(article)
     history = load_history()
     recheck_published_articles(data, profile["acceptance"].get("recheckPublishedUrls", ()),
                                history, now, canonical)

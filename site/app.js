@@ -29,7 +29,7 @@ const stamp = date => new Intl.DateTimeFormat('en-US', {
 }).format(new Date(date)) + ' ET';
 const link = (label, url) => {
   const anchor = node('a', label);
-  anchor.href = url;
+  anchor.href = window.hubPublicLink(url);
   return anchor;
 };
 function briefLink(article) {

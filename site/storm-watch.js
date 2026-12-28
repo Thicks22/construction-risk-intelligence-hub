@@ -9,8 +9,14 @@
     parent.append(el);
     return el;
   }
-  function link(parent, label, url) {
-    if (url.startsWith('https://')) add(parent,'a',label).href = window.hubPublicLink(url);
+  function link(parent, label, url, technical=false) {
+    if (!url.startsWith('https://')) return;
+    // Older snapshots can contain collection URLs instead of an individual notice.
+    const fallback = !technical && (url === 'https://www.weather.gov/alerts' ||
+      /^https:\/\/api\.weather\.gov\/alerts\/active(?:[?]|$)/.test(url));
+    if (fallback) {
+      add(parent,'a',label+' (current NWS alerts)').href = 'https://www.weather.gov/alerts';
+    } else add(parent,'a',label).href = technical ? url : window.hubPublicLink(url);
   }
   const labels = {windGust:'Gust',windSpeed:'Wind',iceAccumulation:'Ice',snowfallAmount:'Snow',
     quantitativePrecipitation:'Precipitation',probabilityOfThunder:'Thunder probability'};
@@ -158,7 +164,7 @@
     for (const key of [...missing,...loc.checks.filter(k=>data.checks[k].ok)]) {
       const c=data.checks[key];
       const line=add(byId('storm-checks'),'div','','headline');
-      link(line,key,c.url);
+      link(line,key,c.url,true);
       line.append(' · '+(c.ok?'Checked':'Unavailable · '+c.error)+' · '+clock(c.checkedAt));
     }
   }

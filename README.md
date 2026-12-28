@@ -293,3 +293,6 @@ Never reset that file to replay history. No email service or address list is use
   open a readable rendering of the exact notice, with the original JSON
   available explicitly and a current-alert fallback if that notice expires
   or cannot be fetched. Source Monitoring still retains technical links.
+- Storm Watch resolves full feature IDs, official property URLs and bare NWS
+  alert URNs to the individual notice. If the identifier is missing, the
+  reader gets the official current-alert list rather than raw collection data.

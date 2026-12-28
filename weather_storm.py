@@ -154,6 +154,21 @@ def hourly(loc,url,now):
         raise ValueError
 
 
+def alert_publication_url(feature):
+    """NWS GeoJSON uses a bare urn in properties.id and full URLs in id/@id.
+    Prefer the feature's canonical individual notice, not the collection feed.
+    """
+    p = feature["properties"]
+    for value in (feature.get("id"), p.get("@id"), p.get("id")):
+        if not isinstance(value, str):
+            continue
+        if re.fullmatch(r"urn:oid:[0-9A-Za-z.\-]+", value):
+            return API + "/alerts/" + value
+        if re.fullmatch(re.escape(API) + r"/alerts/urn:oid:[0-9A-Za-z.\-]+", value):
+            return value
+    return "https://www.weather.gov/alerts"
+
+
 def alerts(loc,url,now):
     data = fetch(url)
     for feature in data["features"]:
@@ -169,9 +184,7 @@ def alerts(loc,url,now):
         if expires <= now:
             continue
         end = instant(p.get("ends") or p["expires"])
-        link = p.get("id") or feature.get("id") or url
-        if not link.startswith(API+"/alerts/"):
-            link = url
+        link = alert_publication_url(feature)
         for day in overlap(loc,start,end,now):
             day["alerts"].append(dict(event=event, headline=p.get("headline"),url=link,
                                       start=start.isoformat(),end=end.isoformat(),expires=expires.isoformat()))

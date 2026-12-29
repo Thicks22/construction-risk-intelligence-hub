@@ -516,3 +516,51 @@
  .dashboard-home .dashboard-grid .dashboard-rail{border-left:0;padding-left:0}
 }
 @media print{.dashboard-overview,.dashboard-home #calendar-more{display:none!important}}
+
+/* Compact action desk and an independent full-width OSHA resource row. */
+.dashboard-home #osha-priority{background:#fcf0ef;border-color:#e6c7c2;border-top-color:#a4413c;padding:.5rem .85rem}
+#osha-priority .priority-heading{border-color:#e6c7c2}
+#osha-priority .priority-heading h2{color:#702d2a}
+#osha-priority .priority-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem 1rem}
+#osha-priority .priority-item{border-color:#e6c7c2}
+#osha-priority #osha-preview{display:block}
+#osha-priority #osha-preview>article:nth-of-type(n+2){display:none}
+#osha-priority .priority-columns>section+section{border-left:1px solid #e6c7c2;padding-left:.8rem}
+.dashboard-home #critical-alerts.critical-priority{margin:.65rem auto;border:1px solid #e6c7c2;border-left:4px solid #a33232;padding:.6rem .85rem;background:#fff}
+.critical-priority h3{margin:0;color:#8f2929;font:700 1.2rem var(--serif)}
+.dashboard-overview{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1fr);grid-template-areas:"left banner right" "safety safety safety";align-items:stretch}
+.dashboard-overview .dashboard-banner{display:flex;align-items:center;justify-content:center;background:var(--navy)}
+.dashboard-overview-left{grid-template-rows:minmax(0,1fr) auto}
+.dashboard-overview-right{align-content:stretch}
+.dashboard-overview #safety.home-safety-desk{grid-area:safety;padding:.8rem 1rem;background:var(--wash);border-top:3px solid var(--navy)}
+.safety-desk-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.3rem .9rem;border-bottom:1px solid var(--line);padding-bottom:.35rem}
+.safety-desk-heading .section-title{margin:0;border:0;padding:0;font-size:clamp(1.25rem,2vw,1.55rem)}
+.safety-desk-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem 1.1rem;margin:.15rem 0 .55rem}
+.safety-desk-columns>section{min-width:0}
+.safety-desk-columns>section+section{border-left:1px solid var(--line);padding-left:1rem}
+.home-safety-desk .priority-item,.home-safety-desk .headline{padding:.4rem 0}
+.safety-quick-links{list-style:none;padding:0;margin:.3rem 0 .55rem}
+.safety-quick-links li{border-top:1px solid var(--line);padding:.2rem 0}
+.safety-quick-links a{font:700 .95rem/1.3 var(--serif);color:var(--navy)}
+.home-safety-desk .priority-notifications{margin-top:.45rem}
+.quickcard-directory{scroll-margin-top:1rem;margin:1.4rem 0 2rem}
+.quickcard-directory .safety-desk-heading{border-top:3px solid var(--navy);padding-top:.6rem}
+.quickcard-filter{padding:.7rem;background:var(--wash);border:1px solid var(--line)}
+.quickcard-filter label{display:block;font-weight:700;font-size:.88rem}
+.quickcard-filter input{font:inherit;max-width:100%;width:30rem;border:1px solid #8996a6;padding:.4rem .6rem;margin:.3rem 0}
+.quickcard-filter .meta{margin:.15rem 0}
+.quickcard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem .8rem;list-style:none;margin:.75rem 0;padding:0}
+.quickcard-entry{border:1px solid var(--line);padding:.65rem .75rem;min-width:0;overflow-wrap:anywhere}
+.quickcard-entry h3{font:700 1.05rem/1.3 var(--serif);margin:0;color:var(--navy)}
+.quickcard-languages{font-size:.82rem;line-height:1.5;margin:.3rem 0 0;color:var(--green)}
+.quickcard-note{margin:.3rem 0 0}
+@media(max-width:1000px){
+ .dashboard-overview{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"banner banner" "left right" "safety safety"}
+ .dashboard-overview .dashboard-banner{background:none}
+}
+@media(max-width:760px){
+ #osha-priority .priority-columns,.safety-desk-columns,.quickcard-grid{grid-template-columns:minmax(0,1fr)}
+ #osha-priority .priority-columns>section+section,.safety-desk-columns>section+section{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:.3rem}
+ .dashboard-overview{grid-template-columns:minmax(0,1fr);grid-template-areas:"banner" "left" "right" "safety"}
+ .dashboard-overview-left{grid-template-rows:auto auto}
+}

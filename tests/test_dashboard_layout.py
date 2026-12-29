@@ -96,5 +96,23 @@ class DashboardLayout(unittest.TestCase):
         self.assertIn('osha.html', (SITE / "sitemap.xml").read_text())
 
 
+    def test_official_quickcard_directory(self):
+        import html
+        from urllib.parse import urlsplit
+        osha = (SITE / "osha.html").read_text()
+        entries = re.findall(r'<li class="quickcard-entry">(.*?)</li>', osha, re.S)
+        self.assertEqual(len(entries), 75)
+        titles = [html.unescape(re.search(r'<h3><a [^>]+>(.*?)</a></h3>', e)[1]) for e in entries]
+        self.assertEqual(titles, sorted(titles, key=lambda title: title.replace(chr(34), "").replace(chr(39), "").casefold()))
+        links = [html.unescape(url) for e in entries for url in re.findall(r'<a href="([^"]+)">[^<]+ PDF</a>', e)]
+        self.assertEqual(len(links), 153)
+        for url in links:
+            parsed = urlsplit(url)
+            self.assertEqual(parsed.scheme, "https")
+            self.assertEqual(parsed.hostname, "www.osha.gov")
+            self.assertTrue(parsed.path.lower().endswith(".pdf"))
+        self.assertIn('href="osha.html#quickcards"', (SITE / "index.html").read_text())
+
+
 if __name__ == "__main__":
     unittest.main()

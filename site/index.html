@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Construction safety, infrastructure and regulatory news.">
-<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=three-column-overview-1">
+<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=osha-desk-1">
 <script defer src="source-ticker.js?v=5"></script><script defer src="laborpress.js"></script><script defer src="field-watch.js?v=calendar"></script><script defer src="public-links.js?v=1"></script><script defer src="source-snapshot.js?v=1" data-view="app.js?v=hyperlink-1"></script><script defer src="weather.js?v=3"></script><script defer src="quote.js?v=3"></script><script defer src="quarter-end.js?v=1"></script></head>
 <body class="dashboard-home"><a class="skip" href="#main">Skip to content</a>
 <header><div class="edition"><div class="wrap"><time id="edition-date"></time><div class="edition-source-status"><span id="last-updated"></span><span id="attempt"></span><span id="source-check-summary"></span><a href="sources.html#monitor">Source Monitoring</a></div></div></div>
@@ -59,28 +59,14 @@
 <!-- NAV:END -->
 <section id="osha-priority" class="wrap priority-desk" aria-labelledby="osha-priority-heading">
 <div class="priority-heading"><h2 id="osha-priority-heading">OSHA &amp; Regulatory Alerts</h2><a class="desk-link" href="osha.html">OSHA Intelligence Center →</a></div>
-<section id="critical-alerts" hidden><h3>Critical Developments &amp; Risk Alerts</h3><div id="critical-stories"></div></section>
-<p id="critical-status" class="meta" role="status">Checking the published critical-risk snapshot…</p>
 <div class="priority-columns">
-<section><h3>Latest regulatory updates</h3><div id="osha-preview" aria-live="polite"><p class="meta">Loading official regulatory alerts…</p></div><p class="meta priority-more"><a href="regulatory.html#official-alerts">View all official alerts →</a></p></section>
+<section><h3>Recent rules &amp; rulings</h3><div id="osha-preview" aria-live="polite"><p class="meta">Loading official regulatory alerts…</p></div><p class="meta priority-more"><a href="regulatory.html#official-alerts">All official alerts →</a></p></section>
 <section><h3>Next compliance date</h3><div id="priority-dates"></div><p class="meta"><a href="#deadlines">Full calendar</a> · <a href="regulatory.html#watch">Regulatory tracker</a></p></section>
 </div>
 <p id="osha-preview-status" class="meta" role="status"></p>
-<details class="priority-notifications"><summary>Manage OSHA &amp; DOL notifications</summary>
-<div id="alert-options" class="notification-panel">
-<div class="notification-actions">
-<strong><a href="regulatory.html#official-alerts">OSHA &amp; DOL Alerts</a></strong>
-<button type="button" id="enable-alerts">Enable browser alerts</button>
-<button type="button" id="test-alert">Send test alert</button>
-<a class="view-all" href="https://public.govdelivery.com/accounts/USDOL/subscriber/new">DOL email signup ↗</a>
-<a class="view-all" href="https://www.osha.gov/quicktakes/subscribe">OSHA QuickTakes email signup ↗</a>
-</div>
-<div class="meta">Browser alerts check every five minutes while this page is open. Email topics are managed by the U.S. Department of Labor.</div>
-<div class="meta" id="notification-status" role="status"></div>
-</div>
-<script defer src="notify.js"></script>
-</details></section>
-<script defer src="osha-alerts.js?v=1"></script>
+</section>
+<section id="critical-alerts" class="wrap critical-priority" hidden><h3>Critical Developments &amp; Risk Alerts</h3><div id="critical-stories"></div></section>
+<script defer src="osha-alerts.js?v=2"></script>
 
 
 <section id="source-intelligence" class="source-ticker" aria-labelledby="source-ticker-label">
@@ -139,8 +125,30 @@
 <div class="dashboard-overview-right">
 <section id="deadlines"><h2 class="section-title">Compliance Calendar</h2><div id="calendar-preview"></div>
 <p class="meta"><a class="calendar-jump" href="#calendar-more">View full calendar ↓</a></p></section>
-<section id="safety"><h2 class="section-title">OSHA &amp; Construction Health and Safety</h2><p><a class="desk-link" href="osha.html">Open OSHA Intelligence Center →</a></p><details><summary>Latest safety stories &amp; research</summary><p class="meta">Research and prevention resources <a href="https://www.cpwr.com/research/data-center/data-reports/">CPWR Data Center</a> · <a href="https://www.cdc.gov/niosh/construction/">NIOSH Construction</a></p><div id="safety-trends"><div id="safety-stories"></div></div></details><p class="meta"><a class="view-all" data-topic="safety" href="?topic=safety#latest" aria-label="View all OSHA &amp; Construction Health and Safety">View all</a></p></section>
+
 </div>
+<section id="safety" class="home-safety-desk" aria-labelledby="home-safety-heading">
+<div class="safety-desk-heading"><h2 class="section-title" id="home-safety-heading">OSHA &amp; Construction Health and Safety</h2><a class="desk-link" href="osha.html">Open OSHA Intelligence Center →</a></div>
+<div class="safety-desk-columns">
+<section aria-labelledby="safety-regulatory-heading"><h3 id="safety-regulatory-heading">Regulatory intelligence</h3><div id="osha-updates" aria-live="polite"><p class="meta">Loading official regulatory updates…</p></div><p class="meta"><a href="regulatory.html#official-alerts">All official alerts</a> · <a href="regulatory.html#watch">Regulatory tracker</a></p></section>
+<section aria-labelledby="safety-news-heading"><h3 id="safety-news-heading">Safety news &amp; research</h3><details open><summary>Latest safety stories &amp; research</summary><p class="meta">Research and prevention resources <a href="https://www.cpwr.com/research/data-center/data-reports/">CPWR Data Center</a> · <a href="https://www.cdc.gov/niosh/construction/">NIOSH Construction</a></p><div id="safety-trends"><div id="safety-stories"></div></div></details><p class="meta"><a class="view-all" data-topic="safety" href="?topic=safety#latest" aria-label="View all OSHA &amp; Construction Health and Safety">View all</a></p></section>
+<section aria-labelledby="home-quickcards-heading"><h3 id="home-quickcards-heading">OSHA QuickCards</h3><p class="meta">Direct field-safety pamphlets (PDF)</p><ul class="safety-quick-links"><li><a href="https://www.osha.gov/sites/default/files/publications/OSHA3156.pdf">Cold Stress</a></li><li><a href="https://www.osha.gov/sites/default/files/publications/CONFINED_SPACE_PERMIT.pdf">Confined Spaces: Permit-Required Confined Spaces</a></li><li><a href="https://www.osha.gov/sites/default/files/publications/CONSTRUCTION_HAZARDS_QC.pdf">Construction Hazards (Top Four)</a></li><li><a href="https://www.osha.gov/sites/default/files/publications/CONSTRUCTION_PPE.pdf">Construction PPE</a></li><li><a href="https://www.osha.gov/sites/default/files/publications/OSHA3294.pdf">Electrical Safety</a></li><li><a href="https://www.osha.gov/sites/default/files/publications/PORTABLE_LADDER_QC.pdf">Ladder Safety</a></li></ul><p><a class="desk-link" href="osha.html#quickcards">Browse all OSHA QuickCards A–Z →</a></p><p class="meta"><a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1926">Construction standards</a> · <a href="toolbox-talks.html">Toolbox Talks</a></p></section>
+</div>
+<p id="critical-status" class="meta" role="status">Checking the published critical-risk snapshot…</p>
+<details class="priority-notifications"><summary>Manage OSHA &amp; DOL notifications</summary>
+<div id="alert-options" class="notification-panel">
+<div class="notification-actions">
+<strong><a href="regulatory.html#official-alerts">OSHA &amp; DOL Alerts</a></strong>
+<button type="button" id="enable-alerts">Enable browser alerts</button>
+<button type="button" id="test-alert">Send test alert</button>
+<a class="view-all" href="https://public.govdelivery.com/accounts/USDOL/subscriber/new">DOL email signup ↗</a>
+<a class="view-all" href="https://www.osha.gov/quicktakes/subscribe">OSHA QuickTakes email signup ↗</a>
+</div>
+<div class="meta">Browser alerts check every five minutes while this page is open. Email topics are managed by the U.S. Department of Labor.</div>
+<div class="meta" id="notification-status" role="status"></div>
+</div>
+<script defer src="notify.js"></script>
+</details></section>
 </section>
 <details id="calendar-more"><summary>View full calendar</summary>
 <p class="meta"><a href="regulatory.html#deadlines">Open the regulatory calendar</a> · <a href="regulatory.html#official-alerts">Official OSHA &amp; DOL Alerts</a></p>

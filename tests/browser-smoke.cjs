@@ -28,11 +28,11 @@ async function nonempty(page, selector) {
       await page.clock.setFixedTime(snapshotTime);
       await page.goto(base, {waitUntil:'load'});
       for (const selector of ['#last-updated','#quote-author','#quarter-remaining','#featured',
-        '#top','#calendar-preview','#weekly-statistic','#daily-brief','#weekly-brief','#priority-dates','#osha-preview-status']) {
+        '#top','#calendar-preview','#weekly-statistic','#daily-brief','#weekly-brief','#priority-dates','#osha-preview-status','#osha-updates','#safety-stories']) {
         await nonempty(page, selector);
       }
       await page.waitForFunction(() => document.querySelectorAll('#weather-days li').length === 7);
-      assert.ok(await page.locator('#osha-preview > article:visible').count() <= 2, 'At most two regulatory alert headlines in the homepage preview');
+      assert.ok(await page.locator('#osha-preview > article:visible').count() <= 1, 'At most one final rule or ruling at the top');
       assert.ok(await page.locator('#priority-dates > article:visible').count() <= 1, 'At most one upcoming date in the homepage preview');
       assert.equal(await page.locator('#osha-priority a[href="regulatory.html#official-alerts"]').first().isVisible(), true);
       assert.equal(await page.locator('#osha-priority a[href="#deadlines"]').isVisible(), true);
@@ -63,16 +63,25 @@ async function nonempty(page, selector) {
       if(viewport.width>1000) {
         assert.ok(overview.leftGap>=0 && overview.leftGap<=20 && overview.rightGap>=0 && overview.rightGap<=20 && overview.topError<2,
           'Desktop image must be flanked by useful aligned content, without white gutters');
-        const heads = await page.locator('#osha-preview > article:visible').all();
-        if(heads.length===2) {
-          const boxes = await Promise.all(heads.map(h=>h.boundingBox()));
-          assert.ok(Math.abs(boxes[0].y-boxes[1].y)<2 && boxes[1].x>boxes[0].x,
-            'Desktop alert headlines occupy adjacent columns');
-        }
+        const safety = await page.locator('#safety').boundingBox();
+        assert.ok(Math.abs(safety.width-overview.mainWidth)<2, 'Lower OSHA section spans all three columns');
+        const row = await page.evaluate(() => {
+          const b=s=>document.querySelector(s).getBoundingClientRect();
+          const left=b('.dashboard-overview-left'),right=b('.dashboard-overview-right'),art=b('.dashboard-banner'),safety=b('#safety');
+          return {bottomError:Math.max(Math.abs(left.bottom-art.bottom),Math.abs(right.bottom-art.bottom)),gap:safety.top-art.bottom};
+        });
+        assert.ok(row.bottomError<2 && row.gap>=0 && row.gap<=20,'No blank desktop strip left or right of the artwork or OSHA desk');
       }
       const priority = await page.locator('#osha-priority').boundingBox();
       const ticker = await page.locator('#source-intelligence').boundingBox();
       assert.ok(priority.y < ticker.y, 'Regulatory alerts must appear before the ticker');
+      assert.equal(await page.locator('#osha-priority #alert-options').count(),0,'Notification controls should not bulk up the top alert strip');
+      assert.equal(await page.locator('#safety #alert-options').count(),1);
+      assert.ok(await page.locator('#osha-priority').evaluate(e=>getComputedStyle(e).backgroundColor==='rgb(252, 240, 239)'));
+      const labels = await page.locator('#osha-preview .meta strong').allTextContents();
+      assert.ok(labels.every(label => /^(Final rule|Court ruling)/.test(label)),'Only final rules and rulings at the top');
+      assert.equal(await page.locator('#safety .safety-quick-links a').count(),6);
+      assert.equal(await page.locator('#safety a[href="osha.html#quickcards"]').isVisible(),true);
       const cards = await page.locator('.quick-access-grid a').allTextContents();
       assert.deepEqual(cards, [...cards].sort((a,b) => a.localeCompare(b,'en',{sensitivity:'base'})));
       await page.locator('.priority-notifications > summary').click();
@@ -148,10 +157,41 @@ async function nonempty(page, selector) {
           await page.locator('#alert-type').selectOption('Final rule');
           await page.waitForFunction(() => [...document.querySelectorAll('#alert-list .meta')].every(n => /Final rule|Effective date|Comment deadline/.test(n.textContent)));
           await nonempty(page,'#osha-center-dates');
+          const titles = await page.locator('.quickcard-entry h3 a').allTextContents();
+          assert.equal(titles.length,75);
+          assert.deepEqual(titles,[...titles].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})));
+          const direct = await page.locator('.quickcard-languages a').evaluateAll(as=>as.map(a=>a.href));
+          assert.equal(direct.length,153);
+          assert.ok(direct.every(u=>new URL(u).hostname==='www.osha.gov' && new URL(u).pathname.toLowerCase().endsWith('.pdf')));
+          await page.locator('#quickcard-search').fill('ladder');
+          assert.ok(await page.locator('.quickcard-entry:visible').count()>0 && await page.locator('.quickcard-entry:visible').count()<75);
+          assert.ok((await page.locator('.quickcard-entry:visible').allTextContents()).every(t=>/ladder/i.test(t)));
+          await page.locator('#quickcard-search').fill('not an existing pamphlet');
+          assert.equal(await page.locator('.quickcard-entry:visible').count(),0);
+          await page.locator('#quickcard-search').fill('');
+          assert.equal(await page.locator('.quickcard-entry:visible').count(),75);
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth<=2));
         }
         if (file === 'sources.html') await nonempty(page, '#source-health-overview');
       }
       if (viewport.width === 1440) {
+        const alertDay = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(snapshotTime);
+        const priorDay = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date(snapshotTime.getTime()-86400000));
+        const alertFixture = {updated:snapshotTime.toISOString(),checks:{fixture:{ok:true}},alerts:[
+          {id:'notice',date:alertDay,agency:'OSHA',type:'Notice',title:'Paperwork notice fixture',url:'https://example.invalid/notice',deadlines:{comment:'2030-01-01'}},
+          {id:'proposal',date:alertDay,agency:'OSHA',type:'Proposed rule',title:'Proposed rule fixture',url:'https://example.invalid/proposal',deadlines:{}},
+          {id:'court',date:priorDay,agency:'OSHA',type:'Official news release',title:'OSHA court decision on rule fixture',url:'https://example.invalid/court',deadlines:{}},
+        ]};
+        await context.route('**/alerts.json',route=>route.fulfill({json:alertFixture}));
+        await page.goto(base);
+        await page.getByText('OSHA court decision on rule fixture',{exact:true}).first().waitFor();
+        assert.equal(await page.locator('#osha-preview article').count(),1);
+        assert.match(await page.locator('#osha-preview').innerText(),/Court ruling · agency release/);
+        assert.match(await page.locator('#osha-updates').innerText(),/Proposed rule fixture/);
+        assert.match(await page.locator('#osha-updates').innerText(),/Paperwork notice fixture/);
+        assert.equal(await page.locator('#osha-priority').getByText('Proposed rule fixture',{exact:true}).count(),0);
+        await context.unroute('**/alerts.json');
+
         const data = JSON.parse(fs.readFileSync('site/data.js','utf8').replace(/^window\.HUB_DATA = /,'').replace(/;\s*$/,''));
         data.sources.push({name:'Partial coverage fixture',url:'https://example.invalid/',ok:true,
           discovered:4,added:1,unverifiedLinks:2,rejections:{unverifiedLink:2},checkedAt:snapshotTime.toISOString()});

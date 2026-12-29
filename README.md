@@ -187,6 +187,10 @@ In `sources.json`, `trustedPublishers` records established publisher identities 
 
 Fetch and parser outages are recorded in Source Monitoring and retried by the existing scheduled refresh. Retain human review for unresolved publisher identities or records requiring interpretation. Review decisions remain in `source-reviews.json`.
 
+### OSHA QuickCards
+
+The dedicated `site/osha.html#quickcards` directory contains the complete official QuickCards catalog as of its displayed verification date, with direct links to every listed PDF language version. Maintain it against https://www.osha.gov/publications/bytype/quickcards rather than guessing filenames. Keep official titles and language links, preserve any OSHA notices about revision status, and verify direct PDF responses before updating the catalog/date and regression counts. The homepage safety desk links to a short selection and the full A–Z directory; its priority strip is reserved for the next verified compliance date and a recent final rule or official report of a court ruling. Other regulatory previews, safety stories, and notification controls remain in the full-width safety desk.
+
 ### Official OSHA & DOL Alerts
 
 Open `regulatory.html#official-alerts` or subscribe in a feed reader to

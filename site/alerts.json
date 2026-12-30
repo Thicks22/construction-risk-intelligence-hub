@@ -1,56 +1,56 @@
 {
   "checks": {
     "Federal Register \u00b7 OSHA": {
-      "checkedAt": "2026-12-30T02:08:28+00:00",
+      "checkedAt": "2026-12-30T02:58:08+00:00",
       "url": "https://www.federalregister.gov/agencies/occupational-safety-and-health-administration",
       "ok": true,
       "count": 1,
       "lastContentAt": "2026-12-28T05:17:16+00:00",
-      "lastSuccess": "2026-12-30T02:08:28+00:00",
+      "lastSuccess": "2026-12-30T02:58:08+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "Federal Register \u00b7 MSHA": {
-      "checkedAt": "2026-12-30T02:08:28+00:00",
+      "checkedAt": "2026-12-30T02:58:08+00:00",
       "url": "https://www.federalregister.gov/agencies/mine-safety-and-health-administration",
       "ok": true,
       "count": 0,
       "lastContentAt": "2026-12-21T16:53:48+00:00",
-      "lastSuccess": "2026-12-30T02:08:28+00:00",
+      "lastSuccess": "2026-12-30T02:58:08+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "Federal Register \u00b7 DOL": {
-      "checkedAt": "2026-12-30T02:08:28+00:00",
+      "checkedAt": "2026-12-30T02:58:08+00:00",
       "url": "https://www.federalregister.gov/agencies/labor-department",
       "ok": true,
-      "count": 1,
-      "lastContentAt": "2026-12-22T11:52:38+00:00",
-      "lastSuccess": "2026-12-30T02:08:28+00:00",
+      "count": 2,
+      "lastContentAt": "2026-12-30T02:58:08+00:00",
+      "lastSuccess": "2026-12-30T02:58:08+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "OSHA news": {
-      "checkedAt": "2026-12-30T02:08:28+00:00",
+      "checkedAt": "2026-12-30T02:58:08+00:00",
       "url": "https://www.osha.gov/news/newsreleases.xml",
       "ok": false,
       "count": 0,
       "lastContentAt": "2026-12-21T16:55:59+00:00",
       "lastSuccess": "2026-12-21T16:55:59+00:00",
       "error": "HTTP 403 request failed",
-      "lastFailure": "2026-12-30T02:08:28+00:00",
+      "lastFailure": "2026-12-30T02:58:08+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "DOL news": {
-      "checkedAt": "2026-12-30T02:08:28+00:00",
+      "checkedAt": "2026-12-30T02:58:08+00:00",
       "url": "https://www.dol.gov/rss/releases.xml",
       "ok": true,
       "count": 10,
       "lastContentAt": "2026-12-28T22:50:55+00:00",
-      "lastSuccess": "2026-12-30T02:08:28+00:00",
+      "lastSuccess": "2026-12-30T02:58:08+00:00",
       "error": null
     },
     "OSHA enforcement": {
@@ -59,8 +59,20 @@
       "url": "https://dataportal.dol.gov/datasets/10334"
     }
   },
-  "updated": "2026-12-30T02:08:28+00:00",
+  "updated": "2026-12-30T02:58:08+00:00",
   "alerts": [
+    {
+      "id": "fr-2026-26468",
+      "agency": "DOL",
+      "type": "Final rule",
+      "title": "Joint Employer Status Under the Fair Labor Standards Act, Family and Medical Leave Act, and Migrant and Seasonal Agricultural Worker Protection Act",
+      "date": "2026-12-29",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant",
+      "deadlines": {
+        "effective": "2027-03-01"
+      },
+      "summary": "Since 2021, the Department of Labor (Department) has not provided generally-applicable regulations addressing joint employer status under the Fair Labor Standards Act (FLSA or Act). In this final rule, the Department advises how to determine joint employer status under the FLSA and codifies these regulations in\u2026"
+    },
     {
       "id": "news-cf37bed4021f78bede4bd081eb6839ca7fcf2716ef4fece132a0b549db98b042",
       "agency": "DOL",

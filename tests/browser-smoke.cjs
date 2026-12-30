@@ -34,6 +34,9 @@ async function nonempty(page, selector) {
       await page.waitForFunction(() => document.querySelectorAll('#weather-days li').length === 7);
       assert.ok(await page.locator('#osha-preview > article:visible').count() <= 1, 'At most one final rule or ruling at the top');
       assert.ok(await page.locator('#priority-dates > article:visible').count() <= 1, 'At most one upcoming date in the homepage preview');
+      assert.ok(!(await page.locator('#priority-dates').innerText()).match(/comment deadline/i),
+        'The priority date must not present an optional comment deadline as mandatory');
+      assert.equal(await page.getByRole('heading',{name:'Next mandatory compliance deadline'}).count(),1);
       assert.equal(await page.locator('#osha-priority a[href="regulatory.html#official-alerts"]').first().isVisible(), true);
       assert.equal(await page.locator('#osha-priority a[href="#deadlines"]').isVisible(), true);
       const art = page.locator('.dashboard-banner img');
@@ -193,6 +196,53 @@ async function nonempty(page, selector) {
         await context.unroute('**/alerts.json');
 
         const data = JSON.parse(fs.readFileSync('site/data.js','utf8').replace(/^window\.HUB_DATA = /,'').replace(/;\s*$/,''));
+        // Replay a calendar with an earlier comment opportunity, later required
+        // action, and another later obligation. The visible top slot must pick
+        // the required action while the earlier comment stays in the calendar.
+        const datePlus = days => new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'})
+          .format(new Date(snapshotTime.getTime()+days*86400000));
+        const isolatedData = {...data,
+          articles:data.articles.map(a=>({...a,effective:null,comment:null})),
+          dobNotices:{...data.dobNotices,records:[]}};
+        const model = data.articles.find(a=>a.priorityRegulation && a.kind==='Final rule') || data.articles[0];
+        const proposalDate = {...model,title:'Unfinalized effective date fixture',url:'https://example.invalid/proposed-date',
+          date:alertDay,kind:'Proposed rule',regulatoryStatus:'Proposed rule',priorityRegulation:true,
+          effective:datePlus(2),comment:null};
+        const finalDate = {...model,title:'Confirmed effective date fixture',url:'https://example.invalid/final-date',
+          date:alertDay,kind:'Final rule',regulatoryStatus:'Final rule',priorityRegulation:true,
+          effective:datePlus(3),comment:null};
+        isolatedData.articles.push(proposalDate,finalDate);
+        const fieldRoute = '**/field-watch.js?*';
+        const fixtureRoute = '**/data.js?*';
+        let includeObligations = true;
+        const comment = {date:datePlus(1),type:'Public comment deadline',jurisdiction:'Fixture',
+          title:'Optional comment fixture',url:'https://example.invalid/comment',action:'Optional'};
+        const posting = {date:datePlus(4),type:'Posting deadline',jurisdiction:'Covered establishments',
+          title:'Required posting fixture',url:'https://example.invalid/posting',action:'Required'};
+        const filing = {date:datePlus(8),type:'Filing deadline',jurisdiction:'Covered establishments',
+          title:'Later filing fixture',url:'https://example.invalid/filing',action:'Required'};
+        await context.route(fixtureRoute,route=>route.fulfill({contentType:'application/javascript',body:'window.HUB_DATA = '+JSON.stringify(isolatedData)+';'}));
+        await context.route(fieldRoute,route=>route.fulfill({contentType:'application/javascript',
+          body:'window.FIELD_WATCH = '+JSON.stringify({dates:includeObligations?[filing,comment,posting]:[comment],updates:[]})+';'}));
+        await page.goto(base);
+        await nonempty(page,'#priority-dates');
+        assert.match(await page.locator('#priority-dates').innerText(),/Required posting fixture/);
+        assert.match(await page.locator('#priority-dates').innerText(),/Covered establishments/);
+        assert.equal(await page.locator('#priority-dates article').count(),1);
+        assert.match(await page.locator('#calendar-preview').innerText(),/Optional comment fixture/);
+        await page.locator('#calendar-more > summary').click();
+        assert.ok(await page.locator('#calendar').getByText('Optional comment fixture',{exact:true}).isVisible());
+        assert.ok(await page.locator('#calendar').getByText('Required posting fixture',{exact:true}).isVisible());
+        includeObligations = false;
+        await page.goto(base);
+        await nonempty(page,'#priority-dates');
+        assert.match(await page.locator('#priority-dates').innerText(),/No upcoming mandatory deadline verified/);
+        assert.equal(await page.locator('#priority-dates article').count(),0);
+        assert.match(await page.locator('#calendar-preview').innerText(),/Optional comment fixture/);
+        assert.ok(await page.locator('#calendar').getByText('Confirmed effective date fixture',{exact:true}).count());
+        await context.unroute(fieldRoute);
+        await context.unroute(fixtureRoute);
+
         data.sources.push({name:'Partial coverage fixture',url:'https://example.invalid/',ok:true,
           discovered:4,added:1,unverifiedLinks:2,rejections:{unverifiedLink:2},checkedAt:snapshotTime.toISOString()});
         data.sources.push({name:'Empty index fixture',url:'https://example.invalid/',ok:true,

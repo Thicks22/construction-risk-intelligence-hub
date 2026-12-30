@@ -565,8 +565,8 @@
     "pdf": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
     "firstDate": "2026-12-28",
     "lastDate": "2026-12-30",
-    "lastChecked": "2026-12-29T16:41:47+00:00",
-    "lastSuccess": "2026-12-29T16:41:47+00:00",
+    "lastChecked": "2026-12-30T11:38:39+00:00",
+    "lastSuccess": "2026-12-30T11:38:39+00:00",
     "lastChanged": "2026-12-28T21:36:10+00:00",
     "signature": "30b54ca058623ce6321a5538908c6484d113815e1aef732c9808b4f6b15236f7",
     "pdfHash": "dd27a0d5df9caa364e1fdce6e4a0c7fb92219b9dec1406dedca8799420681977",
@@ -616,45 +616,13 @@
     "roadwork": {
       "metadata": {
         "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-        "lastChecked": "2026-12-29T16:41:47+00:00",
+        "lastChecked": "2026-12-30T11:38:39+00:00",
         "status": "verified",
-        "signature": "b90659ea765332b85f1940b558e3701d93903f8ff2a1a8bc018f57fd2a2d7564",
-        "lastChanged": "2026-12-29T11:41:56+00:00",
-        "lastSuccess": "2026-12-29T16:41:47+00:00"
+        "signature": "ea491a3a4b60a49dfa13fb36d8c14de9fdda2712bf5969e9aa3ed93a80d857db",
+        "lastChanged": "2026-12-30T11:38:39+00:00",
+        "lastSuccess": "2026-12-30T11:38:39+00:00"
       },
       "features": [
-        {
-          "type": "Feature",
-          "id": "road-1513c07c448e1550226f8d7cc51a175bdc58d6f17c710f4f19d7086b3062947c",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -74.03958111006665,
-                  40.62934957247802
-                ],
-                [
-                  -74.03857697758842,
-                  40.62911341930153
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Harbor Lane",
-            "location": "Dead End to Harbor View Terrace · Major Installation - Gas",
-            "start": "2026-09-30",
-            "end": "2026-12-29",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
         {
           "type": "Feature",
           "id": "road-979a436e8ba6177ec7ce1aab5faa1a26b857ac2eaf3450c80198202ecc5d496a",
@@ -4680,38 +4648,6 @@
             "location": "111 Avenue to Linden Boulevard · Dep Contractor Major Installation Sewer",
             "start": "2026-12-28",
             "end": "2027-01-01",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-5eff1627bc08a0e3da494d5e40ca818bcbd06ba2718667c6d0ad8c296ec45491",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.9865330296601,
-                  40.68037263886024
-                ],
-                [
-                  -73.98456912329566,
-                  40.67961234011788
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "De Graw Street",
-            "location": "3 Avenue to Nevins Street · Dep Contractor Major Installation Sewer",
-            "start": "2026-12-28",
-            "end": "2026-12-29",
             "status": "Closure permit window",
             "note": "Closures may apply for only part of the permit window. Check posted conditions.",
             "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",

@@ -1,56 +1,56 @@
 {
   "checks": {
     "Federal Register \u00b7 OSHA": {
-      "checkedAt": "2026-12-30T04:00:06+00:00",
+      "checkedAt": "2026-12-30T05:04:01+00:00",
       "url": "https://www.federalregister.gov/agencies/occupational-safety-and-health-administration",
       "ok": true,
       "count": 1,
       "lastContentAt": "2026-12-28T05:17:16+00:00",
-      "lastSuccess": "2026-12-30T04:00:06+00:00",
+      "lastSuccess": "2026-12-30T05:04:01+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "Federal Register \u00b7 MSHA": {
-      "checkedAt": "2026-12-30T04:00:06+00:00",
+      "checkedAt": "2026-12-30T05:04:01+00:00",
       "url": "https://www.federalregister.gov/agencies/mine-safety-and-health-administration",
       "ok": true,
       "count": 0,
       "lastContentAt": "2026-12-21T16:53:48+00:00",
-      "lastSuccess": "2026-12-30T04:00:06+00:00",
+      "lastSuccess": "2026-12-30T05:04:01+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "Federal Register \u00b7 DOL": {
-      "checkedAt": "2026-12-30T04:00:06+00:00",
+      "checkedAt": "2026-12-30T05:04:01+00:00",
       "url": "https://www.federalregister.gov/agencies/labor-department",
       "ok": true,
       "count": 2,
       "lastContentAt": "2026-12-30T02:58:08+00:00",
-      "lastSuccess": "2026-12-30T04:00:06+00:00",
+      "lastSuccess": "2026-12-30T05:04:01+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "OSHA news": {
-      "checkedAt": "2026-12-30T04:00:06+00:00",
+      "checkedAt": "2026-12-30T05:04:01+00:00",
       "url": "https://www.osha.gov/news/newsreleases.xml",
       "ok": false,
       "count": 0,
       "lastContentAt": "2026-12-21T16:55:59+00:00",
       "lastSuccess": "2026-12-21T16:55:59+00:00",
       "error": "HTTP 403 request failed",
-      "lastFailure": "2026-12-30T04:00:06+00:00",
+      "lastFailure": "2026-12-30T05:04:01+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "DOL news": {
-      "checkedAt": "2026-12-30T04:00:06+00:00",
+      "checkedAt": "2026-12-30T05:04:01+00:00",
       "url": "https://www.dol.gov/rss/releases.xml",
       "ok": true,
       "count": 10,
       "lastContentAt": "2026-12-28T22:50:55+00:00",
-      "lastSuccess": "2026-12-30T04:00:06+00:00",
+      "lastSuccess": "2026-12-30T05:04:01+00:00",
       "error": null
     },
     "OSHA enforcement": {
@@ -59,7 +59,7 @@
       "url": "https://dataportal.dol.gov/datasets/10334"
     }
   },
-  "updated": "2026-12-30T04:00:06+00:00",
+  "updated": "2026-12-30T05:04:01+00:00",
   "alerts": [
     {
       "id": "fr-2026-26468",
@@ -3870,30 +3870,6 @@
         "comment": "2026-03-02"
       },
       "summary": "OSHA solicits public comments concerning the proposal to extend the Office of Management and Budget's (OMB) approval of the information collection requirements specified in the Susan Harwood Training Grant Program."
-    },
-    {
-      "id": "fr-2025-23805",
-      "agency": "OSHA",
-      "type": "Notice",
-      "title": "CBNA/Halmar Joint Venture; Potomac River Tunnel Project; Grant of Permanent Variance",
-      "date": "2025-12-29",
-      "url": "https://www.federalregister.gov/documents/2025/12/29/2025-23805/cbnahalmar-joint-venture-potomac-river-tunnel-project-grant-of-permanent-variance",
-      "deadlines": {
-        "effective": "2025-12-29"
-      },
-      "summary": "In this notice, OSHA grants a permanent variance to CBNA/ Halmar Joint Venture (CBNA/Halmar) related to work in compressed air environments."
-    },
-    {
-      "id": "fr-2025-23804",
-      "agency": "OSHA",
-      "type": "Notice",
-      "title": "McNally Tunneling Corp./ASI Marine Southerly Tunnel and Consolidation Project: Grant of Permanent Variance",
-      "date": "2025-12-29",
-      "url": "https://www.federalregister.gov/documents/2025/12/29/2025-23804/mcnally-tunneling-corpasi-marine-southerly-tunnel-and-consolidation-project-grant-of-permanent",
-      "deadlines": {
-        "effective": "2025-12-29"
-      },
-      "summary": "In this notice, OSHA grants a permanent variance to McNally Tunneling Corp./ASI Marine (McNally/ASI Marine) related to work in compressed-air environments."
     }
   ]
 }

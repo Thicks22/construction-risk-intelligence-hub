@@ -1,56 +1,56 @@
 {
   "checks": {
     "Federal Register \u00b7 OSHA": {
-      "checkedAt": "2026-12-30T18:58:49+00:00",
+      "checkedAt": "2026-12-30T19:55:53+00:00",
       "url": "https://www.federalregister.gov/agencies/occupational-safety-and-health-administration",
       "ok": true,
       "count": 1,
       "lastContentAt": "2026-12-28T05:17:16+00:00",
-      "lastSuccess": "2026-12-30T18:58:49+00:00",
+      "lastSuccess": "2026-12-30T19:55:53+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "Federal Register \u00b7 MSHA": {
-      "checkedAt": "2026-12-30T18:58:49+00:00",
+      "checkedAt": "2026-12-30T19:55:53+00:00",
       "url": "https://www.federalregister.gov/agencies/mine-safety-and-health-administration",
       "ok": true,
       "count": 0,
       "lastContentAt": "2026-12-21T16:53:48+00:00",
-      "lastSuccess": "2026-12-30T18:58:49+00:00",
+      "lastSuccess": "2026-12-30T19:55:53+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "Federal Register \u00b7 DOL": {
-      "checkedAt": "2026-12-30T18:58:49+00:00",
+      "checkedAt": "2026-12-30T19:55:53+00:00",
       "url": "https://www.federalregister.gov/agencies/labor-department",
       "ok": true,
       "count": 2,
       "lastContentAt": "2026-12-30T02:58:08+00:00",
-      "lastSuccess": "2026-12-30T18:58:49+00:00",
+      "lastSuccess": "2026-12-30T19:55:53+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "OSHA news": {
-      "checkedAt": "2026-12-30T18:58:49+00:00",
+      "checkedAt": "2026-12-30T19:55:53+00:00",
       "url": "https://www.osha.gov/news/newsreleases.xml",
       "ok": false,
       "count": 0,
       "lastContentAt": "2026-12-21T16:55:59+00:00",
       "lastSuccess": "2026-12-21T16:55:59+00:00",
       "error": "HTTP 403 request failed",
-      "lastFailure": "2026-12-30T18:58:49+00:00",
+      "lastFailure": "2026-12-30T19:55:53+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "DOL news": {
-      "checkedAt": "2026-12-30T18:58:49+00:00",
+      "checkedAt": "2026-12-30T19:55:53+00:00",
       "url": "https://www.dol.gov/rss/releases.xml",
       "ok": true,
       "count": 10,
-      "lastContentAt": "2026-12-28T22:50:55+00:00",
-      "lastSuccess": "2026-12-30T18:58:49+00:00",
+      "lastContentAt": "2026-12-30T19:55:53+00:00",
+      "lastSuccess": "2026-12-30T19:55:53+00:00",
       "error": null
     },
     "OSHA enforcement": {
@@ -59,8 +59,38 @@
       "url": "https://dataportal.dol.gov/datasets/10334"
     }
   },
-  "updated": "2026-12-30T18:58:49+00:00",
+  "updated": "2026-12-30T19:55:53+00:00",
   "alerts": [
+    {
+      "id": "news-8b3406e2fdb22389d6fcb5a466b0cf7ca656ca890eda4b748bc7f75aaec358b8",
+      "agency": "DOL",
+      "type": "Official news release",
+      "title": "US Department of Labor, Trade Representative request review of alleged worker rights violations at Mexican beverage manufacturing facility",
+      "date": "2026-12-30",
+      "url": "https://www.dol.gov/newsroom/releases/ilab/ilab20261230-0",
+      "deadlines": {},
+      "summary": "WASHINGTON \u2013 The U.S.-Mexico-Canada Agreement\u2019s Interagency Labor Committee for Monitoring and Enforcement today called on the Mexican government to investigate alleged violations of workers\u2019 rights at Jugomex S.A. de C.V., a beverage producer in Ecatepec de Morelos, M\u00e9xico that manufactures, packages, and exports\u2026"
+    },
+    {
+      "id": "news-5553551118d0720ebfec77528fc2d3604c81a0ccd64b72eb443b623fac2be988",
+      "agency": "DOL",
+      "type": "Official news release",
+      "title": "US Department of Labor awards $2M to provide employment, training to individuals displaced by layoffs, plant closures in Massachusetts",
+      "date": "2026-12-30",
+      "url": "https://www.dol.gov/newsroom/releases/eta/eta20261230",
+      "deadlines": {},
+      "summary": "WASHINGTON \u2013 The U.S. Department of Labor today announced an award of $2 million to the Massachusetts Executive Office of Labor and Workforce Development to provide employment and training services for individuals in the state impacted by layoffs and plant closures.Administered by the department\u2019s Employment and\u2026"
+    },
+    {
+      "id": "news-1a8ffb23b6634b79aaaab169b8972bf31e2fe87a02ba2c56fcc581ec51b8a251",
+      "agency": "DOL",
+      "type": "Official news release",
+      "title": "US Department of Labor, Trade Representative request review of alleged workers\u2019 rights violations at Mexican furniture production facility",
+      "date": "2026-12-30",
+      "url": "https://www.dol.gov/newsroom/releases/ilab/ilab20261230",
+      "deadlines": {},
+      "summary": "WASHINGTON \u2013 The U.S.-Mexico-Canada Agreement\u2019s Interagency Labor Committee for Monitoring and Enforcement today called on the Mexican government to investigate alleged violations of workers\u2019 rights at Javid de M\u00e9xico, a manufacturing plant operator in Sonora, Mexico that runs a facility producing and exporting\u2026"
+    },
     {
       "id": "fr-2026-26468",
       "agency": "DOL",

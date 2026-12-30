@@ -397,17 +397,33 @@ for (const [index,entry] of deadlines.entries()) {
   } else {
     find(index < 3 ? 'calendar-preview' : 'calendar').append(row);
   }
-  if (index < 3) {
+}
+// The red alert strip is for required actions, not opportunities to comment.
+// Keep the full chronological calendar and its three-date preview unchanged.
+// Only explicit obligation types qualify. A rule’s effective date is not
+// necessarily a compliance deadline; those dates stay in the full calendar
+// and the existing rules/rulings and urgent-risk displays.
+const mandatoryDateTypes = new Set([
+  'Filing deadline','Posting deadline','Permit expiration','Registration deadline',
+  'Payment deadline','Renewal deadline','Mandatory compliance date',
+]);
+const isMandatoryDate = entry => mandatoryDateTypes.has(entry.type)
+  || (typeof entry.type === 'string' && entry.type.startsWith('Mandatory ') && !/comment/i.test(entry.type));
+if (compactHomeCalendar) {
+  const next = deadlines.find(isMandatoryDate);
+  if (next) {
     const summary = node('article','','priority-item');
-    summary.append(node('p',entry.type + ' · ' + dateText(entry.date),'meta'),link(entry.title,entry.url));
+    summary.append(node('p',[next.type,dateText(next.date),next.jurisdiction].filter(Boolean).join(' · '),'meta'),
+      link(next.title,next.url));
     find('priority-dates').append(summary);
+  } else {
+    find('priority-dates').append(node('p','No upcoming mandatory deadline verified in the published snapshot. Other dates are in the full calendar.','meta'));
   }
 }
 if (compactHomeCalendar ? !deadlines.length : deadlines.length <= 3) find('calendar').append(
   node('p','No additional verified dates through ' + dateText(calendarEnd) + '.','meta'));
 if (!deadlines.length) {
   find('calendar-preview').append(node('p','No major upcoming compliance dates verified.','muted'));
-  find('priority-dates').append(node('p','No upcoming compliance dates in the published snapshot.','meta'));
 }
 
 const dobWatch = dobNotices.filter(item => item.watch && !item.complianceDate).map(item => ({

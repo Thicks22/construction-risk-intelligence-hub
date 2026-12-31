@@ -565,8 +565,8 @@
     "pdf": "https://www.ny.gov/sites/default/files/2026-12/NYSDOT_Media_AWZSE_Deployment%20Schedule.pdf",
     "firstDate": "2026-12-28",
     "lastDate": "2026-12-30",
-    "lastChecked": "2026-12-30T21:23:50+00:00",
-    "lastSuccess": "2026-12-30T21:23:50+00:00",
+    "lastChecked": "2026-12-31T11:40:46+00:00",
+    "lastSuccess": "2026-12-31T11:40:46+00:00",
     "lastChanged": "2026-12-28T21:36:10+00:00",
     "signature": "30b54ca058623ce6321a5538908c6484d113815e1aef732c9808b4f6b15236f7",
     "pdfHash": "dd27a0d5df9caa364e1fdce6e4a0c7fb92219b9dec1406dedca8799420681977",
@@ -616,11 +616,11 @@
     "roadwork": {
       "metadata": {
         "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-        "lastChecked": "2026-12-30T21:23:50+00:00",
+        "lastChecked": "2026-12-31T11:40:46+00:00",
         "status": "verified",
-        "signature": "ea491a3a4b60a49dfa13fb36d8c14de9fdda2712bf5969e9aa3ed93a80d857db",
-        "lastChanged": "2026-12-30T11:38:39+00:00",
-        "lastSuccess": "2026-12-30T21:23:50+00:00"
+        "signature": "d1dab7e57aed0e1818106682056a1f9b407e9ec1d427c13a5d02142588fdbecb",
+        "lastChanged": "2026-12-31T11:40:46+00:00",
+        "lastSuccess": "2026-12-31T11:40:46+00:00"
       },
       "features": [
         {
@@ -680,134 +680,6 @@
             "location": "Dead End to Henry Street · Major Installation - Gas",
             "start": "2026-10-12",
             "end": "2027-01-01",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-f30ba5989b1b856b2b2b4e920e2bd9ad81e2004fe63e30e11d76024b4ce085f1",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.98785886727364,
-                  40.68650344047793
-                ],
-                [
-                  -73.98568969253854,
-                  40.68566045444779
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Dean Street",
-            "location": "Bond Street to Hoyt Street · Dep Contractor Major Installation Sewer",
-            "start": "2026-10-18",
-            "end": "2026-12-30",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-79e5fd0af7fc73b71ba6e02ebed18923ed60c44b556ff8947e1b966d9838bb96",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.94589455424122,
-                  40.75286943765366
-                ],
-                [
-                  -73.94593513597384,
-                  40.752824800626954
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Queens",
-            "municipality": "Queens",
-            "route": "12 Street",
-            "location": "43 Avenue to Queens Plaza · Dep Contractor Major Installation Sewer",
-            "start": "2026-10-19",
-            "end": "2026-12-30",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-cbffae68c76a63aa11591f4ab6f5ead4604e3d69b7e58c0cdab6e0d351eabbfe",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.98785886727364,
-                  40.68650344047793
-                ],
-                [
-                  -73.98568969253854,
-                  40.68566045444779
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Kings",
-            "municipality": "Brooklyn",
-            "route": "Dean Street",
-            "location": "Bond Street to Hoyt Street · Dep Contractor Major Installation Sewer",
-            "start": "2026-10-19",
-            "end": "2026-12-30",
-            "status": "Closure permit window",
-            "note": "Closures may apply for only part of the permit window. Check posted conditions.",
-            "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",
-            "precision": "Agency street segment",
-            "layer": "roadwork"
-          }
-        },
-        {
-          "type": "Feature",
-          "id": "road-e6fd4bf646d5916520daa277a3cf08162999c990863bc3d301069423a75fe48f",
-          "geometry": {
-            "type": "MultiLineString",
-            "coordinates": [
-              [
-                [
-                  -73.94593513597384,
-                  40.752824800626954
-                ],
-                [
-                  -73.94723916213431,
-                  40.75143586172925
-                ]
-              ]
-            ]
-          },
-          "properties": {
-            "county": "Queens",
-            "municipality": "Queens",
-            "route": "12 Street",
-            "location": "43 Avenue to Queens Plaza · Dep Contractor Major Installation Sewer",
-            "start": "2026-10-19",
-            "end": "2026-12-30",
             "status": "Closure permit window",
             "note": "Closures may apply for only part of the permit window. Check posted conditions.",
             "source": "https://data.cityofnewyork.us/Housing-Development/Street-Closures-due-to-Construction-Activities-by/i6b5-j7bu",

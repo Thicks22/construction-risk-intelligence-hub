@@ -1,56 +1,56 @@
 {
   "checks": {
     "Federal Register \u00b7 OSHA": {
-      "checkedAt": "2026-12-31T16:56:31+00:00",
+      "checkedAt": "2026-12-31T22:40:20+00:00",
       "url": "https://www.federalregister.gov/agencies/occupational-safety-and-health-administration",
       "ok": true,
       "count": 1,
       "lastContentAt": "2026-12-28T05:17:16+00:00",
-      "lastSuccess": "2026-12-31T16:56:31+00:00",
+      "lastSuccess": "2026-12-31T22:40:20+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "Federal Register \u00b7 MSHA": {
-      "checkedAt": "2026-12-31T16:56:31+00:00",
+      "checkedAt": "2026-12-31T22:40:20+00:00",
       "url": "https://www.federalregister.gov/agencies/mine-safety-and-health-administration",
       "ok": true,
       "count": 1,
       "lastContentAt": "2026-12-31T11:51:13+00:00",
-      "lastSuccess": "2026-12-31T16:56:31+00:00",
+      "lastSuccess": "2026-12-31T22:40:20+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "Federal Register \u00b7 DOL": {
-      "checkedAt": "2026-12-31T16:56:31+00:00",
+      "checkedAt": "2026-12-31T22:40:20+00:00",
       "url": "https://www.federalregister.gov/agencies/labor-department",
       "ok": true,
       "count": 3,
       "lastContentAt": "2026-12-30T02:58:08+00:00",
-      "lastSuccess": "2026-12-31T16:56:31+00:00",
+      "lastSuccess": "2026-12-31T22:40:20+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "OSHA news": {
-      "checkedAt": "2026-12-31T16:56:31+00:00",
+      "checkedAt": "2026-12-31T22:40:20+00:00",
       "url": "https://www.osha.gov/news/newsreleases.xml",
       "ok": false,
       "count": 0,
       "lastContentAt": "2026-12-21T16:55:59+00:00",
       "lastSuccess": "2026-12-21T16:55:59+00:00",
       "error": "HTTP 403 request failed",
-      "lastFailure": "2026-12-31T16:56:31+00:00",
+      "lastFailure": "2026-12-31T22:40:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "DOL news": {
-      "checkedAt": "2026-12-31T16:56:31+00:00",
+      "checkedAt": "2026-12-31T22:40:20+00:00",
       "url": "https://www.dol.gov/rss/releases.xml",
       "ok": true,
       "count": 10,
-      "lastContentAt": "2026-12-30T19:55:53+00:00",
-      "lastSuccess": "2026-12-31T16:56:31+00:00",
+      "lastContentAt": "2026-12-31T22:40:20+00:00",
+      "lastSuccess": "2026-12-31T22:40:20+00:00",
       "error": null
     },
     "OSHA enforcement": {
@@ -59,8 +59,18 @@
       "url": "https://dataportal.dol.gov/datasets/10334"
     }
   },
-  "updated": "2026-12-31T16:56:31+00:00",
+  "updated": "2026-12-31T22:40:20+00:00",
   "alerts": [
+    {
+      "id": "news-f5928e0ee12cb6639c9ec3b6683ca36f8161c79f6f64eeaa30e635046a8a8e83",
+      "agency": "DOL",
+      "type": "Official news release",
+      "title": "Unemployment Insurance Weekly Claims Report",
+      "date": "2026-12-31",
+      "url": "https://www.dol.gov/newsroom/releases/eta/eta20261231",
+      "deadlines": {},
+      "summary": "In the week ending December 26, the advance figure for seasonally adjusted initial claims was 188,000, an increase of 6,000 from the previous week's revised level. The previous week's level was revised up by 1,000 from 181,000 to 182,000. The 4-week moving average was 186,250, an increase of 1,750 from the previous\u2026"
+    },
     {
       "id": "fr-2026-26596",
       "agency": "MSHA",

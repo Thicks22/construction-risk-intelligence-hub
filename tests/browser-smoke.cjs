@@ -259,6 +259,15 @@ async function nonempty(page, selector) {
           {date:day(8),type:'Filing deadline',title:'Filing fixture'},
           {date:day(95),type:'Renewal deadline',title:'Far renewal fixture'},
         ].map(entry=>({...entry,jurisdiction:'Fixture',url:'https://example.invalid/'+entry.title.toLowerCase().replaceAll(' ','-'),action:'Check the original source.'})),updates:[]};
+        // The legacy LaborPress fallback must not restore a held article or
+        // be counted as a newly collected archive headline in the desk grid.
+        const heldLegacy = {title:'Held legal fallback fixture',url:'https://example.invalid/held-legal-fallback',
+          category:fixture.categories[6],date:day(0),impact:'Editorial review pending.'};
+        const retainedLegacy = {title:'Retained legal fallback fixture',url:'https://example.invalid/retained-legal-fallback',
+          category:fixture.categories[6],date:day(0),impact:'Original reporting.'};
+        fixture.editorialBackfill = {...fixture.editorialBackfill,[heldLegacy.url]:heldLegacy};
+        const laborRoute='**/laborpress.js';
+        await context.route(laborRoute,route=>route.fulfill({contentType:'application/javascript',body:'window.LABORPRESS_LINKS = '+JSON.stringify([heldLegacy,retainedLegacy])+';'}));
         const dataRoute='**/data.js?*';
         const fieldRoute='**/field-watch.js?*';
         await context.route(dataRoute,route=>route.fulfill({contentType:'application/javascript',body:'window.HUB_DATA = '+JSON.stringify(fixture)+';'}));
@@ -290,7 +299,8 @@ async function nonempty(page, selector) {
         await page.locator('.editorial-grid a[href="?topic=legal#latest"]').click();
         await nonempty(page,'#count');
         assert.equal(await page.locator('#archive-results').getAttribute('open'),'');
-        assert.deepEqual(await page.locator('#stories .story h3').allTextContents(),['Legal fixture one','Legal fixture two']);
+        assert.deepEqual((await page.locator('#stories .story h3').allTextContents()).sort(),['Legal fixture one','Legal fixture two','Retained legal fallback fixture']);
+        assert.ok(!(await page.locator('#editorial-legal').innerText()).includes('fallback fixture'));
         fixture.previousSuccess = null;
         await page.goto(base);
         await page.waitForFunction(()=>document.querySelector('#glance-status').textContent.includes('comparison not available'));
@@ -300,6 +310,7 @@ async function nonempty(page, selector) {
         assert.match(await page.locator('#archive-window').innerText(),/Comparison unavailable/);
         await context.unroute(dataRoute);
         await context.unroute(fieldRoute);
+        await context.unroute(laborRoute);
       }
       if (viewport.width === 1440) {
         const alertDay = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(snapshotTime);

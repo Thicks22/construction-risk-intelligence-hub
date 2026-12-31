@@ -59,10 +59,25 @@ const normalizeTitle = title => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'
 const normalizeUrl = url => new URL(url).origin + new URL(url).pathname.replace(/\/$/,'');
 const archivedUrls = new Set(data.articles.map(article => normalizeUrl(article.url)));
 const archivedTitles = new Set(data.articles.map(article => normalizeTitle(article.title)));
+// Legacy curated links may overlap items explicitly removed for editorial
+// review. Never let the fallback restore a held or declined article.
+const reviewUrl = url => typeof url === 'string' && /^https?:\/\//i.test(url) ? normalizeUrl(url) : null;
+const heldArchiveUrls = new Set([
+  ...Object.keys(data.editorialBackfill || {}).map(reviewUrl),
+  ...(data.sourceReviews?.pending || []).map(review => reviewUrl(review.inspectUrl)),
+].filter(Boolean));
+const latestLinkReviews = new Map();
+for (const review of data.sourceReviews?.history || []) {
+  const url = reviewUrl(review.inspectUrl);
+  if (!url) continue;
+  const prior = latestLinkReviews.get(url);
+  if (!prior || (review.reviewedAt || '') > (prior.reviewedAt || '')) latestLinkReviews.set(url,review);
+}
+for (const [url,review] of latestLinkReviews) if (review.decision === 'decline') heldArchiveUrls.add(url);
 const laborArticles = laborLinks.filter(article => {
   const url = normalizeUrl(article.url);
   const title = normalizeTitle(article.title);
-  if (archivedUrls.has(url) || archivedTitles.has(title)) return false;
+  if (heldArchiveUrls.has(url) || archivedUrls.has(url) || archivedTitles.has(title)) return false;
   archivedUrls.add(url);
   archivedTitles.add(title);
   return true;
@@ -717,7 +732,7 @@ const topicStories = {
 if (compactHomeCalendar) {
   const editorialSeen = new Set();
   for (const topic of ['insurance','legal','traffic','utility']) {
-    const entries = articles.filter(article => topicStories[topic](article) && !article.weatherAlert
+    const entries = articles.filter(article => topicStories[topic](article) && !article.weatherAlert && !article.linkOnly
       && article.date <= today && (!article.trafficUntil || article.trafficUntil >= today)
       && !/\b(?:acquires|appoints|hires)\b/i.test(article.title));
     // The archive's fleet category is broad. Give road-specific safety and

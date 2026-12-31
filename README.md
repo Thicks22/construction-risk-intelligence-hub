@@ -234,7 +234,7 @@ Never reset that file to replay history. No email service or address list is use
   incident and subcontractor collection remain on the full daily run. A scheduled
   hourly run can be delayed by GitHub Actions; these are target cadences, not SLAs.
 - Relevance rules and publication windows live in `operational-profile.json`.
-  New stories must meet all five checks: exact trusted HTTPS publication host
+  New automatically collected stories must meet all five checks: exact trusted HTTPS publication host
   (explicit aliases in `sources.json`), date within the source-specific window
   (90 days by default, longer for some research/official advisories), score at
   least 40, distinct canonical URL and normalized title (recurring NWS alert
@@ -242,6 +242,15 @@ Never reset that file to replay history. No email service or address list is use
   final hostname. Regular and priority-regulatory collection use the same rules
   in `relevance.py`. Existing archive records are preserved; newly accepted
   records contain the acceptance version, decision, score and explanation.
+- `curated-articles.json` contains individually checked, dated publisher links.
+  Both refresh paths add nonduplicate selections to the archive, preserve
+  the first retrieval date, label them as curated rather than automatic feed
+  discoveries, and respect sensitive-reporting/source review holds. The seed
+  does not alter automated source status or bypass verification for feeds.
+  On December 31, 2026, the eight initial articles were read at their original
+  publisher URLs and dates confirmed. Seven passed the direct automated link
+  verifier; the WTW surety article was read in public web results but its
+  publisher returned HTTP 429 to direct automated requests.
 - Source Monitoring shows the latest attempt, last successful check, last
   content change, adapter scope, publication counts and reason-specific filter
   counts per source. Raw feed item counts and post-filter adapter candidate

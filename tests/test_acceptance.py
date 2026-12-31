@@ -225,6 +225,9 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(check["discovered"],2)
             self.assertEqual(check["outOfScope"],1)
             self.assertEqual(after["statistics"],before["statistics"])
+            curated = json.loads(refresh.CURATED_ARTICLES.read_text())
+            archived_titles = {refresh.normalized_title(article["title"]) for article in after["articles"]}
+            self.assertTrue(all(refresh.normalized_title(article["title"]) in archived_titles for article in curated))
             self.assertTrue(after["monitoring"]["lastIndustryAttempt"])
 
     def test_operations_signal(self):

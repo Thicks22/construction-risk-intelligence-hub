@@ -2,12 +2,39 @@
 
 // Curated regulatory dates and updates from issuing agencies.
 window.FIELD_WATCH = {
+  // Verified December 31, 2026. Use a fixed date for a particular
+  // registration/reporting year or a weekend-adjusted filing; do not roll
+  // those entries forward without rechecking the issuing agency.
   dates: [
     {
-      monthDay: '03-02', type: 'Filing deadline', jurisdiction: 'Federal OSHA · Covered establishments, including private-sector USVI',
-      title: 'OSHA electronic injury and illness submission',
-      action: 'Risk & Safety should confirm which establishments are covered and submit their required prior-year records through the Injury Tracking Application.',
-      url: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1904/1904.41'
+      date: '2026-12-31', type: 'Registration deadline', jurisdiction: 'UCR · Covered interstate motor carriers and other UCR entities',
+      title: 'Complete 2027 Unified Carrier Registration (UCR) and payment',
+      action: 'Confirm whether each entity is subject to UCR and complete registration and payment before January 1, 2027. A missed cutoff does not cancel the obligation; the fee remains due.',
+      url: 'https://plan.ucr.gov/fee-brackets/'
+    },
+    {
+      date: '2026-12-31', type: 'Renewal deadline', jurisdiction: 'New York · NY-based IFTA licensees',
+      title: 'Renew 2027 New York IFTA credentials',
+      action: 'Renew the license and decals by December 31. Only carriers that applied for 2027 renewal may continue displaying their 2026 credentials through February 28, 2027.',
+      url: 'https://www.tax.ny.gov/bus/ifta/ifta-renewal.htm'
+    },
+    {
+      monthDay: '02-01', type: 'Posting deadline', jurisdiction: 'Federal OSHA · Covered establishments, including private-sector USVI',
+      title: 'Post the OSHA Form 300A annual summary',
+      action: 'Review and reconcile the prior-year OSHA 300 Log, including zero-case establishments; have a qualified company executive certify the summary and physically post it where employees can see it through April 30. This obligation is separate from electronic filing.',
+      url: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1904/1904.32'
+    },
+    {
+      date: '2027-02-01', type: 'Filing deadline', jurisdiction: 'New York · HUT registrants with a return period ending December 31',
+      title: 'Report New York Highway Use Tax (HUT)',
+      action: 'Confirm the assigned monthly, quarterly or annual filing period and any required tax payment. The usual January 31 deadline falls on Sunday in 2027, so a return for the period ending December 31 is due Monday, February 1. File even if no tax is due when required.',
+      url: 'https://www.tax.ny.gov/bus/hut/webfile.htm'
+    },
+    {
+      date: '2027-02-01', type: 'Filing deadline', jurisdiction: 'New York · NY-based IFTA licensees',
+      title: 'Submit Q4 2026 International Fuel Tax Agreement (IFTA) return',
+      action: 'Reconcile qualified-vehicle mileage and fuel records; file and pay any tax due for October–December 2026, even if the return is a no-operations return. January 31 is Sunday, so the due date moves to February 1.',
+      url: 'https://www.tax.ny.gov/pdf/publications/fuel/pub536.pdf#page=13'
     },
     {
       date: '2027-02-16', type: 'Permit expiration', jurisdiction: 'EPA · Covered Massachusetts projects',
@@ -16,10 +43,22 @@ window.FIELD_WATCH = {
       url: 'https://www.epa.gov/system/files/documents/2025-04/2022-cgp-permit-as-modified.pdf'
     },
     {
-      monthDay: '02-01', type: 'Posting deadline', jurisdiction: 'Federal OSHA · Covered establishments, including private-sector USVI',
-      title: 'Post the OSHA Form 300A annual summary',
-      action: 'Have the company executive certify the prior-year summary for each covered establishment and keep it posted through April 30.',
-      url: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1904/1904.32'
+      monthDay: '03-01', type: 'Filing deadline', jurisdiction: 'EPA / state and territory · Facilities subject to EPCRA Section 312',
+      title: 'Annual hazardous chemical inventory (Tier II) reporting',
+      action: 'Identify facilities, yards and terminals with chemicals at applicable reporting thresholds; verify local filing procedures and any lower thresholds. Submit the prior-year inventory to the state or territorial emergency response commission, local emergency planning committee and fire department as applicable.',
+      url: 'https://www.epa.gov/epcra/tier-ii-forms-and-instructions'
+    },
+    {
+      monthDay: '03-02', type: 'Filing deadline', jurisdiction: 'Federal OSHA · Covered establishments, including private-sector USVI',
+      title: 'OSHA electronic injury and illness submission',
+      action: 'Risk & Safety should confirm each establishment’s coverage by size and industry and submit the required prior-year data through ITA. The annual submission window opens January 2; OSHA introduced an optional fillable PDF upload in its 2027 collection guidance. See the recordkeeping guidance in the OSHA Intelligence Center; electronic filing does not replace Form 300A posting.',
+      url: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1904/1904.41'
+    },
+    {
+      monthDay: '03-15', type: 'Filing deadline', jurisdiction: 'FMCSA · Employers receiving a January reporting request',
+      title: 'Submit requested DOT drug and alcohol testing MIS summary',
+      action: 'Check whether FMCSA sent the employer a January request under 49 CFR 382.403. If selected, certify the prior-year testing summary and ensure FMCSA receives it by March 15. This is not a universal annual submission deadline.',
+      url: 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-382/subpart-D/section-382.403'
     }
   ],
   updates: [

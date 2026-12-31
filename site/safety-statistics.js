@@ -45,6 +45,45 @@
     if (!previous || comparePeriod(record.period,previous.period) >= 0) latestByMetric.set(record.metric,record);
   }
 
+  // Compare the same SOII period across four private-construction industries.
+  // Never mix reporting periods or substitute missing rates with zero.
+  function renderConstructionBenchmarks() {
+    const industries = [
+      ['Construction (23)', 'private-construction'],
+      ['Heavy and civil engineering (237)', 'private-heavy-civil'],
+      ['Utility system construction (2371)', 'private-utility-system'],
+      ['Highway, street and bridge (2373)', 'private-highway-street-bridge']
+    ];
+    const expectedMetrics = industries.flatMap(([,prefix]) => [prefix + '-recordable-rate', prefix + '-dart-rate']);
+    const period = [...new Set(records.map(record => record.period))].sort(comparePeriod).reverse()
+      .find(year => expectedMetrics.every(metric => latestPerPeriod.has(metric + ':' + year)));
+    if (!period) return;
+    const section = find('construction-benchmarks');
+    const wrapper = element('div','','benchmark-table');
+    const table = element('table','');
+    table.append(element('caption',period + ' BLS national private-industry rates · Cases per 100 full-time equivalent workers','meta'));
+    const head = table.createTHead().insertRow();
+    for (const title of ['Industry (NAICS)','Total recordable (TRC / TCIR)','DART']) {
+      const th = element('th',title); th.scope = 'col'; head.append(th);
+    }
+    const body = table.createTBody();
+    for (const [label,prefix] of industries) {
+      const row = body.insertRow();
+      const name = element('th',label); name.scope = 'row'; row.append(name);
+      for (const kind of ['recordable','dart']) {
+        const record = latestPerPeriod.get(prefix + '-' + kind + '-rate:' + period);
+        row.append(element('td',record.value.toFixed(1)));
+      }
+    }
+    wrapper.append(table);
+    const original = latestPerPeriod.get('private-construction-dart-rate:' + period);
+    section.append(element('h3','Construction industry injury and illness benchmarks'),wrapper,
+      element('p','TRC counts all recordable cases; DART counts the subset involving days away from work, restricted work, or job transfer. Rates normalize cases by employee hours: (cases × 200,000) / total hours worked. These are industry comparison rates, not Haugland incident or workers’ compensation claim counts.'),
+      link('Original BLS national Table 1',original.url));
+    section.hidden = false;
+  }
+  renderConstructionBenchmarks();
+
   function renderRecord(record, includeDetails) {
     const publisher = data.sources.find(source => source.metrics.includes(record.metric));
     const unit = record.value === 1 ? ({fatalities:'fatality', injuries:'injury', incidents:'incident'}[record.unit] || record.unit) : record.unit;

@@ -32,6 +32,21 @@ async function nonempty(page, selector) {
         await nonempty(page, selector);
       }
       await page.waitForFunction(() => document.querySelectorAll('#weather-days li').length === 7);
+      for (const target of ['#editorial-insurance','#editorial-legal','#editorial-traffic','#editorial-utility']) {
+        await nonempty(page,target);
+        assert.ok(await page.locator(target+' .headline').count()<=2,'Keep each editorial desk compact');
+      }
+      const deskPaths = await page.locator('.editorial-grid h3 a').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
+      assert.deepEqual(deskPaths,['insurance.html#insurance','legal.html#legal','traffic.html','underground-utilities.html']);
+      assert.equal(await page.locator('.glance-metrics a:visible').count(),3);
+      assert.equal(await page.locator('.editorial-grid > section:visible').count(),4);
+      const glanceLayout = await page.evaluate(() => {
+        const main=document.querySelector('#main').getBoundingClientRect();
+        const containers=['#intelligence-glance','.dashboard-editorial'].map(s=>document.querySelector(s).getBoundingClientRect());
+        return containers.every(box=>Math.abs(box.width-main.width)<2);
+      });
+      assert.ok(glanceLayout,'Summary and intelligence desks should fill the available main width at every breakpoint');
+
       assert.ok(await page.locator('#osha-preview > article:visible').count() <= 1, 'At most one final rule or ruling at the top');
       assert.ok(await page.locator('#priority-dates > article:visible').count() <= 1, 'At most one upcoming date in the homepage preview');
       assert.ok(!(await page.locator('#priority-dates').innerText()).match(/comment deadline/i),
@@ -143,6 +158,8 @@ async function nonempty(page, selector) {
       assert.equal(await page.locator('.dashboard-grid').isVisible(), false);
       assert.equal(await page.locator('.dashboard-overview').isVisible(), false);
       assert.equal(await page.locator('#calendar-more').isVisible(), false);
+      assert.equal(await page.locator('#intelligence-glance').isVisible(), false);
+      assert.equal(await page.locator('.dashboard-editorial').isVisible(), false);
       await page.emulateMedia({media:'screen'});
       await page.goto(base);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -153,13 +170,39 @@ async function nonempty(page, selector) {
         assert.equal(response.status(), 200, file);
         // Allow locally fetched generated snapshots to render.
         await page.waitForLoadState('domcontentloaded');
-        if (file === 'safety-statistics.html') await nonempty(page, '#latest-statistics');
+        if (file === 'safety-statistics.html') {
+          await nonempty(page, '#latest-statistics');
+          // PRs retain the production snapshot unchanged; deterministic seed replay
+          // exercises the comparison table before the next full refresh publishes it.
+          const statsData = JSON.parse(fs.readFileSync('site/data.js','utf8').replace(/^window\.HUB_DATA = /,'').replace(/;\s*$/,''));
+          const benchmarkSeeds = JSON.parse(fs.readFileSync('statistics-seed.json','utf8'));
+          const seedMetrics = new Set(benchmarkSeeds.map(record=>record.metric));
+          statsData.statistics.records = [...statsData.statistics.records.filter(record=>!seedMetrics.has(record.metric)), ...benchmarkSeeds.map(record=>({...record,version:1}))];
+          const benchmarkRoute = '**/data.js?*';
+          await context.route(benchmarkRoute,route=>route.fulfill({contentType:'application/javascript',body:'window.HUB_DATA = '+JSON.stringify(statsData)+';'}));
+          await page.goto(base + file);
+          await page.locator('#construction-benchmarks table').waitFor({state:'visible'});
+          assert.match(await page.locator('#construction-benchmarks caption').innerText(), /2025/);
+          const rates = await page.locator('#construction-benchmarks tbody tr').evaluateAll(rows=>rows.map(r=>[...r.cells].slice(1).map(c=>c.textContent)));
+          assert.deepEqual(rates,[['2.0','1.2'],['1.8','1.1'],['1.6','1.0'],['2.2','1.3']]);
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth<=2));
+          await context.unroute(benchmarkRoute);
+        }
         if (file === 'osha.html') {
           await page.waitForFunction(() => document.querySelector('#alert-status').textContent.startsWith('Showing'));
           assert.equal(await page.locator('#alert-agency').inputValue(),'OSHA');
           await page.locator('#alert-type').selectOption('Final rule');
           await page.waitForFunction(() => [...document.querySelectorAll('#alert-list .meta')].every(n => /Final rule|Effective date|Comment deadline/.test(n.textContent)));
           await nonempty(page,'#osha-center-dates');
+          const reporting = page.locator('#recordkeeping');
+          assert.ok(await reporting.isVisible());
+          const guideText = await reporting.innerText();
+          assert.match(guideText,/February 1–April 30/);
+          assert.match(guideText,/January 2–March 2/);
+          assert.match(guideText,/New optional PDF method/);
+          assert.match(guideText,/6.5 MB/);
+          assert.equal(await reporting.locator('a[href="https://www.osha.gov/sites/default/files/osha_ita_pdf_specifications.pdf"]').count(),1);
+          assert.equal(await reporting.locator('a[href="https://www.osha.gov/itareportapp"]').count(),1);
           const titles = await page.locator('.quickcard-entry h3 a').allTextContents();
           assert.equal(titles.length,75);
           assert.deepEqual(titles,[...titles].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})));
@@ -176,6 +219,98 @@ async function nonempty(page, selector) {
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth<=2));
         }
         if (file === 'sources.html') await nonempty(page, '#source-health-overview');
+      }
+      if (viewport.width === 1180) {
+        // Verify that the glance metrics track the published data and their links
+        // expose the same entries, rather than arbitrary source/item counts.
+        const fixture = JSON.parse(fs.readFileSync('site/data.js','utf8').replace(/^window\.HUB_DATA = /,'').replace(/;\s*$/,''));
+        const day = offset=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date(snapshotTime.getTime()+offset*86400000));
+        const instant = offset=>new Date(snapshotTime.getTime()+offset).toISOString();
+        fixture.previousSuccess = instant(-3600000);
+        fixture.lastSuccess = instant(-60000);
+        fixture.activeWeather = ['https://example.invalid/weather-fixture'];
+        fixture.dobNotices = {...fixture.dobNotices,records:[]};
+        function article(slug,category,dateOffset,extra={}) {
+          return {title:slug,url:'https://example.invalid/'+slug.toLowerCase().replaceAll(' ','-'),
+            date:day(dateOffset),source:'Fixture',kind:'Industry news',category:fixture.categories[category],
+            summary:'Published construction risk report.',impact:'Check the original source.',
+            regions:[],fieldApplicability:[],retrievedAt:instant(-7200000),...extra};
+        }
+        fixture.articles = [
+          article('New insurance fixture',5,0,{retrievedAt:instant(-1800000)}),
+          article('Edited insurance fixture',5,-1,{updatedAt:instant(-1200000)}),
+          article('After refresh fixture',5,-2,{retrievedAt:instant(-30000)}),
+          article('Legal fixture one',6,0),article('Legal fixture two',6,-1),
+          article('Used equipment pricing fixture',4,0),
+          article('Traffic fixture one',4,0),article('Traffic fixture two',4,-1),
+          article('Expired traffic fixture',4,0,{trafficUntil:day(-1)}),
+          article('Utility fixture one',2,0),article('Utility fixture two',2,-1),
+          article('Final rule fixture',0,0,{kind:'Final rule',regulatoryStatus:'Final rule',effective:day(3),document:'2027-fixture-final'}),
+          article('Duplicate final rule fixture',0,-1,{kind:'Final rule',regulatoryStatus:'Final rule',effective:day(3),document:'2027-fixture-final'}),
+          article('Open proposal fixture',0,0,{kind:'Proposed rule',regulatoryStatus:'Proposed rule',comment:day(4)}),
+          article('Unfinalized effective fixture',0,0,{kind:'Proposed rule',regulatoryStatus:'Proposed rule',effective:day(5)}),
+          article('Old final rule fixture',0,-10,{kind:'Final rule',regulatoryStatus:'Final rule',effective:day(-1)}),
+          article('Far final rule fixture',0,0,{kind:'Final rule',regulatoryStatus:'Final rule',effective:day(95)}),
+          article('Weather fixture',1,0,{weatherAlert:true,expires:instant(7200000),retrievedAt:instant(-1800000)}),
+        ];
+        const calendarFixture = {dates:[
+          {date:day(1),type:'Comment deadline',title:'Optional comment fixture'},
+          {date:day(3),type:'Posting deadline',title:'Posting fixture'},
+          {date:day(8),type:'Filing deadline',title:'Filing fixture'},
+          {date:day(95),type:'Renewal deadline',title:'Far renewal fixture'},
+        ].map(entry=>({...entry,jurisdiction:'Fixture',url:'https://example.invalid/'+entry.title.toLowerCase().replaceAll(' ','-'),action:'Check the original source.'})),updates:[]};
+        // The legacy LaborPress fallback must not restore a held article or
+        // be counted as a newly collected archive headline in the desk grid.
+        const heldLegacy = {title:'Held legal fallback fixture',url:'https://example.invalid/held-legal-fallback',
+          category:fixture.categories[6],date:day(0),impact:'Editorial review pending.'};
+        const retainedLegacy = {title:'Retained legal fallback fixture',url:'https://example.invalid/retained-legal-fallback',
+          category:fixture.categories[6],date:day(0),impact:'Original reporting.'};
+        fixture.editorialBackfill = {...fixture.editorialBackfill,[heldLegacy.url]:heldLegacy};
+        const laborRoute='**/laborpress.js';
+        await context.route(laborRoute,route=>route.fulfill({contentType:'application/javascript',body:'window.LABORPRESS_LINKS = '+JSON.stringify([heldLegacy,retainedLegacy])+';'}));
+        const dataRoute='**/data.js?*';
+        const fieldRoute='**/field-watch.js?*';
+        await context.route(dataRoute,route=>route.fulfill({contentType:'application/javascript',body:'window.HUB_DATA = '+JSON.stringify(fixture)+';'}));
+        await context.route(fieldRoute,route=>route.fulfill({contentType:'application/javascript',body:'window.FIELD_WATCH = '+JSON.stringify(calendarFixture)+';'}));
+        await page.goto(base);
+        await nonempty(page,'#editorial-insurance');
+        assert.equal(await page.locator('#glance-new').innerText(),'1','Updates, later retrievals and weather do not inflate new archive articles');
+        assert.equal(await page.locator('#glance-mandatory').innerText(),'2','Only mandatory dates within the 90-day view count');
+        assert.equal(await page.locator('#glance-regulatory').innerText(),'2','Only distinct published dated final rules and open proposed-rule comments count');
+        for(const topic of ['insurance','legal','traffic','utility']) assert.equal(await page.locator('#editorial-'+topic+' .headline').count(),2);
+        assert.ok(!(await page.locator('#editorial-traffic').innerText()).includes('Expired traffic fixture'));
+        assert.ok(!(await page.locator('#editorial-traffic').innerText()).includes('Used equipment pricing fixture'));
+        await page.locator('#editorial-insurance .headline a').first().click();
+        assert.equal(await page.locator('#article-brief').evaluate(e=>e.open),true);
+        await page.keyboard.press('Escape');
+        await page.locator('.glance-metrics a[href="#calendar-more"]').click();
+        assert.equal(await page.locator('#calendar-more').getAttribute('open'),'');
+        assert.ok(await page.locator('#calendar').getByText('Posting fixture',{exact:true}).isVisible());
+        await page.locator('.glance-metrics a[href="?refresh=latest#latest"]').click();
+        await nonempty(page,'#count');
+        assert.equal(await page.locator('#archive-results').getAttribute('open'),'');
+        assert.match(await page.locator('#archive-window').innerText(),/first retrieved/);
+        assert.deepEqual(await page.locator('#stories .story h3').allTextContents(),['New insurance fixture']);
+        await page.locator('.glance-metrics li:nth-child(3) a').click();
+        await nonempty(page,'#count');
+        assert.equal(await page.locator('#archive-results').getAttribute('open'),'');
+        assert.match(await page.locator('#archive-window').innerText(),/Final rules with effective dates/);
+        assert.deepEqual((await page.locator('#stories .story h3').allTextContents()).sort(),['Final rule fixture','Open proposal fixture']);
+        await page.locator('.editorial-grid a[href="?topic=legal#latest"]').click();
+        await nonempty(page,'#count');
+        assert.equal(await page.locator('#archive-results').getAttribute('open'),'');
+        assert.deepEqual((await page.locator('#stories .story h3').allTextContents()).sort(),['Legal fixture one','Legal fixture two','Retained legal fallback fixture']);
+        assert.ok(!(await page.locator('#editorial-legal').innerText()).includes('fallback fixture'));
+        fixture.previousSuccess = null;
+        await page.goto(base);
+        await page.waitForFunction(()=>document.querySelector('#glance-status').textContent.includes('comparison not available'));
+        assert.equal(await page.locator('#glance-new').innerText(),'–','Missing comparison is not presented as a zero count');
+        await page.locator('.glance-metrics a[href="?refresh=latest#latest"]').click();
+        await nonempty(page,'#count');
+        assert.match(await page.locator('#archive-window').innerText(),/Comparison unavailable/);
+        await context.unroute(dataRoute);
+        await context.unroute(fieldRoute);
+        await context.unroute(laborRoute);
       }
       if (viewport.width === 1440) {
         const alertDay = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(snapshotTime);
@@ -241,6 +376,43 @@ async function nonempty(page, selector) {
         assert.match(await page.locator('#calendar-preview').innerText(),/Optional comment fixture/);
         assert.ok(await page.locator('#calendar').getByText('Confirmed effective date fixture',{exact:true}).count());
         await context.unroute(fieldRoute);
+        // Use real curated dates against an isolated regulatory feed for a
+        // year-end rollover. Dec 31 registration deadlines must remain visible
+        // on their due date, then expire (not turn into recurring 2027 deadlines).
+        const ucrTitle = 'Complete 2027 Unified Carrier Registration (UCR) and payment';
+        const iftaTitle = 'Renew 2027 New York IFTA credentials';
+        await page.clock.setFixedTime(new Date('2026-12-31T17:00:00Z'));
+        await page.goto(base + '?calendar-replay=year-end');
+        await nonempty(page,'#priority-dates');
+        assert.match(await page.locator('#priority-dates').innerText(),/Complete 2027 Unified Carrier Registration/);
+        await page.locator('#calendar-more > summary').click();
+        for (const title of [ucrTitle,iftaTitle]) {
+          const row = page.locator('#calendar .deadline').filter({has:page.getByText(title,{exact:true})});
+          assert.equal(await row.count(),1);
+          assert.equal(await row.locator('time').getAttribute('datetime'),'2026-12-31');
+        }
+        await page.clock.setFixedTime(new Date('2027-01-01T17:00:00Z'));
+        await page.goto(base + '?calendar-replay=new-year');
+        await nonempty(page,'#priority-dates');
+        assert.match(await page.locator('#priority-dates').innerText(),/Post the OSHA Form 300A annual summary/);
+        await page.locator('#calendar-more > summary').click();
+        for (const title of [ucrTitle,iftaTitle]) {
+          assert.equal(await page.locator('#calendar').getByText(title,{exact:true}).count(),0);
+        }
+        for (const [title,date] of [
+          ['Post the OSHA Form 300A annual summary','2027-02-01'],
+          ['Report New York Highway Use Tax (HUT)','2027-02-01'],
+          ['Submit Q4 2026 International Fuel Tax Agreement (IFTA) return','2027-02-01'],
+          ['2022 EPA Construction General Permit expiration','2027-02-16'],
+          ['Annual hazardous chemical inventory (Tier II) reporting','2027-03-01'],
+          ['OSHA electronic injury and illness submission','2027-03-02'],
+          ['Submit requested DOT drug and alcohol testing MIS summary','2027-03-15'],
+        ]) {
+          const row = page.locator('#calendar .deadline').filter({has:page.getByText(title,{exact:true})});
+          assert.equal(await row.count(),1);
+          assert.equal(await row.locator('time').getAttribute('datetime'),date);
+        }
+        await page.clock.setFixedTime(snapshotTime);
         await context.unroute(fixtureRoute);
 
         data.sources.push({name:'Partial coverage fixture',url:'https://example.invalid/',ok:true,

@@ -564,3 +564,38 @@
  .dashboard-overview{grid-template-columns:minmax(0,1fr);grid-template-areas:"banner" "left" "right" "safety"}
  .dashboard-overview-left{grid-template-rows:auto auto}
 }
+
+/* At-a-glance counts and four compact editorial desks on the homepage. */
+.dashboard-glance{margin:var(--dashboard-gap) 0;border:1px solid var(--line);border-top:3px solid var(--navy);background:var(--wash);padding:.55rem .8rem}
+.dashboard-glance h2{margin:0 0 .25rem;color:var(--navy);font:700 1.15rem/1.2 var(--serif)}
+.glance-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;gap:.1rem}
+.glance-metrics>li{min-width:0}
+.glance-metrics>li+li{border-left:1px solid var(--line)}
+.glance-metrics a{display:flex;align-items:center;gap:.6rem;padding:.4rem .75rem;color:var(--navy);text-decoration:none;min-height:44px;overflow-wrap:anywhere}
+.glance-metrics a:hover{background:white;color:var(--green);text-decoration:underline}
+.glance-metrics strong{font:700 clamp(1.45rem,2.5vw,2rem)/1 var(--serif);color:var(--green);font-variant-numeric:tabular-nums}
+.glance-metrics span{font-size:.9rem;font-weight:700;line-height:1.25}
+.glance-metrics small{display:block;font-size:.75rem;font-weight:400;color:var(--muted);margin-top:.12rem}
+.dashboard-glance>p{margin:.2rem 0 0;font-size:.73rem}
+.dashboard-editorial{margin:var(--dashboard-gap) 0}
+.editorial-heading{display:flex;align-items:baseline;gap:.25rem .75rem;justify-content:space-between;flex-wrap:wrap;border-top:3px solid var(--navy);padding:.55rem 0 .5rem}
+.editorial-heading .section-title{border:0;padding:0;font-size:1.55rem}
+.editorial-heading p{margin:0}
+.editorial-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
+.editorial-grid>section{display:flex;flex-direction:column;min-width:0;padding:.65rem .75rem;border:1px solid var(--line);border-top:2px solid var(--green);overflow-wrap:anywhere}
+.editorial-grid h3{margin:0 0 .4rem;font:700 1.1rem/1.2 var(--serif);color:var(--navy)}
+.editorial-grid h3 a{text-decoration:none}
+.editorial-grid h3 a:hover{text-decoration:underline}
+.editorial-grid .headline{padding:.45rem 0}
+.editorial-grid .headline a{font-size:.98rem;line-height:1.25}
+.editorial-grid .headline .meta{font-size:.73rem;line-height:1.35}
+.editorial-more{margin:auto 0 0;padding-top:.4rem;font-size:.85rem}
+@media(max-width:1000px){.editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+ .glance-metrics{grid-template-columns:minmax(0,1fr)}
+ .glance-metrics>li+li{border-left:0;border-top:1px solid var(--line)}
+ .glance-metrics a{padding:.35rem .15rem;gap:.6rem}
+ .glance-metrics strong{min-width:2rem;text-align:center}
+ .editorial-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media print{.dashboard-glance,.dashboard-editorial{display:none!important}}

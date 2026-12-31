@@ -85,6 +85,7 @@ COMPETITIVE_FEEDS = {
 }
 PROFILE = Path(__file__).with_name("operational-profile.json")
 SOURCE_DIRECTORY = Path(__file__).with_name("sources.json")
+CURATED_ARTICLES = Path(__file__).with_name("curated-articles.json")
 REGIONS = {
     "STT": "St. Thomas", "STX": "St. Croix", "STJ": "St. John", "VIT": "Territory-wide", "US": "Federal United States",
     "LI": "Long Island", "NASSAU": "Nassau County", "SUFFOLK": "Suffolk County", "NYC": "New York City", "NY": "New York",
@@ -958,9 +959,62 @@ def verify_long_island():
         verify_long_island_sample(publisher, list(long_island_notices(publisher)))
 
 
+def merge_curated_articles(data, profile, registry, history, now):
+    """Add individually source-verified selections without overwriting the archive.
+
+    These are dated editorial links, not feed detections or regulatory approvals.
+    The normal source acceptance and sensitive-reporting review rules remain in
+    force for automated collection. Seed candidates also respect editorial
+    holds and previously declined sources.
+    """
+    candidates = json.loads(CURATED_ARTICLES.read_text())
+    articles = data["articles"]
+    existing = [*articles, *data.get("editorialBackfill", {}).values()]
+    known_urls = {canonical(url) for item in existing
+                  for url in [item["url"], *item.get("alternateUrls", [])]}
+    known_titles = {normalized_title(item["title"]) for item in existing}
+    targets = {canonical(url) for url in profile["acceptance"].get("recheckPublishedUrls", ())}
+    decisions = {item["name"]: item for item in history}
+    declined = {name for name, item in decisions.items() if item["decision"] == "decline"}
+    pending = data.get("sourceReviews", {}).get("pending", ())
+    held = {item["name"] for item in pending if item.get("scope") == "new"}
+    held_urls = {canonical(item["inspectUrl"]) for item in pending if (item.get("inspectUrl") or "").startswith("https://")}
+    held_urls.update(canonical(item["inspectUrl"]) for item in decisions.values()
+                     if item["decision"] == "decline" and (item.get("inspectUrl") or "").startswith("https://"))
+    for candidate in candidates:
+        article = dict(candidate)
+        key = canonical(article["url"])
+        title = normalized_title(article["title"])
+        if key in known_urls or title in known_titles or key in targets or key in held_urls:
+            continue
+        if (article["source"] in declined | held
+                or not publisher_identity(registry, article["source"], article["url"])):
+            continue
+        if article["category"] not in CATEGORIES or any(c not in CATEGORIES for c in article.get("extraCategories", [])):
+            raise ValueError(f"Unknown curated article category: {article['title']}")
+        if date.fromisoformat(article["date"]) > datetime.fromisoformat(now).astimezone(ZoneInfo("America/New_York")).date():
+            continue
+        if incident_review(article, article["summary"], history, data.setdefault("incidentReviews", {}), now):
+            continue
+        authority = 7 if article["kind"] == "Broker analysis" else 10
+        relevance = operational_relevance(article, profile, authority, article["summary"])
+        article.update(curated=True, retrievedAt=now, relevance=relevance,
+                       relevanceSignals=relevance["areas"], fieldApplicability=field_applicability(article),
+                       acceptance={"decision":"curated", "version":profile["acceptance"]["version"],
+                                   "score":relevance["score"], "explanation":relevance["explanation"],
+                                   "publisher":article["source"]})
+        articles.append(article)
+        known_urls.add(key)
+        known_titles.add(title)
+    articles.sort(key=lambda article: article["date"], reverse=True)
+
+
 def refresh(*, industry_only=False):
     data = json.loads(DATA.read_text().removeprefix(PREFIX).removesuffix(";\n"))
     profile = json.loads(PROFILE.read_text())
+    registry = json.loads(SOURCE_DIRECTORY.read_text())
+    history = load_history()
+    merge_curated_articles(data, profile, registry, history, utc_stamp())
     latest = {}
     editorial_targets = {canonical(url) for url in profile["acceptance"].get("recheckPublishedUrls", ())}
     for article in data["articles"]:
@@ -978,8 +1032,6 @@ def refresh(*, industry_only=False):
     alternate_urls = {canonical(url) for article in latest.values() for url in article.get("alternateUrls", [])}
     identifiers = {article["document"] for article in latest.values() if article.get("document")}
     old_checks = {check["name"]: check for check in [*data.get("pausedSources", []), *data.get("manualChecks", []), *data["sources"]]}
-    registry = json.loads(SOURCE_DIRECTORY.read_text())
-    history = load_history()
     if industry_only:
         map_snapshot = DATA.with_name("work-zone-cameras.geojson")
         map_reviews = json.loads(map_snapshot.read_text()).get("reviewRequests", {}) if map_snapshot.exists() else {}
@@ -1365,6 +1417,7 @@ def refresh_priority(data, registry, profile):
     for article in data["articles"]:
         repair_archived_links(article)
     history = load_history()
+    merge_curated_articles(data, profile, registry, history, now)
     recheck_published_articles(data, profile["acceptance"].get("recheckPublishedUrls", ()),
                                history, now, canonical)
     regulatory.run(data,registry,download,record,now,enrich,

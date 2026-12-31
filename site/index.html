@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Construction safety, infrastructure and regulatory news.">
-<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=osha-desk-1">
-<script defer src="source-ticker.js?v=5"></script><script defer src="laborpress.js"></script><script defer src="field-watch.js?v=calendar"></script><script defer src="public-links.js?v=1"></script><script defer src="source-snapshot.js?v=1" data-view="app.js?v=mandatory-alerts-1"></script><script defer src="weather.js?v=3"></script><script defer src="quote.js?v=3"></script><script defer src="quarter-end.js?v=1"></script></head>
+<title>HG Construction Risk Intelligence Hub</title><link rel="stylesheet" href="style.css?v=year2027-editorial-1">
+<script defer src="source-ticker.js?v=5"></script><script defer src="laborpress.js"></script><script defer src="field-watch.js?v=calendar-2027"></script><script defer src="public-links.js?v=1"></script><script defer src="source-snapshot.js?v=1" data-view="app.js?v=year2027-editorial-1"></script><script defer src="weather.js?v=3"></script><script defer src="quote.js?v=3"></script><script defer src="quarter-end.js?v=1"></script></head>
 <body class="dashboard-home"><a class="skip" href="#main">Skip to content</a>
 <header><div class="edition"><div class="wrap"><time id="edition-date"></time><div class="edition-source-status"><span id="last-updated"></span><span id="attempt"></span><span id="source-check-summary"></span><a href="sources.html#monitor">Source Monitoring</a></div></div></div>
 <div class="wrap masthead"><h1><a class="masthead-brand" href="./"><img src="hg-logo.png" width="270" height="270" alt=""><span class="masthead-name">HG Construction Risk <span class="masthead-line">Intelligence Hub</span></span></a></h1><p>Safety, insurance, regulation &amp; infrastructure</p></div>
@@ -110,6 +110,16 @@
 <noscript><section class="noscript-links"><h2 class="section-title">Browse without JavaScript</h2><p>Story lists load with JavaScript. These pages and official sources work without it:</p><ul><li><a href="toolbox-talks.html">Toolbox Talks</a></li><li><a href="safety-videos.html">Safety Videos</a></li><li><a href="safety-statistics.html">Data &amp; Benchmarks</a></li><li><a href="traffic.html">Traffic &amp; Road Risk</a></li><li><a href="underground-utilities.html">Underground Utilities</a></li><li><a href="resources.html">Resource Library</a></li><li><a href="https://www.osha.gov/">OSHA</a></li><li><a href="https://www.cdc.gov/niosh/construction/">NIOSH Construction</a></li><li><a href="https://www.federalregister.gov/">Federal Register</a></li></ul></section></noscript>
 
 
+<section id="intelligence-glance" class="dashboard-glance" aria-labelledby="glance-heading">
+<h2 id="glance-heading">Intelligence at a Glance</h2>
+<ul class="glance-metrics">
+<li><a href="?refresh=latest#latest"><strong id="glance-new">–</strong><span>New archive articles<small>Latest successful archive refresh</small></span></a></li>
+<li><a href="#calendar-more"><strong id="glance-mandatory">–</strong><span>Mandatory deadlines<small>Next 90 days · listed obligations</small></span></a></li>
+<li><a href="?topic=watch&amp;window=upcoming#latest"><strong id="glance-regulatory">–</strong><span>Rules with upcoming dates<small>Next 90 days · rules &amp; proposals</small></span></a></li>
+</ul>
+<p class="meta" id="glance-status">Published snapshot counts, not exhaustive coverage. <a href="sources.html#monitor">Source Monitoring</a></p>
+</section>
+
 <section class="dashboard-overview" aria-label="Dashboard overview">
 <figure class="dashboard-banner">
 <img src="Aerial%20construction%20risk%20intelligence%20hub.png" width="1536" height="1024" alt="HG Construction Risk Intelligence Hub graphic showing an aerial view of an urban utility work zone">
@@ -162,6 +172,31 @@
 <section id="regional"><h2 class="section-title">Regional Regulatory Intelligence</h2><label for="region">Choose a jurisdiction</label><select id="region"></select><details class="regional-results"><summary>Regional developments &amp; resources</summary><div id="region-resources"></div><div id="region-stories"></div><p class="meta"><a class="view-all" data-topic="regional" href="?topic=regional#latest" aria-label="View all Regional Regulatory Intelligence">View all</a></p></details></section>
 </div></div>
 </div>
+<section class="dashboard-editorial" aria-labelledby="editorial-heading">
+<div class="editorial-heading"><h2 id="editorial-heading" class="section-title">Intelligence by Desk</h2><p class="meta">Recent published headlines at a glance</p></div>
+<div class="editorial-grid">
+<section aria-labelledby="editorial-insurance-heading">
+<h3 id="editorial-insurance-heading"><a href="insurance.html#insurance">Insurance &amp; Claims</a></h3>
+<div id="editorial-insurance"></div>
+<p class="editorial-more"><a class="view-all" href="?topic=insurance#latest" aria-label="View all Insurance &amp; Claims">View all →</a></p>
+</section>
+<section aria-labelledby="editorial-legal-heading">
+<h3 id="editorial-legal-heading"><a href="legal.html#legal">Legal &amp; Contractor Liability</a></h3>
+<div id="editorial-legal"></div>
+<p class="editorial-more"><a class="view-all" href="?topic=legal#latest" aria-label="View all Legal &amp; Contractor Liability">View all →</a></p>
+</section>
+<section aria-labelledby="editorial-traffic-heading">
+<h3 id="editorial-traffic-heading"><a href="traffic.html">Fleet Safety &amp; Road Risk</a></h3>
+<div id="editorial-traffic"></div>
+<p class="editorial-more"><a class="view-all" href="?topic=traffic#latest" aria-label="View all Fleet Safety &amp; Road Risk">View all →</a></p>
+</section>
+<section aria-labelledby="editorial-utility-heading">
+<h3 id="editorial-utility-heading"><a href="underground-utilities.html">Utility Safety &amp; Excavation</a></h3>
+<div id="editorial-utility"></div>
+<p class="editorial-more"><a class="view-all" href="?topic=utility#latest" aria-label="View all Utility Safety &amp; Excavation">View all →</a></p>
+</section>
+</div>
+</section>
 <section class="dashboard-quick" aria-labelledby="quick-access-heading">
 <h2 class="section-title" id="quick-access-heading">Quick Access</h2>
 <ul class="quick-access-grid">
@@ -233,6 +268,7 @@
 <div class="brief-actions"><button id="print-weekly" type="button">Print / Save as PDF</button></div><p class="meta"><a href="briefings.html#digest">Open full briefing</a></p><details><summary>Preview briefing</summary><div id="digest-stories"></div></details><p class="meta"><a class="view-all" data-topic="digest" href="?topic=digest#latest" aria-label="View all Weekly Risk &amp; Safety Intelligence Brief">View all</a></p></section>
 </div></section>
 <section id="latest"><h2 class="section-title" tabindex="-1" id="latest-heading">Recent Intelligence &amp; News Archive</h2><div class="controls"><label>Search the archive<input id="query" type="search" placeholder="Search headlines, topics or standards"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Source<select id="source-filter"><option value="">All sources</option></select></label><label>Publication year<select id="year"><option value="">All years</option></select></label><button id="search-button" type="button">View results</button></div>
+<p class="meta" id="archive-window" hidden></p>
 <div><details class="archive-advanced operational-filter"><summary>Filter by Operational Area</summary>
 <fieldset id="operations"><legend>All Operations by default. Select any areas to narrow archive results.</legend></fieldset>
 <div class="controls">

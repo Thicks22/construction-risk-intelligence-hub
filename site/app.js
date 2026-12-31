@@ -79,6 +79,18 @@ const parts = Object.fromEntries(todayFormatter.formatToParts(new Date()).map(({
 const today = [parts.year,parts.month,parts.day].join('-');
 find('edition-date').dateTime = today;
 find('edition-date').textContent = dateText(today,{dateStyle:'full'});
+// The regular archive records the previous/last successful refresh and a
+// first retrieval time per collected article. Do not confuse edits, newly
+// discovered weather alerts, or undated curated links with new archive news.
+const previousRefresh = Date.parse(data.previousSuccess);
+const latestRefresh = Date.parse(data.lastSuccess);
+const hasRefreshComparison = Number.isFinite(previousRefresh) && Number.isFinite(latestRefresh)
+  && previousRefresh < latestRefresh;
+const newArchiveArticles = new Set(hasRefreshComparison ? articles.filter(article => {
+  const retrieved = Date.parse(article.retrievedAt);
+  return !article.weatherAlert && !article.linkOnly && article.date <= today
+    && retrieved > previousRefresh && retrieved <= latestRefresh;
+}) : []);
 const completedCheck = data.lastCompleted || data.lastAttempt;
 find('status').textContent = completedCheck
   ? 'Last completed source check · ' + stamp(completedCheck) : 'No completed source check recorded';
@@ -409,7 +421,39 @@ const mandatoryDateTypes = new Set([
 ]);
 const isMandatoryDate = entry => mandatoryDateTypes.has(entry.type)
   || (typeof entry.type === 'string' && entry.type.startsWith('Mandatory ') && !/comment/i.test(entry.type));
+// Keep the summary count and red priority slot on the same obligation classifier.
+const glanceThrough = new Date(today + 'T00:00:00Z');
+glanceThrough.setUTCDate(glanceThrough.getUTCDate() + 90);
+const glanceEnd = glanceThrough.toISOString().slice(0,10);
+const dateInGlance = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+  && value >= today && value <= glanceEnd;
+const glanceDates = deadlines.filter(entry => isMandatoryDate(entry) && dateInGlance(entry.date));
+// Count a published final rule with a future/current effective date, or a
+// published proposed rule with an open comment deadline. A proposed effective
+// date alone is not an established change, and an undated/historical item does
+// not belong in this time-limited summary. Deduplicate by regulatory event.
+const glanceRuleKeys = new Set();
+const glanceRules = new Set(trackedRegulations.filter(article => {
+  const status = regulatoryStatus(article);
+  const dated = article.date <= today && (
+    (['Final rule','Effective requirement'].includes(status) && dateInGlance(article.effective)) ||
+    (status === 'Proposed rule' && dateInGlance(article.comment)));
+  if (!dated) return false;
+  const key = briefingEvent(article);
+  if (glanceRuleKeys.has(key)) return false;
+  glanceRuleKeys.add(key);
+  return true;
+}));
 if (compactHomeCalendar) {
+  find('glance-new').textContent = hasRefreshComparison ? String(newArchiveArticles.size) : '–';
+  find('glance-mandatory').textContent = String(glanceDates.length);
+  find('glance-regulatory').textContent = String(glanceRules.size);
+  const comparison = hasRefreshComparison
+    ? 'Archive comparison: ' + stamp(data.previousSuccess) + ' to ' + stamp(data.lastSuccess) + '. '
+    : 'New-article comparison not available. ';
+  find('glance-status').replaceChildren(document.createTextNode(
+    comparison + 'Dated items through ' + dateText(glanceEnd) + '. Published snapshot only; verify applicability and coverage. '),
+    link('Source Monitoring','sources.html#monitor'));
   const next = deadlines.find(isMandatoryDate);
   if (next) {
     const summary = node('article','','priority-item');
@@ -666,6 +710,26 @@ const topicStories = {
   watch: article => article.regulatoryWatch || regulatoryStatus(article),
   digest: weeklyStory
 };
+// An always-visible desk preview is independent of the expandable directory
+// and briefing placement. All stories come from the accepted public archive;
+// separate desk links lead to the dedicated pages, with View all opening the
+// corresponding unabridged archive filter.
+if (compactHomeCalendar) {
+  const editorialSeen = new Set();
+  for (const topic of ['insurance','legal','traffic','utility']) {
+    const entries = articles.filter(article => topicStories[topic](article) && !article.weatherAlert
+      && article.date <= today && (!article.trafficUntil || article.trafficUntil >= today)
+      && !/\b(?:acquires|appoints|hires)\b/i.test(article.title));
+    // The archive's fleet category is broad. Give road-specific safety and
+    // compliance reporting precedence without removing other archived stories.
+    if (topic === 'traffic') {
+      const roadSpecific = article => Boolean(article.traffic) || /FMCSA|NHTSA/i.test(article.source)
+        || /\b(?:fleet|traffic|driver|truck|trucking|road|roadway|highway|vehicle|work zone|work-zone|commercial motor vehicles?)\b/i.test(article.title);
+      entries.sort((a,b) => Number(roadSpecific(b)) - Number(roadSpecific(a)) || b.date.localeCompare(a.date));
+    }
+    headlines('editorial-' + topic,primaryStories(entries,2,editorialSeen));
+  }
+}
 function renderTopics() {
   const seen = new Set(placed);
   const select = entries => {
@@ -791,8 +855,25 @@ for (const input of fieldFilters) input.addEventListener('change',() => {
   limit = 12;
   render();
 });
-const requestedTopic = new URLSearchParams(location.search).get('topic');
+const archiveParams = new URLSearchParams(location.search);
+const requestedTopic = archiveParams.get('topic');
 const archiveTopic = Object.hasOwn(topicStories,requestedTopic) ? topicStories[requestedTopic] : null;
+const archiveRefreshOnly = archiveParams.get('refresh') === 'latest';
+const archiveUpcomingRulesOnly = requestedTopic === 'watch' && archiveParams.get('window') === 'upcoming';
+if (archiveRefreshOnly || archiveUpcomingRulesOnly) {
+  const filterNotice = find('archive-window');
+  filterNotice.hidden = false;
+  if (archiveRefreshOnly) {
+    const note = hasRefreshComparison
+      ? 'Articles first retrieved between ' + stamp(data.previousSuccess) + ' and ' + stamp(data.lastSuccess) + '. '
+      : 'Comparison unavailable until two successful archive refreshes are recorded. ';
+    filterNotice.append(document.createTextNode(note),link('Show all archive articles','./#latest'));
+  } else {
+    filterNotice.append(document.createTextNode('Final rules with effective dates or proposed rules with open comment deadlines through '
+      + dateText(glanceEnd) + '. '),link('Show all tracked changes','?topic=watch#latest'),
+      document.createTextNode(' · '),link('Regulatory Change Tracker','regulatory.html#watch'));
+  }
+}
 let limit = 12;
 find('all-operations').addEventListener('click',() => {
   operationInputs.forEach(input => { input.checked = false; });
@@ -811,12 +892,14 @@ function render() {
   const results = articles.filter(article => {
     const searchable = searchableText(article);
     return weatherActive(article) && (!archiveTopic || archiveTopic(article))
+      && (!archiveRefreshOnly || newArchiveArticles.has(article))
+      && (!archiveUpcomingRulesOnly || glanceRules.has(article))
       && (requestedTopic !== 'regional' || !Object.hasOwn(data.regions,requestedRegion) || article.regions?.includes(requestedRegion)) && (!fieldSelections.some(Boolean) || fieldEntries.get(article).some(entry => matchesField(entry,fieldSelections)))
       && (!operations.length || operations.some(area => article.relevance?.areas?.includes(area)))
       && (!category || inCategory(article,category)) && (!source || article.source === source) && (!year || article.date.startsWith(year))
       && terms.every(term => searchable.includes(term));
   });
-  if (archiveTopic || terms[0] || category || source || year || operations.length || fieldSelections.some(Boolean)) {
+  if (archiveTopic || archiveRefreshOnly || archiveUpcomingRulesOnly || terms[0] || category || source || year || operations.length || fieldSelections.some(Boolean)) {
     find('archive-results').open = true;
   }
   find('stories').replaceChildren(...results.slice(0,limit).map(story));

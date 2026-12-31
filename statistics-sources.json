@@ -45,6 +45,23 @@
       ]
     },
     {
+      "id": "bls-construction-benchmarks",
+      "agency": "BLS",
+      "endpoint": "https://www.bls.gov/news.release/osh.nr0.htm",
+      "method": "National SOII Table 1, construction industry TRC and DART rates",
+      "adapter": "construction_benchmarks",
+      "metrics": [
+        "private-construction-recordable-rate",
+        "private-construction-dart-rate",
+        "private-heavy-civil-recordable-rate",
+        "private-heavy-civil-dart-rate",
+        "private-utility-system-recordable-rate",
+        "private-utility-system-dart-rate",
+        "private-highway-street-bridge-recordable-rate",
+        "private-highway-street-bridge-dart-rate"
+      ]
+    },
+    {
       "id": "bls-ny",
       "agency": "BLS",
       "endpoint": "https://www.bls.gov/regions/northeast/news-release/fatalworkinjuries_newyork.htm",

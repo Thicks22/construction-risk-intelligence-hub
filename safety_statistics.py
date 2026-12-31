@@ -1,11 +1,15 @@
 """Collect independently versioned measures from official public releases."""
 import hashlib
+import io
+import math
 import json
 import re
 from datetime import date, datetime, timezone
 from html import unescape
 from pathlib import Path
 from urllib.parse import urlencode, urljoin
+from xml.etree import ElementTree as ET
+from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).parent
 REGISTRY = ROOT / "statistics-sources.json"
@@ -75,6 +79,98 @@ def injuries(source, page, download):
                "Workplace injuries", "Employer-reported nonfatal injury rate",
                "100 full-time equivalent workers in private industry, all industries",
                "Use this national benchmark as context when reviewing site injury patterns.")
+
+
+# SOII national Table 1: total recordable cases and the published aggregate DART column.
+# Rates are per 100 FTE (200,000 hours), not counts or workers’ compensation claims.
+CONSTRUCTION_BENCHMARKS = {
+    "23": "construction",
+    "237": "heavy and civil engineering construction",
+    "2371": "utility system construction",
+    "2373": "highway, street, and bridge construction",
+}
+SOII_TABLE = ("https://www.bls.gov/iif/nonfatal-injuries-and-illnesses-tables/"
+              "table-1-injury-and-illness-rates-by-industry-{period}-national.xlsx")
+XLSX_NS = {"x": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+
+
+def table1_construction_rates(content, period):
+    """Accept only identified, comparable private-industry rows and published rates."""
+    normalize = lambda value: " ".join(value.split())
+    try:
+        with ZipFile(io.BytesIO(content)) as workbook:
+            strings = [normalize("".join(node.itertext())) for node in
+                       ET.fromstring(workbook.read("xl/sharedStrings.xml")).findall("x:si", XLSX_NS)]
+            rows = []
+            for row in ET.fromstring(workbook.read("xl/worksheets/sheet1.xml")).findall(".//x:row", XLSX_NS):
+                values = {}
+                for cell in row.findall("x:c", XLSX_NS):
+                    column = re.fullmatch(r"([A-Z]+)\d+", cell.attrib["r"])[1]
+                    value = cell.findtext("x:v", default="", namespaces=XLSX_NS)
+                    if cell.get("t") == "s":
+                        value = strings[int(value)]
+                    values[column] = normalize(value)
+                rows.append(values)
+    except (BadZipFile, ET.ParseError, KeyError, IndexError, TypeError, ValueError) as error:
+        raise ReviewRequired("BLS Table 1 workbook structure could not be verified.") from error
+    title = f"TABLE 1. Incidence rates1 of nonfatal occupational injuries and illnesses by industry and case types, all United States, {period}"
+    headers = {"A": "Industry2", "B": "NAICS Code3", "C": "Total recordable cases",
+               "D": "Cases with days away from work, job transfer, or restriction"}
+    notes = [row.get("A", "") for row in rows]
+    if (len(rows) < 3 or rows[0].get("A") != title or any(rows[1].get(k) != v for k, v in headers.items())
+            or not any("incidence rates represent the number of injuries and illnesses per 100 full-time equivalent workers" in note
+                       and "200,000" in note for note in notes)
+            or not any("North American Industry Classification System -- United States, 2022" in note for note in notes)):
+        raise ReviewRequired("BLS Table 1 year, industry definitions or rate columns changed; verify before publishing.")
+    private = [i for i, row in enumerate(rows) if row.get("A") == "Private Industry5"]
+    public = [i for i, row in enumerate(rows) if row.get("A") == "State and Local Government5"]
+    if len(private) != 1 or len(public) != 1 or private[0] >= public[0]:
+        raise ReviewRequired("BLS Table 1 private industry scope could not be distinguished.")
+    results = {}
+    for row in rows[private[0]+1:public[0]]:
+        naics = row.get("B")
+        if naics not in CONSTRUCTION_BENCHMARKS:
+            continue
+        if row.get("A", "").lower() != CONSTRUCTION_BENCHMARKS[naics]:
+            raise ReviewRequired("BLS Table 1 NAICS industry label changed; verify before publishing.")
+        try:
+            raw = tuple(float(row[key]) for key in ("C", "D"))
+            rates = tuple(round(rate, 1) for rate in raw)
+        except (KeyError, ValueError) as error:
+            raise ReviewRequired("BLS Table 1 construction rate is suppressed or unavailable.") from error
+        if (not all(math.isfinite(v) and v >= 0 and abs(v - rounded) < 1e-8 for v, rounded in zip(raw, rates))
+                or rates[1] > rates[0] or (naics in results and results[naics] != rates)):
+            raise ReviewRequired("BLS Table 1 construction rates are inconsistent or have changed precision.")
+        results[naics] = rates
+    if results.keys() != CONSTRUCTION_BENCHMARKS.keys():
+        raise ReviewRequired("BLS Table 1 did not contain all required private construction industries.")
+    return results
+
+
+def construction_benchmarks(source, page, download):
+    body = text(page)
+    period = match(r"EMPLOYER-REPORTED WORKPLACE INJURIES AND ILLNESSES\s*[-–]\s*(20\d{2})", body)[1]
+    release = published(match(r"For release.{0,65}" + MONTH, body)[0])
+    # Use a dated archive so a historical record never silently links to a later edition.
+    url = SOII_TABLE.format(period=period)
+    try:
+        rates = table1_construction_rates(download(url), period)
+    except ReviewRequired as error:
+        raise ReviewRequired(error.args[0], url) from error
+    for i, (naics, label) in enumerate(CONSTRUCTION_BENCHMARKS.items()):
+        population = f"Private {label} industry (NAICS {naics}), BLS Survey of Occupational Injuries and Illnesses"
+        yield fact(source, i * 2, rates[naics][0], "recordable cases per 100 FTE workers", period, release,
+                   "Workplace injuries", f"Recordable injury and illness rate in private {label}", population,
+                   "Use the private construction series when benchmarking construction rates." if naics == "23" else
+                   "Compare total recordable injuries and illnesses only with equivalent industry rates.",
+                   url=url, status="Published benchmark")
+        # Keep the existing NAICS 23 population label to preserve its historical comparison chart.
+        if naics == "23":
+            population = "Private construction industry (NAICS 23), BLS employer survey"
+        yield fact(source, i * 2 + 1, rates[naics][1], "DART cases per 100 FTE workers", period, release,
+                   "Workplace injuries", f"DART rate in private {label}", population,
+                   "DART covers cases involving days away from work, restricted work, or job transfer.",
+                   url=url, status="Published benchmark")
 
 
 def regional(source, page, download):
@@ -227,7 +323,7 @@ def pocket_review(source, page, download):
                          urljoin(source["endpoint"], path))
 
 
-ADAPTERS = {fn.__name__: fn for fn in (national, injuries, regional, dob, inspections, trucks, workzone,
+ADAPTERS = {fn.__name__: fn for fn in (national, injuries, construction_benchmarks, regional, dob, inspections, trucks, workzone,
                                       citation_review, niosh_review, construction_events, usvi, pocket_review)}
 
 

@@ -1,56 +1,56 @@
 {
   "checks": {
     "Federal Register \u00b7 OSHA": {
-      "checkedAt": "2027-01-01T03:48:29+00:00",
+      "checkedAt": "2027-01-01T12:46:59+00:00",
       "url": "https://www.federalregister.gov/agencies/occupational-safety-and-health-administration",
       "ok": true,
       "count": 1,
       "lastContentAt": "2026-12-28T05:17:16+00:00",
-      "lastSuccess": "2027-01-01T03:48:29+00:00",
+      "lastSuccess": "2027-01-01T12:46:59+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "Federal Register \u00b7 MSHA": {
-      "checkedAt": "2027-01-01T03:48:29+00:00",
+      "checkedAt": "2027-01-01T12:46:59+00:00",
       "url": "https://www.federalregister.gov/agencies/mine-safety-and-health-administration",
       "ok": true,
       "count": 1,
       "lastContentAt": "2026-12-31T11:51:13+00:00",
-      "lastSuccess": "2027-01-01T03:48:29+00:00",
+      "lastSuccess": "2027-01-01T12:46:59+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "Federal Register \u00b7 DOL": {
-      "checkedAt": "2027-01-01T03:48:29+00:00",
+      "checkedAt": "2027-01-01T12:46:59+00:00",
       "url": "https://www.federalregister.gov/agencies/labor-department",
       "ok": true,
       "count": 3,
       "lastContentAt": "2026-12-30T02:58:08+00:00",
-      "lastSuccess": "2027-01-01T03:48:29+00:00",
+      "lastSuccess": "2027-01-01T12:46:59+00:00",
       "error": null,
       "lastFailure": "2026-12-26T16:45:20+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "OSHA news": {
-      "checkedAt": "2027-01-01T03:48:29+00:00",
+      "checkedAt": "2027-01-01T12:46:59+00:00",
       "url": "https://www.osha.gov/news/newsreleases.xml",
       "ok": false,
       "count": 0,
       "lastContentAt": "2026-12-21T16:55:59+00:00",
       "lastSuccess": "2026-12-21T16:55:59+00:00",
       "error": "HTTP 403 request failed",
-      "lastFailure": "2027-01-01T03:48:29+00:00",
+      "lastFailure": "2027-01-01T12:46:59+00:00",
       "lastError": "HTTP 403 request failed"
     },
     "DOL news": {
-      "checkedAt": "2027-01-01T03:48:29+00:00",
+      "checkedAt": "2027-01-01T12:46:59+00:00",
       "url": "https://www.dol.gov/rss/releases.xml",
       "ok": true,
       "count": 10,
       "lastContentAt": "2026-12-31T22:40:20+00:00",
-      "lastSuccess": "2027-01-01T03:48:29+00:00",
+      "lastSuccess": "2027-01-01T12:46:59+00:00",
       "error": null
     },
     "OSHA enforcement": {
@@ -59,7 +59,7 @@
       "url": "https://dataportal.dol.gov/datasets/10334"
     }
   },
-  "updated": "2027-01-01T03:48:29+00:00",
+  "updated": "2027-01-01T12:46:59+00:00",
   "alerts": [
     {
       "id": "news-f5928e0ee12cb6639c9ec3b6683ca36f8161c79f6f64eeaa30e635046a8a8e83",
@@ -3851,78 +3851,6 @@
         "comment": "2026-02-02"
       },
       "summary": "The Department of Labor (DOL) is submitting this Office of Federal Contract Compliance Programs (OFCCP)-sponsored information collection request (ICR) to the Office of Management and Budget (OMB) for review and approval in accordance with the Paperwork Reduction Act of 1995 (PRA). Public comments on the ICR are\u2026"
-    },
-    {
-      "id": "fr-2025-24080",
-      "agency": "DOL",
-      "type": "Notice",
-      "title": "Proposed Extension of Information Collection; Request for State or Federal Compensation Information",
-      "date": "2025-12-31",
-      "url": "https://www.federalregister.gov/documents/2025/12/31/2025-24080/proposed-extension-of-information-collection-request-for-state-or-federal-compensation-information",
-      "deadlines": {
-        "comment": "2026-03-02"
-      },
-      "summary": "The Department of Labor (DOL) is soliciting comments concerning a proposed extension for the authority to conduct the information collection request (ICR) titled, \"Request for State or Federal Workers' Compensation Information.\" This comment request is part of continuing Departmental efforts to reduce paperwork and\u2026"
-    },
-    {
-      "id": "fr-2025-24079",
-      "agency": "OSHA",
-      "type": "Notice",
-      "title": "Standard on Rigging Equipment for Material Handling; Extension of the Office of Management and Budget's (OMB) Approval of Information Collection (Paperwork) Requirements",
-      "date": "2025-12-31",
-      "url": "https://www.federalregister.gov/documents/2025/12/31/2025-24079/standard-on-rigging-equipment-for-material-handling-extension-of-the-office-of-management-and",
-      "deadlines": {
-        "comment": "2026-03-02"
-      },
-      "summary": "OSHA solicits public comments concerning its proposal to extend the Office of Management and Budget (OMB) approval of the information collection requirements specified in the Standard on Rigging Equipment for Material Handling."
-    },
-    {
-      "id": "fr-2025-24078",
-      "agency": "OSHA",
-      "type": "Notice",
-      "title": "DEKRA Certification Inc.: Grant of Expansion of Recognition and Modification to the NRTL Program's List of Appropriate Test Standards",
-      "date": "2025-12-31",
-      "url": "https://www.federalregister.gov/documents/2025/12/31/2025-24078/dekra-certification-inc-grant-of-expansion-of-recognition-and-modification-to-the-nrtl-programs-list",
-      "deadlines": {
-        "effective": "2025-12-31"
-      },
-      "summary": "In this notice, OSHA announces the final decision to expand the scope of recognition for DEKRA Certification Inc., as a Nationally Recognized Testing Laboratory (NRTL). Additionally, OSHA announces the final decision to add two standards to the NRTL Program's List of Appropriate Test Standards."
-    },
-    {
-      "id": "fr-2025-24077",
-      "agency": "OSHA",
-      "type": "Notice",
-      "title": "Nemko North America, Inc.: Application for Expansion of Recognition",
-      "date": "2025-12-31",
-      "url": "https://www.federalregister.gov/documents/2025/12/31/2025-24077/nemko-north-america-inc-application-for-expansion-of-recognition",
-      "deadlines": {
-        "comment": "2026-01-15"
-      },
-      "summary": "In this notice, OSHA announces the application of Nemko North America, Inc. for expansion of the recognition as a Nationally Recognized Testing Laboratory (NRTL) and presents the agency's preliminary finding to grant the application."
-    },
-    {
-      "id": "fr-2025-24076",
-      "agency": "OSHA",
-      "type": "Notice",
-      "title": "UL LLC: Grant of Expansion of Recognition and Modification to the NRTL Program's List of Appropriate Test Standards",
-      "date": "2025-12-31",
-      "url": "https://www.federalregister.gov/documents/2025/12/31/2025-24076/ul-llc-grant-of-expansion-of-recognition-and-modification-to-the-nrtl-programs-list-of-appropriate",
-      "deadlines": {
-        "effective": "2025-12-31"
-      },
-      "summary": "In this notice, OSHA announces the final decision to expand the scope of recognition for UL LLC, as a Nationally Recognized Testing Laboratory (NRTL). Additionally, OSHA will add one standard to the NRTL Program's List of Appropriate Test Standards."
-    },
-    {
-      "id": "fr-2025-24075",
-      "agency": "OSHA",
-      "type": "Notice",
-      "title": "Susan Harwood Training Grant Program; Extension of the Office of Management and Budget's (OMB) Approval of Information Collection (Paperwork) Requirements",
-      "date": "2025-12-31",
-      "url": "https://www.federalregister.gov/documents/2025/12/31/2025-24075/susan-harwood-training-grant-program-extension-of-the-office-of-management-and-budgets-omb-approval",
-      "deadlines": {
-        "comment": "2026-03-02"
-      },
-      "summary": "OSHA solicits public comments concerning the proposal to extend the Office of Management and Budget's (OMB) approval of the information collection requirements specified in the Susan Harwood Training Grant Program."
     }
   ]
 }
